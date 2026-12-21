@@ -28,6 +28,13 @@ A repository's own instructions win over this file.
 
 ## Process and I/O boundaries
 
+- Keep test effects inside the fixture. Do not persist user or machine environment changes,
+  registry settings, global tools or user certificates. If a child needs a fresh `DOTNET_CLI_HOME`,
+  set `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` in its final environment. Clearing the environment
+  drops an inherited opt-out; deleting the temporary home leaves the Windows user `PATH` entry.
+  Regression case: inspect the launch map with the parent setting absent or true. An omitted or
+  overridden opt-out must fail **before** starting `dotnet`. Only run the real child with the
+  safeguard in place, then verify the persistent user `PATH` is unchanged.
 - A test regex over trusted input uses `Regex.InfiniteMatchTimeout`: a wall-clock match timeout fires
   on a stalled CI runner and reads like catastrophic backtracking.
 - A fixture stream that stands in for a pipe faults its pending reads on `Dispose`, the way a real pipe

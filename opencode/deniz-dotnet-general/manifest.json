@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.19.1",
-  "digest": "sha256:a18755e9eaf6a6cf180dbc209a77cfb5ebe1be5f46f77a6ba0c65cfdc638ce08",
+  "version": "0.19.2",
+  "digest": "sha256:e6a1c795c2d342fd8b66d99921835c3f343b12a9672c01d9d467c7b93f933d99",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -321,7 +321,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-walls/SKILL.md": {
-      "sha256": "sha256:f061876087c540fb8f29e21e042d72906440674334a561322ee86e6ce23a43b1",
+      "sha256": "sha256:cc233ca327aba8cc7e9c3ee89b7b2b8ed61604cb8e301cd2c653a668820204ac",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-webapi/SKILL.md": {
@@ -741,7 +741,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.writing-tunit-tests/references/oracle-rules.md": {
-      "sha256": "sha256:e2506dc9ed2366273708ca27f64bbf74ee4770482abf42c40c50719a81097d73",
+      "sha256": "sha256:f756e1769e2567296748ce66a6e7e79677d12242c603b53cefbf4e883eae919b",
       "mode": "100644"
     },
     "third_party/blazing-fast-dotnet/LICENSE": {
