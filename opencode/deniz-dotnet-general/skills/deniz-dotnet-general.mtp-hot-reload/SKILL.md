@@ -1,14 +1,10 @@
 ---
 name: deniz-dotnet-general.mtp-hot-reload
-description: >
-  Set up or recover MTP hot reload for a long-lived console-host edit/re-run
-  loop in a Microsoft Testing Platform project. Use for explicit MTP console
-  requests such as "enable hot reload", "dotnet run to rerun on edit", or
-  unsupported/rude edits. Covers setup, run/watch, restarts, filters, and the
-  VSTest no-mutation fallback. For one-time runs, exact commands, filter errors,
-  TRX/dumps, or merely a failing test, use run-tests. Do not use when Test
-  Explorer or an IDE should rerun tests without an MTP console host. Excludes
-  editor integration, CI, and writing/debugging tests.
+description: 'Set up or fix Microsoft Testing Platform hot reload: a console
+  test host that keeps running and reruns tests after each edit. Use for "enable
+  hot reload", "dotnet run to rerun on edit", and unsupported or rude edits. Not
+  for one-time runs, commands, filter errors or a failing test (run-tests), Test
+  Explorer or IDE reruns, CI, or writing and debugging tests.'
 ---
 
 # MTP Hot Reload for Iterative Test Fixing

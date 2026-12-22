@@ -1,43 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index a09d36c..633167a 100644
+index a09d36c..6712a6f 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,22 +1,23 @@
- ---
- name: coverage-analysis
- description: >
--  Activation requires either supplied .NET coverage reports/percentages/line,
--  branch, or condition metrics, or an explicit request to collect .NET coverage
--  for analysis. USE FOR: interpreting that evidence, including Cobertura data,
--  partial conditions, plateaus, target arithmetic,
--  project-wide coverage-backed CRAP, and coverage-backed refactoring safety.
--  Analyze supplied reports directly without rerunning tests or installing
--  tools. DO NOT USE FOR: requests with neither coverage evidence nor explicit
--  coverage-collection intent, including hypothetical change-survival questions
--  (use test-gap-analysis); CRAP or refactoring safety for one named target (use
--  crap-score); or requests owned by test-tagging, find-untested-sources,
--  test-anti-patterns, run-tests, or code-testing.
-+  Analyzes .NET Cobertura line, branch, and condition evidence. Activation
-+  requires supplied .NET coverage evidence (a report, percentages, or line,
-+  branch, or condition metrics), an explicit request to collect .NET coverage
-+  for analysis, or an explicit CRAP request. Use for coverage plateaus, target
-+  arithmetic, project-wide CRAP/refactoring-risk hotspots, or a targeted CRAP
-+  calculation on one exact method, class, or source file. A supplied report is
-+  analyzed directly without rerunning tests, installing tools, or generating
-+  reports. Project-wide requests rank complex, under-covered members; targeted
-+  requests filter existing method rows and report only the requested scope. DO
-+  NOT USE FOR: requests with none of that evidence or intent, including
-+  hypothetical change-survival questions; behavioral/pseudo-mutation gaps,
-+  test-code audits, writing tests, or running tests without coverage context.
- license: MIT
- ---
- 
- # Coverage Analysis
- 
- ## Purpose
- 
- Explain what .NET coverage evidence proves, reconcile target arithmetic, and
-@@ -27,53 +28,100 @@ safety.
+@@ -27,53 +27,100 @@ safety.
  ## When to Use
  
  Use this skill for interpreting supplied .NET line/branch/condition evidence,
@@ -142,7 +107,7 @@ index a09d36c..633167a 100644
  - Do not discover the solution or test projects unless source mapping is necessary.
  - Do not run `dotnet test`, install ReportGenerator, add a coverage package, or
    read `references/setup-discovery.md` or `references/report-generation.md`.
-@@ -94,29 +142,31 @@ artifact.
+@@ -94,29 +141,31 @@ artifact.
  
  ## Collection path
  

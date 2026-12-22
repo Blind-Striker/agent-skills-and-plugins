@@ -1,28 +1,7 @@
 diff --git a/SKILL.md b/SKILL.md
-index 0ed48e9..0c7a5b3 100644
+index 0ed48e9..0c81cc6 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -5,18 +5,18 @@ description: >-
-   and selects the right sub-skill.
-   USE FOR: Aspire AppHost, Aspire CLI, distributed app, cloud-native .NET, aspire
-   start/stop/resource/deploy/destroy/publish/init/new/add/wait/describe/ps/logs/otel,
-   aspire agent init, WithBrowserLogs, WithTerminal, TerminalService, terminal prompts,
-   WithRepl, tapes, Interaction Service, apphost.mts,
-   TS package managers, Yarn Classic, custom resource commands, .aspire/modules recovery,
-   ProjectResource to DotnetProjectResource migration, or Playwright URL discovery.
-   DO NOT USE FOR: non-Aspire projects or ordinary build/test tasks.
--  INVOKES: aspire-init, aspireify, aspire-project-v2-migration,
--  aspire-orchestration, aspire-deployment, aspire-monitoring, aspire-terminals.
-+  INVOKES: aspire:aspire-init, aspire:aspireify, aspire:aspire-orchestration,
-+  aspire:aspire-deployment, aspire:aspire-monitoring, aspire:aspire-terminals.
-   FOR SINGLE OPERATIONS: Route directly to the matching sub-skill.
- license: MIT
- metadata:
-   author: Microsoft
-   version: "0.0.5"
- ---
- 
- # Aspire
 @@ -31,64 +31,64 @@ Three intents are commonly misread — resolve them before doing anything else:
  
  - **"Better / improve AI agent support", "set up agent skills", "make Copilot smarter about

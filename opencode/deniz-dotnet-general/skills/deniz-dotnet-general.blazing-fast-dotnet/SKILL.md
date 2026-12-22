@@ -1,16 +1,11 @@
 ---
 name: deniz-dotnet-general.blazing-fast-dotnet
-description: "Tune a running .NET 10/11 workload at the runtime level: profile
-  with dotnet-counters, dotnet-trace, and Linux perf; inspect JIT codegen; set
-  runtime, GC, and ThreadPool knobs; fix lock contention and false sharing; tune
-  ASP.NET Core throughput and NativeAOT publish settings; plus quick
-  high-performance C# tips. USE FOR: making a measured app, service, or
-  benchmark workload faster when the cost sits in the runtime, GC, threading, or
-  configuration, or when asked to profile it or read its JIT disassembly. DO NOT
-  USE FOR: scanning code for performance anti-patterns
-  (analyzing-dotnet-performance), designing or running BenchmarkDotNet
-  benchmarks (microbenchmarking), or writing or reviewing SIMD code
-  (vectorization)."
+description: "Make a measured .NET 10/11 workload faster when the cost is in the
+  runtime, GC, threading or configuration: profile with dotnet-counters,
+  dotnet-trace or perf, read JIT disassembly, and tune GC, ThreadPool, lock
+  contention, ASP.NET Core and NativeAOT settings. Not for scanning code for
+  anti-patterns (analyzing-dotnet-performance), BenchmarkDotNet
+  (microbenchmarking) or SIMD (vectorization)."
 ---
 
 # Blazing Fast .NET Performance

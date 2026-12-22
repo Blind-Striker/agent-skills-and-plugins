@@ -1,14 +1,12 @@
 ---
 name: deniz-dotnet-general.msbuild
-description: "Use for MSBuild failure investigation, build-performance analysis
-  and build-speedup claims, .binlog capture/replay, or review of existing build
-  XML, imports, and extension hooks, even without a checkout. Activate for
-  failing dotnet build/restore/pack/publish; slow evaluation, compilation,
-  copying, or no-change builds; and custom targets that rerun, skip, or leave
-  stale outputs. Legacy/non-SDK or packages.config conversions and framework/API
-  upgrades are migrations: DO NOT activate. Exclude SDK installation alone, C#
-  refactoring, runtime CPU profiling, assertions after successful builds, and
-  non-MSBuild builds."
+description: Investigate MSBuild failures and slow builds, capture or replay
+  .binlog files, and review build XML, imports and hooks, even without a
+  checkout. Use for failing dotnet build/restore/pack/publish, slow or no-change
+  builds, and targets that rerun, skip or leave stale outputs. Not for
+  legacy-project conversion, framework upgrades, SDK installation, C#
+  refactoring or runtime profiling. Also not for assertions after a successful
+  build, or for other build systems.
 ---
 
 # MSBuild troubleshooting

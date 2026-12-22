@@ -1,12 +1,10 @@
 ---
 name: test-value-evidence
-description: "Assess tests for an identified code or test change, feature, PR or
-  commit. USE FOR: review changed behavior or regression tests, prove
-  pre-fix/missing behavior is detected, revision-bound red-green evidence.
-  Polyglot. DO NOT USE without an identified change: hypothetical mutations or
-  general suite blind spots (test-gap-analysis). Also exclude per-test
-  readiness/A-F grades (grade-tests), coverage (coverage-analysis), new suites
-  (code-testing), or mutation engines."
+description: "Judge whether tests catch an identified change: a fix, feature, PR
+  or commit. Use to review its regression tests, or to prove red-green against
+  the earlier revision. Any language. Not without an identified change: general
+  blind spots belong to test-gap-analysis. Not for per-test grades, coverage
+  (coverage-analysis), new suites or mutation engines."
 license: MIT
 user-invocable: false
 ---

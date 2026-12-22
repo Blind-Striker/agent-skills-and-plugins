@@ -1,19 +1,13 @@
 ---
 name: aspire
-description: "**WORKFLOW SKILL** - Aspire router. Detects AppHosts, enforces
-  guardrails, and selects the right sub-skill. USE FOR: Aspire AppHost, Aspire
-  CLI, distributed app, cloud-native .NET, aspire
-  start/stop/resource/deploy/destroy/publish/init/new/add/wait/describe/ps/logs\
-  /otel, aspire agent init, WithBrowserLogs, WithTerminal, TerminalService,
-  terminal prompts, WithRepl, tapes, Interaction Service, apphost.mts, TS
-  package managers, Yarn Classic, custom resource commands, .aspire/modules
-  recovery, ProjectResource to DotnetProjectResource migration, or Playwright
-  URL discovery. DO NOT USE FOR: non-Aspire projects or ordinary build/test
-  tasks. INVOKES: $deniz-dotnet-aspire:aspire-init,
-  $deniz-dotnet-aspire:aspireify, $deniz-dotnet-aspire:aspire-orchestration,
-  $deniz-dotnet-aspire:aspire-deployment,
-  $deniz-dotnet-aspire:aspire-monitoring, $deniz-dotnet-aspire:aspire-terminals.
-  FOR SINGLE OPERATIONS: Route directly to the matching sub-skill."
+description: Load first for Aspire work, then the narrower Aspire skill it
+  names. Detects the AppHost, applies the safety rules and routes the task. Use
+  for an Aspire AppHost, the Aspire CLI, distributed .NET apps, "something is
+  wrong with my Aspire app", and better AI agent support (aspire agent init).
+  Not for projects without Aspire or ordinary build and test tasks. Also
+  ProjectResource to DotnetProjectResource migration, .aspire/modules recovery,
+  custom resource commands, TypeScript package managers and Playwright URL
+  discovery.
 license: MIT
 metadata:
   author: Microsoft

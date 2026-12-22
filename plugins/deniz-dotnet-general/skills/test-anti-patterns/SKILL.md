@@ -1,14 +1,11 @@
 ---
 name: test-anti-patterns
-description: >
-  Audits an existing test file or suite in any language for pragmatic
-  anti-patterns and quality issues, producing a severity-ranked report. Use when
-  asked to review tests, find false-confidence assertions, investigate flakiness
-  or order dependence, identify duplication or magic values, or judge whether
-  assertions repeatedly verify only one facet of behavior. DO NOT USE FOR:
-  writing or running tests, coverage/CRAP metrics, behavioral gap analysis, full
-  assertion-diversity metrics, an academic smell catalog, or fixing the tests it
-  audits (report-only).
+description: "Audit existing tests in any language and rank the problems:
+  false-confidence assertions, flakiness, order dependence, duplication, magic
+  values, or assertions that check only one facet. Use when asked to review
+  tests. Report only. Not for writing, running or fixing tests, coverage
+  (coverage-analysis), behavior that tests would miss (test-gap-analysis), or
+  academic smell and diversity metrics."
 license: MIT
 user-invocable: false
 ---

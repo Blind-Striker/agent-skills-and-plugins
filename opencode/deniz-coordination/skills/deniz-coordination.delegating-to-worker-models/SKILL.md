@@ -2,11 +2,9 @@
 name: deniz-coordination.delegating-to-worker-models
 description: Use when you hand off implementation, a plan, research a decision
   will rely on, or a review, and you brief the worker and check what comes back.
-  A subagent that searches, reads in parallel, or keeps your context small is
-  ordinary tool use. Covers what stays with you, the mechanism, assigning work
-  by strength, the walls preflight, prompts without contradictions, the worker
-  contract, a worker's lifetime (size, usage, restarts, cleanup), evidence from
-  your own run, review, and the fix-up loop.
+  Not for a subagent that only searches, reads in parallel or keeps your context
+  small. Covers choosing the model and mechanism, the walls preflight, the
+  brief, the worker contract, a worker's lifetime, evidence, review and fix-ups.
 ---
 
 # Delegating to worker models

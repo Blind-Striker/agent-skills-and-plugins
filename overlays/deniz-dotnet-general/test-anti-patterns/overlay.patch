@@ -1,31 +1,9 @@
 diff --git a/SKILL.md b/SKILL.md
-index 2266783..49eae05 100644
+index 2266783..2d204ac 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,55 +1,46 @@
- ---
- name: test-anti-patterns
- description: >
--  Audit a test file or suite; produce a severity-ranked diagnostic report.
--  ALWAYS USE for tests that verify nothing, missing/tautological
--  assertions, swallowed/broad exceptions, flaky/order-dependent tests,
--  duplication, or magic values. Polyglot. DO NOT USE for direct edits:
--  writing-mstest-tests owns supplied MSTest assertions/attributes/lifecycle;
--  code-testing owns new tests. Exclude running tests, migration, assertion
--  metrics (assertion-quality), raw .NET coverage collection (run-tests),
--  non-.NET coverage collection/analysis (native tooling), project-wide .NET coverage/CRAP
--  (coverage-analysis), named-target .NET CRAP
--  (crap-score), behavioral/pseudo-mutation gaps (test-gap-analysis), test-mix/
--  happy-vs-error classification and trait distributions (test-tagging), or the
--  testsmells.org catalog (test-smell-detection).
-+  Audits an existing test file or suite in any language for pragmatic
-+  anti-patterns and quality issues, producing a severity-ranked report. Use when
-+  asked to review tests, find false-confidence assertions, investigate
-+  flakiness or order dependence, identify duplication or magic values, or judge
-+  whether assertions repeatedly verify only one facet of behavior. DO NOT USE
-+  FOR: writing or running tests, coverage/CRAP metrics, behavioral gap analysis,
-+  full assertion-diversity metrics, an academic smell catalog, or fixing the
-+  tests it audits (report-only).
+@@ -15,41 +15,36 @@ description: >
+   testsmells.org catalog (test-smell-detection).
  license: MIT
  ---
  
@@ -71,7 +49,7 @@ index 2266783..49eae05 100644
  | Test scope | No | Test files, classes, directory, or project to analyze. Discover from the current workspace when omitted. |
  | Production code | No | The code under test, for context on what tests should verify |
  | Specific concern | No | A focused area like "flakiness" or "naming" to narrow the review |
-@@ -69,20 +60,21 @@ normalize that exact path and retry. Use a shell text reader (`sed`/`cat` on
+@@ -69,20 +64,21 @@ normalize that exact path and retry. Use a shell text reader (`sed`/`cat` on
  Unix, `Get-Content` on PowerShell) only for a confirmed reader availability,
  transport, or path-normalization failure and only after verifying the canonical
  path remains inside the current workspace. Stop on content-exclusion,
@@ -97,7 +75,7 @@ index 2266783..49eae05 100644
  independent reads where tools allow, and stop when every discovered test and
  class-level fixture has a ledger disposition.
  
-@@ -122,42 +114,44 @@ either attached to a finding or explicitly judged sound. In particular:
+@@ -122,42 +118,44 @@ either attached to a finding or explicitly judged sound. In particular:
    a finding, but do not perform exhaustive branch or mutation analysis. Route
    that broader question to `test-gap-analysis`.
  
@@ -144,7 +122,7 @@ index 2266783..49eae05 100644
  
  | Anti-Pattern | What to Look For |
  |---|---|
-@@ -209,27 +203,29 @@ Before reporting, re-check each finding against these severity rules:
+@@ -209,27 +207,29 @@ Before reporting, re-check each finding against these severity rules:
    - A validator or accessor returning the original value when pass-through is the
      production contract. Missing invalid-input cases are a coverage gap, not proof
      that the existing assertion is tautological.
@@ -178,7 +156,7 @@ index 2266783..49eae05 100644
     an already-normalized input, call out that the input cannot distinguish the
     real transformation from a no-op and provide a changing input plus exact
     expected output. For paired producer/consumer APIs, retain the round-trip test
-@@ -272,17 +268,17 @@ If there are many findings, recommend which to fix first:
+@@ -272,17 +272,17 @@ If there are many findings, recommend which to fix first:
  3. **Medium/Low** -- Fix opportunistically during related edits
  
  ## Validation

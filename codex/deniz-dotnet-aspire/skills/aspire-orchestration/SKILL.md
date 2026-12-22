@@ -1,19 +1,13 @@
 ---
 name: aspire-orchestration
-description: '**WORKFLOW SKILL** — Manage Aspire lifecycle in VS Code or the
-  CLI. WHEN: "start or stop my Aspire app", "aspire_apphost_start",
-  "aspire_apphost_stop", "notEditorOwned", "ambiguousSession", "aspire start",
-  "aspire stop", "aspire wait", resource restart, file-lock errors (MSB3491 or
-  CS2012), port conflicts, git worktrees, "--isolated", "aspire update --self",
-  "aspire update --migrate", "aspire describe --include-hidden", "aspire stop
-  --force", "aspire stop --force --volumes", integration discovery, default
-  watch, or hot reload. INVOKES: VS Code lifecycle tools first when exposed;
-  Aspire CLI for readiness, inspection, resource operations, isolated worktree
-  starts, and allowed fallbacks. DO NOT USE FOR: deploy/publish/destroy
-  ($deniz-dotnet-aspire:aspire-deployment), logs/traces/metrics
-  ($deniz-dotnet-aspire:aspire-monitoring), terminal authoring/attach/tapes
-  ($deniz-dotnet-aspire:aspire-terminals), or AppHost code and resource wiring
-  ($deniz-dotnet-aspire:aspireify).'
+description: Start, stop, wait for, restart or inspect an Aspire app in VS Code
+  or the CLI. Use for aspire start/stop/wait/update, MSB3491 or CS2012 file
+  locks, port conflicts, --isolated worktrees, hot reload, and
+  aspire_apphost_start/stop (notEditorOwned, ambiguousSession). Not for deploy
+  (aspire-deployment), logs (aspire-monitoring), terminals (aspire-terminals) or
+  AppHost code (aspireify). Also integration discovery, aspire update --self or
+  --migrate, aspire describe --include-hidden, and aspire stop --force with or
+  without --volumes.
 license: MIT
 metadata:
   author: Microsoft

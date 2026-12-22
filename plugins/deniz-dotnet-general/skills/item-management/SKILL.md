@@ -1,16 +1,10 @@
 ---
 name: item-management
-description: "Own concrete MSBuild ItemGroup and item-expression questions. USE
-  FOR: Include, Remove, Update, item identity and metadata, transforms,
-  filtering, batching, duplicate or overlapping items, and reviews that verify
-  whether those operations are correct. Generated items stay in scope when the
-  central defect is item identity, metadata, batching, duplicate declarations,
-  or glob/Remove/Update semantics. For a generated artifact missing from
-  compilation or output, wrong target timing/path, or FileWrites clean tracking
-  without a broader item-semantics defect, use including-generated-files. The
-  item operation may be broken, suspected, or already correct. Exclude
-  property-only issues, general incrementality with no item question, broad
-  reviews with no concrete item concern, and non-MSBuild systems."
+description: "Fix or check MSBuild items, even if they may be correct: Include,
+  Remove, Update, metadata, transforms, filtering, batching, globs, duplicates,
+  overlaps. Generated items count when one of these is the problem. Not for a
+  generated file missing from compilation or output (including-generated-files),
+  properties (property-patterns), incrementality or broad reviews (msbuild)."
 license: MIT
 user-invocable: false
 ---

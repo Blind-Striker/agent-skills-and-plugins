@@ -12,8 +12,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.8, General 0.19.1, Akka
-  0.5.0, Aspire 0.7.2, and Coordination 0.3.5. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
+  both repository marketplaces. Checkout Module versions are Process 0.15.9, General 0.19.3, Akka
+  0.5.0, Aspire 0.7.3, and Coordination 0.3.6. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
   `verified-waves`, both moved out of Process, `model-profiles`, the `harness` skill with its bundled
   .NET source, and `t3-delegation` ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); `harnesses` narrows
   `harness` to Claude Code, Codex, and Antigravity and `verified-waves` to OpenCode, Codex, and
@@ -340,9 +340,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   tested on Windows
   ([distribution](architecture/distribution-and-installation.md#antigravity-in-t3-code)). The upstream
   fix, `pingdotgg/t3code#39082`, is open and leaves out Windows.
-- **Long skill descriptions:** Grok cuts 38 of the 100 model-visible descriptions at about 400
-  characters, often in the "DO NOT USE FOR" part. The same length uses most of Antigravity's skill
-  budget. Rewording them is an open curation decision.
+- **Shorter descriptions on Grok are not tested with a Grok model:** the texts were compared with
+  Claude Sonnet 5.5 only
+  ([research](research/skill-description-length.md)).
 - **T3 Code's Grok Build provider:** it runs the Cursor SDK and reads `~/.cursor/plugins`, not the Grok
   CLI's plugins. Whether it can load this repository's output is unmeasured.
 - **Antigravity proof and dispatch backend:** A repeatable full-estate discovery and invocation panel

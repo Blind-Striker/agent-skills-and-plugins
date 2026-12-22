@@ -1,23 +1,7 @@
 diff --git a/SKILL.md b/SKILL.md
-index f77df06..bf16e8a 100644
+index f77df06..88a466a 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,13 +1,13 @@
- ---
- name: run-tests
- description: >-
--  ALWAYS USE before running .NET tests or answering with a test command or
--  flags. Trigger on "run the tests", "exact dotnet test command", one
-+  Use before running .NET tests or answering with a test command or flags.
-+  Trigger on "run the tests", "exact dotnet test command", one
-   test/class/category/trait/target framework, combined filters,
-   `--filter-query`, `--no-build`, `--diag`, diagnostic logs, TRX, coverage
-   collection, crash/hang dumps, filter errors, or unrecognized options. Chooses
-   repository-compatible classic, VSTest, bridged MTP, or native MTP syntax for
-   MSTest/xUnit/NUnit/TUnit. DO NOT USE for platform identification alone
-   (platform-detection), writing or debugging test code, interpreting an
-   existing coverage report, CI investigation, migration, or a persistent hot
-   reload/watch loop.
 @@ -51,17 +51,17 @@ Choose the smallest path that satisfies the request:
  | Request | Action |
  |---|---|

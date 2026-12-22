@@ -151,6 +151,13 @@
       "references/operation-catalog.md": "340eed23a741c817aff916db52ecc28f292c0a34"
     }
   },
+  "deniz-dotnet-general/csharp-scripts": {
+    "source": "dotnet-agent-skills/plugins/dotnet-advanced/skills/csharp-scripts",
+    "files": {
+      "SKILL.md": "8f5c41b8a3e90cd7547fb8d389b2aa2d2c6de1be"
+    },
+    "frontmatter": true
+  },
   "deniz-dotnet-general/database-performance": {
     "source": "dotnet-skills/skills/database-performance",
     "files": {
@@ -197,6 +204,13 @@
     "files": {
       "SKILL.md": "4fd62ed5ed98a19bb5feb0ddc599c8f5d08bb342"
     }
+  },
+  "deniz-dotnet-general/dotnet-pinvoke": {
+    "source": "dotnet-agent-skills/plugins/dotnet-advanced/skills/dotnet-pinvoke",
+    "files": {
+      "SKILL.md": "903532f5b7ab72446ceb51ead641abd24136ad3f"
+    },
+    "frontmatter": true
   },
   "deniz-dotnet-general/dotnet-project-structure": {
     "source": "dotnet-skills/skills/project-structure",
@@ -256,6 +270,27 @@
         "SKILL.md": "93ace48ab3f1fdc5d67cada0aebe8f4b6538a365"
       }
     }
+  },
+  "deniz-dotnet-general/including-generated-files": {
+    "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/including-generated-files",
+    "files": {
+      "SKILL.md": "5dab5398d14a7e528505895dc41430e201f08910"
+    },
+    "frontmatter": true
+  },
+  "deniz-dotnet-general/item-management": {
+    "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/item-management",
+    "files": {
+      "SKILL.md": "b2749a57c9e16971e7a5c628a64e917099f6d4ba"
+    },
+    "frontmatter": true
+  },
+  "deniz-dotnet-general/microbenchmarking": {
+    "source": "dotnet-agent-skills/plugins/dotnet-diag/skills/microbenchmarking",
+    "files": {
+      "SKILL.md": "9c7817cb035fcb9a270e420ba3bf5ef1ae8f60c7"
+    },
+    "frontmatter": true
   },
   "deniz-dotnet-general/migrate-dotnet10-to-dotnet11": {
     "source": "dotnet-agent-skills/plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11",
@@ -335,6 +370,20 @@
       "SKILL.md": "c8267fe30b7c30d8a5e4758861b8368f08c02e00"
     }
   },
+  "deniz-dotnet-general/process-api-net11": {
+    "source": "dotnet-agent-skills/plugins/dotnet11/skills/process-api-net11",
+    "files": {
+      "SKILL.md": "954a570c5b4639f1377bca44ac2861eff2d81149"
+    },
+    "frontmatter": true
+  },
+  "deniz-dotnet-general/property-patterns": {
+    "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/property-patterns",
+    "files": {
+      "SKILL.md": "29bd91cf10a2e5221871a734536ce34e89faebbd"
+    },
+    "frontmatter": true
+  },
   "deniz-dotnet-general/run-tests": {
     "source": "dotnet-agent-skills/plugins/dotnet-test/skills/run-tests",
     "files": {
@@ -395,6 +444,13 @@
       "references/mutation-catalog.md": "34cc79c40213f072d9aec138fe391b9552f9bef6"
     }
   },
+  "deniz-dotnet-general/test-value-evidence": {
+    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-value-evidence",
+    "files": {
+      "SKILL.md": "901ba4ab8098800b22b5b4b7138dc76037e2f235"
+    },
+    "frontmatter": true
+  },
   "deniz-dotnet-general/testcontainers-integration-tests": {
     "source": "dotnet-skills/skills/testcontainers",
     "files": {
@@ -406,6 +462,13 @@
     "files": {
       "SKILL.md": "fb490c3e16a70e8d4b7ff5b0b95f078e4fc5ff44"
     }
+  },
+  "deniz-dotnet-general/vectorization": {
+    "source": "dotnet-agent-skills/plugins/dotnet-advanced/skills/vectorization",
+    "files": {
+      "SKILL.md": "c98d5d104035bfd38094def76f95c6d034d802a2"
+    },
+    "frontmatter": true
   },
   "deniz-process/asd-ste100": {
     "source": "asd-ste100",

@@ -42,6 +42,8 @@ relay to current canon rather than treating a research snapshot as current local
   plugins, and per-Module distribution on OpenCode 1.18.
 - [OpenSpec evaluation](openspec-evaluation.md): what OpenSpec is, how it overlaps the estate, the
   integration options, and why it is parked.
+- [Skill description length](skill-description-length.md): what each harness does with long
+  descriptions, and how the shorter texts compared with the old ones.
 - [Skill framework landscape](skill-framework-landscape.md): community conclusions about the
   vendored frameworks and the evidence on skill quality.
 - [Skill invocation across harnesses](skill-invocation-across-harnesses.md): who can invoke what in

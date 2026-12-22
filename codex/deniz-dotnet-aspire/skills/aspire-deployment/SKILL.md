@@ -1,12 +1,10 @@
 ---
 name: aspire-deployment
-description: '**WORKFLOW SKILL** — Deploy Aspire apps from AppHost models to
-  Docker Compose, Kubernetes, Azure, AWS, or preview Radius. WHEN: "deploy
-  Aspire app", "publish Aspire artifacts", "deploy to Azure Container Apps",
-  "generate Kubernetes artifacts", "deploy to Radius", "tear down Aspire
-  deployment". INVOKES: aspire CLI, Aspire docs, target cloud/container CLIs.
-  FOR SINGLE OPERATIONS: use generic Azure, Kubernetes, Docker, AWS, or Radius
-  tools only when no Aspire AppHost exists.'
+description: 'Deploy, publish or tear down an Aspire app from its AppHost:
+  Docker Compose, Kubernetes, Azure (Container Apps, App Service, AKS), AWS or
+  preview Radius. Use for "deploy my Aspire app", for Compose or Kubernetes
+  artifacts, and for aspire deploy/publish/destroy. Without an Aspire AppHost,
+  use the generic cloud tools instead.'
 license: MIT
 metadata:
   author: Microsoft

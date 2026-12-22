@@ -1,18 +1,12 @@
 ---
 name: aspire-monitoring
-description: "**ANALYSIS SKILL** - Observe Aspire apps: logs, traces, metrics,
-  resource state, telemetry export, browser telemetry, and the standalone
-  dashboard. Routes between local Aspire CLI, AKS workload diagnostics, and
-  deployed Azure resource health. USE FOR: aspire logs, aspire otel logs, aspire
-  otel traces, aspire otel spans, aspire describe, aspire ps, aspire export,
-  aspire dashboard run, describe --include-hidden, browser logs in dashboard,
-  DevTunnel URLs, WithBrowserLogs, App Insights query, AKS pod logs, container
-  app logs. DO NOT USE FOR: start/stop/wait (use deniz-dotnet-aspire:aspire-orchestration),
-  deploy/publish/destroy (use deniz-dotnet-aspire:aspire-deployment), AppHost code edits like
-  WithBrowserLogs() (use deniz-dotnet-aspire:aspireify), Azure provisioning (use
-  azure-prepare), terminal authoring/input/tapes (use deniz-dotnet-aspire:aspire-terminals).
-  INVOKES: aspire CLI, azure-diagnostics (deployed Azure), kubectl + Container
-  Insights."
+description: "Observe an Aspire app, local or deployed: logs, traces, spans,
+  metrics, resource state, telemetry export, browser logs, the dashboard, App
+  Insights, AKS and container app logs. Use for aspire
+  logs/otel/describe/ps/export/dashboard. Not for start/stop
+  (aspire-orchestration), deploy (aspire-deployment), AppHost edits such as
+  WithBrowserLogs() (aspireify) or terminals (aspire-terminals). Also DevTunnel
+  URLs and describe --include-hidden. Not for Azure provisioning."
 license: MIT
 ---
 

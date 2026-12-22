@@ -1,13 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index f080876..f717171 100644
+index f080876..967b61e 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,20 +1,22 @@
- ---
- name: msbuild
--description: "Use before MSBuild custom-target or incremental-generation repairs, XML/import/hook review, .binlog capture/replay, or assessing supported/unsupported build-speedup claims and controlled timings, even without a checkout. For MSBuild authoring itself, activate before reviewing/editing .proj/.props/.targets/.csproj/.fsproj/.vbproj or Directory.Build files, including no-change import reviews. Framework/API/.NET/ASP.NET upgrade plans and working non-SDK-to-SDK/packages.config conversions are migrations, even if they mention .csproj/NuGet: DO NOT activate. A failing assertion after a successful build is code/test debugging: DO NOT activate. Check Import/Exists, required and NuGet build/buildTransitive/nuspec imports, conditions, Inputs/Outputs, stale outputs and incorrect skips. Build checks use copies; source inputs stay read-only. Diagnose failed dotnet build/restore/pack/publish or slow evaluation/compilation/copying. Exclude SDK installation alone, C# refactoring, runtime CPU profiling and non-MSBuild builds."
-+description: "Use for MSBuild failure investigation, build-performance analysis and build-speedup claims, .binlog capture/replay, or review of existing build XML, imports, and extension hooks, even without a checkout. Activate for failing dotnet build/restore/pack/publish; slow evaluation, compilation, copying, or no-change builds; and custom targets that rerun, skip, or leave stale outputs. Legacy/non-SDK or packages.config conversions and framework/API upgrades are migrations: DO NOT activate. Exclude SDK installation alone, C# refactoring, runtime CPU profiling, assertions after successful builds, and non-MSBuild builds."
- license: MIT
+@@ -5,16 +5,18 @@ license: MIT
  ---
  
  # MSBuild troubleshooting

@@ -1,12 +1,10 @@
 ---
 name: deniz-dotnet-general.csharp-scripts
-description: Run file-based C# apps with the .NET CLI when the user explicitly
-  wants C#/.NET code without creating a project. Use for C# language/API
-  experiments, one-file C# apps, small multi-file C# apps composed with
-  `#:include`/`#:exclude`, or C# file-based apps linked with `#:ref`. Do not use
-  for language-agnostic throwaway scripts, generic computations,
-  Python/PowerShell-style automation, full projects, or existing app
-  integration.
+description: "Run C# without a project: file-based apps through the .NET CLI,
+  also with #:include, #:exclude and #:ref. Use when the user explicitly wants
+  C# for a language or API experiment or a small tool. Not for quick scripts
+  where any language will do, Python or PowerShell style automation, full
+  projects or code in an existing app."
 ---
 
 # File-Based C# Apps
