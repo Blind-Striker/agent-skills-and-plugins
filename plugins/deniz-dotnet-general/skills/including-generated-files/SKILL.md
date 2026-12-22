@@ -1,15 +1,11 @@
 ---
 name: including-generated-files
-description: "Own MSBuild generated-artifact integration. USE FOR: a target that
-  creates or should create source, Content, None, or another physical file but
-  the artifact is missing from compilation or output; target timing;
-  evaluation-time glob misses; $(IntermediateOutputPath) placement; and
-  FileWrites clean tracking. The prompt may describe the generated artifact
-  without naming the producing task. DO NOT USE when the primary defect is
-  general Include/Remove/Update semantics, item metadata or batching,
-  duplicate/overlapping declarations, or a generated-item identity relationship;
-  use item-management. Exclude Roslyn source-generator internals and non-MSBuild
-  systems."
+description: "Fix an MSBuild target whose generated file (source, Content, None
+  or other) is missing from compilation or output: target timing,
+  evaluation-time globs, $(IntermediateOutputPath), FileWrites clean tracking.
+  Applies even if the user does not name the task. Not for Include/Remove/Update
+  semantics, metadata, batching or duplicates (item-management), or Roslyn
+  source generators."
 license: MIT
 user-invocable: false
 ---

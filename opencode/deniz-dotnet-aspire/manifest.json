@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-aspire",
-  "version": "0.7.2",
-  "digest": "sha256:353dc261ef238254e85b6d7fdc02b60e34aa970b1bbe06e1344c05fd45f0d1e2",
+  "version": "0.7.3",
+  "digest": "sha256:31da9e88fbb9154a49df59815ba06515aacb4ceee18d989528bea6c863f45e62",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -14,7 +14,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-deployment/SKILL.md": {
-      "sha256": "sha256:698396338970e8a26be69567c182ba70bf6d6f0b215b9fc981771cf54a9faf0b",
+      "sha256": "sha256:4f5d552a78dd598ac207df3048281672f0e8ef9e5c9d4ddfe0e2d59fe40525a7",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-deployment/references/aws.md": {
@@ -54,7 +54,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-init/SKILL.md": {
-      "sha256": "sha256:b40f3ff12e79f455fd0a2ae2631ef44b607c8718d29266a546c6d9729dcc2c81",
+      "sha256": "sha256:d1427729e26fbfde32319b1ab17289b6f3f721a3d064395eec58fe0f9a1c0914",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-init/references/init-workflow.md": {
@@ -78,7 +78,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-monitoring/SKILL.md": {
-      "sha256": "sha256:f257ab3056812621c6db72524ba041b59235b582486f6f03f53a25164091ca72",
+      "sha256": "sha256:cbf6a702709f8292d981923f3ec03d6493736047d6b48f6c5f8cf5fbf5a933f2",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-monitoring/references/diagnostics-bridge.md": {
@@ -94,7 +94,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-orchestration/SKILL.md": {
-      "sha256": "sha256:9037df76774309701b33d482081a3b94f6e18b3905bce6d76b7bef6e1f042f03",
+      "sha256": "sha256:aca4747d6de254b0aed91d1f10114641927b25c2dd30e73e416f1b0d92130f1d",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-orchestration/references/agent-workflows.md": {
@@ -134,7 +134,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-terminals/SKILL.md": {
-      "sha256": "sha256:0decd3e38f34164864b697aaab312d4bf7314a975c79a4d260c478d4689bb044",
+      "sha256": "sha256:da56ea28b0f90a522748d9d39424f084889e70366e74efbe89e58ae507fd5696",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-terminals/references/apphost-terminals.md": {
@@ -154,7 +154,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire/SKILL.md": {
-      "sha256": "sha256:243201173741a1f292f8b2f1606f8b93849a198001fcd767a04a618182230112",
+      "sha256": "sha256:ea3dae241be1d30e0471471550665842f6b5367985af66b8a32ebf5802ec8d2a",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire/references/aspire-13-3-breaking-changes.md": {
@@ -166,7 +166,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspireify/SKILL.md": {
-      "sha256": "sha256:cd3000a0d8315c7d0a7e0134fb492fe75b99da2ef3ebf2cf355d727d6ffd6a5e",
+      "sha256": "sha256:c1183647dabd93c7fea480eae58c3ab46bf8d3dc34341c1ce977799231e7dcb4",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspireify/references/apphost-wiring.md": {

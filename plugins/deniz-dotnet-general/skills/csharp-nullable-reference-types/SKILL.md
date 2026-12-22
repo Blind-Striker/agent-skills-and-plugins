@@ -1,12 +1,10 @@
 ---
 name: csharp-nullable-reference-types
-description: "Apply C# nullable-reference-type semantics where nullable context
-  is already enabled: null-state flow, T? and !, API contracts,
-  System.Diagnostics.CodeAnalysis nullable attributes, and gated C# 14
-  field-backed-property analysis. USE FOR: writing, refactoring, or reviewing
-  nullable-aware C#. DO NOT USE FOR: enabling NRT across an existing project,
-  systematic CS86xx cleanup, or migration planning; the user invokes
-  migrate-nullable-references separately."
+description: "Write, refactor or review C# where nullable context is already on:
+  null-state flow, T? and !, API contracts, System.Diagnostics.CodeAnalysis
+  attributes, C# 14 field-backed properties. Not for turning nullable on in a
+  project, CS86xx cleanup or migration planning: the user starts
+  migrate-nullable-references for those."
 user-invocable: false
 ---
 

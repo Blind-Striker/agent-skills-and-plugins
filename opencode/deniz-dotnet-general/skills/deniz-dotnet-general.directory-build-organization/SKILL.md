@@ -1,15 +1,11 @@
 ---
 name: deniz-dotnet-general.directory-build-organization
-description: USE ONLY for (1) two or more projects with repeated MSBuild policy,
-  targets, or package versions, or (2) an existing
-  Directory.Build.props/targets/rsp hierarchy with an import, placement, or
-  layering defect. A one-project repo without an existing Directory.Build file
-  is outside scope; do not load this skill. Covers centralizing shared policy
-  and targets, Directory.Packages.props across projects, parent hierarchy/import
-  structure, props-versus-targets placement, and folder/project exceptions. An
-  existing hierarchy defect remains in scope when only one project is affected.
-  For property value or condition semantics use property-patterns. Exclude
-  legacy-to-SDK migration and non-MSBuild systems.
+description: "Organize shared MSBuild settings:
+  Directory.Build.props/targets/rsp, Directory.Packages.props, import hierarchy,
+  props versus targets, exceptions. Use only when two or more projects repeat
+  settings, or an existing hierarchy has an import, placement or layering
+  defect. Not for one project without such a file, property values
+  (property-patterns) or legacy conversion (msbuild-modernization)."
 ---
 
 # Organizing Build Infrastructure with Directory.Build Files

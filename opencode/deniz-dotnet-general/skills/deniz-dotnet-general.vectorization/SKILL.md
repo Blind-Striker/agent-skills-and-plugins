@@ -1,12 +1,9 @@
 ---
 name: deniz-dotnet-general.vectorization
-description: >
-  Design, implement, optimize, and review SIMD code in .NET. USE FOR:
-  vectorizing scalar loops with TensorPrimitives, Vector64/128/256/512, or
-  platform hardware intrinsics; reviewing existing SIMD code, including the
-  generic Vector type, for contract equivalence, tail handling, memory safety,
-  portability, fallbacks, and measured performance. DO NOT USE FOR: performance
-  work unrelated to SIMD or vectorization.
+description: "Write, optimize or review SIMD code in .NET: TensorPrimitives,
+  Vector64/128/256/512, the generic Vector type and hardware intrinsics,
+  including contract equivalence, tail handling, memory safety, portability,
+  fallbacks and measured gain. Not for performance work without SIMD."
 ---
 
 # .NET SIMD vectorization

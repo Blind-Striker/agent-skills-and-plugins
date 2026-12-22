@@ -1,12 +1,10 @@
 ---
 name: deniz-dotnet-general.dotnet-webapi
-description: >
-  Guides creation and modification of ASP.NET Core Web API endpoints with
-  correct HTTP semantics, OpenAPI metadata, and error handling. USE FOR: adding
-  controller or minimal-API endpoints, wiring OpenAPI, creating .http test
-  files, and setting up global API error handling. DO NOT USE FOR: general C#
-  style, EF Core data access or query optimization (use efcore-patterns or
-  database-performance), frontend/Blazor work, gRPC, or SignalR.
+description: Create or change ASP.NET Core Web API endpoints, as controllers or
+  minimal APIs, with correct HTTP semantics, OpenAPI metadata, .http files and
+  global error handling. Not for general C# style, EF Core queries
+  (efcore-patterns, database-performance), frontend or Blazor work, gRPC or
+  SignalR.
 ---
 
 # ASP.NET Core Web API

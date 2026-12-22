@@ -1,17 +1,11 @@
 ---
 name: deniz-dotnet-aspire.aspire-init
-description: "**WORKFLOW SKILL** - First-run flow for adding Aspire to a repo.
-  Picks `aspire new` (greenfield) or `aspire init` (existing repo), drops the
-  AppHost skeleton, then hands off to `deniz-dotnet-aspire.aspireify` for resource wiring.
-  USE FOR: aspire init, aspire new, aspire-starter, aspire-ts-starter,
-  aspire-py-starter, add Aspire to existing repo, scaffold Aspire app, bootstrap
-  Aspire, no AppHost detected, install aspireify, apphost.mts, generated
-  .aspire/modules. DO NOT USE FOR: AppHost wiring on an existing AppHost (use
-  deniz-dotnet-aspire.aspireify), start/stop/wait (use deniz-dotnet-aspire.aspire-orchestration),
-  deploy/publish (use deniz-dotnet-aspire.aspire-deployment), logs/traces (use
-  deniz-dotnet-aspire.aspire-monitoring), repo that already has an AppHost. INVOKES: aspire
-  CLI (init, new, doctor), deniz-dotnet-aspire.aspireify (handoff after skeleton drop). FOR
-  SINGLE OPERATIONS: Run `aspire init` or `aspire new TEMPLATE` directly."
+description: 'Add Aspire to a repo that has no AppHost: picks aspire new (new
+  project) or aspire init (existing repo) and creates the AppHost skeleton. Use
+  for "add Aspire", scaffolding and the aspire-*-starter templates. Not if an
+  AppHost exists: then use aspireify for wiring, aspire-orchestration for
+  start/stop, aspire-deployment for deploy and aspire-monitoring for logs. Also
+  apphost.mts, generated .aspire/modules and installing aspireify.'
 metadata:
   author: Microsoft
   version: 0.0.5

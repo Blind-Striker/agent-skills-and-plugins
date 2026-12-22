@@ -1,16 +1,10 @@
 ---
 name: deniz-dotnet-general.target-authoring
-description: "Canonical patterns for writing custom MSBuild targets. USE FOR:
-  diagnosing and fixing custom target authoring anti-patterns; broken SDK target
-  chains across files (e.g., Directory.Build.targets silently redefining SDK
-  targets); targets that replace CompileDependsOn instead of extending it with
-  $(CompileDependsOn); query targets returning stale results from Outputs vs
-  Returns misuse; writing a target's Inputs/Outputs; missing FileWrites
-  registration. Covers DependsOnTargets vs BeforeTargets vs AfterTargets, the
-  Build→CoreBuild three-level pattern, and the $(XxxDependsOn) chain-extension
-  pattern. DO NOT USE FOR: finding why a target reruns or skips, incremental
-  build diagnosis, or general anti-pattern review (use msbuild), parallelization
-  (use build-parallelism), non-MSBuild build systems."
+description: "Write or fix custom MSBuild targets: DependsOnTargets,
+  BeforeTargets and AfterTargets, extending $(XxxDependsOn) instead of replacing
+  it, Inputs/Outputs, Returns, FileWrites, and SDK targets redefined by accident
+  in Directory.Build.targets. Not for why a target reruns or skips, incremental
+  builds or general review (msbuild), or parallel builds (build-parallelism)."
 ---
 
 # Custom Target Authoring Patterns

@@ -1,15 +1,11 @@
 ---
 name: msbuild-modernization
-description: "Guide for modernizing and migrating MSBuild project files to
-  SDK-style format. USE FOR: converting legacy .csproj/.vbproj with verbose XML
-  to SDK-style, migrating packages.config to PackageReference, removing
-  Properties/AssemblyInfo.cs in favor of auto-generation, eliminating explicit
-  Compile Include lists via implicit globbing, consolidating shared settings
-  into Directory.Build.props. Indicators of legacy projects: ToolsVersion
-  attribute, an Import of Microsoft.CSharp.targets via $(MSBuildToolsPath),
-  .csproj files over 50 lines for simple projects. DO NOT USE FOR: projects
-  already in SDK-style format, non-.NET build systems (npm, Maven, CMake), .NET
-  Framework projects that cannot move to SDK-style."
+description: "Convert legacy .csproj/.vbproj files to SDK-style: packages.config
+  to PackageReference, generated assembly info, implicit globs, and shared
+  settings in Directory.Build.props. Legacy signs: ToolsVersion, an Import of
+  Microsoft.CSharp.targets, long explicit file lists. Not for projects that are
+  already SDK-style, .NET Framework projects that cannot move, or other build
+  systems."
 license: MIT
 ---
 

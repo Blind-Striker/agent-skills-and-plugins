@@ -1,13 +1,12 @@
 ---
 name: deniz-dotnet-general.find-repeated-work-within-one-build
-description: "Use ONLY for auditing executed-task counts or batching/hoisting
-  costs within ONE MSBuild invocation: per-project Exec, duplicate dependency
-  builds, per-item generators, run-once races. NEVER load for evaluation-only
-  global-property variants with once-only target/task execution,
-  idle-node/serial-chain investigations, second/unchanged builds, restores
-  across commands, required-variant bin/obj collisions or unranked slowness. Do
-  not load to check scope or replace an unavailable specialist; answer
-  directly."
+description: "Find work that runs too often in ONE MSBuild invocation:
+  per-project Exec, duplicate dependency builds, per-item generators, run-once
+  races. Only for task counts or batching costs. Not for evaluation-only
+  variants, idle nodes (build-parallelism), unchanged rebuilds or unranked
+  slowness (msbuild), repeated restores (eliminate-redundant-restores) or
+  bin/obj collisions (check-bin-obj-clash). Do not load it only to check scope
+  or to replace a missing specialist."
 ---
 
 # Find Repeated Work Within One Build

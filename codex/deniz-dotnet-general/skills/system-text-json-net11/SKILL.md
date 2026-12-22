@@ -1,17 +1,11 @@
 ---
 name: system-text-json-net11
-description: >
-  Imperative guidance for the System.Text.Json APIs added in .NET 11: the
-  built-in `JsonNamingPolicy.PascalCase` naming policy, and the strongly-typed
-  generic `JsonSerializerOptions.GetTypeInfo` and
-  `JsonSerializerOptions.TryGetTypeInfo` metadata accessors (generic overloads
-  that return a typed `JsonTypeInfo`). USE ONLY when the user is targeting
-  net11.0 or later and needs PascalCase JSON property or dictionary-key names
-  without writing a custom naming policy, a strongly-typed generic
-  `JsonTypeInfo` instead of the non-generic `JsonTypeInfo`, or a no-throw way to
-  probe whether a type's serialization metadata is resolved. DO NOT USE when the
-  target is earlier than net11.0, the requested behavior uses an established
-  pre-net11 naming policy, or the user explicitly selected another JSON library.
+description: "Use the System.Text.Json APIs added in .NET 11:
+  JsonNamingPolicy.PascalCase, and the generic JsonSerializerOptions.GetTypeInfo
+  and TryGetTypeInfo, which return a typed JsonTypeInfo. For PascalCase JSON
+  names without a custom policy, or to check for type metadata without an
+  exception. Only for net11.0 or later. Not for earlier targets, older naming
+  policies or another JSON library."
 license: MIT
 ---
 

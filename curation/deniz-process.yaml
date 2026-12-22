@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.8
+  version: 0.15.9
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -486,6 +486,8 @@ items:
       # it, and beside before-after.md a model could take it for an example to imitate
       - ".claude-plugin/**" # upstream's own Claude Code plugin and marketplace manifests; this
       # estate compiles its own packaging
+    frontmatter:
+      description: "Rewrite English so that it cannot be misread: tool descriptions, error messages, agent instructions, system prompts, status reports, or any text that is dense, hedged or ambiguous. Use for \"disambiguate\", \"STE100\", \"Simplified Technical English\", \"plain-language rewrite\", \"controlled language\" or \"so an agent cannot misread this\". Not for creative or marketing copy."
   - source: mattpocock-skills/skills/productivity/wait-what
     invocation: manual # upstream's own flag, and the right one: a mid-conversation corrective typed
     # when a message did not land. Its STE request now loads the curated rules rather than naming a

@@ -1,16 +1,10 @@
 ---
 name: detect-static-dependencies
-description: >
-  ACTIVATION PREREQUISITE: the request or discovered target must explicitly
-  identify C#, .NET, `.cs`, or `.csproj`; otherwise stay dormant without
-  invoking this skill. USE FOR: locating System.DateTime.Now/UtcNow,
-  System.IO.File/Directory, System.Environment, HttpClient, Console, or Process
-  usage in C#; auditing C# code for hard-to-test framework dependencies; or
-  verifying those C# calls are already abstracted. Report-only. DO NOT USE FOR:
-  any target lacking the activation prerequisite; generating wrappers (the user
-  invokes $deniz-dotnet-general:generate-testability-wrappers); migrating code
-  (the user invokes $deniz-dotnet-general:migrate-static-to-wrapper); or general
-  code review.
+description: "Report hard-to-test static calls in C#: DateTime.Now/UtcNow, File,
+  Directory, Environment, HttpClient, Console, Process; or check that they are
+  abstracted. Only if the request or target is clearly C#/.NET. Report only; not
+  for general review. The user starts generate-testability-wrappers for wrappers
+  and migrate-static-to-wrapper for migration."
 license: MIT
 ---
 

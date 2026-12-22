@@ -1,13 +1,13 @@
 ---
 name: check-bin-obj-clash
-description: "Find OutputPath/IntermediateOutputPath collisions between distinct
-  projects or required property/TFM variants. USE FOR: missing/overwritten
-  bin/obj or project.assets.json, parallel 'Cannot create a file when that file
-  already exists' or 'file is being used by another process', shared paths,
-  missing AppendTargetFrameworkToOutputPath, PublishReadyToRun,
-  SetTargetFramework on single-target references. DO NOT USE FOR: duplicates or
-  invariant-generation races (find-repeated-work-within-one-build), OS locking,
-  single-instance builds, non-MSBuild systems."
+description: Find projects or variants (TFM, PublishReadyToRun,
+  SetTargetFramework) that write to the same bin/obj path. Use for missing or
+  overwritten outputs or project.assets.json, and for parallel 'Cannot create a
+  file when that file already exists' or 'file is being used by another
+  process'. Not for repeated work or generation races
+  (find-repeated-work-within-one-build) or OS locks. Also for a missing
+  AppendTargetFrameworkToOutputPath. Not for builds with a single project
+  instance.
 license: MIT
 user-invocable: false
 ---

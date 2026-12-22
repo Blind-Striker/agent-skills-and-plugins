@@ -1,33 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 81d5e2f..3cd6ea4 100644
+index 81d5e2f..2ed7f53 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -5,21 +5,19 @@ description: >-
-   WHEN: "start or stop my Aspire app", "aspire_apphost_start",
-   "aspire_apphost_stop", "notEditorOwned", "ambiguousSession", "aspire start",
-   "aspire stop", "aspire wait", resource restart, file-lock errors (MSB3491 or
-   CS2012), port conflicts, git worktrees, "--isolated", "aspire update --self",
-   "aspire update --migrate", "aspire describe --include-hidden", "aspire stop --force",
-   "aspire stop --force --volumes", integration discovery, default watch, or hot reload.
-   INVOKES: VS Code lifecycle tools first when exposed; Aspire CLI for readiness,
-   inspection, resource operations, isolated worktree starts, and allowed fallbacks.
--  DO NOT USE FOR: deploy/publish/destroy (aspire-deployment), logs/traces/metrics
--  (aspire-monitoring), terminal authoring/attach/tapes (aspire-terminals), or
--  AppHost code and resource wiring (aspireify).
--  FOR SINGLE OPERATIONS: Load the matching editor tool first; follow exact-target,
--  worktree-isolation, and stop-result rules.
-+  DO NOT USE FOR: deploy/publish/destroy (aspire:aspire-deployment), logs/traces/metrics
-+  (aspire:aspire-monitoring), terminal authoring/attach/tapes (aspire:aspire-terminals), or
-+  AppHost code and resource wiring (aspire:aspireify).
- license: MIT
- metadata:
-   author: Microsoft
-   version: "0.0.5"
- ---
- 
- # Aspire Orchestration
- 
-@@ -155,19 +153,19 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
+@@ -155,19 +155,19 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
  | Start app (human) | `aspire run` (foreground, dashboard) |
  | Stop app | `aspire_apphost_stop` (exact selected `appHostPath`); result-matrix fallback: `aspire stop --non-interactive --apphost <filesystem-path>` |
  | Wait for resource | `aspire wait <resource>` |
@@ -49,7 +24,7 @@ index 81d5e2f..3cd6ea4 100644
  | Restore generated files | `aspire restore` |
  | Environment maintenance | `aspire cache clear`, `aspire certs trust`, `aspire certs clean` |
  | Diagnose environment | `aspire doctor` |
-@@ -225,58 +223,58 @@ aspire start --non-interactive --isolated --apphost <filesystem-path>
+@@ -225,58 +225,58 @@ aspire start --non-interactive --isolated --apphost <filesystem-path>
  
  The same rule applies to any "file in use", "cannot access the file", or
  "another process is using" error during a build of an Aspire-managed resource.

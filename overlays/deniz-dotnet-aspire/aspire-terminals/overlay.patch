@@ -1,33 +1,7 @@
 diff --git a/SKILL.md b/SKILL.md
-index 4a9ecec..1f45764 100644
+index 4a9ecec..18a50ab 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -2,21 +2,21 @@
- name: aspire-terminals
- description: >-
-   **WORKFLOW SKILL** - Author and automate Aspire terminals.
-   USE FOR: WithTerminal, withTerminal, TerminalService, TerminalLaunchOptions,
-   docked terminals, terminal prompts, PromptTerminalAsync, TerminalPlacement,
-   AspireTerminalKey, WithRepl, withRepl, aspire terminal ps/attach/tape play,
-   VHS tapes for Aspire, or terminal screen/input automation.
-   DO NOT USE FOR: generic shell commands, ordinary AppHost resource wiring
--  (aspireify), start/stop/wait (aspire-orchestration), logs/traces or browser
--  telemetry (aspire-monitoring), deployment (aspire-deployment), or nonterminal
--  Interaction Service prompts (aspireify).
-+  (aspire:aspireify), start/stop/wait (aspire:aspire-orchestration), logs/traces or browser
-+  telemetry (aspire:aspire-monitoring), deployment (aspire:aspire-deployment), or nonterminal
-+  Interaction Service prompts (aspire:aspireify).
-   INVOKES: Aspire docs/API lookup, AppHost edits, Aspire terminal CLI;
--  aspire-orchestration for lifecycle validation.
-+  aspire:aspire-orchestration for lifecycle validation.
-   FOR SINGLE OPERATIONS: Choose the terminal owner and lifetime first, then read
-   the matching reference.
- license: MIT
- metadata:
-   author: Microsoft
-   version: "0.0.5"
- ---
- 
 @@ -105,24 +105,24 @@ Recheck capabilities against the user's actual build.
  ## Authoring workflow
  

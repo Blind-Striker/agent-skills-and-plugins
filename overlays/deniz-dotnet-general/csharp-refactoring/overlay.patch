@@ -1,20 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 35fed1b..69b7ee6 100644
+index 35fed1b..a844569 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,46 +1,46 @@
- ---
- name: csharp-refactoring
--description: "Safely refactors C#/.NET code without changing behavior. USE FOR any request to refactor, rename, move, extract, inline, merge, consolidate, deduplicate, split, or modernize C# code, even a small extract, inline, or rename, or merging near-identical types; green builds miss drift in #if branches, generated partials, and reflection/config names. When a changed member is visible outside the assembly (PublicAPI.*.txt, InternalsVisibleTo, shipped package), also invoke dotnet-breaking-changes; local/private renames do not need it. Also use when a request calls a feature, bug fix, package/framework upgrade, or public nullability change a refactor and the behavior-changing part must be separated or declined. DO NOT USE FOR ordinary feature or bug fixes not presented as refactoring; standalone upgrades after reclassification (use dotnet-upgrade); adding tests; or formatting-only work."
-+description: "Safely refactors C#/.NET code without changing behavior. USE FOR any request to refactor, rename, move, extract, inline, merge, consolidate, deduplicate, split, or modernize C# code, even a small extract, inline, or rename, or merging near-identical types; green builds miss drift in #if branches, generated partials, and reflection/config names. When a changed member is visible outside the assembly (PublicAPI.*.txt, InternalsVisibleTo, shipped package), also invoke dotnet:dotnet-breaking-changes; local/private renames do not need it. Also use when a request calls a feature, bug fix, package/framework upgrade, or public nullability change a refactor and the behavior-changing part must be separated or declined. DO NOT USE FOR ordinary feature or bug fixes not presented as refactoring; standalone upgrades after reclassification; adding tests; or formatting-only work."
- license: MIT
- ---
- 
- # C# Refactoring (behavior-preserving)
- 
- A refactor changes **structure**, never observable **behavior**. Do the edit with binding-aware tools,
- then confirm behavior held with a build + the relevant tests. Keep the effort proportional to the change:
- a one-line local rename does not need the ceremony a public multi-targeted change does.
+@@ -12,35 +12,35 @@ a one-line local rename does not need the ceremony a public multi-targeted chang
  
  ## Mandatory gate: classify before validation or editing
  

@@ -1,18 +1,11 @@
 ---
 name: coverage-analysis
-description: >
-  Analyzes .NET Cobertura line, branch, and condition evidence. Activation
-  requires supplied .NET coverage evidence (a report, percentages, or line,
-  branch, or condition metrics), an explicit request to collect .NET coverage
-  for analysis, or an explicit CRAP request. Use for coverage plateaus, target
-  arithmetic, project-wide CRAP/refactoring-risk hotspots, or a targeted CRAP
-  calculation on one exact method, class, or source file. A supplied report is
-  analyzed directly without rerunning tests, installing tools, or generating
-  reports. Project-wide requests rank complex, under-covered members; targeted
-  requests filter existing method rows and report only the requested scope. DO
-  NOT USE FOR: requests with none of that evidence or intent, including
-  hypothetical change-survival questions; behavioral/pseudo-mutation gaps,
-  test-code audits, writing tests, or running tests without coverage context.
+description: "Explain .NET coverage evidence: gaps, plateaus, target arithmetic,
+  and CRAP or refactoring-risk hotspots for a project, class, file or method.
+  Use only when the user supplies .NET coverage data, asks to collect coverage
+  for analysis, or asks for CRAP. Not for whether tests would catch a change
+  (test-gap-analysis), test audits (test-anti-patterns), writing tests, or
+  running them (run-tests)."
 license: MIT
 user-invocable: false
 ---

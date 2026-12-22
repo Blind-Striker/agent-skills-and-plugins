@@ -3,10 +3,18 @@
 # Follow reviewed merged upstream main ahead of release tags.
 # Runtime behavior stays upstream-owned; patches only bind in-package routes while preserving
 # project-local skill precedence. Upstream eval and plugin-level hook machinery is not shipped.
+#
+# Description rule (curator's call): Grok Build cuts a description at about 400 characters, and
+# Antigravity drops the longest ones first. So a description over 400 characters is rewritten in
+# `frontmatter:`: when to use the skill and what it is not for come first, within 400 characters, and
+# rarer triggers follow. Text that only repeats itself or the body is dropped. The reasons are
+# in docs/architecture/transformation-and-emission.md#description-length.
+# `aspire` stays the entry point: some guardrails exist only in its body and its siblings do not link
+# back to it, so its description says to load it first.
 plugin:
   name: deniz-dotnet-aspire
   description: "Deniz's curated .NET Aspire skills"
-  version: 0.7.2
+  version: 0.7.3
 items:
   - source: aspire-skills/skills/aspire
     invocation: both # stated so the passthrough posture is explicit: the model routes Aspire work here and
@@ -21,50 +29,60 @@ items:
       - aspire-deployment
       - aspire-monitoring
       - aspire-terminals
+    frontmatter:
+      description: "Load first for Aspire work, then the narrower Aspire skill it names. Detects the AppHost, applies the safety rules and routes the task. Use for an Aspire AppHost, the Aspire CLI, distributed .NET apps, \"something is wrong with my Aspire app\", and better AI agent support (aspire agent init). Not for projects without Aspire or ordinary build and test tasks. Also ProjectResource to DotnetProjectResource migration, .aspire/modules recovery, custom resource commands, TypeScript package managers and Playwright URL discovery."
   - source: aspire-skills/skills/aspire-init
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
     body: patch # localize the bootstrap handoffs without changing the upstream workflow
     # aspire: the 13.5 no-`--mcp` branch lives only in the router's Skills vs. MCP guidance
     depends_on: [aspire, aspireify, aspire-orchestration, aspire-deployment, aspire-monitoring]
+    frontmatter:
+      description: "Add Aspire to a repo that has no AppHost: picks aspire new (new project) or aspire init (existing repo) and creates the AppHost skeleton. Use for \"add Aspire\", scaffolding and the aspire-*-starter templates. Not if an AppHost exists: then use aspireify for wiring, aspire-orchestration for start/stop, aspire-deployment for deploy and aspire-monitoring for logs. Also apphost.mts, generated .aspire/modules and installing aspireify."
   - source: aspire-skills/skills/aspireify
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
-    body: patch # localize authoring handoffs, including the CLI migration owned by orchestration; drop the
-    # description's INVOKES line, which repeats its summary, and its trailing "FOR SINGLE OPERATIONS"
-    # sentence, the clause least relevant to triggering, so the rendered description fits 1,024 characters.
-    # That sentence's one-off rule lands in the body instead, under Detection: a one-off integration on
+    body: patch # localize authoring handoffs, including the CLI migration owned by orchestration; the
+    # one-off rule of upstream's description lands in the body, under Detection: a one-off integration on
     # an already wired AppHost runs `aspire add PACKAGE` directly, since the body activates only on an
     # unwired AppHost while the description still advertises adding Postgres or Redis
     depends_on: [aspire-init, aspire-orchestration, aspire-deployment, aspire-monitoring, aspire-terminals]
+    frontmatter:
+      description: "Wire services into an Aspire AppHost (C#, file-based C#, TypeScript) after aspire init, or repair a TypeScript AppHost toolchain. Use to add Postgres, Redis, RabbitMQ or Mongo, connect a frontend to an API, or set config and secrets. Not for the skeleton (aspire-init), start/stop (aspire-orchestration), deploy (aspire-deployment), logs (aspire-monitoring) or terminals (aspire-terminals). Also ServiceDefaults, AddNextJsApp, AddViteApp, WithBrowserLogs, withEnvironment, Interaction Service, command arguments, .aspire/modules refusal, and pnpm, yarn, Yarn Classic or bun restore. aspire update --migrate belongs to aspire-orchestration."
   - source: aspire-skills/skills/aspire-orchestration
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
-    body: patch # localize lifecycle routing while preserving project-local precedence; drop the
-    # description's trailing "FOR SINGLE OPERATIONS" sentence so the rendered description fits 1,024
-    # characters: it repeats INVOKES' editor-tool-first rule, and the body owns the exact-target rules
+    body: patch # localize lifecycle routing while preserving project-local precedence; the
+    # body owns the editor-tool-first and exact-target rules
     depends_on: [aspireify, aspire-init, aspire-deployment, aspire-monitoring, aspire-terminals]
+    frontmatter:
+      description: "Start, stop, wait for, restart or inspect an Aspire app in VS Code or the CLI. Use for aspire start/stop/wait/update, MSB3491 or CS2012 file locks, port conflicts, --isolated worktrees, hot reload, and aspire_apphost_start/stop (notEditorOwned, ambiguousSession). Not for deploy (aspire-deployment), logs (aspire-monitoring), terminals (aspire-terminals) or AppHost code (aspireify). Also integration discovery, aspire update --self or --migrate, aspire describe --include-hidden, and aspire stop --force with or without --volumes."
   - source: aspire-skills/skills/aspire-deployment
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
     body: patch # localize deployment's retained sibling handoffs
     depends_on: [aspireify, aspire-orchestration, aspire-monitoring]
+    frontmatter:
+      description: "Deploy, publish or tear down an Aspire app from its AppHost: Docker Compose, Kubernetes, Azure (Container Apps, App Service, AKS), AWS or preview Radius. Use for \"deploy my Aspire app\", for Compose or Kubernetes artifacts, and for aspire deploy/publish/destroy. Without an Aspire AppHost, use the generic cloud tools instead."
   - source: aspire-skills/skills/aspire-monitoring
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
-    body: patch # localize diagnostics routing to the packaged sibling skills; drop the description's
-    # trailing "FOR SINGLE OPERATIONS" sentence, the clause least relevant to triggering, so the
-    # rendered description fits 1,024 characters. Its blocking-dashboard warning says to start
+    body: patch # localize diagnostics routing to the packaged sibling skills. Its
+    # blocking-dashboard warning says to start
     # `aspire dashboard run` as a background process with your shell tool, where upstream named one
     # host's `mode="async"` parameter, an invalid call on hosts without it
     depends_on: [aspire-orchestration, aspire-deployment, aspireify, aspire-terminals]
+    frontmatter:
+      description: "Observe an Aspire app, local or deployed: logs, traces, spans, metrics, resource state, telemetry export, browser logs, the dashboard, App Insights, AKS and container app logs. Use for aspire logs/otel/describe/ps/export/dashboard. Not for start/stop (aspire-orchestration), deploy (aspire-deployment), AppHost edits such as WithBrowserLogs() (aspireify) or terminals (aspire-terminals). Also DevTunnel URLs and describe --include-hidden. Not for Azure provisioning."
   - source: aspire-skills/skills/aspire-terminals
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command.
     # Taken: terminal authoring and automation, split upstream out of aspireify and orchestration;
     # their bodies hand terminal work here, so the workflow set is incomplete without it
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
     body: patch # localize the sibling handoffs
-    depends_on: [aspireify, aspire-init, aspire-orchestration, aspire-monitoring, aspire-deployment]
+    depends_on: [aspireify, aspire-init, aspire-orchestration, aspire-monitoring]
+    frontmatter:
+      description: "Author and automate terminals in an Aspire app: WithTerminal, TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for plain shell commands, AppHost wiring or nonterminal prompts (aspireify), start/stop (aspire-orchestration), logs (aspire-monitoring) or deploy (aspire-deployment). Also TerminalLaunchOptions, TerminalPlacement and AspireTerminalKey."
   - source: aspire-skills/skills/aspire-project-v2-migration
     invocation: manual # approval-first rewrite of experimental 13.6+ project resources; only an explicit user
     # decision starts it, unlike the primary workflows above, which the model must be able to reach

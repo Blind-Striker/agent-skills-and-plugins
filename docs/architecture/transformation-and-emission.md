@@ -366,6 +366,12 @@ checks are `collectDescriptionProblems` in [`buildAll`](../../tools/build.ts) an
 check D in [`validateRepo`](../../tools/validate.ts), which share
 [`descriptionLengthProblem`](../../tools/lib/skill-description.ts).
 
+Below that limit, some harnesses still shorten the skill list on their own. Grok Build cuts each
+description at about 400 characters, and Antigravity drops the longest descriptions first when its
+budget is full. A curated description therefore puts when to use the skill, and what it is not for,
+within the first 400 characters. Rarer triggers may follow. No check enforces this. The measurements
+are in the [description length research](../research/skill-description-length.md).
+
 ## Finalization and handoff
 
 References, harness phrasing, and OpenCode's sibling-item and item-root paths are localized only

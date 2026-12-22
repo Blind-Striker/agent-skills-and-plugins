@@ -1,32 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 048fc1a..d3c445a 100644
+index 048fc1a..bdd8c01 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -2,19 +2,20 @@
- name: detect-static-dependencies
- description: >
-   ACTIVATION PREREQUISITE: the request or discovered target must explicitly
-   identify C#, .NET, `.cs`, or `.csproj`; otherwise stay dormant without
-   invoking this skill. USE FOR: locating
-   System.DateTime.Now/UtcNow, System.IO.File/Directory, System.Environment,
-   HttpClient, Console, or Process usage in C#; auditing C# code for hard-to-test
-   framework dependencies; or verifying those C# calls are already abstracted.
--  DO NOT USE FOR: any target lacking the activation prerequisite; generating
--  wrappers (use generate-testability-wrappers); migrating code (use
--  migrate-static-to-wrapper); or general code review.
-+  Report-only. DO NOT USE FOR: any target lacking the activation prerequisite;
-+  generating wrappers (the user invokes
-+  /dotnet-test:generate-testability-wrappers); migrating code (the user invokes
-+  /dotnet-test:migrate-static-to-wrapper); or general code review.
- license: MIT
- ---
- 
- # Detect Static Dependencies
- 
- Scan a C# codebase for calls to hard-to-test static APIs and produce a ranked report showing which statics appear most frequently, which files are most affected, and which abstractions already exist in the .NET ecosystem to replace them.
- 
- ## When to Use
-@@ -49,19 +50,24 @@ Scan a C# codebase for calls to hard-to-test static APIs and produce a ranked re
+@@ -49,19 +49,24 @@ Scan a C# codebase for calls to hard-to-test static APIs and produce a ranked re
    needed to verify receiver provenance.
  - Never stop after loading this skill or announcing a scan plan. Return the
    completed audit in the same response. If every fallback genuinely fails,
@@ -54,7 +30,7 @@ index 048fc1a..d3c445a 100644
  |-------|----------|-------------|
  | Target path | No | A file, directory, project (.csproj), or solution (.sln) to scan. Defaults to the current workspace. |
  | Exclusion patterns | No | Glob patterns to skip (e.g., `**/obj/**`, `**/Migrations/**`) |
-@@ -194,17 +200,17 @@ Format the output as a structured report:
+@@ -194,17 +199,17 @@ Format the output as a structured report:
  2. **File System** (31 sites) — Use `System.IO.Abstractions` NuGet package
  3. ...
  ```

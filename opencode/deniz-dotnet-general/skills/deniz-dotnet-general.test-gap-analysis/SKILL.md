@@ -1,12 +1,10 @@
 ---
 name: deniz-dotnet-general.test-gap-analysis
-description: "Performs report-only pseudo-mutation analysis of existing tests:
-  find caller-visible production-code changes that current assertions would not
-  catch. Use when asked whether a bug or mutation could survive, where tests are
-  behaviorally blind, or which production outcomes lack protection. Polyglot. DO
-  NOT USE FOR: writing tests, proof that tests catch an identified fix or
-  feature (test-value-evidence), suite organization or taxonomy, coverage/CRAP
-  interpretation, assertion/smell audits, or running a mutation-testing tool."
+description: Find changes to production behavior that the existing tests would
+  not catch, by reasoning about mutations. Any language, report only. Use for
+  "could this bug survive?". Not for writing tests, proof that tests catch a
+  known fix or feature (test-value-evidence), test quality (test-anti-patterns),
+  coverage (coverage-analysis), suite organization or running a mutation tool.
 ---
 
 # Test Gap Analysis

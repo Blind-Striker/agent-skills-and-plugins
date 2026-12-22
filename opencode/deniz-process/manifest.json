@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.8",
-  "digest": "sha256:ece8d212bc0a7049821b46725010bc7c778437c9c5baea78654c28f686527fdf",
+  "version": "0.15.9",
+  "digest": "sha256:8631677948a9d139e765a227390b01e1485da3df082c58cc2aee195bda4b30f7",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -18,7 +18,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/SKILL.md": {
-      "sha256": "sha256:30493c835875d2324c9491e84bf115e10da65a480f23e20d4e249bc88505309c",
+      "sha256": "sha256:52a808a168c8ddefc3a97ab53b6f8dd8d7b229bee616f49216661f9197e986cf",
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/examples/before-after.md": {

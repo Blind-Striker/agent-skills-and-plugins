@@ -25,8 +25,9 @@ analyzer configuration, clone gate or slop scanner in its agent instructions use
   keeps the environment of the session that started it, so a restore can ignore the task's temp folder
   (seen: NuGet scratch hit a full per-user `/tmp` quota). Run one build per working tree at a time
   (CS2012).
-- Keep `DOTNET_CLI_HOME` where it is. Give workers `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false`.
-  If a test needs a disposable home, set it again in the final child environment, after any clear or
+- Keep `DOTNET_CLI_HOME` where it is: on Windows, the first run in a new CLI home can add its tools
+  folder to the user's registry `Path`. Give workers `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false`. If a test
+  needs a disposable home, set that variable again in the final child environment, after any clear or
   overrides. A parent opt-out and `DOTNET_SKIP_FIRST_TIME_EXPERIENCE` do not protect a rebuilt
   environment. Windows CI should compare the user `Path` registry type and unexpanded value
   before and after tests, even on failure. Report drift without printing or restoring the value.

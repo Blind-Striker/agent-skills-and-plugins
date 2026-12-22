@@ -1,18 +1,12 @@
 ---
 name: aspire-terminals
-description: "**WORKFLOW SKILL** - Author and automate Aspire terminals. USE
-  FOR: WithTerminal, withTerminal, TerminalService, TerminalLaunchOptions,
-  docked terminals, terminal prompts, PromptTerminalAsync, TerminalPlacement,
-  AspireTerminalKey, WithRepl, withRepl, aspire terminal ps/attach/tape play,
-  VHS tapes for Aspire, or terminal screen/input automation. DO NOT USE FOR:
-  generic shell commands, ordinary AppHost resource wiring (deniz-dotnet-aspire:aspireify),
-  start/stop/wait (deniz-dotnet-aspire:aspire-orchestration), logs/traces or browser
-  telemetry (deniz-dotnet-aspire:aspire-monitoring), deployment (deniz-dotnet-aspire:aspire-deployment),
-  or nonterminal Interaction Service prompts (deniz-dotnet-aspire:aspireify). INVOKES: Aspire
-  docs/API lookup, AppHost edits, Aspire terminal CLI;
-  deniz-dotnet-aspire:aspire-orchestration for lifecycle validation. FOR SINGLE OPERATIONS:
-  Choose the terminal owner and lifetime first, then read the matching
-  reference."
+description: "Author and automate terminals in an Aspire app: WithTerminal,
+  TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire
+  terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for
+  plain shell commands, AppHost wiring or nonterminal prompts (aspireify),
+  start/stop (aspire-orchestration), logs (aspire-monitoring) or deploy
+  (aspire-deployment). Also TerminalLaunchOptions, TerminalPlacement and
+  AspireTerminalKey."
 license: MIT
 ---
 

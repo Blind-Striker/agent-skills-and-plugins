@@ -1,18 +1,14 @@
 ---
 name: aspireify
-description: "**WORKFLOW SKILL** - Wire Aspire AppHosts or repair TypeScript
-  AppHost toolchains. Scans the repo, proposes a resource graph, edits C#,
-  file-based C#, or TypeScript AppHosts, wires ServiceDefaults + OTel, validates
-  with `aspire start`, then stops. USE FOR: wire/scaffold AppHost, add
-  Postgres/Redis/Rabbit/Mongo, connect frontend to API, after `aspire init`,
-  AddNextJsApp, AddViteApp, WithBrowserLogs, Interaction Service, command
-  arguments, apphost.cs, apphost.mts, unified withEnvironment, .aspire/modules
-  refusal, config/secrets, TS dependency restore, pnpm/yarn/bun, or Yarn
-  Classic. DO NOT USE FOR: skeleton drop (deniz-dotnet-aspire:aspire-init), lifecycle-only
-  start/stop/wait/restart or `aspire update --migrate`
-  (deniz-dotnet-aspire:aspire-orchestration), publish/deploy/destroy
-  (deniz-dotnet-aspire:aspire-deployment), logs/traces (deniz-dotnet-aspire:aspire-monitoring), terminal
-  authoring or automation (deniz-dotnet-aspire:aspire-terminals)."
+description: Wire services into an Aspire AppHost (C#, file-based C#,
+  TypeScript) after aspire init, or repair a TypeScript AppHost toolchain. Use
+  to add Postgres, Redis, RabbitMQ or Mongo, connect a frontend to an API, or
+  set config and secrets. Not for the skeleton (aspire-init), start/stop
+  (aspire-orchestration), deploy (aspire-deployment), logs (aspire-monitoring)
+  or terminals (aspire-terminals). Also ServiceDefaults, AddNextJsApp,
+  AddViteApp, WithBrowserLogs, withEnvironment, Interaction Service, command
+  arguments, .aspire/modules refusal, and pnpm, yarn, Yarn Classic or bun
+  restore. aspire update --migrate belongs to aspire-orchestration.
 license: MIT
 metadata:
   author: Microsoft
