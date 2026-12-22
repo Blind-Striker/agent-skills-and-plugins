@@ -1,10 +1,10 @@
 # Distribution and installation
 
-Date: 2026-11-20
+Date: 2026-12-22
 
 ## Responsibility
 
-This document owns Antigravity distribution and the mechanics after OpenCode emission: Bundle identity, Package contents and
+This document owns Antigravity and Grok Build distribution and the mechanics after OpenCode emission: Bundle identity, Package contents and
 transport, global Native-tree composition, the OpenCode runtime the installed tree targets, and the
 Selection/Ownership/Plan/Apply/Recovery lifecycle.
 Capitalized terms keep their definitions in [`GLOSSARY.md`](../../GLOSSARY.md); this document
@@ -39,18 +39,63 @@ Install or list the required Plugins independently; the native Plugin does not e
 Bundle `requiredModules` selection check. The npm-format OpenCode Package does not carry these
 Plugins.
 
-T3 Code's bundled `agy_acp_server 1.4.5` ignores native plugins and agents and is not supported by
-a loose-skills bridge. Point T3 Code's Antigravity provider **Binary path** at `agy` (`>= 1.5.13`)
-so T3 launches `agy acp`: live Windows probes confirmed that `agy acp 1.5.13` loads plugins
-installed under `~/.gemini/config/plugins/` natively — discovering auto skills, hiding
-`disable-model-invocation: true` manual skills, and exposing native plugin subagents — without a
-`GEMINI_HOME` junction or sync script.
+On `agy` 1.5.31 and 1.6.2 all five Modules fit in Antigravity's 20,000-token customization budget:
+all 100 model-visible skills keep their full descriptions, about 8,000 characters stay free, and the
+manual-only skills are hidden. Other global skills use the same free space. When the budget
+overflows, `agy` drops the largest descriptions first, so General and Aspire lose skills before
+Process does. MCP servers that a client passes to `agy acp` no longer use this budget.
 
-The Windows probes covered native plugin discovery and invocation on `agy 1.5.13` CLI, plus native
-plugin discovery (auto skills, manual hiding, and native subagent discovery) on `agy acp 1.5.13`
-under T3 Code. App and IDE loading, cross-device behavior, and full-estate model compliance are not
-established by those probes. See the bounded
-[research](../research/antigravity-native-plugin-and-skill-surfaces.md).
+### Antigravity in T3 Code
+
+T3 Code starts `agy`, its managed copy or the one in **Binary path**, with a private profile. T3 0.1.16
+does not link `~/.gemini/config/plugins` into that profile, so no installed Plugin loads there. Two
+workarounds were measured in a container that reproduced T3's launch, without T3 itself:
+
+| Workaround | Skills | Native agents | Limits |
+| --- | --- | --- | --- |
+| `~/.gemini/config/skills.json` with each Plugin's `skills` folder | 100 of 100 | no | `agy` asks for permission for each file read there. By its source, T3 allows reads itself in every mode except Auto. |
+| Link or copy the Plugins into `<profile>/config/plugins` | 99 of 100 | yes | The longer path uses up the free budget, so `dotnet-breaking-changes` is dropped. On Windows, `agy` before 1.6.2 ignores junctions there, according to its changelog. |
+
+Prefer `skills.json`. It causes no duplicates in plain `agy`, and T3 0.1.17 still reads it. It is not
+tested on Windows.
+
+App and IDE loading, cross-device behavior, and full-estate model compliance are not established. See
+the bounded [research](../research/antigravity-native-plugin-and-skill-surfaces.md).
+
+## Grok Build distribution
+
+The Grok Build CLI consumes the Claude Code Plugins directly through `.claude-plugin/marketplace.json`;
+there is no `grok/` tree. `grok plugin marketplace add Blind-Striker/agent-skills-and-plugins` and
+`grok plugin install <plugin> --trust` install a Plugin. Required Plugins must be installed
+separately. The evidence, measured on 1.0.112 and 1.0.116 in a Linux container, is in the
+[research](../research/grok-build-native-plugin-surface.md).
+
+- **Updates:** only an interactive session updates Plugins on its own, at its start and when its
+  marketplace cache is not fresh. `grok -p` and `grok agent stdio` never do. A process killed during
+  that refresh can stop later automatic updates without a message. `grok plugin update` updates the
+  Plugins and repairs that state.
+- **Descriptions:** Grok cuts each skill description at about 400 characters.
+- **Claude profile:** Grok loads the Plugins, hooks, and MCP servers in `~/.claude`, and a Claude copy
+  of a Plugin wins over Grok's own. It does not follow `CLAUDE_CONFIG_DIR`. To keep that profile out,
+  set both tables in `~/.grok/config.toml`:
+
+  ```toml
+  [compat.claude]
+  skills = false
+  rules = false
+  agents = false
+  mcps = false
+  hooks = false
+
+  [claude_compat]
+  imported = true
+  ```
+
+  The cells alone do not stop the Plugins. With both tables, Grok's own copy wins. Agents in
+  `~/.claude/agents/` still load, and so do `deny` and `ask` permission rules, according to Grok's
+  guide. The guide also says that `imported` stops project `.mcp.json` files from loading.
+- **T3 Code:** its "Grok Build" provider runs the Cursor SDK, not the Grok CLI, and does not use these
+  installations.
 
 ## Target OpenCode runtime
 

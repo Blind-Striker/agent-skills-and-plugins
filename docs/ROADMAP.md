@@ -12,8 +12,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.7, General 0.19.1, Akka
-  0.5.0, Aspire 0.7.2, and Coordination 0.3.4. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
+  both repository marketplaces. Checkout Module versions are Process 0.15.8, General 0.19.1, Akka
+  0.5.0, Aspire 0.7.2, and Coordination 0.3.5. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
   `verified-waves`, both moved out of Process, `model-profiles`, the `harness` skill with its bundled
   .NET source, and `t3-delegation` ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); `harnesses` narrows
   `harness` to Claude Code, Codex, and Antigravity and `verified-waves` to OpenCode, Codex, and
@@ -28,12 +28,12 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   item posture, source pins, transformations, exclusions, and reasons live in
   [`curation/*.yaml`](../curation/) and the generated [ledger](ledger.json), not in this roadmap.
 - Native Antigravity Plugins live under `antigravity/` (135 skills and 2 native agents across the
-  five Modules). Windows probes on `agy 1.5.13` CLI and `agy acp 1.5.13` under T3 Code (using a
-  provider configured with `Binary path: agy`) covered native plugin installation and discovery,
-  manual-skill hiding, and subagent discovery with no loose-skills sync helper or `GEMINI_HOME`
-  junction; T3's bundled `agy_acp_server 1.4.5` is unsupported. App/IDE behavior and full-estate
-  runtime compliance remain unmeasured
+  five Modules). All five Modules fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior
+  and full-estate runtime compliance remain unmeasured
   ([research](research/antigravity-native-plugin-and-skill-surfaces.md)).
+- The Grok Build CLI installs the Claude Code Plugins unchanged; there is no `grok/` tree
+  ([distribution](architecture/distribution-and-installation.md#grok-build-distribution),
+  [research](research/grok-build-native-plugin-surface.md)).
 - OpenCode 2 is the only OpenCode target. Canon now states the decided OpenCode 2 rules: the runtime
   floor and dropped OpenCode 1 support in
   [distribution and installation](architecture/distribution-and-installation.md#target-opencode-runtime),
@@ -335,17 +335,16 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 ## Known Gaps
 
-- **Antigravity shared customization budget and `agy acp` lazy-MCP drop (`agy 1.5.13`):** Enabling
-  heavy Modules globally (e.g., `deniz-dotnet-general` at ~33.0 KB, or all five Modules at ~51.7 KB
-  for `100` model-visible skills) alongside T3 Code's `t3-code` MCP server (`71` tools, `48.2` KB)
-  overflows Antigravity's shared customization budget (~62–64 KB combined): `agy acp` dynamically
-  trims both skills (`8` excluded with 3 Modules, `17` with 5) and `t3-code` eager schemas (`56/71`
-  with 3 Modules, `55/71` with 5) without registering `call_mcp_tool`, dropping the largest tools
-  including `delegate_task` and `t3_thread_read`. With plugins disabled or with only
-  `deniz-process` + `deniz-coordination` enabled (~9.1 KB skills), all `71/71` tools register
-  eagerly (`0` excluded skills) and cross-provider `delegate_task` works. No configurable
-  customization-budget setting is documented for `agy`; see
-  [research](research/antigravity-native-plugin-and-skill-surfaces.md#shared-customization-budget-and-t3-mcp-truncation-agy-1513).
+- **T3 Code does not load Antigravity Plugins:** T3 0.1.16 leaves `~/.gemini/config/plugins` out of the
+  profile it gives `agy`. A `skills.json` restores the skills but not the two agents, and it is not
+  tested on Windows
+  ([distribution](architecture/distribution-and-installation.md#antigravity-in-t3-code)). The upstream
+  fix, `pingdotgg/t3code#39082`, is open and leaves out Windows.
+- **Long skill descriptions:** Grok cuts 38 of the 100 model-visible descriptions at about 400
+  characters, often in the "DO NOT USE FOR" part. The same length uses most of Antigravity's skill
+  budget. Rewording them is an open curation decision.
+- **T3 Code's Grok Build provider:** it runs the Cursor SDK and reads `~/.cursor/plugins`, not the Grok
+  CLI's plugins. Whether it can load this repository's output is unmeasured.
 - **Antigravity proof and dispatch backend:** A repeatable full-estate discovery and invocation panel
   is still needed for generated Plugins, including model handoffs and both native agents. Native
   Antigravity support in the .NET dispatch harness would be a separate future `AntigravityBackend`

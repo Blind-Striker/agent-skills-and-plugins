@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.7",
+  "version": "0.15.8",
   "digest": "sha256:ece8d212bc0a7049821b46725010bc7c778437c9c5baea78654c28f686527fdf",
   "requiredModules": [],
   "files": {

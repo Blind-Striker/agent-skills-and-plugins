@@ -8,7 +8,7 @@
 plugin:
   name: deniz-coordination
   description: "Deniz's coordination skills (the coordinator mode, the delegation craft, model profiles, the dispatch harness and T3 Code as delegation mechanisms, verified waves)"
-  version: 0.3.4
+  version: 0.3.5
 original_skills:
   coordinator:
     invocation: both # it makes the agent own the goal, plan, hand work to other agents, and review it.
@@ -86,7 +86,8 @@ original_skills:
     # proof stays as a test only for a defect nothing else catches, and the report says which stayed
     # and why. The older wording asked for a test per rule and never whether it should stay, and a
     # suite built under it tripled in four months
-    harness_files: # each harness reads only its own subagent and session notes
+    harness_files: # each harness reads only its own subagent and session notes; Grok Build
+      # installs the Claude tree, so the Claude notes end with a short Grok section
       references/host-tools.md:
         claude: references/claude-code-tools.md
         codex: references/codex-tools.md

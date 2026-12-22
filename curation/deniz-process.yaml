@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.7
+  version: 0.15.8
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -288,6 +288,9 @@ items:
     # references/harness-tools.md (harness_files below), so no tree carries another harness's tool
     # words. Claude Code and Codex get upstream's notes. OpenCode gets ours, added by the patch:
     # upstream's OpenCode 2 map lives only in its bootstrap plugin, which does not ship here.
+    # The one exception is Grok Build: it installs the Claude tree as it is and has no Skill or Agent
+    # tool, so the patch adds a short Grok section to the Claude notes. A grok/ tree was measured and
+    # not built (docs/research/grok-build-native-plugin-surface.md).
     body: patch
     depends_on: [brainstorming, subagent-driven-development, systematic-debugging] # the ordering rule's two worked examples; Claude Code's notes run subagent-driven development one layer down
     frontmatter:

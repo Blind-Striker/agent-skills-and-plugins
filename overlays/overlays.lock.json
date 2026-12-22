@@ -635,7 +635,8 @@
   "deniz-process/using-superpowers": {
     "source": "superpowers/skills/using-superpowers",
     "files": {
-      "SKILL.md": "069d578445805a28b8dacbf70cdf045e1673def0"
+      "SKILL.md": "069d578445805a28b8dacbf70cdf045e1673def0",
+      "references/claude-code-tools.md": "550b8e456db58b549bfc2bfc6388dcf01b020a14"
     }
   },
   "deniz-process/wait-what": {

@@ -201,14 +201,37 @@ Repeat an entry for each desired Module. `agy plugin list --json` lists installe
 manifest-discovered entries. Install required Modules yourself as listed in the
 [requirement table](#opencode-from-this-checkout).
 
-In T3 Code, the bundled `agy_acp_server 1.4.5` ignores native plugins and agents. Point T3 Code's
-Antigravity provider **Binary path** at `agy` (`>= 1.5.13`) so T3 runs `agy acp`; it then loads
-plugins installed under `~/.gemini/config/plugins/` natively — including auto skills,
-`disable-model-invocation: true` hiding, and native subagents — with no loose-skill sync helper or
-`GEMINI_HOME` junction. These observations are bounded to Windows probes on `agy 1.5.13` (CLI and
-T3 `agy acp`); see
-[distribution](docs/architecture/distribution-and-installation.md#antigravity-native-distribution)
-and the [research](docs/research/antigravity-native-plugin-and-skill-surfaces.md).
+All five Modules fit in the skill budget of `agy` 1.5.31 and 1.6.2.
+
+T3 Code gives `agy` a private profile and does not pass on the plugins in `~/.gemini/config/plugins`
+(measured for T3 0.1.16). To get the skills there, list each installed Module's `skills` folder in
+`~/.gemini/config/skills.json`, and keep any entries the file already has:
+
+```json
+{ "entries": [{ "path": "<absolute-home-path>/.gemini/config/plugins/deniz-process/skills" }] }
+```
+
+This brings the skills but not the two native agents, and it is not yet tested on Windows. See
+[distribution](docs/architecture/distribution-and-installation.md#antigravity-in-t3-code) for the
+limits and the [research](docs/research/antigravity-native-plugin-and-skill-surfaces.md) for the
+evidence.
+
+### Grok Build
+
+The Grok Build CLI installs the Claude Code Plugins from this repository as they are:
+
+```bash
+grok plugin marketplace add Blind-Striker/agent-skills-and-plugins
+grok plugin install deniz-process --trust
+```
+
+Repeat the second command for each Module you want, and install required Modules yourself as listed in
+the [requirement table](#opencode-from-this-checkout). Run `grok plugin update` to update them: only
+interactive sessions update on their own.
+
+Grok also loads the plugins, hooks, and MCP servers of a Claude profile in `~/.claude`. To keep that
+profile out, or to read about the known limits, see
+[distribution](docs/architecture/distribution-and-installation.md#grok-build-distribution).
 
 ### Codex from this repository marketplace
 

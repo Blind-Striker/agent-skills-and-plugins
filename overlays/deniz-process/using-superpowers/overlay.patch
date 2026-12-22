@@ -70,6 +70,66 @@ index 069d578..fd0a8e4 100644
  ## User Instructions
  
  User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
+diff --git b/references/agy-tools.md b/references/agy-tools.md
+new file mode 100644
+index 0000000..2e6f4f8
+--- /dev/null
++++ b/references/agy-tools.md
+@@ -0,0 +1,20 @@
++# Antigravity Tool Notes
++
++Use the tools available in your session. Antigravity CLI and the T3 Antigravity
++provider can expose different file tools.
++
++## Subagents
++
++- Send each brief through `invoke_subagent`. Set `TypeName` to `self` for
++  full-capability work or `research` for read-only investigation. Give each
++  child its task, file scope, and required checks.
++- Use `define_subagent` when the brief calls for a custom role.
++- Use `send_message` to send instructions to an existing child and
++  `manage_subagents` to inspect or manage children.
++
++## Task tracking
++
++Antigravity has no todo tool. Keep a visible Markdown checklist and tick each
++line as you finish it. To save it as a task artifact, use `write_file` in the
++CLI or `write_to_file` in T3 with `ArtifactMetadata` as described by the
++tool in that session. `manage_task` manages background processes.
+diff --git a/references/claude-code-tools.md b/references/claude-code-tools.md
+index 550b8e4..fe5d46b 100644
+--- a/references/claude-code-tools.md
++++ b/references/claude-code-tools.md
+@@ -22,8 +22,29 @@ use superpowers:subagent-driven-development end to end. The orchestrator
+ dispatches its own implementers and reviewers per that skill's Model
+ Selection; the workspace and ledger live on disk, so nothing is lost to
+ the extra layer. Its final message must carry the "Rulings I made" list
+ verbatim — that list is how the decisions reach your human partner, and
+ you relay it, not summarize it.
+ 
+ Do this only for a whole plan. Nesting a single task's dispatch buys
+ nothing and adds a seat.
++
++## In Grok Build
++
++Grok Build loads these same files, but it has no `Skill` or `Agent` tool.
++When your session is Grok Build, use its own tools instead:
++
++- **Load a skill:** read its `SKILL.md` with `read_file`, at the absolute
++  path in your skill list. A skill that is not in the list is started by
++  your human partner: ask them to type its slash command.
++- **Dispatch a subagent:** `spawn_subagent`. It starts with an empty
++  context, so put everything it needs into `prompt`. It runs in the
++  background unless you set `background` to false.
++- **Continue a finished subagent:** a new `spawn_subagent` call with the
++  old ID in `resume_from`.
++- **Subagent model:** leave `model` out unless your human partner names one.
++- **Todos:** `todo_write`.
++- **Background command:** `run_terminal_command` with `block_until_ms: 0`.
++
++A Grok subagent cannot dispatch its own subagents by default. The cheaper
++orchestration above needs `[subagents] max_depth = 2` or more in your
++human partner's Grok configuration.
 diff --git b/references/opencode-tools.md b/references/opencode-tools.md
 new file mode 100644
 index 0000000..b949e10
@@ -178,29 +238,3 @@ index 0000000..b949e10
 +An agent with a `steps` limit loses its tools at that step and must reply
 +with a "maximum steps reached" summary. A child that returns that summary
 +has not finished its task: handle it as BLOCKED.
-diff --git b/references/agy-tools.md b/references/agy-tools.md
-new file mode 100644
-index 0000000..2e6f4f8
---- /dev/null
-+++ b/references/agy-tools.md
-@@ -0,0 +1,20 @@
-+# Antigravity Tool Notes
-+
-+Use the tools available in your session. Antigravity CLI and the T3 Antigravity
-+provider can expose different file tools.
-+
-+## Subagents
-+
-+- Send each brief through `invoke_subagent`. Set `TypeName` to `self` for
-+  full-capability work or `research` for read-only investigation. Give each
-+  child its task, file scope, and required checks.
-+- Use `define_subagent` when the brief calls for a custom role.
-+- Use `send_message` to send instructions to an existing child and
-+  `manage_subagents` to inspect or manage children.
-+
-+## Task tracking
-+
-+Antigravity has no todo tool. Keep a visible Markdown checklist and tick each
-+line as you finish it. To save it as a task artifact, use `write_file` in the
-+CLI or `write_to_file` in T3 with `ArtifactMetadata` as described by the
-+tool in that session. `manage_task` manages background processes.
