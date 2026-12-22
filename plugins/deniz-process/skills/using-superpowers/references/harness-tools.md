@@ -27,3 +27,24 @@ you relay it, not summarize it.
 
 Do this only for a whole plan. Nesting a single task's dispatch buys
 nothing and adds a seat.
+
+## In Grok Build
+
+Grok Build loads these same files, but it has no `Skill` or `Agent` tool.
+When your session is Grok Build, use its own tools instead:
+
+- **Load a skill:** read its `SKILL.md` with `read_file`, at the absolute
+  path in your skill list. A skill that is not in the list is started by
+  your human partner: ask them to type its slash command.
+- **Dispatch a subagent:** `spawn_subagent`. It starts with an empty
+  context, so put everything it needs into `prompt`. It runs in the
+  background unless you set `background` to false.
+- **Continue a finished subagent:** a new `spawn_subagent` call with the
+  old ID in `resume_from`.
+- **Subagent model:** leave `model` out unless your human partner names one.
+- **Todos:** `todo_write`.
+- **Background command:** `run_terminal_command` with `block_until_ms: 0`.
+
+A Grok subagent cannot dispatch its own subagents by default. The cheaper
+orchestration above needs `[subagents] max_depth = 2` or more in your
+human partner's Grok configuration.

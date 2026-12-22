@@ -1,6 +1,6 @@
 # Research
 
-Date: 2026-11-20
+Date: 2026-12-22
 
 Directory index for dated research, source-backed prior art, advisory synthesis, corrections, and
 decision history. [`docs/engineering/documentation.md`](../engineering/documentation.md#authority-and-document-roles)
@@ -24,7 +24,7 @@ relay to current canon rather than treating a research snapshot as current local
 
 - [Antigravity native plugin and skill surfaces](antigravity-native-plugin-and-skill-surfaces.md):
   the Google Antigravity capabilities and `agy 1.5.13` vs. T3 `agy_acp_server 1.4.5` findings that
-  constrained the Antigravity emitter.
+  constrained the Antigravity emitter, and the later budget and T3 measurements on 1.5.31 and 1.6.2.
 - [Claude ultracode and orchestration ports](claude-ultracode-and-orchestration-ports.md): Claude
   Code's ultracode mechanism, OpenCode and Codex orchestration capabilities, prior-art ports, and
   the orchestration-skill decisions.
@@ -32,6 +32,8 @@ relay to current canon rather than treating a research snapshot as current local
   the generated Codex estate.
 - [Codex native plugin and skill surfaces](codex-native-plugin-and-skill-surfaces.md): the Codex
   capabilities that constrained the Codex emitter.
+- [Grok Build native plugin surface](grok-build-native-plugin-surface.md): how the Grok CLI loads the
+  Claude Code Plugins, its limits and updates, and why no `grok/` tree exists.
 - [Harness adapters](harness-adapters.md): Claude Code and OpenCode 1 discovery and
   instruction-loading findings behind the adapters.
 - [OpenCode 2 as the OpenCode target](opencode-2-target.md): the evidence behind targeting OpenCode

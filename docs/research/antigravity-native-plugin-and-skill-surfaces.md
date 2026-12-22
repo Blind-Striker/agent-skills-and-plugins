@@ -1,12 +1,16 @@
 # Antigravity native plugin and skill surfaces
 
-Date: 2026-11-20
+Date: 2026-12-22
 
 This note records the Google Antigravity capabilities that constrain the fourth repository emitter.
 It is dated evidence and design input, not current repository policy. The accepted invocation
 decision is [ADR-0005](../adr/0005-invocation-intent-in-the-manifest.md); the current Antigravity
 mapping lives in [`curation/SCHEMA.md`](../../curation/SCHEMA.md) and
 [Transformation and emission](../architecture/transformation-and-emission.md#antigravity).
+
+The sections below describe `agy 1.5.13` unless they name another version. The
+[2026-12-22 measurement](#later-measurement-agy-1531-and-162-2026-12-22) replaces their budget,
+lazy-MCP, and T3 loading findings for newer versions.
 
 ## Evidence boundary
 
@@ -219,6 +223,48 @@ Per-Module model-visible skill footprint (measured on the generated `antigravity
 | `deniz-dotnet-general` | 69 | 11 | 58 | 25,968 | ~33.0 KB |
 | **Total** | **135** | **35** | **100** | **39,812** | **~51.7 KB** |
 
+## Later measurement: `agy` 1.5.31 and 1.6.2 (2026-12-22)
+
+Both versions ran in a Linux container without network, each with a scratch `HOME`, a dummy Gemini API
+key, and a local stub endpoint that saved the requests. No model was called. Both versions gave the
+same results. Google sign-in, Windows, and models other than the stub's were not measured.
+
+**Budget.** With all five Modules installed, all 100 model-visible skills keep their full
+descriptions in print mode and in `agy acp`. The manual-only skills are hidden and both agents are
+present. The skill list is about 55,000 characters, and dropping starts near 63,000. Synthetic skills
+with descriptions of about 300 characters showed the order, largest first:
+
+| Extra skills | Dropped |
+| --- | --- |
+| 30 | 2 Aspire, 1 General (`dotnet-breaking-changes`) |
+| 60 | 6 Aspire, 8 General |
+| 100 | 7 Aspire, 26 General, `delegating-to-worker-models`, `asd-ste100` |
+
+**MCP.** A synthetic client server with 71 tools and about 48 KB of schemas, passed to `agy acp`, no
+longer competes with skills. Only its tool names enter the prompt, and `call_mcp_tool` is registered.
+This matches the closed upstream issue `google-antigravity/antigravity-cli#1530`. The fixed budget
+itself is still open as `#2157`.
+
+**Path length.** Each list entry prints the full path of its `SKILL.md`, so a longer install path uses
+more of the budget.
+
+**T3 Code 0.1.16.** From its source, T3 starts both its managed `agy` and a configured **Binary path**
+with `GEMINI_HOME` and `--gemini-dir` set to a private profile. It links or copies global skills,
+`skills.json`, `mcp_config.json`, and rule files into that profile, but not `config/plugins`. A
+container run with the same arguments confirmed that no globally installed plugin loads.
+`agy plugin install` writes to `~/.gemini` even when `GEMINI_HOME` is set.
+
+- A `skills.json` with the plugins' `skills` folders restored 100 of 100 skills and neither agent. The
+  same file caused no duplicates in plain `agy`. `agy acp` asked for permission before each read of a
+  skill file in those folders. An approved read worked. T3's source allows such reads itself in every
+  mode except Auto, where it asks the user.
+- A link or copy at `<profile>/config/plugins` restored both agents and 99 skills, and the reads needed
+  no permission. The longer profile path pushed `dotnet-breaking-changes` out of the budget.
+- T3 0.1.17 writes its own `skills.json` that inherits the user's file. The inherited form gave the
+  same 100 skills and the same permission requests.
+- The T3 issue is `pingdotgg/t3code#28116`. The open fix, `#39082`, leaves out Windows, because a
+  contributor found that `agy.exe` ignores junctions in `config/plugins`.
+
 ## Design implications
 
 - Emit one native Antigravity plugin per Module under `antigravity/<plugin>/` with strict
@@ -227,7 +273,7 @@ Per-Module model-visible skill footprint (measured on the generated `antigravity
   direct GitHub subfolder `agy plugin install` and zero-copy `~/.gemini/config/plugins.json` work
   natively on `agy 1.5.13`, and T3 Code reaches the same native plugin surface by setting its
   Antigravity provider **Binary path** to `agy`.
-- Until `agy acp` fixes lazy MCP tool exposure (`call_mcp_tool`) or exposes a configurable
+- On `agy 1.5.13`, until `agy acp` fixes lazy MCP tool exposure (`call_mcp_tool`) or exposes a configurable
   customization budget, enabling all five Modules globally alongside large MCP servers such as
   `t3-code` (48 KB) overflows the shared customization budget; keep rarely used heavy Modules
   disabled globally (`agy plugin disable`) or enable them per project.

@@ -18,3 +18,11 @@ a delivered one.
 The dispatch harness starts workers on OpenCode and Codex models from a task file, fences their
 writes, and records the model that ran. Load `deniz-coordination:harness` before your first task file:
 its section on this skill maps each step here onto the task file and the ledger.
+
+## In Grok Build
+
+Grok Build loads this same file, but it has none of the tools named above except the harness.
+`spawn_subagent` starts your own subagent; its family is Grok, and it runs your model unless the user
+names another. It starts with an empty context and runs in the background unless you set `background`
+to false. `get_command_or_subagent_output` waits for it, and `resume_from` continues a finished one.
+No tool lists or messages the user's other sessions.

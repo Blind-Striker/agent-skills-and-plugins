@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "module": "deniz-coordination",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "digest": "sha256:ca5c75118a5e28624d42844fbef59d63824c00ba3fd389466b902ea492c9d8f0",
   "requiredModules": [
     "deniz-process"
