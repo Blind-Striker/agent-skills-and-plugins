@@ -240,6 +240,13 @@ with descriptions of about 300 characters showed the order, largest first:
 | 60 | 6 Aspire, 8 General |
 | 100 | 7 Aspire, 26 General, `delegating-to-worker-models`, `asd-ste100` |
 
+**No setting.** No user setting for this budget was found. Antigravity's skills page states 20,000
+tokens as a fixed limit, and the CLI settings page and changelog name no key for it. The binaries
+contain an internal field, `customization_token_budget`. Plausible `settings.json` keys and
+environment variables with that name changed nothing on 1.5.31, 1.6.0, or 1.6.2. A remote setting on
+Google's side cannot be excluded. 1.6.0 was run only for this check and for the five-Module fit, and
+it matched the other two versions.
+
 **MCP.** A synthetic client server with 71 tools and about 48 KB of schemas, passed to `agy acp`, no
 longer competes with skills. Only its tool names enter the prompt, and `call_mcp_tool` is registered.
 This matches the closed upstream issue `google-antigravity/antigravity-cli#1530`. The fixed budget
@@ -263,7 +270,8 @@ container run with the same arguments confirmed that no globally installed plugi
 - T3 0.1.17 writes its own `skills.json` that inherits the user's file. The inherited form gave the
   same 100 skills and the same permission requests.
 - The T3 issue is `pingdotgg/t3code#28116`. The open fix, `#39082`, leaves out Windows, because a
-  contributor found that `agy.exe` ignores junctions in `config/plugins`.
+  contributor found that `agy.exe` ignores junctions in `config/plugins`. The `agy` 1.6.2
+  changelog says that this is fixed. It was not tested here.
 
 ## Design implications
 

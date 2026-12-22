@@ -35,8 +35,11 @@ isolation instructions live in
 
 Grok cuts each skill description at about 400 characters and ends it with "…". 38 of the 100 listed
 skills are cut: General 29, Aspire 7, Coordination 1 (`delegating-to-worker-models`), and Process 1
-(`asd-ste100`). The lost part often holds the "DO NOT USE FOR" clause. No documented setting changes
-this limit.
+(`asd-ste100`). The lost part often holds the "DO NOT USE FOR" clause.
+
+No setting for this limit was found. Grok's configuration reference lists only `skills.paths` and
+`skills.disabled` for skills, and no skill-related environment variable or feature key in the binary
+names a length or a budget. Such a key could exist under another name or as a remote setting.
 
 No limit on the whole list was found: it stayed the same for context windows from 32,000 to
 1,000,000 tokens, and 500 extra synthetic skills were all listed.

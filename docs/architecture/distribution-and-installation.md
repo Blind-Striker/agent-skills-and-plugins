@@ -54,7 +54,7 @@ workarounds were measured in a container that reproduced T3's launch, without T3
 | Workaround | Skills | Native agents | Limits |
 | --- | --- | --- | --- |
 | `~/.gemini/config/skills.json` with each Plugin's `skills` folder | 100 of 100 | no | `agy` asks for permission for each file read there. By its source, T3 allows reads itself in every mode except Auto. |
-| Link or copy the Plugins into `<profile>/config/plugins` | 99 of 100 | yes | The longer path uses up the free budget, so `dotnet-breaking-changes` is dropped. A T3 contributor reports that `agy.exe` ignores junctions there. |
+| Link or copy the Plugins into `<profile>/config/plugins` | 99 of 100 | yes | The longer path uses up the free budget, so `dotnet-breaking-changes` is dropped. On Windows, `agy` before 1.6.2 ignores junctions there, according to its changelog. |
 
 Prefer `skills.json`. It causes no duplicates in plain `agy`, and T3 0.1.17 still reads it. It is not
 tested on Windows.
