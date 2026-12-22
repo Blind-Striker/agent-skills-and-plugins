@@ -1,6 +1,6 @@
 # Roadmap
 
-Date: 2026-11-23
+Date: 2026-12-22
 
 Operational document: current orientation, next work, open decisions, known gaps, and deferred work.
 It shrinks as work lands and is not a chronology. Current mechanics live in
@@ -12,8 +12,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.6, General 0.19.1, Akka
-  0.5.0, Aspire 0.7.2, and Coordination 0.3.3. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
+  both repository marketplaces. Checkout Module versions are Process 0.15.7, General 0.19.1, Akka
+  0.5.0, Aspire 0.7.2, and Coordination 0.3.4. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
   `verified-waves`, both moved out of Process, `model-profiles`, the `harness` skill with its bundled
   .NET source, and `t3-delegation` ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); `harnesses` narrows
   `harness` to Claude Code, Codex, and Antigravity and `verified-waves` to OpenCode, Codex, and

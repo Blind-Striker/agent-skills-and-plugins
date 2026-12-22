@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-coordination",
-  "version": "0.3.3",
-  "digest": "sha256:598d32f2f1255bbd1191c3718968cb1ca793c35c96550b8a4517e4fe5c9ca6ea",
+  "version": "0.3.4",
+  "digest": "sha256:ca5c75118a5e28624d42844fbef59d63824c00ba3fd389466b902ea492c9d8f0",
   "requiredModules": [
     "deniz-process"
   ],
@@ -36,7 +36,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/prompt-template.md": {
-      "sha256": "sha256:37d65ae36cd5ad96c8791029ec07cda0897d0c1043b4e775c7ffe6c5c72f30e7",
+      "sha256": "sha256:baf77f863cd3bf047624703cd3292e8649d22ca81994cf966a26a1748bdce8ee",
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/repo-addendum-template.md": {
@@ -44,7 +44,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/test-oracles.md": {
-      "sha256": "sha256:0a17ce344d9f341eac42bcfe875baee0c01089e83b40ed5096b9ad28970e6748",
+      "sha256": "sha256:6f5d00d1995261fc3b02f1bb4ccc0521672f6fa010a015584c9697dbed48334b",
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/walls/README.md": {
@@ -60,7 +60,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/worker-contract.md": {
-      "sha256": "sha256:7bfd566aead040dd2f0eaaee5ddac874b85d02ba70d90f1e9da0804d4e9cac74",
+      "sha256": "sha256:fb4938afb7d950480f6bd33586c6e9f3dd19facb276ea80951c22cec8cd26743",
       "mode": "100644"
     },
     "skills/deniz-coordination.model-profiles/SKILL.md": {
