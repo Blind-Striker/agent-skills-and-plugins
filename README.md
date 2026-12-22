@@ -327,6 +327,11 @@ retrying.
 
 ### OpenCode from a Release Package
 
+Package 0.23.0 is being prepared with Process 0.15.9, General 0.19.3, Akka 0.5.0, Aspire 0.7.3, and
+Coordination 0.3.6. The verified recipe below remains on the last published Release until the new asset
+passes publication checks. For the current recipe after publication, use the
+[repository README](https://github.com/Blind-Striker/agent-skills-and-plugins#opencode-from-a-release-package).
+
 The current Package is attached to GitHub Release `installer-v0.22.0`, targeting commit `3cf6f80`.
 It carries OpenCode 2 Bundles: Process 0.15.6, General 0.19.1, Akka 0.5.0, Aspire 0.7.2, and
 Coordination 0.3.3. `delegating-to-worker-models` and `verified-waves` moved from Process into
