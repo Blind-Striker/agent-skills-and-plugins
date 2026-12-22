@@ -327,14 +327,9 @@ retrying.
 
 ### OpenCode from a Release Package
 
-Package 0.23.0 is being prepared with Process 0.15.9, General 0.19.3, Akka 0.5.0, Aspire 0.7.3, and
-Coordination 0.3.6. The verified recipe below remains on the last published Release until the new asset
-passes publication checks. For the current recipe after publication, use the
-[repository README](https://github.com/Blind-Striker/agent-skills-and-plugins#opencode-from-a-release-package).
-
-The current Package is attached to GitHub Release `installer-v0.22.0`, targeting commit `3cf6f80`.
-It carries OpenCode 2 Bundles: Process 0.15.6, General 0.19.1, Akka 0.5.0, Aspire 0.7.2, and
-Coordination 0.3.3. `delegating-to-worker-models` and `verified-waves` moved from Process into
+The current Package is attached to GitHub Release `installer-v0.23.0`, targeting commit `0c9079a`.
+It carries OpenCode 2 Bundles: Process 0.15.9, General 0.19.3, Akka 0.5.0, Aspire 0.7.3, and
+Coordination 0.3.6. `delegating-to-worker-models` and `verified-waves` moved from Process into
 Coordination in Package 0.13.0, so a Selection that uses either one adds `deniz-coordination`. The Bundles
 need OpenCode 2 at v2.0.4 or later; OpenCode 1 is not supported and there is no compatibility layer.
 It was built on Linux and verified through manifest-backed tar-mode checks, zero-write Plan, Apply,
@@ -343,12 +338,12 @@ digest detects replacement or corruption but cannot prevent an authorized re-upl
 an npm-format transport artifact, not an npm publication or Git package install:
 
 ```powershell
-$download = Join-Path $env:TEMP "deniz-skills-installer-v0.22.0"
+$download = Join-Path $env:TEMP "deniz-skills-installer-v0.23.0"
 New-Item -ItemType Directory -Path $download -Force | Out-Null
-gh release download installer-v0.22.0 --repo Blind-Striker/agent-skills-and-plugins `
-  --pattern "deniz-agent-skills-0.22.0.tgz" --dir $download
-$package = Join-Path $download "deniz-agent-skills-0.22.0.tgz"
-$expected = "102f2db3e38a5925535e7e833cdd04bce6e24e24f6e22c56c7dac099d7ced5e8"
+gh release download installer-v0.23.0 --repo Blind-Striker/agent-skills-and-plugins `
+  --pattern "deniz-agent-skills-0.23.0.tgz" --dir $download
+$package = Join-Path $download "deniz-agent-skills-0.23.0.tgz"
+$expected = "8af69e2e23d5b8ba5682cf4ca11029b4f5f1743a8ec48f6c27099293cf646c86"
 $actual = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actual -ne $expected) { throw "downloaded Package SHA-256 mismatch: $actual" }
 
@@ -376,7 +371,7 @@ mechanics are in [distribution and installation](docs/architecture/distribution-
 the dated [adapter research](docs/research/harness-adapters.md) and
 [experiment protocol](experiments/harness-invocation/protocol.md) retain measured evidence and its
 verification method. The exact asset identity and source-snapshot boundary are in the
-[v0.22.0 release record](experiments/harness-invocation/records/2026-11-23-opencode-installer-v0.22.0.md).
+[v0.23.0 release record](experiments/harness-invocation/records/2026-12-22-opencode-installer-v0.23.0.md).
 
 ## Limits and support
 
