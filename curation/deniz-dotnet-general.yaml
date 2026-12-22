@@ -32,11 +32,12 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.19.1
+  version: 0.19.2
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written; code-testing loads it through a
-    # checked fact, so it stays model-reachable
+    # checked fact, so it stays model-reachable. Process tests check the child's effective
+    # environment because a replacement map can drop a developer's CLI safeguards.
     depends_on: [filter-syntax, run-tests, test-anti-patterns, test-driven-development, test-gap-analysis]
     # each names the job this guide hands off; all five are auto, so the model can follow every
     # edge. generate-testability-wrappers stays a user pointer: the human starts that ceremony
@@ -44,7 +45,8 @@ original_skills:
     invocation: auto # the .NET walls profile (pinned analyzer, format, clone and scanner gates, the
     # ratchet, the build traps) that the coordination craft's walls preflight loads beside its generic
     # gates. It moved here from Coordination, which stays language-agnostic; auto, so a coordinator in
-    # a .NET repository reaches it by its description
+    # a .NET repository reaches it by its description. Cover disposable CLI homes at
+    # verification time, before a first run can persist a temporary tools directory.
   csharp-15:
     invocation: auto # C# 15 language reference (unions, closed hierarchies, collection expression
     # arguments, extension indexers, labeled break/continue, the preview memory-safety model); its
