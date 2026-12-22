@@ -59,7 +59,7 @@ keeping order, arguments, and results; no new type, no suppression">
 <repository-specific additions to the contract's lists>
 
 ## Tests and oracles                       (tasks that write or change tests)
-<for each new rule, the test that is red on the base; for each new bound, the mutant class, e.g. "a
+<for each new rule, the check that is red on the base; for each new bound, the mutant class, e.g. "a
 sort by the wrong key">; <any rule from the repository
 addendum or a language reference, quoted>
 Mutant proof (when the task requires one): a mutant is a temporary write, so authorize it here. Mutate

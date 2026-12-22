@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.6",
-  "digest": "sha256:c8c8d7bbe6bb0ca62ce8bc115e9fab82b7dae939fdb54afed16523bed83de383",
+  "version": "0.15.7",
+  "digest": "sha256:ece8d212bc0a7049821b46725010bc7c778437c9c5baea78654c28f686527fdf",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -450,7 +450,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/SKILL.md": {
-      "sha256": "sha256:2cd972f892c50c3147b8ae6b9e2eb475a2cf376b471358d8348cec3abd36f211",
+      "sha256": "sha256:c584aa3fa65cb1e794478a25743683fcf53a98192b29e1f98fc011b9f6d0eb9f",
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/writing-good-tests.md": {

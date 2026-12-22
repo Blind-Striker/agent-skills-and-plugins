@@ -11,9 +11,9 @@ reads this table as a checklist over-proves and burns the run.
 
 | Risk class | Proof the prompt requires |
 |---|---|
-| A bug fix | A test that is red on the base and green after the fix |
-| A new rule | A test that is red on the base, or on a true no-op, and green after |
-| A new bound (a limit, a threshold, an order) | Also a named mutant (below) that moves the bound and that the new test kills: red on the base does not show which side of the bound the test checks |
+| A bug fix | A check that is red on the base and green after the fix |
+| A new rule | A check that is red on the base, or on a true no-op, and green after |
+| A new bound (a limit, a threshold, an order) | Also a named mutant (below) that moves the bound and that the check kills: red on the base does not show which side of the bound it checks |
 | A race or timing bug | A deterministic case as the oracle. A load loop before and after the fix is evidence, never the oracle. A manual or virtual clock never spends a real-time budget: advance it only after a real-time check of the same predicate, or a poll stepped on every armed timer burns its whole budget in zero real time |
 | A lifetime or leak fix | A resource probe (handles, processes, memory) before and after |
 | A change that ships to several targets | The proof runs on every target: operating system, runtime, target framework |

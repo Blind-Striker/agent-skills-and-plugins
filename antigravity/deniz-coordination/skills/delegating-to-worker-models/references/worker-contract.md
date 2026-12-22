@@ -1,4 +1,4 @@
-worker-contract v10
+worker-contract v11
 
 You are a worker on one task. These rules bind every task. The task text after this contract fills in
 the details and may add rules; it never lifts one of these.
@@ -91,9 +91,11 @@ serializing a test to make a flaky test pass. The task text may add repository-s
 - A refusal: assert the full ordered error list unless the plan names a filter.
 - An empty result, an unknown id, or a status-only assertion is not coverage.
 - A test fails at its oracle, never by a timeout.
-- Every new rule in executable behaviour gets a test that fails on the base or on a true no-op (a
-  valid success shape with no effect) and passes after. A mutant with side effects does not count. A
-  rule that lives only in documentation or in the text of a binding rule gets no test.
+- Every new rule in executable behaviour is proven: a check fails on the base or on a true no-op (a
+  valid success shape with no effect) and passes after. Keep that proof as a test only when it catches
+  a real defect that no other check catches; extend an existing test before you add one. A mutant with
+  side effects does not count. A rule that lives only in documentation or in the text of a binding rule
+  gets no test.
 - An order fixture contains entries that a wrong key, or no sort at all, would reorder: the expected
   winner is never inserted first.
 - A randomized race is not an oracle; add a deterministic case.
@@ -129,7 +131,8 @@ Report language: English. The report is read by agents.
 1. Each requirement: done, deferred, or rejected, with the reason.
 2. Figures before and after (production lines, test lines). At 90% of a budget or more, one sentence on why.
 3. Every deviation from the plan, every change request, and every stop.
-4. The new-rule tests: rule, the test that fails on the base or a no-op, the test name.
+4. Each new rule: the check that failed on the base or a no-op, then `test kept: name, defect` or
+   `no new test: why`.
 5. Contradictions and spec defects found, and open questions.
 6. New suppressions, baseline entries, and clones, and baseline entries removed: each one, or "none".
 7. Every edit to an existing test: old -> new, with the rule that allows it.

@@ -346,7 +346,7 @@ Extract validation for multiple fields if needed — inside this slice only.
 
 Before marking work complete:
 
-- [ ] Every new behavior has a test at a named seam
+- [ ] Every new behavior was proven at a named seam, and each test that stays names the defect only it catches
 - [ ] Watched each test fail before implementing
 - [ ] Each test failed for expected reason (feature missing, not typo)
 - [ ] Wrote minimal code to pass each test
@@ -377,7 +377,7 @@ at a seam that exercises the real bug pattern. Never fix bugs without a test.
 ## Final Rule
 
 ```
-Production code → test exists and failed first
+Production code → a test failed first
 Otherwise → not TDD
 ```
 

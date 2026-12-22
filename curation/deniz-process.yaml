@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.6
+  version: 0.15.7
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -246,6 +246,9 @@ items:
     # The three exceptions (a prototype the user asked for, generated code, configuration) are stated
     # in one line, not asked, curator's call: the item fires unprompted, so "ask your human partner"
     # turned every configuration edit into a question; any other skip still needs their word.
+    # The checklist and the final rule ask for proof of every behavior, not a kept test for each,
+    # curator's call: a test stays only for a defect nothing else catches, as the worker contract in
+    # Coordination says. The red-green loop itself is unchanged.
     body: overlay
     merged_from:
       - source: mattpocock-skills/skills/engineering/tdd
