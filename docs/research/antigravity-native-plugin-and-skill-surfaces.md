@@ -271,7 +271,30 @@ container run with the same arguments confirmed that no globally installed plugi
   same 100 skills and the same permission requests.
 - The T3 issue is `pingdotgg/t3code#28116`. The open fix, `#39082`, leaves out Windows, because a
   contributor found that `agy.exe` ignores junctions in `config/plugins`. The `agy` 1.6.2
-  changelog says that this is fixed. It was not tested here.
+  changelog says that this is fixed. The comparison below includes both forms on Windows.
+
+**T3 routes compared, with the shorter descriptions of General 0.19.3 and Aspire 0.7.3.** `agy` 1.5.31,
+1.6.0, and 1.6.2 ran in the same kind of container with T3's launch arguments. Versions 1.5.31 and 1.6.2
+also ran on Windows with a scratch home, a dummy key, and a local stub. Every route lists all 100 skills
+unless the table says otherwise, and manual-only skills stay hidden.
+
+| Route into the T3 profile | Agents | Reading a skill file |
+| --- | --- | --- |
+| One link for the whole `config/plugins` folder | both | works without asking, also as a Windows junction on 1.5.31 and 1.6.2 |
+| A copy at `config/plugins` | both | works without asking |
+| One link per plugin, Linux | both | refused on 1.5.31 and 1.6.0; 1.6.2 asks |
+| One junction per plugin, Windows | both on 1.6.2, none on 1.5.31 | 1.5.31 lists no plugin skill; 1.6.2 asks |
+| `skills.json` | none | asks |
+| Skills copied to `~/.gemini/config/skills`, linked as T3 0.1.16 does | none | works without asking |
+| The same folder, listed in `skills.json` as T3 0.1.17 does | none | asks |
+| One link per skill in that folder | none | refused on 1.5.31 and 1.6.0 with T3 0.1.16's link; asks otherwise |
+| Skills copied to `~/.gemini/antigravity-cli/skills` | none | no skill is listed |
+
+- With the plugins installed and the same skills in `~/.gemini/config/skills`, plain `agy` lists each
+  skill twice and drops descriptions.
+- The Windows runs used a scratch path about 100 characters longer than a real profile path, so one skill
+  fell out of the budget there. With a real path length all 100 fit by calculation.
+- The per-plugin layout matters because `pingdotgg/t3code#39082` would create it on Linux and macOS.
 
 ## Design implications
 
