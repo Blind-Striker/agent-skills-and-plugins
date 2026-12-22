@@ -48,16 +48,28 @@ Process does. MCP servers that a client passes to `agy acp` no longer use this b
 ### Antigravity in T3 Code
 
 T3 Code starts `agy`, its managed copy or the one in **Binary path**, with a private profile. T3 0.1.16
-does not link `~/.gemini/config/plugins` into that profile, so no installed Plugin loads there. Two
-workarounds were measured in a container that reproduced T3's launch, without T3 itself:
+and 0.1.17 do not link `~/.gemini/config/plugins` into that profile, so no installed Plugin loads there.
 
-| Workaround | Skills | Native agents | Limits |
-| --- | --- | --- | --- |
-| `~/.gemini/config/skills.json` with each Plugin's `skills` folder | 100 of 100 | no | `agy` asks for permission for each file read there. By its source, T3 allows reads itself in every mode except Auto. |
-| Link or copy the Plugins into `<profile>/config/plugins` | 99 of 100 | yes | The longer path uses up the free budget, so `dotnet-breaking-changes` is dropped. On Windows, `agy` before 1.6.2 ignores junctions there, according to its changelog. |
+**Link the whole folder:** `<profile>/config/plugins` -> `~/.gemini/config/plugins`, a symbolic link on
+Linux and macOS and a junction on Windows. All 100 model-visible skills and both native agents load,
+`agy` reads the skill files without asking, and plain `agy` is not affected. Plugin updates need no
+extra step. Each T3 provider instance has its own profile and needs its own link. From its source, T3
+does not remove the link.
 
-Prefer `skills.json`. It causes no duplicates in plain `agy`, and T3 0.1.17 still reads it. It is not
-tested on Windows.
+Measured on `agy` 1.5.31, 1.6.0, and 1.6.2 in a Linux container, and on 1.5.31 and 1.6.2 on Windows,
+with T3's launch arguments but without T3 itself.
+
+**Before you update T3 Code, check `pingdotgg/t3code#39082`.** This open change replaces the link on
+Linux and macOS with one link per Plugin. With that layout `agy` 1.5.31 and 1.6.0 list the skills but
+refuse to read them, and 1.6.2 asks for permission for each file. On Windows the change leaves the
+junction alone. A real copy of the Plugins at `<profile>/config/plugins` is the fallback, and it must be
+renewed after every Plugin update.
+
+| Other way | Why not |
+| --- | --- |
+| `~/.gemini/config/skills.json` with each Plugin's `skills` folder | No native agents. `agy` asks for permission for each skill file. |
+| Skills copied into `~/.gemini/config/skills` | No native agents. Each skill is listed twice in plain `agy` when the Plugins are installed too, which overflows the budget. |
+| One link per Plugin or per skill | `agy` before 1.6.2 lists the skills on Linux but refuses to read them. |
 
 App and IDE loading, cross-device behavior, and full-estate model compliance are not established. See
 the bounded [research](../research/antigravity-native-plugin-and-skill-surfaces.md).

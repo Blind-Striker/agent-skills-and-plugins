@@ -204,17 +204,23 @@ manifest-discovered entries. Install required Modules yourself as listed in the
 All five Modules fit in the skill budget of `agy` 1.5.31 and 1.6.2.
 
 T3 Code gives `agy` a private profile and does not pass on the plugins in `~/.gemini/config/plugins`
-(measured for T3 0.1.16). To get the skills there, list each installed Module's `skills` folder in
-`~/.gemini/config/skills.json`, and keep any entries the file already has:
+(measured for T3 0.1.16). To get them there, link that folder into the profile once. `<profile>` is the
+folder under `~/.t3/userdata/providers/antigravity/`; T3 creates it when the provider first runs, and
+each Antigravity provider instance has its own.
 
-```json
-{ "entries": [{ "path": "<absolute-home-path>/.gemini/config/plugins/deniz-process/skills" }] }
+```bash
+ln -s ~/.gemini/config/plugins <profile>/config/plugins
 ```
 
-This brings the skills but not the two native agents, and it is not yet tested on Windows. See
-[distribution](docs/architecture/distribution-and-installation.md#antigravity-in-t3-code) for the
-limits and the [research](docs/research/antigravity-native-plugin-and-skill-surfaces.md) for the
-evidence.
+```powershell
+New-Item -ItemType Junction -Path "<profile>\config\plugins" -Target "$HOME\.gemini\config\plugins"
+```
+
+`agy` does not create a `config/plugins` folder there itself. If one exists, look at it before you
+replace it. Read the
+[T3 limits](docs/architecture/distribution-and-installation.md#antigravity-in-t3-code) before you update
+T3 Code: a pending T3 change can break this link on Linux and macOS. The evidence is in the
+[research](docs/research/antigravity-native-plugin-and-skill-surfaces.md).
 
 ### Grok Build
 

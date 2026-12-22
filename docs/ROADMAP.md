@@ -335,11 +335,11 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 ## Known Gaps
 
-- **T3 Code does not load Antigravity Plugins:** T3 0.1.16 leaves `~/.gemini/config/plugins` out of the
-  profile it gives `agy`. A `skills.json` restores the skills but not the two agents, and it is not
-  tested on Windows
-  ([distribution](architecture/distribution-and-installation.md#antigravity-in-t3-code)). The upstream
-  fix, `pingdotgg/t3code#39082`, is open and leaves out Windows.
+- **T3 Code does not load Antigravity Plugins by itself:** T3 0.1.16 and 0.1.17 leave
+  `~/.gemini/config/plugins` out of the profile they give `agy`. A link to that folder solves it
+  ([distribution](architecture/distribution-and-installation.md#antigravity-in-t3-code)), but it is not
+  yet confirmed in a real T3 thread, and the open upstream change `pingdotgg/t3code#39082` can break it on
+  Linux and macOS.
 - **Shorter descriptions on Grok are not tested with a Grok model:** the texts were compared with
   Claude Sonnet 5.5 only
   ([research](research/skill-description-length.md)).
