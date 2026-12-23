@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.16.0
+  version: 0.17.0
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -272,7 +272,10 @@ items:
     # red-green loop itself is unchanged. The scope is a reproducible bug, or tests the user, a ticket
     # or a plan asks for, curator's call: the skill no longer starts for every feature. The Iron Law, its
     # delete-and-start-over rule, and the rows that asked for tests on existing code and every edge
-    # case went too: they contradicted the exceptions and the kept-test rule.
+    # case went too: they contradicted the exceptions and the kept-test rule. One section says how to
+    # test code that already works, only when tests are asked for, curator's call: it lists defects, not
+    # methods, writes the fewest tests that catch them, and shows a counted list first for more than
+    # one class. It replaces General's code-testing ceremony, which wrote many tests per class.
     body: overlay
     merged_from:
       - source: mattpocock-skills/skills/engineering/tdd
@@ -284,6 +287,8 @@ items:
       description: "Use when fixing a bug, or when tests are asked for — the red-green loop, the seam to test at, and one slice at a time"
   - source: superpowers/skills/verification-before-completion
     invocation: auto # fires before any "done" claim; clears the other 2 standing warnings
+    body: patch # its "Revert fix" step runs while the fix is still uncommitted, and undoing it with git
+    # then deletes the fix, so one sentence says how to do it safely
   - source: superpowers/skills/systematic-debugging
     invocation: auto # debugging discipline should engage when a bug appears, unprompted
     depends_on: [test-driven-development, verification-before-completion] # Phase 6 invokes both
@@ -578,7 +583,7 @@ items:
     # open each skill's SKILL.md, a path this repo forbids into a manual body, and a load would start
     # the skill rather than read it. retro pairs with diagnosing-superpowers, which gathers evidence and
     # gives no advice while retro proposes the environment changes.
-    # The conditional .NET map covers every General item, its nine manual ceremonies explicitly;
+    # The conditional .NET map covers every General item, its manual ceremonies explicitly;
     # Aspire routes through its router/migration plus testing/ServiceDefaults specialists, and Akka
     # gets a compact full map. optional_refs checks those facts without requiring .NET Modules just
     # to install Process. Module guards and catalog checks distinguish unavailable model routes from
@@ -607,7 +612,6 @@ items:
       - blazing-fast-dotnet
       - build-parallelism
       - check-bin-obj-clash
-      - code-testing
       - convert-to-cpm
       - coordinator
       - coverage-analysis
@@ -629,15 +633,14 @@ items:
       - dotnet-pinvoke
       - dotnet-project-structure
       - dotnet-slopwatch
+      - dotnet-testability
       - dotnet-walls
       - dotnet-trace-collect
       - dotnet-webapi
       - dump-collect
       - efcore-patterns
       - eliminate-redundant-restores
-      - filter-syntax
       - find-repeated-work-within-one-build
-      - generate-testability-wrappers
       - ilspy-decompile
       - including-generated-files
       - item-management
@@ -645,14 +648,11 @@ items:
       - microsoft-extensions-configuration
       - migrate-dotnet10-to-dotnet11
       - migrate-nullable-references
-      - migrate-static-to-wrapper
       - modern-csharp-coding-standards
       - msbuild
       - msbuild-modernization
-      - mtp-hot-reload
       - opentelemetry-net-instrumentation
       - package-management
-      - platform-detection
       - playwright-blazor-testing
       - process-api-net11
       - property-patterns
@@ -663,10 +663,8 @@ items:
       - snapshot-testing
       - system-text-json-net11
       - target-authoring
-      - test-analysis-extensions
-      - test-anti-patterns
-      - test-gap-analysis
-      - test-value-evidence
+      - test-evidence
+      - test-review
       - testcontainers-integration-tests
       - thread-abort-migration
       - troubleshoot-binlog-mcp

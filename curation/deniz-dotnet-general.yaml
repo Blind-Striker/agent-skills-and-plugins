@@ -17,18 +17,11 @@
 # The one agent kept is a genuine specialist.
 #
 # Reference posture: .NET upstream bodies usually point at sibling skills by bare name ("see the
-# `filter-syntax` skill") — candidate-tier by ADR-0008, never build state merely because a body is
+# `run-tests` skill") — candidate-tier by ADR-0008, never build state merely because a body is
 # patched. An upstream-authored namespaced fact is retained only when its curated target exists and
 # is declared with exact `depends_on`. A load form (Load `x`, Use the `x` skill, Invoke `x`) is a
 # handoff template, so it is authored as a namespaced fact with its `depends_on`; a "see" mention
-# stays a candidate. The reference husks (filter-syntax and test-analysis-extensions) are taken
-# `auto`, and their consumers load them through checked facts. Upstream marks them reference-only
-# (disable-model-invocation: true) and tells each consumer to read the file from a "caller-provided
-# or runtime-listed catalog" and never invoke it; no harness supplies such a catalog, so this estate
-# keeps the husks model-loadable against that stance and the consumer patches drop the
-# "do not invoke" text. Reading them by relative path instead would buy nothing over facts.
-# platform-detection is now a bounded identification specialist upstream; this repo keeps it
-# model-reachable and keeps that narrower selection surface.
+# stays a candidate.
 #
 # Description rule (curator's call): Grok Build cuts a description at about 400 characters, and
 # Antigravity drops the longest ones first. So a description over 400 characters is rewritten in
@@ -38,15 +31,29 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.20.0
+  version: 0.21.0
 original_skills:
   writing-tunit-tests:
-    invocation: auto # fires while a TUnit test is being written; code-testing loads it through a
-    # checked fact, so it stays model-reachable. Process tests check the child's effective
+    invocation: auto # fires while a TUnit test is being written, or a C# repository gets its first test
+    # project, which uses TUnit. Process tests check the child's effective
     # environment because a replacement map can drop a developer's CLI safeguards.
-    depends_on: [filter-syntax, run-tests, test-anti-patterns, test-driven-development, test-gap-analysis]
-    # each names the job this guide hands off; all five are auto, so the model can follow every
-    # edge. generate-testability-wrappers stays a user pointer: the human starts that ceremony
+    depends_on: [run-tests, test-driven-development, test-review]
+    # each names the job this guide hands off; all three are auto, so the model can follow every
+    # edge. dotnet-testability stays a user pointer: the human starts that ceremony.
+    # test-driven-development is a Process item, so General requires the Process Module, curator's call
+  run-tests:
+    invocation: auto # one short guide for the .NET test commands that a plain `dotnet test` does not
+    # settle. It replaces upstream's run-tests, filter-syntax, platform-detection and mtp-hot-reload,
+    # which upstream merged into dotnet-test-runner. The trigger leaves out plain runs: upstream measured
+    # that a "before running tests" trigger only added tokens (dotnet/skills PR 1420). Tried on nine
+    # models with eleven commands: strong models need little of it, weaker ones went from 0-3 right
+    # answers to 11. Rerun on edit is `dotnet watch` only: the hot reload extension fails with TUnit.
+    # An original skill, because coverage-analysis takes upstream's folder for its scripts and only one
+    # item of a source can be linked
+  detect-static-dependencies:
+    invocation: auto # report only: hard-to-test static calls, and whether they are already abstracted.
+    # The page is shortened from upstream's reference of the same name (NOTICE.md); an original skill for
+    # the same reason as run-tests, since dotnet-testability takes the folder
   dotnet-walls:
     invocation: auto # the .NET walls profile (pinned analyzer, format, clone and scanner gates, the
     # ratchet, the build traps). It fires only when the user or a brief asks for such gates, so it adds
@@ -227,8 +234,10 @@ items:
     # (Process.Run, RunAndCaptureText, StartAndForget, KillOnParentExit, InheritedHandles,
     # StartDetached) are BCL knowledge no other item carries; csharp-15 covers the language, not the
     # library
+    body: patch # existing code is fixed only where the task covers it, and any other occurrence is named
+    # in one line: upstream orders a search and a repair of the whole repository even for a small edit
     frontmatter:
-      description: "Use the System.Diagnostics.Process APIs added in .NET 11: Run, RunAndCaptureText, StartAndForget, ReadAllText/Bytes/Lines, KillOnParentExit, InheritedHandles and StartDetached. For apps that target net11.0 or later and start external processes or capture their output. Not for .NET 10 or earlier, or a basic Process.Start call."
+      description: "Start, capture, time out or stop child processes with the System.Diagnostics.Process APIs of .NET 11: Run, RunAndCaptureText, ReadAllLines, status waits, InheritedHandles, KillOnParentExit, SafeProcessHandle. Use for net11.0 or later, to write such code or fix its deadlocks, hangs and timeouts. Not for .NET 10 or earlier, or opening a URL or document."
   - source: dotnet-agent-skills/plugins/dotnet11/skills/system-text-json-net11
     invocation: auto # curator's call at .NET 11 GA: the .NET 11 System.Text.Json additions
     # (JsonNamingPolicy.PascalCase, generic GetTypeInfo/TryGetTypeInfo) are BCL knowledge beside
@@ -301,16 +310,13 @@ items:
   # false where a body lands and is patched out.
   - source: dotnet-agent-skills/plugins/dotnet/skills/msbuild
     invocation: auto # the consolidated entry: troubleshooting, performance, and authoring review, each
-    # reading only its relevant bundled reference. Upstream wrote it replay-only; the patch adds a
-    # binlog-server step ahead of replay, which stays the fallback
-    body: patch # its "do not load the original plugin's skills" rule would fence off the ten kept
-    # specialists, so it is rewritten to route to them, and routing rows reach each one as a checked
-    # fact. Its binlog-failure-analysis reference opens the replay section with one paragraph: query a
-    # connected binlog MCP server first, replay when none is connected or a call fails, and replay as
-    # the cross-check; the failure routing row and the shared-evidence rule say the same ("first,
-    # else"), and build-perf-diagnostics' replay step queries a connected server first, so no entry
-    # point skips a connected server; its text-log recipes run only on a replayed log, so after a
-    # server answer the model uses the server's queries or replays as well. That paragraph also tells the user, when a registered server
+    # reading only its relevant bundled reference
+    body: patch # one table in the body routes to the ten kept specialists, each a checked fact, and
+    # wins over upstream's generic rows; upstream's body no longer knows them. Its
+    # binlog-failure-analysis reference opens the replay section with one paragraph: query a
+    # connected binlog MCP server first, and replay when none is connected, when a call fails, or as
+    # the cross-check; build-perf-diagnostics' replay step does the same, and its text-log recipes
+    # run only on a replayed log. That paragraph also tells the user, when a registered server
     # fails to start or connect, that they can run the manual troubleshoot-binlog-mcp, and analysis
     # goes on with replay: a user pointer, so MCP-3's manual posture holds. It also
     # carries what its bundled copies lost against the specialists they replace: the
@@ -338,7 +344,7 @@ items:
       - find-repeated-work-within-one-build
       - eliminate-redundant-restores
     frontmatter:
-      description: "Investigate MSBuild failures and slow builds, capture or replay .binlog files, and review build XML, imports and hooks, even without a checkout. Use for failing dotnet build/restore/pack/publish, slow or no-change builds, and targets that rerun, skip or leave stale outputs. Not for legacy-project conversion, framework upgrades, SDK installation, C# refactoring or runtime profiling. Also not for assertions after a successful build, or for other build systems."
+      description: "Investigate MSBuild failures and slow builds, capture or replay .binlog files, and review build XML, imports and hooks, even without a checkout. Use for failing dotnet build/restore/pack/publish, slow or no-change builds, and targets that rerun, skip or leave stale outputs. Not for a build that only verifies a change, failing tests, SDK-style conversion, framework upgrades or runtime profiling."
   - source: dotnet-agent-skills/plugins/dotnet-msbuild/skills/msbuild-antipatterns
     exclude: true # merged into msbuild: its references/msbuild-antipatterns.md and the AP-16 to AP-23
     # catalog carry the review entry point, with upstream's later corrections
@@ -441,7 +447,8 @@ items:
     body: patch # diagnoses the host's registered launch command and environment instead of the
     # plugin's shipped `--prerelease` command, which no host here registers; registering a server is
     # left to the user, and its routes to the merged binlog-failure-analysis and binlog-generation go
-    # to msbuild's references
+    # to msbuild's references. One bullet names the idle server that uses a full core
+    # (dotnet/skills#1466) and the variable that stops it; drop it when a fixed package ships
     depends_on: [msbuild]
   - source: dotnet-agent-skills/plugins/dotnet-msbuild/skills/eval-performance
     exclude: true # merged into msbuild: its references/eval-performance.md corrects this copy's
@@ -456,130 +463,74 @@ items:
     frontmatter:
       description: "Convert legacy .csproj/.vbproj files to SDK-style: packages.config to PackageReference, generated assembly info, implicit globs, and shared settings in Directory.Build.props. Legacy signs: ToolsVersion, an Import of Microsoft.CSharp.targets, long explicit file lists. Not for projects that are already SDK-style, .NET Framework projects that cannot move, or other build systems."
   # --- testing ---
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/run-tests
-    invocation: auto # the operational core: current upstream owns exact classic/VSTest/MTP syntax
-    # and now keeps its routing within the surviving test-execution cluster
-    body: patch # loads filter-syntax and platform-detection through namespaced facts in place of
-    # upstream's "read the runtime-listed catalog" wording;
-    # states that SDK 10 with Microsoft.Testing.Platform 2.x has no VSTest bridge (the build fails;
-    # global.json test.runner is the remedy); collects coverage as Cobertura XML whenever coverage
-    # is requested, so coverage-analysis can read it; and treats MTP exit code 8 (zero tests ran)
-    # as a failed filtered run
-    depends_on: [filter-syntax, platform-detection]
-    frontmatter:
-      description: "Use before running .NET tests or giving a test command or flag: one test, class or trait, filters, --no-build, TRX, coverage collection, dumps, diagnostic logs, filter or option errors. Picks the right VSTest, MTP or classic syntax. Not for platform questions alone (platform-detection), writing or debugging tests, reading a coverage report (coverage-analysis), CI, migration or hot reload."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/filter-syntax
-    invocation: auto # reference husk: upstream now names only run-tests and mtp-hot-reload and
-    # scopes loading to filtered runs, so its description can flow while this dial makes it reachable
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/platform-detection
-    invocation: auto # bounded identification specialist; upstream's non-ALWAYS-USE description and
-    # on-demand command-mode reference now align with run-tests and mtp-hot-reload
-    body: patch # adds the SDK 10 with Microsoft.Testing.Platform 2.x case that upstream's bridge
-    # rules miss: VSTest mode fails at build, so the platform is unavailable and global.json
-    # test.runner is the remedy; the same fact run-tests states
-    frontmatter:
-      description: "Identify the test platform (VSTest or MTP), framework (MSTest, xUnit, NUnit, TUnit), command mode and project style of a .NET project. Use only for questions such as \"VSTest or MTP?\", including bridge settings, UseVSTest and conflicting configuration. Not for running or filtering tests, commands, flags, TRX, dumps or command errors (run-tests), hot reload (mtp-hot-reload) or migration."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-analysis-extensions
-    invocation: auto # reference husk: per-language lookup tables for the audit pair (incl. TUnit at this pin)
-    body: patch # its consumer lists named five skills and an agent; only two consumers survive here.
-    # Upstream's "do not invoke this reference-only catalog" text, and its skill-tool sentence that
-    # every tree would reject, become one line: read the extension file that matches the target
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/mtp-hot-reload
-    invocation: both # curator's call: upstream scopes it to an explicit hot-reload request, so the
-    # model may reach it on one and the user may start it by name. TUnit is MTP-native, so MTP
-    # iteration speed matters here
-    body: patch # keeps the safe VSTest watch fallback but removes the generic migration offer; its
-    # platform-detection and filter-syntax loads are namespaced facts
-    depends_on: [platform-detection, filter-syntax]
-    frontmatter:
-      description: "Set up or fix Microsoft Testing Platform hot reload: a console test host that keeps running and reruns tests after each edit. Use for \"enable hot reload\", \"dotnet run to rerun on edit\", and unsupported or rude edits. Not for one-time runs, commands, filter errors or a failing test (run-tests), Test Explorer or IDE reruns, CI, or writing and debugging tests."
-  # The audit menu — report-only, so auto is safe: each fires on its own explicit audit request.
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-anti-patterns
-    invocation: auto # the broad pragmatic audit, including qualitative assertion-depth review
-    body: patch # dead redirects dropped; practical assertion-depth checks added; its two
-    # test-analysis-extensions loads are namespaced facts; test writing points the user at the
-    # manual code-testing ceremony; the depth-bar count and its validation row agree
-    depends_on: [test-analysis-extensions]
-    frontmatter:
-      description: "Audit existing tests in any language and rank the problems: false-confidence assertions, flakiness, order dependence, duplication, magic values, or assertions that check only one facet. Use when asked to review tests. Report only. Not for writing, running or fixing tests, coverage (coverage-analysis), behavior that tests would miss (test-gap-analysis), or academic smell and diversity metrics."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-gap-analysis
-    invocation: auto # pseudo-mutation strength reasoning — the "would my tests catch it" job
-    omit: [references/per-test-read-only.md] # the per-test grading mode serves only the excluded grade-tests
-    body: patch # preserves the report-only contract by removing upstream's close-gaps/test-writing
-    # path and its verifier checkbox, and strips the per-test grading dispatch with the mutation
-    # catalog's link to the omitted reference; dead redirects stay out; SKILL.md and the bundled
-    # mutation catalog load test-analysis-extensions through a namespaced fact. Its description
-    # override hands proof that tests catch an identified fix or feature to test-value-evidence
-    depends_on: [test-analysis-extensions]
-    frontmatter:
-      description: "Find changes to production behavior that the existing tests would not catch, by reasoning about mutations. Any language, report only. Use for \"could this bug survive?\". Not for writing tests, proof that tests catch a known fix or feature (test-value-evidence), test quality (test-anti-patterns), coverage (coverage-analysis), suite organization or running a mutation tool."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-value-evidence
-    invocation: auto # change-bound evidence that tests catch an identified fix or feature, red-green
-    # against the revision before it; read-only unless execution is authorized in an owned isolated
-    # checkout. It answers whether a worker's regression test catches the bug in the delegation and
-    # review flow; test-gap-analysis keeps hypothetical mutations, and both descriptions draw that
-    # line. Its bare grade-tests mention routes nowhere here, tolerated
-    frontmatter:
-      description: "Judge whether tests catch an identified change: a fix, feature, PR or commit. Use to review its regression tests, or to prove red-green against the earlier revision. Any language. Not without an identified change: general blind spots belong to test-gap-analysis. Not for per-test grades, coverage (coverage-analysis), new suites or mutation engines."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/coverage-analysis
-    invocation: auto # the module's single CRAP/coverage home (Cobertura-based) — including the
-    # targeted method/class/file job it absorbed from the excluded crap-score
-    body: patch # adds a bounded targeted branch that runs upstream's method extractor in its json-v1
-    # format through `pwsh -File` like every bundled script (curation/SCHEMA.md "Bundled scripts").
-    # Upstream's shared parser, scripts/CoverageData.ps1, which ships, reports a missing complexity as
-    # unknown; the branch scores only exact or hand-counted rows, reads exit 2 as invalid input and
-    # exit 3 as partial evidence, and rejects a report with no matching row. It matches a method on
-    # Class plus Method, and Signature when given, and reports overloads as ambiguous rather than
-    # scoring them all; it takes the line fraction from CoveredLines / TotalLines as the shipped
-    # scorer does, not the rounded percentage; and it hand-counts complexity only from the source
-    # revision the report came from, else marks CRAP unavailable, since the scripts record no
-    # revision and a hybrid score would mislead. The project-wide path in references/guidelines.md
-    # runs both scripts in json-v1 too, curator's call: the legacy format printed nothing and exited
-    # 3 on any report with one unknown measurement. It keeps the in-PowerShell `&` call, because
-    # `pwsh -File` cannot pass the several Cobertura paths that path takes; reads exits 2, 3 and 0 as
-    # the targeted path does; and reports a null-score row as "CRAP unavailable". Collection loads
-    # run-tests through namespaced facts, and a missing
-    # coverage provider is reported as a prerequisite, never installed without authorization
+  # Upstream merged its 24 test skills into five folders (dotnet/skills#1445). This Module keeps six
+  # jobs, curator's call: finding a test command (run-tests) and the report on static calls
+  # (detect-static-dependencies) are original skills above, and the other four are below. Text that a
+  # current model already knows is left out; what it gets wrong stays.
+  - source: dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-test-runner
+    name: coverage-analysis
+    invocation: auto # the module's single CRAP and coverage home. Kept apart from run-tests, where
+    # upstream puts it: one description cannot hold both jobs, and a plain run must not end in a
+    # coverage report nobody asked for
+    body: overlay # one short page of ours over upstream's three scripts, which ship unchanged. It never
+    # deletes an earlier report, uses the reports of one run only, asks before it installs anything,
+    # and matches a method exactly: Class plus Method, Signature for overloads, and `MoveNext` rows for
+    # async methods. Complexity is counted by hand only from the revision that the report came from.
+    # The full report template and the HTML recipe are left out; a file is written only when asked
+    omit: ["references/**"]
+    merged_from:
+      - source: dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-test-runner
+        files: [references/coverage-analysis.md, references/coverage-guidelines.md, references/crap-score.md]
     depends_on: [run-tests]
     frontmatter:
-      description: "Explain .NET coverage evidence: gaps, plateaus, target arithmetic, and CRAP or refactoring-risk hotspots for a project, class, file or method. Use only when the user supplies .NET coverage data, asks to collect coverage for analysis, or asks for CRAP. Not for whether tests would catch a change (test-gap-analysis), test audits (test-anti-patterns), writing tests, or running them (run-tests)."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/detect-static-dependencies
-    invocation: auto # report-only scan, including verifying that statics are already abstracted;
-    # feeds the two mutating stages below
-    body: patch # names the two manual ceremonies as user pointers for the user to invoke separately
+      description: "Explain .NET coverage evidence: gaps, plateaus, target arithmetic, and CRAP or refactoring-risk hotspots for a project, class, file or method. Use only when the user supplies .NET coverage data, asks to collect coverage for analysis, or asks for CRAP. Not for running tests or a plain coverage run (run-tests), judging tests or missed bugs (test-review), or writing tests."
+  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-review
+    invocation: auto # the one review of existing tests, read-only: the pragmatic audit and the "would
+    # my tests catch it" question. It replaces test-anti-patterns, the static half of
+    # test-gap-analysis, and the reference husk test-analysis-extensions
+    omit:
+      - references/grade-tests.md # per-test PR grading is not in the curator's flow
+      - references/per-test-read-only.md # serves only the omitted grade-tests
+      - references/test-smell-*.md # academic catalog depth is the only distinct job beyond the audit
+      - references/assertion-quality.md # subsumed by the broader audit in test-anti-patterns.md
+      - references/lang-{cpp,go,java,kotlin,powershell,python,ruby,rust,swift,typescript}.md # the
+      # model knows these frameworks; upstream's TypeScript file is wrong on two of them
+    body: patch # a test must earn its place, curator's call: a test stays only for a defect that
+    # nothing else catches, so the review also lists tests that can go and does not ask for more
+    # because a case is missing. The read-only limits end with the review. Links to the omitted files
+    # and names of skills that do not exist here are rewired, the trivial-only row stays, and the .NET
+    # file says when a TUnit assertion really needs `await`
     frontmatter:
-      description: "Report hard-to-test static calls in C#: DateTime.Now/UtcNow, File, Directory, Environment, HttpClient, Console, Process; or check that they are abstracted. Only if the request or target is clearly C#/.NET. Report only; not for general review. The user starts generate-testability-wrappers for wrappers and migrate-static-to-wrapper for migration."
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/generate-testability-wrappers
-    invocation: manual # writes production abstractions + DI registrations — typed deliberately, never model-fired
-    body: patch # user invokes the migration ceremony separately after wrapper creation, plus the
-    # selected ambient-seam corrections below: idempotent nested restoration, exception and parallel
-    # isolation checks, and BCL fake-time deadline guidance. From the merge source it takes the
-    # explicit-factory rule, the test-framework-convention rule, and the narrow public-surface rule
-    # as a gated branch. It does not grow into a pre-.NET 8 package API tutorial, a Random/Guid
-    # seam, or the merge source's test-writing workflow.
-    merged_from: [dotnet-agent-skills/plugins/dotnet-test/skills/testability-obstacle]
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/migrate-static-to-wrapper
-    invocation: manual # codemod across a bounded scope — typed deliberately. Upstream's composition
-    # step (minimal constructor, caller, and DI-registration changes) and inferred scope are accepted
-    body: patch # user invokes the wrapper-creation ceremony separately first
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/code-testing
-    invocation: manual # a test-writing ceremony: broad scope writes many test files, so the human
-    # starts it, and keeping it off the model trigger stops it competing with writing-tunit-tests,
-    # which fires while a test is being written. Upstream turned code-testing-agent into an alias of
-    # this skill, so this item succeeds the taken code-testing-agent under upstream's new name
-    body: patch # scope is writing and strengthening tests only: a repair or flaky-test request goes
-    # to systematic-debugging instead. The patch removes the test-engineer delegation and the
-    # code-testing-extensions reads, keeps the inline Research, Plan, Implement path as the only
-    # path with the guards ported from the excluded workers, points C# generation at
-    # writing-tunit-tests (TUnit first), and loads every sibling it names through a checked fact.
-    # Framework migration stays out of scope with no route: every test migration is excluded
-    depends_on: [run-tests, systematic-debugging, test-anti-patterns, test-gap-analysis, writing-tunit-tests]
-    # writing-tunit-tests is a guarded original-skill target: C# generation loads the TUnit-first
-    # framework guide after this manual ceremony has established scope. systematic-debugging is an
-    # auto Process item, so the edge is a model fact and General requires the Process Module. The
-    # curator keeps that requirement: repairing a test is systematic-debugging's job, not a second
-    # copy in General, so OpenCode's installer refuses General without Process, and Claude Code and
-    # Codex users install Process beside General
+      description: "Review existing tests in any language, read-only: assertions that prove nothing, flakiness, order dependence, duplication, tests that can go, or bugs the tests would miss. Use when asked to review or audit tests, or \"would our tests catch this?\". Not for writing, fixing or running tests, coverage, proof for a known fix or feature (test-evidence), or a whole change (requesting-code-review)."
+  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-evidence
+    invocation: auto # proves by a run whether tests catch an identified change or a named suspected
+    # gap, for a reviewer who did not see the red run. It replaces test-value-evidence and the
+    # executed mutations of test-gap-analysis
+    body: overlay # one short page of ours. It works in its own copy, because undoing a mutant with git
+    # in the user's checkout deletes an uncommitted fix; it names the traps that gave false results in
+    # tests (a linked worktree's .git file, the shared stash, old file times); and it writes no tests.
+    # Upstream's test-writing step, exhaustive audit and test tagging stay out: taxonomy and reporting
+    # are not in the curator's flow
+    omit: ["references/**"]
+    merged_from:
+      - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-evidence
+        files: [references/test-value-evidence.md, references/test-gap-verify.md]
+    depends_on: [run-tests]
+  - source: dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-testability
+    invocation: manual # it edits production code (wrappers, registrations, call sites), so the user
+    # starts it. One ceremony where there were two, generate-testability-wrappers and
+    # migrate-static-to-wrapper; one run still does one of the two jobs and never goes on to the other
+    omit:
+      - references/detect-static-dependencies.md # the report is its own model-reachable skill here
+      - references/testability-obstacle.md # it writes behavior tests, which is
+      # test-driven-development's and writing-tunit-tests' job
+    body: patch # only the calls and files the user named; new tests only when asked for; the test
+    # project's own framework. It adds what upstream lacks and a compile or run showed: the time
+    # overloads below .NET 8, local time in a fake clock, an internal constructor for released public
+    # API, AddHttpClient's transient lifetime, and TUnit's AsyncLocal hooks
+    depends_on: [run-tests]
+    frontmatter:
+      description: "Make named C#/.NET calls testable: add or adopt a seam (TimeProvider, IFileSystem, IHttpClientFactory, a minimal wrapper, an AsyncLocal override for a static API), or replace static calls with a seam the project already has. Edits production code; the user starts it. Not for calls that already use an injected dependency, or for a list of such calls (detect-static-dependencies)."
   - source: dotnet-skills/skills/snapshot-testing
     invocation: auto # general Verify knowledge: API, HTTP, serialization, objects, rendered output
     body: patch # email-authoring branches and their handoff to the excluded email skills are outside
@@ -686,10 +637,9 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11
     invocation: manual # curator's call at .NET 11 GA: the net10.0 -> net11.0 upgrade ceremony, typed
     # like every other migration here
-    body: patch # upstream's text still says .NET 11 is in preview and pins a preview SDK in its
-    # global.json example; after GA that would steer an upgrade onto a preview SDK. The patch states
-    # what the lists cover (Preview 1 to 3) and points to the official .NET 11 breaking-changes list
-    # for later ones, and the example pins 11.0.100. Drop the patch when upstream refreshes for GA
+    body: patch # upstream's description names a skill this Module does not have. And one sentence:
+    # upstream forbids any source but its own references, while its own note
+    # says that they do not cover every change, so the two official lists are allowed for the rest
   - source: dotnet-agent-skills/plugins/dotnet-upgrade/skills/dotnet-aot-compat
     invocation: manual # trim/AOT ceremony — typed; its in-ceremony process discipline left as shipped
     body: patch # takes in the warning-approval baseline from aot-trimming's playbook as an optional,
@@ -710,17 +660,16 @@ items:
         files: [aot-trimming-playbook-reference.md]
 
   # ======== exclusions — every one a considered reject, reason beside it ========
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/grade-tests
-    exclude: true # per-test PR grading is not in the curator's flow
-  - source: dotnet-agent-skills/plugins/dotnet-experimental/skills/exp-mock-usage-analysis
-    exclude: true # experimental shelf; the broad audit keeps the practical over-mocking checks
-  - source: dotnet-agent-skills/plugins/dotnet-experimental/skills/exp-test-maintainability
-    exclude: true # experimental shelf; the broad audit keeps the practical duplication checks
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/find-untested-sources
-    exclude: true # static source-to-test pairing is distinct but not in the curator's flow;
-    # coverage-analysis remains the single data-backed prioritization home
+  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-authoring
+    exclude: true # its generation workflow asks for a test per observable partition, against the rule
+    # that a test stays only for a defect nothing else catches. What to test, code that already exists
+    # included, is test-driven-development's job, and TUnit syntax is writing-tunit-tests'. So
+    # code-testing, which this Module took before, is gone too, curator's call. MSTest is unused, the
+    # scaffolding has no TUnit path, and static source-to-test pairing is not in the curator's flow
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp
     exclude: true # test-platform migration is not in the flow: old repos are rewritten TUnit-first, not migrated
+  - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-runsettings-to-testconfig
+    exclude: true # same call: test-platform migration is not in the flow
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3
     exclude: true # same call — no framework-version migrations in the flow
   - source: dotnet-skills/skills/mjml-email-templates
@@ -736,17 +685,6 @@ items:
     exclude: true # email-specific subset of snapshot-testing, and misstates Verify's received/verified lifecycle upstream
   - source: dotnet-skills/skills/crap-analysis
     exclude: true # its CRAP formula is wrong (C(1-cov)^2; correct is C^2(1-cov)^3+C) — verified against the body; coverage-analysis (taken) is the single CRAP home
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/crap-score
-    exclude: true # a second CRAP surface duplicating coverage-analysis; one authoritative capability, not two
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/assertion-quality
-    exclude: true # subsumed by test-anti-patterns' broader audit; its description is now ALWAYS USE
-    # upstream, so taking it would trigger-compete with that audit and with test-gap-analysis
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-smell-detection
-    exclude: true # its 19-smell taxonomy is honest, but academic catalog depth is the only
-    # distinct job beyond the broader pragmatic test-anti-patterns audit
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/test-tagging
-    exclude: true # taxonomy/reporting is not in the curator's flow; canonical-framework edits remain
-    # in its default scope, and its MUST-USE trigger would compete with the report-only audit pair
   - source: dotnet-agent-skills/plugins/dotnet-data/skills/optimizing-ef-core-queries
     exclude: true # not rejected — partly merged, and split by level: the upstream rewrite stopped
     # being a weaker duplicate and grew about a dozen correctness topics. Four were split by level
@@ -761,22 +699,6 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-data/skills/create-datadriven-aspnetcore
     exclude: true # scaffolding sprawl across API+EF+UI; no cleanly bounded job
   # --- framework fit (curator: TUnit primary, xUnit occasional, NUnit/MSTest never) ---
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/testability-obstacle
-    exclude: true # not rejected — merged: its ambient-seam corrections live inside
-    # generate-testability-wrappers now: idempotent nested restore, exception/parallel isolation,
-    # and fake-time deadline checks. Its remaining workflow writes behavior tests, which belongs to
-    # writing-tunit-tests (own skill), and a fourth member would put a second seam-building entry
-    # point beside the deliberately bounded testability trio.
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/scaffold-dotnet-test-project
-    exclude: true # its richer create/reuse/register flow, now with mode-aware commands, still has no
-    # TUnit path, occupies the slot writing-tunit-tests (own skill) fills, and routes to excluded
-    # generation/MSTest surfaces. Its repair half (project references, solution registration, a CI
-    # run that discovers zero tests) stays uncovered: no taken item does that job, by choice
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/writing-mstest-tests
-    exclude: true # MSTest fires in no repo the curator keeps. Upstream has since demoted it from
-    # test-writing to MSTest API review and handed generation to code-testing, which is taken as a
-    # manual ceremony pointed TUnit-first; the replacement for this item is writing-tunit-tests, an
-    # own skill under skills/
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3
     exclude: true # shrinking legacy + MSTest unused
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4
@@ -787,16 +709,10 @@ items:
     exclude: true # same call: it converts toward MSTest, and test migrations are not in the flow
     # because old repos are rewritten TUnit-first
   # --- orchestration glue that none of the three harnesses preserves ---
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/code-testing-agent
-    exclude: true # legacy alias husk: its body only redirects to code-testing (taken)
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/test-engineer.agent.md
     exclude: true # the public successor of the old pipeline coordinator: a model-invocable agent for
-    # "end-to-end test work" that coordinates the excluded workers below. Its repair and quality
-    # workflows are dropped content, not just glue: code-testing (taken) writes and strengthens tests
-    # inline, and a repair request goes to systematic-debugging
-  - source: dotnet-agent-skills/plugins/dotnet-test/skills/code-testing-extensions
-    exclude: true # polyglot, MSTest-templated catalog with no TUnit row; the taken code-testing patch
-    # removes its reads
+    # "end-to-end test work" that coordinates the excluded workers below. Tests are written through
+    # test-driven-development, and a repair request goes to systematic-debugging
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/code-testing-builder.agent.md
     exclude: true # pipeline stage
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/code-testing-fixer.agent.md
@@ -812,9 +728,9 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/code-testing-tester.agent.md
     exclude: true # pipeline stage
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/test-quality-auditor.agent.md
-    exclude: true # audit router; the taken audit skills are invoked directly
+    exclude: true # audit router; test-review is invoked directly
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/testability-migration.agent.md
-    exclude: true # orchestrator over the taken testability trilogy; the stages are safer invoked directly
+    exclude: true # orchestrator over testability work; the user starts dotnet-testability directly
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/agents/test-migration.agent.md
     exclude: true # migration router; high-impact migrations are chosen deliberately, not classified into
   - source: dotnet-agent-skills/plugins/dotnet-msbuild/agents/msbuild.agent.md
@@ -859,6 +775,11 @@ items:
     exclude: true # Blazor estate
   - source: dotnet-agent-skills/plugins/dotnet-blazor/skills/use-js-interop
     exclude: true # Blazor estate
+  - source: dotnet-agent-skills/plugins/dotnet-blazor/skills/add-aspire-to-blazor
+    exclude: true # Blazor estate. It would also compete with aspireify ("connect a frontend to an API")
+    # and needs a prerelease package. If a Blazor app with Aspire starts, it belongs in the Aspire Module
+  - source: dotnet-agent-skills/plugins/dotnet-blazor/skills/syncfusion-blazor-toolkit-install
+    exclude: true # Blazor estate; vendor component-library setup
   - source: dotnet-agent-skills/plugins/dotnet-blazor/skills/use-igniteui-blazor
     exclude: true # Blazor estate; vendor component-library setup (Infragistics Ignite UI Lite, 0.1.x)
   - source: dotnet-agent-skills/plugins/dotnet-aspnetcore/skills/convert-blazor-server-to-webapp

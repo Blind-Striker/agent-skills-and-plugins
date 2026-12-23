@@ -1,0 +1,148 @@
+diff --git a/SKILL.md b/SKILL.md
+index 2c82370..e17b9c9 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -2,40 +2,44 @@
+ name: dotnet-testability
+ description: >-
+   ALWAYS USE for C#/.NET (.cs/.csproj/.sln) testability audits or production seams: locating or replacing DateTime.Now/UtcNow, DateTimeOffset, Task.Delay, File.*, Environment.*, Guid, Random, HttpClient, Console, or Process calls; adopting TimeProvider, IFileSystem, IHttpClientFactory, minimal wrappers, or AsyncLocal seams that preserve static APIs and nested/parallel scopes; migrating static calls with constructor injection, DI wiring, DateTimeKind preservation, and replacing temp-file/real-I/O tests with fakes; unblocking a deterministic test with the smallest production seam. Production edits require explicit opt-in. DO NOT USE for calls already using an injected dependency (IFileSystem, TimeProvider, IHttpClientFactory), even if asked to "generate a wrapper" (use test-authoring for tests); non-C#/.NET code; runs (dotnet-test-runner); reviews (test-review); framework migration.
+ license: MIT
+ ---
+ 
+ # .NET Testability
+ 
+-Find or remove a specific obstacle to deterministic C# tests without changing unrelated production behavior.
++Remove a specific obstacle to deterministic C# tests without changing unrelated production behavior.
+ 
+ ## Boundaries
+ 
+ - **C# only.** Confirm that the requested scope contains relevant C# code. An unrelated C# project in a mixed-language workspace does not qualify a non-C# target.
+-- **Production edits are opt-in.** An audit or request for tests alone does not authorize a production change. Refactor only when the user explicitly requests testability changes or allows a seam and repository rules permit it.
+-- **No second seam.** If the target call already uses a dependency supplied by a caller or DI, stop without edits; use `test-authoring` if the user wants tests through it. An injected concrete `HttpClient` is testable via a controlled handler. In a wider audit, exclude the already-injectable calls and continue only for the remaining scope.
++- **Only the calls and files the user named.** Wrap only members that they use. List other hard-to-test calls that you see; do not change them.
++- **One workflow per run.** Never go on from one reference to the other. Name the next step and let the user ask for it.
++- **Tests only on request.** Update existing tests that the change breaks. Write a new test, or add a test package or project, only if the user asked for tests. Then use the test project's own framework; the examples use xUnit assertions.
++- **No second seam.** If the target call already uses a dependency supplied by a caller or DI, stop without edits and say so. An injected concrete `HttpClient` is testable via a controlled handler.
+ - **Ignore generated code.** Never scan or edit `*.g.cs`, `*.Designer.cs`, generated outputs, `obj/`, or `bin/`.
+ 
+ ## Intent → Reference
+ 
+-Read only the first matching workflow. Select by the requested deliverable, not by the API name. A test of one specific behavior takes precedence over seam delivery when seam selection is open; a fake that only demonstrates substitution is part of seam delivery.
++Read only the first matching workflow. Select by the requested deliverable, not by the API name.
+ 
+ | Intent | Reference |
+ |---|---|
+-| Locate, count, or rank hard-to-test dependencies; no edits | [references/detect-static-dependencies.md](references/detect-static-dependencies.md) |
+ | Mechanically replace scoped static calls with a named or existing seam and wire real callers; stop if the named abstraction is unavailable | [references/migrate-static-to-wrapper.md](references/migrate-static-to-wrapper.md) |
+-| Deliver a deterministic test of one behavior, when the user permits a minimal seam and leaves seam selection open | [references/testability-obstacle.md](references/testability-obstacle.md) |
+ | Deliver a seam: choose, create, or adopt one with default wiring or a signature-preserving override | [references/generate-testability-wrappers.md](references/generate-testability-wrappers.md) |
+ 
+ ## Workflow
+ 
+ 1. Locate the narrowest requested production scope. Trace how the dependency enters the target before assuming it needs a seam. Apply the boundaries above before reading a reference.
+ 2. Follow the selected reference. If it is unavailable, state which workflow is blocked; do not substitute a different workflow.
+ 3. If editing, preserve signatures unless an API change is authorized, and preserve behavior, including the exact number, order, and location of reads. Never hoist or combine reads in a mechanical refactor. Preserve values and `DateTimeKind`, never using `.DateTime` to replace a UTC or local read:
+ 
+    ```csharp
+    var utcNow = timeProvider.GetUtcNow().UtcDateTime;       // DateTime.UtcNow
+    var localNow = timeProvider.GetLocalNow().LocalDateTime; // DateTime.Now
+    ```
+ 
+-4. If editing, verify affected production paths: host registration (such as `Program.cs` or its registration extension), factories, manual `new` sites, or the real default behind a static API. An instantiable class does not need a DI container to receive a dependency. Build affected code and run the narrowest applicable tests. Prefer the repository's documented test command. Otherwise, where `dotnet test` is valid, use `dotnet test <affected-test-project.csproj>` in VSTest command mode or `dotnet test --project <affected-test-project.csproj>` in native Microsoft.Testing.Platform mode. Load `dotnet-test-runner` only when command or flag selection is unresolved or explicitly requested as a deliverable. A runnable command that covers the requested scope resolves selection; knowing the test subset alone is not a reason to load the skill. Report what actually ran and passed, or name the blocker. An audit needs reconciled findings, not a build.
++   `LocalDateTime` uses the machine's time zone, not the fake's. In a test of local time or `Today`, pin the fake to a local instant, or the date can differ on another machine: `new DateTimeOffset(new DateTime(2026, 1, 15, 23, 30, 0, DateTimeKind.Local))`.
++
++   Do not wrap delays. On .NET 8+: `Task.Delay(delay, timeProvider, token)`, `new CancellationTokenSource(delay, timeProvider)`, `new PeriodicTimer(period, timeProvider)`. Below .NET 8, `Microsoft.Bcl.TimeProvider` has `timeProvider.Delay(delay, token)` and `timeProvider.CreateCancellationTokenSource(delay)`, and nothing for `PeriodicTimer`. In a multi-target project, reference that package only for targets below `net8.0`.
++
++4. If editing, verify affected production paths: host registration (such as `Program.cs` or its registration extension), factories, manual `new` sites, or the real default behind a static API. An instantiable class does not need a DI container to receive a dependency. Build affected code and run the narrowest applicable tests. Prefer the repository's documented test command. Otherwise, where `dotnet test` is valid, use `dotnet test <affected-test-project.csproj>` in VSTest command mode or `dotnet test --project <affected-test-project.csproj>` in native Microsoft.Testing.Platform mode. If the command is still unclear, load the `deniz-dotnet-general:run-tests` skill. Report what actually ran and passed, or name the blocker.
+diff --git a/references/generate-testability-wrappers.md b/references/generate-testability-wrappers.md
+index b1464d9..ed508fd 100644
+--- a/references/generate-testability-wrappers.md
++++ b/references/generate-testability-wrappers.md
+@@ -1,39 +1,39 @@
+ # Select and adopt a testability seam
+ 
+ Contents: [Gate and select](#1-gate-and-select) · [Adopt](#2-adopt-the-seam) · [Static APIs](#3-preserve-an-immutable-static-api) · [Verify](#4-verify-the-deliverables)
+ 
+ ## 1. Gate and select
+ 
+-Read the requested consumer, its actual static calls, target framework(s), package policy, and real construction path. If the target call already uses a dependency supplied by the caller or DI, stop without edits: no wrapper, registration, project, or new test for a wrapper-only request. If the user wants tests through the existing seam, use `test-authoring`. When adopting a seam for an in-scope static call that bypasses a suitable injected dependency, reuse that dependency rather than adding another injection. If the request is mechanical call-site replacement to a named or existing abstraction, the correct workflow is `references/migrate-static-to-wrapper.md`, not first-time generation.
++Read the requested consumer, its actual static calls, target framework(s), package policy, and real construction path. If the target call already uses a dependency supplied by the caller or DI, stop without edits: no wrapper, registration, project, or new test for a wrapper-only request. When adopting a seam for an in-scope static call that bypasses a suitable injected dependency, reuse that dependency rather than adding another injection. If the request is mechanical call-site replacement to a named or existing abstraction, the correct workflow is `references/migrate-static-to-wrapper.md`, not first-time generation.
+ 
+ | Dependency | First choice |
+ |---|---|
+ | Time | `TimeProvider` built into .NET 8+; `Microsoft.Bcl.TimeProvider` on supported older targets when allowed; a minimal `ISystemClock` only when a compatible provider is unavailable |
+ | HTTP | `HttpClient` with a configurable handler, composed via `IHttpClientFactory` and typed clients where available (`Microsoft.Extensions.Http` when needed) |
+ | Filesystem | `IFileSystem` and `FileSystem` from `System.IO.Abstractions` when dependency policy permits |
+ | Environment / console / process | Minimal `IEnvironmentProvider`, `IConsole`, or `IProcessRunner`, following the repository's naming and lifetime conventions |
+ 
+-For an instantiable consumer, prefer constructor injection and preserve existing signatures unless an API change is authorized. For adoption, update real manual construction or use the existing container. For wrapper-only delivery, use the integration steps below as examples and follow the edit limits in §4. The absence of a DI package is not a reason to use an ambient seam or add a container. For a static API that must retain its shape, or if constructor injection would require an unauthorized signature change, use the scoped override below. Do not introduce a package without authorization; if the request is advice-only, show the required packages and exact integration points without editing.
++For an instantiable consumer, prefer constructor injection and preserve existing signatures unless an API change is authorized. For adoption, update real manual construction or use the existing container. For wrapper-only delivery, use the integration steps below as examples and follow the edit limits in §4. The absence of a DI package is not a reason to use an ambient seam or add a container. For a static API that must retain its shape, use the scoped override below. If the class is released public API and no API change is authorized, keep its public constructors with the real default and add an `internal` constructor for the dependency, with `InternalsVisibleTo` for the exact test assembly. DI then still uses the public constructor, so add no registration. An injecting public constructor needs no `InternalsVisibleTo`. Do not introduce a package without authorization; if the request is advice-only, show the required packages and exact integration points without editing.
+ 
+ ## 2. Adopt the seam
+ 
+ **Time.** Inject `TimeProvider`, use the Kind-preserving conversions from `SKILL.md`, and wire `builder.Services.AddSingleton(TimeProvider.System)` in the real host, or supply `TimeProvider.System` explicitly at construction. Use `Microsoft.Extensions.TimeProvider.Testing` (`Microsoft.Extensions.Time.Testing` namespace) if already referenced or authorized; otherwise use a compatible fake. Pin the fake to a known instant and assert a real time-dependent outcome, not the construction of the fake. For example, with a policy whose expiry uses `>=`:
+ 
+ ```csharp
+ var time = new FakeTimeProvider(new DateTimeOffset(2026, 1, 15, 0, 0, 0, TimeSpan.Zero));
+ var policy = new ExpirationPolicy(time);
+ var expiry = time.GetUtcNow().AddMinutes(1);
+ Assert.False(policy.IsExpired(expiry));
+ time.Advance(TimeSpan.FromMinutes(1));
+ Assert.True(policy.IsExpired(expiry));
+ ```
+ 
+-**HTTP.** Register `builder.Services.AddHttpClient<MyService>()` in the real host (or follow the existing named-client convention), inject its `HttpClient` into the consumer, and preserve the operation's cancellation behavior. Do not wrap an already injectable client. Use a complete fake `HttpMessageHandler` returning a new deterministic response per call; assert the consumer's result without network access.
++**HTTP.** Register `builder.Services.AddHttpClient<MyService>()` in the real host (or follow the existing named-client convention), inject its `HttpClient` into the consumer, and preserve the operation's cancellation behavior. `AddHttpClient<T>` registers `T` as transient: remove any other registration of `T`. If `T` must stay a singleton, inject `IHttpClientFactory` and create a client for each operation. Do not wrap an already injectable client. Use a complete fake `HttpMessageHandler` returning a new deterministic response per call; assert the consumer's result without network access.
+ 
+ ```csharp
+ sealed class StubHandler : HttpMessageHandler
+ {
+     protected override Task<HttpResponseMessage> SendAsync(
+         HttpRequestMessage request, CancellationToken cancellationToken)
+     {
+         cancellationToken.ThrowIfCancellationRequested();
+@@ -91,16 +91,16 @@ public static class Clock
+     {
+         private Action? _restore = restore;
+ 
+         public void Dispose() => Interlocked.Exchange(ref _restore, null)?.Invoke();
+     }
+ }
+ ```
+ 
+-Match the repository's language level (use a regular constructor if primary constructors are unavailable). Dispose scopes in reverse order in the flow where they were installed, using `using` so exception unwinding restores the previous value. `AsyncLocal` flows across `await`; `[ThreadStatic]` does not. Do not put a mutable stack/list in the slot or share a mutable fake from a parent flow: install a fresh fake inside each parallel flow. Check visibility by compiling the actual test project; use existing friend-assembly access or `InternalsVisibleTo` for the exact test assembly when necessary to keep the seam internal, not an unauthorized public override.
++Match the repository's language level (use a regular constructor if primary constructors are unavailable). Dispose scopes in reverse order in the flow where they were installed, using `using` so exception unwinding restores the previous value. `AsyncLocal` flows across `await`; `[ThreadStatic]` does not. Do not put a mutable stack/list in the slot or share a mutable fake from a parent flow: install a fresh fake inside each parallel flow. In TUnit, open the scope in the test body: a value set in a `[Before(Test)]` hook does not reach the test unless the hook calls `context.AddAsyncLocalValues()`. Check visibility by compiling the actual test project; use existing friend-assembly access or `InternalsVisibleTo` for the exact test assembly when necessary to keep the seam internal, not an unauthorized public override.
+ 
+ ## 4. Verify the deliverables
+ 
+ - **Wrapper only:** Supply the interface and real implementation for a custom wrapper, or the selected standard seam and its real default. Include exact registration or manual composition and a substitution example. Add live registration only if requested and an existing registration surface is available. Leave consumer call sites and repository tests unchanged; build any edited project.
+-- **Adoption:** Show the actual package references, use the seam in the requested consumer, and verify every changed constructor call and real DI/default path. For a static seam, prove substitution, restoration after nested `using` scopes, and isolation across overlapping async flows. Build the affected project and run the focused fake-backed tests using the command selection rule in `SKILL.md`.
++- **Adoption:** Show the actual package references, use the seam in the requested consumer, and verify every changed constructor call and real DI/default path. Build the affected project and run the tests that cover it, using the command selection rule in `SKILL.md`. If the user asked for tests of a static seam, cover substitution, restoration after nested `using` scopes, and isolation across overlapping async flows.
+ 
+-Distinguish executed tests from illustrative fragments, and name any dependency or execution blocker instead of claiming validation. An injectable class with broken production construction, a test with no meaningful fake-backed assertion, or a zero-test run does not complete the adoption.
++Distinguish executed tests from illustrative fragments, and name any dependency or execution blocker instead of claiming validation. An injectable class with broken production construction does not complete the adoption, and neither does a requested test that has no meaningful fake-backed assertion or did not run.
+diff --git a/references/migrate-static-to-wrapper.md b/references/migrate-static-to-wrapper.md
+index 87fd8ab..f40c5e1 100644
+--- a/references/migrate-static-to-wrapper.md
++++ b/references/migrate-static-to-wrapper.md
+@@ -49,17 +49,17 @@ private sealed class RestoreScope(Action restore) : IDisposable
+     public void Dispose() => Interlocked.Exchange(ref _restore, null)?.Invoke();
+ }
+ ```
+ 
+ Adapt the snippet to the supported language level. Keep the override at the narrowest visibility the exact test assembly can use. Do not depend on startup mutation, `[ThreadStatic]`, a mutable stack in the slot, or a mutable fake shared by parallel flows.
+ 
+ ## 3. Adapt affected tests
+ 
+-Update affected test constructor calls and keep the existing test framework and assertion style. Supply `FakeTimeProvider` (`Microsoft.Extensions.TimeProvider.Testing`), seeded `MockFileSystem` (`System.IO.Abstractions.TestingHelpers`), or a simple fake of the named custom seam. When new test packages are not authorized, use an existing or hand-written compatible fake. Assert a configured value and keep the original null/fallback or error cases where observable (for example, a null environment lookup still selects `"production"`). Do not just make tests compile.
++Update affected test constructor calls and keep the existing test framework and assertion style. Supply `FakeTimeProvider` (`Microsoft.Extensions.TimeProvider.Testing`), seeded `MockFileSystem` (`System.IO.Abstractions.TestingHelpers`), or a simple fake of the named custom seam. When new test packages are not authorized, use an existing or hand-written compatible fake. Keep what each affected test asserted, the null/fallback and error cases included.
+ 
+-If asked to replace tests using real files or environment state, search affected unit tests afterward for real-disk, temp-file, and environment-mutation APIs. Leave intentional integration tests outside scope untouched. For the static path, execute focused tests that show substitution, nested restoration and overlapping independent async flows, using fresh fakes per flow.
++If asked to replace tests using real files or environment state, search affected unit tests afterward for real-disk, temp-file, and environment-mutation APIs. Leave intentional integration tests outside scope untouched.
+ 
+ ## 4. Reconcile and report
+ 
+ - Rerun the same exact-member search after editing. Require zero unmatched in-scope occurrences; account separately for explicitly excluded sites and any intentional real default adapter. Compare changed files to the inventory and verify sites or files named outside scope still preserve their original content.
+-- Build the affected production project. Run applicable tests using the command selection rule in `SKILL.md`; if the request requires tests or the migration introduces a static ambient override, add focused tests as needed and run them. Use `test-authoring` if test project scaffolding is needed. With no applicable tests and neither requirement, report build-only evidence and say no tests were run. Fix an import, type ambiguity, or stale constructor invocation rather than widening the migration; report any unresolved restore or dependency blocker. A successful build or an exit-zero run with no tests discovered does not prove test execution.
++- Build the affected production project. Run applicable tests using the command selection rule in `SKILL.md`; with no applicable tests and no request for tests, report build-only evidence and say no tests were run. Fix an import, type ambiguity, or stale constructor invocation rather than widening the migration; report any unresolved restore or dependency blocker. A successful build or an exit-zero run with no tests discovered does not prove test execution.
+ - Report the number of sites actually replaced out of the requested total, named files/sites verified untouched, and real production wiring, based on the diff. Separately report the test cases exercised and actual build/test commands and outcomes; name blockers for any validation not completed.

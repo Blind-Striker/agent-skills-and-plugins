@@ -730,7 +730,8 @@ Test-That "the ledger derivation reproduces the round's hand-verified numbers" {
     # The checked-in OpenCode module directories independently total 1 + 5 + 10 + 70 + 45 = 131,
     # after Coordination went from six skills (five of them in OpenCode) to the one coordinator page.
     # wait-what then moved from manual to both: one more Process model entry.
-    $want = @{ skills = 131; agents = 2; model = 24 }
+    # General's 13 test skills then became six: 1 + 5 + 10 + 63 + 45 = 124.
+    $want = @{ skills = 124; agents = 2; model = 24 }
     $bad = @($want.Keys | Where-Object { $got[$_] -ne $want[$_] } | ForEach-Object { "$_=$($got[$_]) want $($want[$_])" })
     if ($bad) { $bad -join "; " } else { $true }
 }

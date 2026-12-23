@@ -1,10 +1,10 @@
 ---
 name: deniz-dotnet-general.writing-tunit-tests
-description: Write tests in TUnit — the attributes, the async assertion model,
-  data-driven cases, lifecycle hooks, and the parallelism rules. USE FOR writing
-  or fixing a test in a TUnit project, translating a test idea into TUnit
-  syntax, or reviewing TUnit test code for API mistakes. DO NOT USE FOR deciding
-  what to test, judging whether a test is any good, or running tests.
+description: "Write tests in TUnit: attributes, async assertions, data-driven
+  cases, lifecycle hooks and parallelism. Use to write or fix a test in a TUnit
+  project, or in a C# repository that has no test project yet, to turn a test
+  idea into TUnit syntax, or to review TUnit code for API mistakes. Not for
+  deciding what to test, judging whether a test is any good, or running tests."
 ---
 
 # Writing TUnit Tests
@@ -19,14 +19,14 @@ process boundary, or a mutant, read [references/oracle-rules.md](references/orac
 It does not cover:
 
 - **what to test, and in what order** — that is the red-green loop in `deniz-process.test-driven-development`
-- **whether a test is worth having** — `deniz-dotnet-general.test-gap-analysis` asks whether a test would catch a
-  real bug, `deniz-dotnet-general.test-anti-patterns` catches the smells
-- **running or filtering tests** — `deniz-dotnet-general.run-tests` gives the exact command,
-  `deniz-dotnet-general.filter-syntax` the filter
+- **whether a test is worth having** — `deniz-dotnet-general.test-review` asks that, and what the tests would miss
+- **running or filtering tests** — `deniz-dotnet-general.run-tests` gives the exact command and filter
 - **making untestable code testable** — that is a seam problem, and the ceremony that builds the
-  abstraction is one the human starts by name: `@deniz-dotnet-general.generate-testability-wrappers`
+  abstraction is one the human starts by name: `@deniz-dotnet-general.dotnet-testability`
 
 ## Setting up a project
+
+A new C# test project uses TUnit. An existing test project keeps its framework.
 
 The template is the shortest path, and it needs installing first:
 

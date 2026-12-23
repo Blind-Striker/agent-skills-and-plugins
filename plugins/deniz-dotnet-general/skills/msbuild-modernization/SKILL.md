@@ -431,7 +431,7 @@ After migration, consider enabling modern C# features:
 
 ## Central Package Management Migration
 
-Centralizes NuGet version management across a multi-project solution. See [https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management) for details.
+Centralizes NuGet version management across a multi-project solution. See [https://learn.microsoft.com/nuget/consume-packages/central-package-management](https://learn.microsoft.com/nuget/consume-packages/central-package-management) for details.
 
 Do not convert the projects to Central Package Management here. That conversion is the manual
 `/deniz-dotnet-general:convert-to-cpm` ceremony: tell the user to invoke it once the modernized projects

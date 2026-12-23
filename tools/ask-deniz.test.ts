@@ -53,7 +53,7 @@ test("ask-deniz is both-invocable and maps every General item without starting m
   const general = manifests.find((manifest) => manifest.plugin.name === "deniz-dotnet-general");
   assert.ok(general);
   const targets = declaredItems(root, general, components);
-  assert.equal(targets.length, 71);
+  assert.equal(targets.length, 64);
   for (const target of targets) {
     if (target.outType === "agent") {
       assert.ok(routes.includes(`\`${target.outName}\``), `missing delegated specialist ${target.outName}`);
@@ -79,7 +79,7 @@ test("router exposes every manual ceremony as a human action", () => {
   const manual = manifests
     .flatMap((manifest) => declaredItems(root, manifest, components))
     .filter((target) => target.intent.invocation === "manual");
-  assert.equal(manual.length, 33);
+  assert.equal(manual.length, 31);
   for (const target of manual) {
     assert.ok(
       refs.some((ref) => ref.ns === target.plugin && ref.name === target.outName && ref.kind === "pointer"),

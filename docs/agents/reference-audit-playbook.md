@@ -178,7 +178,7 @@ or a governing verb such as use, load, invoke, run, route, dispatch, or hand off
 
 Drop a candidate when context shows a product word, CLI subcommand, code/API identifier, prose that
 only contains the name as part of a larger concept, or framework lookup data. In particular,
-MSTest/TUnit trait rows under `test-analysis-extensions/extensions/*.md` are data, not references to
+MSTest/TUnit trait rows in `test-review/references/lang-dotnet.md` are data, not references to
 curated artifacts. Record the drop reason so a later audit does not repeatedly relitigate it.
 
 The exact-address suppression list `NON_SYMBOL_REF_ADDRESSES` in `tools/validate.ts` is useful

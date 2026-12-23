@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index e88cd17..4ef254a 100644
+index 6a75829..1a95520 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -206,17 +206,17 @@ Delete `Properties\AssemblyInfo.cs` — the SDK auto-generates assembly attribut
@@ -28,7 +28,7 @@ index e88cd17..4ef254a 100644
  
  ## Central Package Management Migration
  
- Centralizes NuGet version management across a multi-project solution. See [https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management) for details.
+ Centralizes NuGet version management across a multi-project solution. See [https://learn.microsoft.com/nuget/consume-packages/central-package-management](https://learn.microsoft.com/nuget/consume-packages/central-package-management) for details.
  
 -**Step 1:** Create `Directory.Packages.props` at the repository root with `<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>` and `<PackageVersion>` items for all packages.
 -

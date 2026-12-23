@@ -1,0 +1,24 @@
+diff --git a/SKILL.md b/SKILL.md
+index 7d45333..ca25051 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -79,16 +79,19 @@ Skip any step = lying, not verifying
+ ❌ "Should pass now" / "Looks correct"
+ ```
+ 
+ **Regression tests (TDD Red-Green):**
+ ```
+ ✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+ ❌ "I've written a regression test" (without red-green verification)
+ ```
++If the fix is not committed yet, revert it in a copy, or save the file first and write the saved text
++back. `git checkout` and `git restore` delete an uncommitted fix; `git stash` puts it on a stack that
++all worktrees share.
+ 
+ **Build:**
+ ```
+ ✅ [Run build] [See: exit 0] "Build passes"
+ ❌ "Linter passed" (linter doesn't check compilation)
+ ```
+ 
+ **Requirements:**

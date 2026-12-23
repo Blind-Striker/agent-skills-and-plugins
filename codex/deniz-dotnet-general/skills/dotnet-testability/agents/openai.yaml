@@ -1,0 +1,6 @@
+interface:
+  display_name: ".NET Testability"
+  short_description: "Make named C#/.NET calls testable…"
+  default_prompt: "Use $deniz-dotnet-general:dotnet-testability for this task."
+policy:
+  allow_implicit_invocation: false

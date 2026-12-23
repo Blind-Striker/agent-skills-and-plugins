@@ -20,3 +20,15 @@ opposite of what TUnit does.
 
 The content here is written from <https://tunit.dev/docs>, with the framework comparisons and
 migration mapping from that site's own comparison and migration pages.
+
+## run-tests
+
+Written in this repository's own words. The starting point was the `dotnet-test` plugin of
+[dotnet/skills](https://github.com/dotnet/skills) (MIT); the commands and filters were then run on
+.NET SDK 10 and 11, and several of upstream's statements were corrected.
+
+## detect-static-dependencies
+
+Shortened and corrected from `references/detect-static-dependencies.md` in the `dotnet-testability`
+skill of [dotnet/skills](https://github.com/dotnet/skills), Copyright (c) .NET Foundation and
+Contributors, MIT. The license ships with this Module.

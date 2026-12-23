@@ -12,13 +12,13 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.16.0, General 0.20.0, Akka
+  both repository marketplaces. Checkout Module versions are Process 0.17.0, General 0.21.0, Akka
   0.5.0, Aspire 0.8.0, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
   ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
   skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
   item posture, source pins, transformations, exclusions, and reasons live in
   [`curation/*.yaml`](../curation/) and the generated [ledger](ledger.json), not in this roadmap.
-- Native Antigravity Plugins live under `antigravity/` (131 skills and 2 native agents across the
+- Native Antigravity Plugins live under `antigravity/` (124 skills and 2 native agents across the
   five Modules). All five Modules fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior
   and full-estate runtime compliance remain unmeasured
   ([research](research/antigravity-native-plugin-and-skill-surfaces.md)).
@@ -86,9 +86,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   The operator's separate machine-configuration repository owns installation on each machine, the
   real-profile discovery method, and new per-machine rollout records. This repository keeps Package
   release records and preserves existing rollout records as historical evidence.
-- `dotnet/skills` is reviewed through `96c3d68` (main, 2026-11-06; it has no release-shaped
-  tag); waves W6 and W-D are done, and W6 closed every upstream sync wave of the 2026-10-08
-  review. General takes upstream's consolidated `msbuild` skill as the auto entry for build
+- `dotnet/skills` is reviewed through `33c0c74` (main, 2026-12-18; it has no release-shaped
+  tag). General takes upstream's consolidated `msbuild` skill as the auto entry for build
   failures, build performance, and build-file review; it routes to ten kept MSBuild specialists
   through checked facts, and nine former specialists are excluded as merged into it. W-D added two
   of those ten, `find-repeated-work-within-one-build` and `eliminate-redundant-restores`, and took
@@ -96,19 +95,16 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   `msbuild` keeps its own description, which leaves every project-file edit and custom-target
   repairs to the specialists. W-D also took `dotnet-breaking-changes` as `auto`, the compatibility
   partner that `csharp-refactoring` now hands public-contract decisions to through checked facts,
-  `test-value-evidence` as `auto` beside `test-gap-analysis`, and `process-api-net11` as `auto`.
-  `coverage-analysis` reads upstream's json-v1 extractor output for a targeted CRAP score, and the
-  EF Core passages that `efcore-patterns` and `database-performance` imported follow upstream's
-  corrections. `code-testing` succeeds the
-  `code-testing-agent` alias as a `manual` ceremony that writes and strengthens tests only: it runs
-  its pipeline inline, writes TUnit-first, and hands a repair or flaky-test request to Process's
-  `systematic-debugging`, so General now requires the Process Module as well as Aspire.
-  `csharp-refactoring` is taken as `both` and `mtp-hot-reload` moved to `both`.
-  `configuring-opentelemetry-dotnet`, `minimal-api-file-upload`, and `msbuild-server` left with
-  their upstream deletion. `run-tests` and `platform-detection` state that SDK 10 with
-  Microsoft.Testing.Platform 2.x has no VSTest bridge, `run-tests` collects coverage as Cobertura,
-  and the reference husks stay loadable through facts against upstream's new read-only stance.
-  General keeps its report-only, manual-ceremony, TUnit-first, and targeted-CRAP boundaries.
+  and `process-api-net11` as `auto`. The EF Core passages that `efcore-patterns` and
+  `database-performance` imported follow upstream's corrections. `csharp-refactoring` is `both`.
+  Upstream merged its 24 test skills into five folders, and General's 13 became six jobs: `run-tests`,
+  `coverage-analysis`, `test-review`, `test-evidence`, `detect-static-dependencies`, and the `manual`
+  `dotnet-testability`. Four of them are short pages of this repository, so an upstream correction does
+  not reach them by itself; each sync compares them. `code-testing` is gone:
+  `test-driven-development` says how to test code that already exists. General still requires the
+  Process and Aspire Modules, and keeps its report-only, manual-ceremony, TUnit-first, and
+  targeted-CRAP boundaries. In a trial of `run-tests` on nine models, strong models needed little of
+  it and weaker ones gained most; triggering is unmeasured.
 - `dotnet-skills` is reviewed through `7a51516`, nine commits past v1.7.1, and `blazing-fast-dotnet`
   through `21b6165`. General
   takes the new `csharp-unsafe-code` as `auto`, with a stop for small edits in its patch. It also
@@ -182,8 +178,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   `pr`'s merge source. `ea` (renamed from `chief-of-staff`) and `perfect-docs` are
   excluded while they are in progress upstream. `setup-matt-pocock-skills` writes its block to `AGENTS.md`, which OpenCode and
   Codex read, and proposes importing it into `CLAUDE.md`. `ask-deniz` is the one
-  `both` router and the only usage guide for the whole estate, written by hand: all General items, its nine manual ceremonies explicitly,
-  Aspire's router/migration and two extra specialists, and the Akka set. Its 80 cross-Module
+  `both` router and the only usage guide for the whole estate, written by hand: all General items, its manual ceremonies explicitly,
+  Aspire's router/migration and two extra specialists, and the Akka set. Its 73 cross-Module
   `optional_refs` are checked facts under installed-Module guards and stay out of `requiredModules`,
   so Process remains independently installable. Manual ceremonies remain conditional human pointers;
   the two agents are descriptive specialist options, not fake skill-load or slash commands. Routing
@@ -469,9 +465,8 @@ skill.
 - **.NET 11 skills:** .NET 11 reached general availability (11.0.0, SDK 11.0.100). General takes
   `process-api-net11` and `system-text-json-net11` as `auto` and `migrate-dotnet10-to-dotnet11`
   as `manual`, curator's call. `system-text-json-net11`'s run-the-program proof applies to a
-  requested sample only. The migration's upstream text still covers breaking changes through
-  Preview 3 and pins a preview SDK; its patch states that coverage and pins `11.0.100`. Drop that
-  patch when upstream refreshes the skill for GA.
+  requested sample only. The migration's upstream text covers GA; its one-line patch allows the two
+  official breaking-change lists for what it does not cover.
 - **OpenSpec:** parked after the [OpenSpec evaluation](research/openspec-evaluation.md): nothing
   recorded calls for it, and the one gap it fills, a behaviour spec that outlives the merge, is
   absent by this repository's own [plan lifecycle](engineering/documentation.md#handovers-and-plans).

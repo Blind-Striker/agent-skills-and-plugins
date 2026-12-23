@@ -305,9 +305,8 @@ skills and records them in its Bundle manifest. The checkout's Bundles record:
 | `deniz-dotnet-aspire` | none |
 | `deniz-coordination` | none |
 
-General requires Process for two reasons: `code-testing` hands a repair or flaky-test request to
-Process's `systematic-debugging`, and `writing-tunit-tests` hands what to test, and in what order,
-to Process's `test-driven-development`. So the installer refuses a Selection that has General without
+General requires Process because `writing-tunit-tests` hands what to test, and in what order, to
+Process's `test-driven-development`. So the installer refuses a Selection that has General without
 Aspire and Process, or Akka without Aspire and General. Claude Code, Codex, and Antigravity
 install each Plugin on its own, and these Plugins declare no requirement there, so install the
 required Plugins yourself: `deniz-process` and `deniz-dotnet-aspire` alongside
