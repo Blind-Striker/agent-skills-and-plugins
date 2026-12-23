@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.14
+  version: 0.16.0
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -57,7 +57,7 @@ items:
     # Plans are saved outside the repository, uncommitted, unless the user asks for one there, curator's
     # call, as brainstorming's design docs are.
     body: patch # the description narrows upstream's "a multi-step task" to multi-session
-    # work, or several people's worth, as ask-deniz's heavy ladder and brainstorming's sizing put it,
+    # work, or several people's worth, as brainstorming's sizing puts it,
     # so a change that fits one sitting never automatically opens a plan document. The body now
     # enforces that gate before artifact creation. Work that arrives already sized is not sized
     # again: an explicit written-plan request (a typed invocation included). Work brainstorming hands
@@ -292,8 +292,8 @@ items:
     # and root-cause-tracing.md; the other technique files keep flowing from upstream; the merge source is
     # blessed below — its drift stops the build exactly like the primary's.
     # diagnosing-bugs' later forced-red check sits in Phase 6 step 1 only: a red forced by mutating
-    # code or a fixture is diffed against a pristine copy before it is trusted. Its route to retro
-    # lives in ask-deniz, as upstream's lives in its router.
+    # code or a fixture is diffed against a pristine copy before it is trusted. Upstream's
+    # route to retro lives in its router; ask-deniz names retro for a job that went badly.
     # After three failed fixes the agent stops fix attempts on that bug, finishes independent work,
     # and brings the architecture question with evidence and a recommendation, curator's call: the
     # stop guards against an unasked rewrite, but it blocks only this bug.
@@ -530,12 +530,15 @@ items:
     frontmatter:
       description: "Rewrite English so that it cannot be misread: tool descriptions, error messages, agent instructions, system prompts, status reports, or any text that is dense, hedged or ambiguous. Use for \"disambiguate\", \"STE100\", \"Simplified Technical English\", \"plain-language rewrite\", \"controlled language\" or \"so an agent cannot misread this\". Not for creative or marketing copy."
   - source: mattpocock-skills/skills/productivity/wait-what
-    invocation: manual # upstream's own flag, and the right one: a mid-conversation corrective typed
-    # when a message did not land. Its STE request now loads the curated rules rather than naming a
+    invocation: both # curator's call, where upstream makes it manual: the curator mostly dictates, so the
+    # typed name rarely arrives, and in one count one of six calls loaded it. The description names only
+    # a message that was not understood, so that a normal question does not start it. Its STE request now loads the curated rules rather than naming a
     # standard with nothing behind it; GLOSSARY.md remains the second half of the repitch.
     body: patch
     depends_on: [asd-ste100]
     omit: ["agents/**"]
+    frontmatter:
+      description: "Use when the user says that they did not understand your last message, or asks you to explain it again. Not for a new question about the subject."
   - source: mattpocock-skills/skills/productivity/to-questionnaire
     invocation: manual # upstream's own flag; graduated out of in-progress. Dependency-free and the
     # inverse of grill-me: it interviews about the recipient rather than the subject, then aims the
@@ -564,31 +567,30 @@ items:
     body: overlay # a router is the one artifact selection alone cannot curate. Upstream maps
     # upstream's own set, so every name in it is either right by luck or wrong on arrival: tdd,
     # code-review and diagnosing-bugs are merged away here, half this module is superpowers, and
-    # /clear and /compact are Claude-only spellings. The shape is upstream's and worth keeping — main
-    # flow, on-ramps, vocabulary underneath, phase boundaries — the routing is ours.
+    # /clear and /compact are Claude-only spellings. The body is a usage guide, curator's call: it opens with what
+    # to say, what starts by itself, and what only the user can start, and one more table names the rest.
+    # It is the one human map too, so no separate cheatsheet is kept. Upstream's long flow, on-ramps and
+    # ladders are gone, because a row says the same; its phase boundaries stay in their own file.
     # Stateful routing names only qualifying vocabulary and decisions because domain-modeling creates
     # GLOSSARY.md and ADRs lazily; the router must not promise files that the delegated skill may skip.
     # Upstream's read-first fix lands as its intent, curator's call: a summary is never grounds to
     # skip a step, so say what the step produces and let the user decide. Upstream sends the model to
     # open each skill's SKILL.md, a path this repo forbids into a manual body, and a load would start
-    # the skill rather than read it. implement-spec, pr and retro get routes; retro pairs with
-    # diagnosing-superpowers, which gathers evidence and gives no advice while retro proposes the
-    # environment changes. The one coordination row stays in the body.
+    # the skill rather than read it. retro pairs with diagnosing-superpowers, which gathers evidence and
+    # gives no advice while retro proposes the environment changes.
     # The conditional .NET map covers every General item, its nine manual ceremonies explicitly;
     # Aspire routes through its router/migration plus testing/ServiceDefaults specialists, and Akka
     # gets a compact full map. optional_refs checks those facts without requiring .NET Modules just
     # to install Process. Module guards and catalog checks distinguish unavailable model routes from
     # hidden manual items; no route authorizes an install. Agents stay descriptive delegation options,
-    # not fake skill-load facts or slash commands. Ordinary one-sitting work need not open either
-    # ladder, and an existing execution/workspace approval is not asked for again; the weight is the
+    # not fake skill-load facts or slash commands. An existing execution/workspace approval is not asked for again; the weight is the
     # agent's judgment, asked once only when genuinely torn. The .NET, Aspire, and Akka maps live in
     # references/dotnet.md, read only for .NET work: as a both router this body loads on uncertainty
     # in any repository, and the .NET map nearly doubled it. The description says when to load it
     # (unsure which skill fits, or asked) rather than only what it covers. Its
     # dispatching-parallel-agents row keeps that skill's narrowed trigger (independent failures or
-    # investigations), so generic delegation does not take the lighter recipe, and wayfinder's
-    # hand-off names to-spec as the user pointer it is
-    depends_on: [asd-ste100, brainstorming, codebase-design, dispatching-parallel-agents, domain-modeling, grilling, ponytail, receiving-code-review, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
+    # investigations), so generic delegation does not take the lighter recipe
+    depends_on: [asd-ste100, brainstorming, codebase-design, diagnosing-superpowers, dispatching-parallel-agents, domain-modeling, executing-plans, finishing-a-development-branch, grilling, ponytail, prototype, receiving-code-review, requesting-code-review, research, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion, wait-what, writing-for-agents, writing-plans, writing-skills] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
     optional_refs:
       - akka-hosting-actor-patterns
       - akka-net-aspire-configuration

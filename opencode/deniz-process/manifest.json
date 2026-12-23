@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.14",
-  "digest": "sha256:23d6e0d68ec35c3241fe1e44c7aaad0f39704c2ca999806388424de30640760c",
+  "version": "0.16.0",
+  "digest": "sha256:877b4af71f313818d77e46ce4bb130529d3a3a56f22fec9ab9025cc17e2f61d0",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -38,7 +38,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:0939c1e7069391d02248ce5c6ea900ab4d3e757a4877d94babcdb8f09b79a25e",
+      "sha256": "sha256:604033965f836eb05d6556a919ed6ede9bd938f7719dce7232be33e7a6cd3af8",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
@@ -490,7 +490,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.wait-what/SKILL.md": {
-      "sha256": "sha256:2f26bd96e81ca6cd0ce30c362b36760cd03e9b8fcfe42c09afb0b3cc5d01d282",
+      "sha256": "sha256:3841c650ba1274840e875a9d5bfcab5367a023f5eb98943a6c75e10d528f8ff7",
       "mode": "100644"
     },
     "skills/deniz-process.wayfinder/SKILL.md": {

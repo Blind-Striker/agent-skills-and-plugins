@@ -34,8 +34,8 @@ plans, handovers, and dated evidence never outrank live repository sources.
 
 The root `README.md` is the human onboarding and consumption entry point. It may hold runnable setup
 or installation recipes, but it relays engineering and architecture policy to their owners.
-`CLAUDE.md` only relays `AGENTS.md` into Claude Code. `docs/cheatsheet.md` is a convenience routing
-relay; item posture stays in the manifests and generated ledger.
+`CLAUDE.md` only relays `AGENTS.md` into Claude Code. The `ask-deniz` skill owns the guide to which
+skill fits when; item posture stays in the manifests and generated ledger.
 
 Generated documents are projections, not edit surfaces. Regenerate them through the owning command.
 If a projection disagrees with its inputs or generator, fix the input or generator and regenerate;

@@ -12,7 +12,7 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.14, General 0.20.0, Akka
+  both repository marketplaces. Checkout Module versions are Process 0.16.0, General 0.20.0, Akka
   0.5.0, Aspire 0.8.0, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
   ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
   skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
@@ -181,14 +181,13 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   license ships in every Process notice pack and whose every component is excluded, `show-me` as
   `pr`'s merge source. `ea` (renamed from `chief-of-staff`) and `perfect-docs` are
   excluded while they are in progress upstream. `setup-matt-pocock-skills` writes its block to `AGENTS.md`, which OpenCode and
-  Codex read, and proposes importing it into `CLAUDE.md`. `ask-deniz` is recut by hand as the one
-  `both` router for the whole estate: all General items, its nine manual ceremonies explicitly,
-  Aspire's router/migration and two extra specialists, and the Akka set. Its 67 cross-Module
+  Codex read, and proposes importing it into `CLAUDE.md`. `ask-deniz` is the one
+  `both` router and the only usage guide for the whole estate, written by hand: all General items, its nine manual ceremonies explicitly,
+  Aspire's router/migration and two extra specialists, and the Akka set. Its 80 cross-Module
   `optional_refs` are checked facts under installed-Module guards and stay out of `requiredModules`,
   so Process remains independently installable. Manual ceremonies remain conditional human pointers;
-  the two agents are descriptive specialist options, not fake skill-load or slash commands. The
-  [cheatsheet](cheatsheet.md) and routing tests keep the human map aligned; runtime compliance of the
-  new routing and guards is unmeasured.
+  the two agents are descriptive specialist options, not fake skill-load or slash commands. Routing
+  tests check its names; runtime compliance of the routing and guards is unmeasured.
 - The repository is public with MIT licensing for original work, source-specific notices and exact
   upstream license copies, a public noreply marketplace contact, least-privilege secret and
   machine-path CI checks, private vulnerability reporting, and an explicit personal/no-SLA boundary.
