@@ -12,8 +12,8 @@ Antigravity Plugins in `antigravity/`.
 Working in this repo, human or agent, starts at [AGENTS.md](AGENTS.md): the contract and the map of
 where everything else lives.
 
-For a quick human-facing route through the mature process and general .NET sets, see the
-[skills cheatsheet](docs/cheatsheet.md). Its item-level source of truth remains the curation manifests.
+To find out which skill fits a situation, ask `ask-deniz`, or read
+[its page](plugins/deniz-process/skills/ask-deniz/SKILL.md).
 
 ## Why this mix
 

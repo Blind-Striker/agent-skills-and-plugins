@@ -6443,15 +6443,26 @@
       "asd-ste100",
       "brainstorming",
       "codebase-design",
+      "diagnosing-superpowers",
       "dispatching-parallel-agents",
       "domain-modeling",
+      "executing-plans",
+      "finishing-a-development-branch",
       "grilling",
       "ponytail",
+      "prototype",
       "receiving-code-review",
+      "requesting-code-review",
+      "research",
+      "subagent-driven-development",
       "systematic-debugging",
       "test-driven-development",
       "using-git-worktrees",
-      "verification-before-completion"
+      "verification-before-completion",
+      "wait-what",
+      "writing-for-agents",
+      "writing-plans",
+      "writing-skills"
     ],
     "optionalRefs": [
       "akka-hosting-actor-patterns",
@@ -6613,15 +6624,26 @@
           "deniz-process:asd-ste100",
           "deniz-process:brainstorming",
           "deniz-process:codebase-design",
+          "deniz-process:diagnosing-superpowers",
           "deniz-process:dispatching-parallel-agents",
           "deniz-process:domain-modeling",
+          "deniz-process:executing-plans",
+          "deniz-process:finishing-a-development-branch",
           "deniz-process:grilling",
           "deniz-process:ponytail",
+          "deniz-process:prototype",
           "deniz-process:receiving-code-review",
+          "deniz-process:requesting-code-review",
+          "deniz-process:research",
+          "deniz-process:subagent-driven-development",
           "deniz-process:systematic-debugging",
           "deniz-process:test-driven-development",
           "deniz-process:using-git-worktrees",
-          "deniz-process:verification-before-completion"
+          "deniz-process:verification-before-completion",
+          "deniz-process:wait-what",
+          "deniz-process:writing-for-agents",
+          "deniz-process:writing-plans",
+          "deniz-process:writing-skills"
         ],
         "pointer": [
           "deniz-dotnet-aspire:aspire-project-v2-migration",
@@ -6636,10 +6658,6 @@
           "deniz-dotnet-general:migrate-static-to-wrapper",
           "deniz-dotnet-general:thread-abort-migration",
           "deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "deniz-process:brainstorming",
-          "deniz-process:diagnosing-superpowers",
-          "deniz-process:executing-plans",
-          "deniz-process:finishing-a-development-branch",
           "deniz-process:grill-me",
           "deniz-process:grill-with-docs",
           "deniz-process:handoff",
@@ -6650,25 +6668,17 @@
           "deniz-process:ponytail-debt",
           "deniz-process:ponytail-review",
           "deniz-process:pr",
-          "deniz-process:prototype",
-          "deniz-process:requesting-code-review",
-          "deniz-process:research",
           "deniz-process:retro",
           "deniz-process:setup-matt-pocock-skills",
           "deniz-process:software-factory",
-          "deniz-process:subagent-driven-development",
           "deniz-process:teach",
           "deniz-process:to-questionnaire",
           "deniz-process:to-spec",
           "deniz-process:to-tickets",
           "deniz-process:triage",
           "deniz-process:using-superpowers",
-          "deniz-process:wait-what",
           "deniz-process:wayfinder",
-          "deniz-process:wizard",
-          "deniz-process:writing-for-agents",
-          "deniz-process:writing-plans",
-          "deniz-process:writing-skills"
+          "deniz-process:wizard"
         ]
       }
     },
@@ -6751,15 +6761,26 @@
           "deniz-process.asd-ste100",
           "deniz-process.brainstorming",
           "deniz-process.codebase-design",
+          "deniz-process.diagnosing-superpowers",
           "deniz-process.dispatching-parallel-agents",
           "deniz-process.domain-modeling",
+          "deniz-process.executing-plans",
+          "deniz-process.finishing-a-development-branch",
           "deniz-process.grilling",
           "deniz-process.ponytail",
+          "deniz-process.prototype",
           "deniz-process.receiving-code-review",
+          "deniz-process.requesting-code-review",
+          "deniz-process.research",
+          "deniz-process.subagent-driven-development",
           "deniz-process.systematic-debugging",
           "deniz-process.test-driven-development",
           "deniz-process.using-git-worktrees",
-          "deniz-process.verification-before-completion"
+          "deniz-process.verification-before-completion",
+          "deniz-process.wait-what",
+          "deniz-process.writing-for-agents",
+          "deniz-process.writing-plans",
+          "deniz-process.writing-skills"
         ],
         "pointer": [
           "@deniz-dotnet-aspire.aspire-project-v2-migration",
@@ -6774,10 +6795,6 @@
           "@deniz-dotnet-general.migrate-static-to-wrapper",
           "@deniz-dotnet-general.thread-abort-migration",
           "@deniz-dotnet-general.troubleshoot-binlog-mcp",
-          "@deniz-process.brainstorming",
-          "@deniz-process.diagnosing-superpowers",
-          "@deniz-process.executing-plans",
-          "@deniz-process.finishing-a-development-branch",
           "@deniz-process.grill-me",
           "@deniz-process.grill-with-docs",
           "@deniz-process.handoff",
@@ -6788,25 +6805,17 @@
           "@deniz-process.ponytail-debt",
           "@deniz-process.ponytail-review",
           "@deniz-process.pr",
-          "@deniz-process.prototype",
-          "@deniz-process.requesting-code-review",
-          "@deniz-process.research",
           "@deniz-process.retro",
           "@deniz-process.setup-matt-pocock-skills",
           "@deniz-process.software-factory",
-          "@deniz-process.subagent-driven-development",
           "@deniz-process.teach",
           "@deniz-process.to-questionnaire",
           "@deniz-process.to-spec",
           "@deniz-process.to-tickets",
           "@deniz-process.triage",
           "@deniz-process.using-superpowers",
-          "@deniz-process.wait-what",
           "@deniz-process.wayfinder",
-          "@deniz-process.wizard",
-          "@deniz-process.writing-for-agents",
-          "@deniz-process.writing-plans",
-          "@deniz-process.writing-skills"
+          "@deniz-process.wizard"
         ]
       },
       "dropped": []
@@ -6895,15 +6904,26 @@
           "$deniz-process:asd-ste100",
           "$deniz-process:brainstorming",
           "$deniz-process:codebase-design",
+          "$deniz-process:diagnosing-superpowers",
           "$deniz-process:dispatching-parallel-agents",
           "$deniz-process:domain-modeling",
+          "$deniz-process:executing-plans",
+          "$deniz-process:finishing-a-development-branch",
           "$deniz-process:grilling",
           "$deniz-process:ponytail",
+          "$deniz-process:prototype",
           "$deniz-process:receiving-code-review",
+          "$deniz-process:requesting-code-review",
+          "$deniz-process:research",
+          "$deniz-process:subagent-driven-development",
           "$deniz-process:systematic-debugging",
           "$deniz-process:test-driven-development",
           "$deniz-process:using-git-worktrees",
-          "$deniz-process:verification-before-completion"
+          "$deniz-process:verification-before-completion",
+          "$deniz-process:wait-what",
+          "$deniz-process:writing-for-agents",
+          "$deniz-process:writing-plans",
+          "$deniz-process:writing-skills"
         ],
         "pointer": [
           "$deniz-dotnet-aspire:aspire-project-v2-migration",
@@ -6918,10 +6938,6 @@
           "$deniz-dotnet-general:migrate-static-to-wrapper",
           "$deniz-dotnet-general:thread-abort-migration",
           "$deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "$deniz-process:brainstorming",
-          "$deniz-process:diagnosing-superpowers",
-          "$deniz-process:executing-plans",
-          "$deniz-process:finishing-a-development-branch",
           "$deniz-process:grill-me",
           "$deniz-process:grill-with-docs",
           "$deniz-process:handoff",
@@ -6932,25 +6948,17 @@
           "$deniz-process:ponytail-debt",
           "$deniz-process:ponytail-review",
           "$deniz-process:pr",
-          "$deniz-process:prototype",
-          "$deniz-process:requesting-code-review",
-          "$deniz-process:research",
           "$deniz-process:retro",
           "$deniz-process:setup-matt-pocock-skills",
           "$deniz-process:software-factory",
-          "$deniz-process:subagent-driven-development",
           "$deniz-process:teach",
           "$deniz-process:to-questionnaire",
           "$deniz-process:to-spec",
           "$deniz-process:to-tickets",
           "$deniz-process:triage",
           "$deniz-process:using-superpowers",
-          "$deniz-process:wait-what",
           "$deniz-process:wayfinder",
-          "$deniz-process:wizard",
-          "$deniz-process:writing-for-agents",
-          "$deniz-process:writing-plans",
-          "$deniz-process:writing-skills"
+          "$deniz-process:wizard"
         ]
       },
       "dropped": [],
@@ -7035,15 +7043,26 @@
           "deniz-process:asd-ste100",
           "deniz-process:brainstorming",
           "deniz-process:codebase-design",
+          "deniz-process:diagnosing-superpowers",
           "deniz-process:dispatching-parallel-agents",
           "deniz-process:domain-modeling",
+          "deniz-process:executing-plans",
+          "deniz-process:finishing-a-development-branch",
           "deniz-process:grilling",
           "deniz-process:ponytail",
+          "deniz-process:prototype",
           "deniz-process:receiving-code-review",
+          "deniz-process:requesting-code-review",
+          "deniz-process:research",
+          "deniz-process:subagent-driven-development",
           "deniz-process:systematic-debugging",
           "deniz-process:test-driven-development",
           "deniz-process:using-git-worktrees",
-          "deniz-process:verification-before-completion"
+          "deniz-process:verification-before-completion",
+          "deniz-process:wait-what",
+          "deniz-process:writing-for-agents",
+          "deniz-process:writing-plans",
+          "deniz-process:writing-skills"
         ],
         "pointer": [
           "/deniz-dotnet-aspire:aspire-project-v2-migration",
@@ -7058,10 +7077,6 @@
           "/deniz-dotnet-general:migrate-static-to-wrapper",
           "/deniz-dotnet-general:thread-abort-migration",
           "/deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "/deniz-process:brainstorming",
-          "/deniz-process:diagnosing-superpowers",
-          "/deniz-process:executing-plans",
-          "/deniz-process:finishing-a-development-branch",
           "/deniz-process:grill-me",
           "/deniz-process:grill-with-docs",
           "/deniz-process:handoff",
@@ -7072,25 +7087,17 @@
           "/deniz-process:ponytail-debt",
           "/deniz-process:ponytail-review",
           "/deniz-process:pr",
-          "/deniz-process:prototype",
-          "/deniz-process:requesting-code-review",
-          "/deniz-process:research",
           "/deniz-process:retro",
           "/deniz-process:setup-matt-pocock-skills",
           "/deniz-process:software-factory",
-          "/deniz-process:subagent-driven-development",
           "/deniz-process:teach",
           "/deniz-process:to-questionnaire",
           "/deniz-process:to-spec",
           "/deniz-process:to-tickets",
           "/deniz-process:triage",
           "/deniz-process:using-superpowers",
-          "/deniz-process:wait-what",
           "/deniz-process:wayfinder",
-          "/deniz-process:wizard",
-          "/deniz-process:writing-for-agents",
-          "/deniz-process:writing-plans",
-          "/deniz-process:writing-skills"
+          "/deniz-process:wizard"
         ]
       },
       "droppedKeys": [],
@@ -9759,12 +9766,12 @@
   },
   "deniz-process/skill/wait-what": {
     "source": "mattpocock-skills/skills/productivity/wait-what",
-    "invocation": "manual",
+    "invocation": "both",
     "body": "patch",
     "dependsOn": [
       "asd-ste100"
     ],
-    "description": "Stop. That last message did not land: re-pitch it.",
+    "description": "Use when the user says that they did not understand your last message, or asks you to explain it again. Not for a new question about the subject.",
     "claude": {
       "artifacts": [
         "skill"
@@ -9774,9 +9781,6 @@
           "deniz-process:asd-ste100"
         ],
         "pointer": []
-      },
-      "flags": {
-        "disable-model-invocation": true
       }
     },
     "opencode": {
@@ -9784,7 +9788,7 @@
         "skill"
       ],
       "identity": "deniz-process.wait-what",
-      "advertised": false,
+      "advertised": true,
       "edges": {
         "model": [
           "deniz-process.asd-ste100"
@@ -9803,11 +9807,9 @@
       "sourceKind": "skill",
       "resolvedKind": "skill",
       "emittedKind": "skill",
-      "implicit": "disabled",
+      "implicit": "enabled",
       "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
+      "policyFiles": [],
       "edges": {
         "model": [
           "$deniz-process:asd-ste100"
@@ -9824,14 +9826,16 @@
         "skill"
       ],
       "identity": "deniz-process:wait-what",
-      "advertised": false,
+      "advertised": true,
       "edges": {
         "model": [
           "deniz-process:asd-ste100"
         ],
         "pointer": []
       },
-      "droppedKeys": [],
+      "droppedKeys": [
+        "disable-model-invocation"
+      ],
       "transformations": []
     }
   },
