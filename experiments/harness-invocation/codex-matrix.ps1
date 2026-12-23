@@ -272,10 +272,10 @@ try {
     if ($GeneratedPlugins) {
         [void](Invoke-CodexJson -Name "add-generated-marketplace" -Arguments @("plugin", "marketplace", "add", $generatedMarketplace))
         $generatedAvailable = Invoke-CodexJson -Name "list-generated-available" -Arguments @("plugin", "list", "--available", "--marketplace", "deniz-skills")
-        $expectedGenerated = @("deniz-dotnet-akka", "deniz-dotnet-aspire", "deniz-dotnet-general", "deniz-process")
+        $expectedGenerated = @("deniz-coordination", "deniz-dotnet-akka", "deniz-dotnet-aspire", "deniz-dotnet-general", "deniz-process")
         if (-not $DryRun) {
             $actualGenerated = @($generatedAvailable.available | ForEach-Object { $_.name } | Sort-Object)
-            Assert-Probe ($actualGenerated.Count -eq 4 -and ($actualGenerated -join ",") -ceq ($expectedGenerated -join ",")) "all four generated plugins are available"
+            Assert-Probe (($actualGenerated -join ",") -ceq ($expectedGenerated -join ",")) "every generated plugin is available"
             $assertions.generatedAvailable = $actualGenerated
         }
         foreach ($plugin in $expectedGenerated) {
@@ -284,7 +284,7 @@ try {
         $generatedInstalled = Invoke-CodexJson -Name "list-generated-installed" -Arguments @("plugin", "list", "--marketplace", "deniz-skills")
         if (-not $DryRun) {
             $actualInstalled = @($generatedInstalled.installed | ForEach-Object { $_.name } | Sort-Object)
-            Assert-Probe ($actualInstalled.Count -eq 4 -and ($actualInstalled -join ",") -ceq ($expectedGenerated -join ",")) "all four generated plugins install in isolation"
+            Assert-Probe (($actualInstalled -join ",") -ceq ($expectedGenerated -join ",")) "every generated plugin installs in isolation"
             $cacheRoot = Join-Path $script:CodexHomeRoot "plugins\cache\deniz-skills"
             $skillCount = @(Get-ChildItem -LiteralPath $cacheRoot -Filter SKILL.md -File -Recurse).Count
             $manualPolicyCount = @(Get-ChildItem -LiteralPath $cacheRoot -Filter openai.yaml -File -Recurse).Count

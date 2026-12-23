@@ -39,7 +39,7 @@ The method and its limits are in the [protocol](protocol.md#antigravity-plugin-d
 
 Walk the Codex runner without changing state, then run its credential-free structural panel. The
 real run creates a fresh `CODEX_HOME` below the external lab, exercises the nonsense-control
-marketplace, and installs all four generated repository plugins:
+marketplace, and installs every generated repository plugin:
 
 ```powershell
 pwsh -NoProfile -File experiments/harness-invocation/codex-matrix.ps1 -DryRun -GeneratedPlugins
@@ -65,7 +65,7 @@ isolated profile's installed plugins when that flag is present.
 The behavioural runner begins with a one-token liveness check, sends explicit `$plugin:skill`
 prompts through stdin, repeats implicit controls, checks manual suppression and an uninstalled
 negative control, exercises a cross-skill handoff and bundled reference, then runs one explicit and
-one implicit probe against the generated estate while all four plugins are installed. It kills
+one implicit probe against the generated estate while every plugin is installed. It kills
 timed-out processes and retains raw JSONL only under the external lab. Override `-Model` or
 `-ReasoningEffort` when a comparison run is needed; never let a profile default choose the model for
 a recorded panel.

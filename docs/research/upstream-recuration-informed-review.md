@@ -46,7 +46,7 @@ The live baseline before review was:
 
 ### H1 - C# 12 syntax in an older-target example
 
-Location: [`overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch`](../../overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch), line 58.
+Location: `overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch` (removed later), line 58.
 
 The merged ambient-scope example uses the C# 12 primary-constructor spelling
 `private sealed class Scope(Action restore)`, while the emitted skill advertises .NET 6-7 and .NET
@@ -63,7 +63,7 @@ work where the destination skill routes the user
 
 ### H2 - .NET 8 TimeProvider overloads presented to .NET 6-7 users
 
-Location: [`overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch`](../../overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch), lines 79-89.
+Location: `overlays/deniz-dotnet-general/generate-testability-wrappers/overlay.patch` (removed later), lines 79-89.
 
 The replacement table gives `Task.Delay(delay, timeProvider, token)` and
 `new CancellationTokenSource(delay, timeProvider)` without a target-framework qualification. Those
@@ -168,7 +168,7 @@ an `OVERLAY - review, then re-bless` status and a contradictory `this flows stra
 POSTURE line. An in-memory `syncReport` call reproduced the pair.
 
 Recorded intent: overlays replace upstream-backed files and later upstream improvements do not flow
-into those files ([schema](../../curation/SCHEMA.md#L34-L35)).
+into those files ([schema](../../curation/SCHEMA.md)).
 
 ### M2 - Sync misses malformed frontmatter that the build still parses
 

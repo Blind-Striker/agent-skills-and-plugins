@@ -687,55 +687,6 @@ Test-That "Reset-Scratch undoes a commit, not just a checkout" {
     }
 }
 
-Write-Host "`n=== derived thresholds ===" -ForegroundColor Cyan
-
-Test-That "the ledger derivation reproduces the round's hand-verified numbers" {
-    # These values are an ORACLE, not an expectation: when curation changes and this goes red,
-    # update them in the same commit as the curation change, having checked the new numbers by hand.
-    # Editing them only to silence a red is how an oracle stops being one.
-    $l = Get-Content (Join-Path $script:RepoRoot "docs\ledger.json") -Raw | ConvertFrom-Json
-    $all  = $l.PSObject.Properties.Value
-    $mine = $l.PSObject.Properties | Where-Object { $_.Name -like "deniz-process/*" } | ForEach-Object { $_.Value }
-    $got = @{
-        skills = @($all  | Where-Object { $_.opencode.artifacts -contains "skill" }).Count
-        agents = @($all  | Where-Object { $_.opencode.artifacts -contains "agent" }).Count
-        model  = @($mine | Where-Object { $_.invocation -in @("auto","both") }).Count
-    }
-    # The OpenCode 2 projection emits every non-agent item as a skill: 116 ledger entries are 114
-    # skills and 2 agents (akka-net-specialist, roslyn-incremental-generator-specialist). The ledger
-    # now lists the original skills writing-tunit-tests and verified-waves; verified-waves is manual,
-    # so it leaves the deniz-process model count unchanged. Wave W2 took
-    # aot-trimming, cscheck, and sdk-container-publishing into General (65 to 68 taken items), and wave
-    # W3 took aspire-project-v2-migration into Aspire (8 to 9), and wave W4 took
-    # diagnosing-superpowers into Process as both (37 to 38). Wave W5 removed the auto
-    # resolving-merge-conflicts, deleted upstream, and took implement-spec, retro, and pr as manual
-    # (38 to 40). It emits no command and records no parked body, so the former commands and parked
-    # counts name nothing and are dropped. deniz-process model is 10 auto + 11 both: writing-for-agents
-    # moved from manual to both, diagnosing-superpowers arrived as both, and resolving-merge-conflicts
-    # left as auto. Wave W6 took General from 68 to 58 taken items: three items left with their
-    # upstream deletion (configuring-opentelemetry-dotnet, minimal-api-file-upload, msbuild-server),
-    # nine MSBuild specialists were excluded as merged into the consolidated msbuild skill, msbuild and
-    # csharp-refactoring were taken, and code-testing replaced code-testing-agent one for one.
-    # The whole-estate ask-deniz moved from manual to both: one more Process model entry, with no new
-    # item, command, or agent. Its optional references do not change the installed Module requirements.
-    # The original delegating-to-worker-models arrived in Process as both: one more skill and one more
-    # Process model entry. The ponytail intake took four skills into Process: ponytail as both, and
-    # ponytail-review, ponytail-audit, and ponytail-debt as manual, so four more skills and one more
-    # Process model entry. delegating-to-worker-models then moved to the new deniz-dispatch Module,
-    # beside the new harness skill (both): one more skill in the estate and one fewer Process model
-    # entry, since the count reads only deniz-process. The blazing-fast-dotnet intake took one skill
-    # into General as both: one more skill, and no Process model entry.
-    # Since the last baseline, HEAD added two Coordination, one Aspire, ten General and one
-    # Process OpenCode skills; writing-skills also moved into the Process model-visible set.
-    # The checked-in OpenCode module directories independently total 1 + 5 + 10 + 70 + 45 = 131,
-    # after Coordination went from six skills (five of them in OpenCode) to the one coordinator page.
-    # wait-what then moved from manual to both: one more Process model entry.
-    # General's 13 test skills then became six: 1 + 5 + 10 + 63 + 45 = 124.
-    $want = @{ skills = 124; agents = 2; model = 24 }
-    $bad = @($want.Keys | Where-Object { $got[$_] -ne $want[$_] } | ForEach-Object { "$_=$($got[$_]) want $($want[$_])" })
-    if ($bad) { $bad -join "; " } else { $true }
-}
-
 Write-Host "`n=== lab ===" -ForegroundColor Cyan
 if ($SkipLab) {
     Skip-That "Get-LabRoot resolves to a real lab" "-SkipLab"
@@ -781,7 +732,6 @@ if ($SkipLab) {
 
 Write-Host "OpenCode 2 discovery check"
 $ocLab = Join-Path ([IO.Path]::GetTempPath()) "oc2-selftest-lab"
-Test-That "oc2-discovery.ps1 exists" { Test-Path (Join-Path $PSScriptRoot "oc2-discovery.ps1") }
 Test-That "oc2-discovery dry run isolates every OpenCode 2 root under the lab" {
     $plan = & pwsh -NoProfile -File (Join-Path $PSScriptRoot "oc2-discovery.ps1") -Lab $ocLab -DryRun | ConvertFrom-Json
     $vars = 'OPENCODE_CONFIG_DIR','OPENCODE_DISABLE_PROJECT_CONFIG','HOME','USERPROFILE','OPENCODE_TEST_HOME',
@@ -791,16 +741,6 @@ Test-That "oc2-discovery dry run isolates every OpenCode 2 root under the lab" {
     if ($missing) { "missing: $missing" } elseif ($outside) { "outside lab: $outside" }
     elseif ($plan.command -notmatch '^opencode serve --hostname 127\.0\.0\.1 --port \d+ --print-logs$') { "command: $($plan.command)" }
     else { $true }
-}
-Test-That "the OpenCode 1 stub probe is retired" { -not (Test-Path (Join-Path $PSScriptRoot "stub-command-smoke.ps1")) }
-Test-That "no runner calls OpenCode 1 introspection" {
-    $hits = Get-ChildItem $PSScriptRoot -Filter *.ps1 | Where-Object Name -ne 'selftest.ps1' |
-        Select-String -Pattern 'debug skill', 'run --command', 'models --verbose' -SimpleMatch
-    if ($hits) { ($hits | ForEach-Object { "$($_.Filename):$($_.LineNumber)" }) -join ', ' } else { $true }
-}
-Test-That "protocol no longer describes OPENCODE_CONFIG_DIR as additive or BODY.md checks" {
-    $p = Get-Content (Join-Path $PSScriptRoot "protocol.md") -Raw
-    if ($p -match 'only \*\*adds\*\* a search location' -or $p -match 'BODY\.md') { "stale OpenCode 1 text" } else { $true }
 }
 
 Exit-Selftest

@@ -64,7 +64,7 @@ Name resolution follows `item.name` -> scanned component name -> source basename
 follows `item.as` -> scanned component type -> `skill`. **The scanned source type is therefore the
 default when `as:` is absent, never a binding authority.** An explicit shape can replace it. The
 current resolver is [`resolveItem`](../../tools/lib/resolve.ts), while the scanner's
-source-kind classification is [`scanSubmodule`](../../tools/lib/scan.ts#L69-L106).
+source-kind classification is [`scanSubmodule`](../../tools/lib/scan.ts).
 
 A submodule whose only skill lives at its repository root uses the submodule name as its source
 address and namespace fallback; its `SKILL.md` remains the component document. Upstream `.git`
@@ -438,12 +438,12 @@ to committed `dist/` JavaScript using
   transformation.
 - The scanner discovers command and agent files only directly under `commands/` and `agents/`;
   grouped subdirectories are missed, while a `commands/` or `agents/` directory nested under a skill
-  can be double-counted as a standalone component ([`scanSubmodule`](../../tools/lib/scan.ts#L69-L106)).
+  can be double-counted as a standalone component ([`scanSubmodule`](../../tools/lib/scan.ts)).
 - Overlay locks hash file content, not executable mode, so a mode-only upstream change does not force
-  a re-bless ([`blobSha`](../../tools/lib/overlay.ts#L92-L97),
-  [`stampFiles`](../../tools/lib/overlay.ts#L396-L405)).
+  a re-bless ([`blobSha`](../../tools/lib/overlay.ts),
+  [`stampFiles`](../../tools/lib/overlay.ts)).
 - Patch application cannot touch a path at or beyond a symlink: `git apply` rejects those paths while
-  emitted copies skip symlinks ([`gitApply`](../../tools/lib/overlay.ts#L162-L197),
+  emitted copies skip symlinks ([`gitApply`](../../tools/lib/overlay.ts),
   [`skipSymlinks`](../../tools/lib/assemble.ts)).
 - Manifest `frontmatter:` overrides merge into the assembled document after body assembly, so an
   upstream rewrite does not make an old override drift on its own

@@ -1,6 +1,6 @@
 # Reference-audit playbook
 
-Date: 2026-11-20
+Date: 2026-12-23
 
 A repeatable sweep over **emitted output** for reference problems the deterministic gates cannot
 decide. [References and linking](../architecture/references-and-linking.md) owns the current
@@ -81,7 +81,7 @@ for (const [key, entry] of Object.entries(ledger)) {
 }
 
 const excluded = new Set(
-  manifest.items
+  (manifest.items ?? [])
     .filter((item) => item.exclude === true)
     .map((item) => item.name ?? inventoryName.get(item.source) ?? basename(item.source, ".md")),
 );
@@ -168,7 +168,7 @@ remaining true hit, answer:
 
 1. **Audience coherence.** A `/name` pointer to an `auto` target advertises a command that does not exist, and in OpenCode no skill target is a `/` command at all. Model-invocation prose pointing to a `manual` target asks the model to load a skill it is not offered; a pointer that tells the user to invoke it is fine.
 2. **Load bearing.** Would the source malfunction if the target were renamed or cut? A trigger whose body says only to run X is load-bearing; a see-also entry usually is not.
-3. **Guard path.** Body ownership is separate from reference authority. A patch or overlay does not promote a bare candidate merely by contact; preserve the corpus's convention unless the curator deliberately authors a namespaced fact and matching `depends_on` in the same change. If the body is untouched, report it; do not patch solely to add a guard. The accumulation trigger for any future `expects` mechanism lives in `docs/ROADMAP.md`.
+3. **Guard path.** Body ownership is separate from reference authority. A patch or overlay does not promote a bare candidate merely by contact; preserve the corpus's convention unless the curator deliberately authors a namespaced fact and matching `depends_on` in the same change. If the body is untouched, report it; do not patch solely to add a guard.
 
 ## Classify candidates
 

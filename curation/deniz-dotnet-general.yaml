@@ -12,8 +12,9 @@
 # is permitted. Repo/system-mutating ceremonies are `manual`:
 # the curator starts them by name, the model never does. `both` is reserved for
 # report-only items the curator also types by habit (slopwatch, the perf audit), the
-# on-demand runtime tuning guide (blazing-fast-dotnet), and
-# the one repair flow the model should reach on its exact error (dotnet-devcert-trust).
+# on-demand runtime tuning guide (blazing-fast-dotnet), csharp-refactoring, which the curator also
+# starts by hand, and the one repair flow the model should reach on its exact error
+# (dotnet-devcert-trust).
 # The one agent kept is a genuine specialist.
 #
 # Reference posture: .NET upstream bodies usually point at sibling skills by bare name ("see the
@@ -24,7 +25,7 @@
 # stays a candidate.
 #
 # Description rule (curator's call): Grok Build cuts a description at about 400 characters, and
-# Antigravity drops the longest ones first. So a description over 400 characters is rewritten in
+# Antigravity drops the longest ones first. So a model-visible description over 400 characters is rewritten in
 # `frontmatter:`: when to use the skill and what it is not for come first, within 400 characters, and
 # rarer triggers follow. Text that only repeats itself or the body is dropped. The reasons are
 # in docs/architecture/transformation-and-emission.md#description-length.
@@ -105,8 +106,7 @@ items:
     # and drops upstream's orders to audit old suppressions and to publish in CI. The description stays
     # short so that a skill-listing budget keeps its
     # boundaries: it opens with the app publish switch, states the ceremony's exclusion within its
-    # first 130 characters, and keeps the existing-library and in-code-warning qualifiers, which is
-    # why it runs a little over the roadmap's 190. It drops upstream's attribute and pattern list,
+    # first 130 characters, and keeps the existing-library and in-code-warning qualifiers. It drops upstream's attribute and pattern list,
     # which the body carries, and its serialization see-also; the playbook keeps its System.Text.Json
     # source-generation section.
   - source: dotnet-skills/skills/csharp-api-design
@@ -162,8 +162,8 @@ items:
       description: "Use before changing .NET/C# code whose callers you do not control: a NuGet library, PublicAPI.*.txt, ApiCompat, several TargetFrameworks, InternalsVisibleTo or .g.cs partials. Covers adding, renaming or changing members, defaults and nullability, RS0016/RS0017, and \"is this breaking?\". Not for an executable with all callers in one project, local or private renames, formatting or upgrades. Also for adding a target framework or consolidating duplicated logic. For a rename, extract or merge, also load csharp-refactoring."
   - source: dotnet-skills/agents/roslyn-incremental-generator-specialist.md
     # the one persona worth keeping: deep IIncrementalGenerator pipeline discipline with no skill
-    # equivalent anywhere in the corpus. An agent in Claude Code and OpenCode; Codex emits it as a
-    # skill, as it does every agent.
+    # equivalent anywhere in the corpus. An agent in Claude Code, OpenCode and Antigravity; Codex
+    # emits it as a skill, as it does every agent.
   # --- application architecture / persistence / configuration ---
   - source: dotnet-skills/skills/microsoft-extensions-dependency-injection
     invocation: auto # feature-registration composition root patterns
@@ -281,17 +281,9 @@ items:
     # aot-trimming, which turns PublishAot on, and a short description that names the use and then
     # its exclusions, the PublishAot route to aot-trimming first, within its first 130 characters, so
     # a skill-listing budget keeps them. Dockerfile builds, Aspire AppHost deploys, and containers
-    # in tests stay excluded; to fit about 190 characters the description no longer names
+    # in tests stay excluded; the description does not name
     # aspire-deployment or testcontainers-integration-tests, whose own descriptions claim that
-    # work, and the Related Skills fact still names the latter. The defects this patch used to
-    # correct were reported from this curation (Aaronontheweb/dotnet-skills#93) and fixed upstream
-    # in v1.7.1 (#94): CONTAINER2008 between the csproj tag list and the CI tag flag, the
-    # VersionPrefix order that tags a plain publish only `latest`, the `latest` default dating from
-    # .NET 8, the scope of ContainerPublishInParallel, the daemon claim for a registry push, the dead
-    # registry-auth link, the deprecated ContainerEntrypoint and the missing ContainerDefaultArgs,
-    # `docker login -p`, the multi-target entry, the unquoted RID lists, and authoring residue. Each
-    # fix was checked against Microsoft Learn and the dotnet/sdk source, so upstream's text now flows
-    # in their place
+    # work, and the Related Skills fact still names the latter.
     depends_on: [testcontainers-integration-tests, aot-trimming] # its Related Skills facts stay checked
   - source: dotnet-agent-skills/plugins/dotnet-nuget/skills/convert-to-cpm
     invocation: manual # one-shot repo-mutating conversion ceremony — the curator types it
@@ -301,7 +293,7 @@ items:
   # specialists, which are excluded below as merged into it. Ten narrow specialists stay beside it,
   # and its routing rows reach each of them as a checked fact; troubleshoot-binlog-mcp, a manual
   # repair ceremony, is outside that set. Router/review agents are excluded: their value is
-  # orchestration glue that none of the three harness outputs preserves.
+  # orchestration glue that no harness output preserves.
   # This repository ships and registers no MCP servers. Upstream registers the BinlogMcp server at
   # its plugin level (an auto-downloaded prerelease), and that registration does not travel with
   # curated items; a host that registers a `binlog` server itself, as the curator's estate does at
@@ -708,7 +700,7 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest
     exclude: true # same call: it converts toward MSTest, and test migrations are not in the flow
     # because old repos are rewritten TUnit-first
-  # --- orchestration glue that none of the three harnesses preserves ---
+  # --- orchestration glue that no harness preservess ---
   - source: dotnet-agent-skills/plugins/dotnet-test/agents/test-engineer.agent.md
     exclude: true # the public successor of the old pipeline coordinator: a model-invocable agent for
     # "end-to-end test work" that coordinates the excluded workers below. Tests are written through
@@ -862,10 +854,10 @@ items:
     exclude: true # validator fixture
   - source: dotnet-agent-skills/eng/skill-validator/tests/fixtures/sample-skill
     exclude: true # validator fixture
-  # --- gh-aw consumer workflow packages (GitHub Actions runtime that none of the three harnesses hosts) ---
+  # --- gh-aw consumer workflow packages (GitHub Actions runtime that no harness here hosts) ---
   - source: dotnet-agent-skills/agentic-workflows/build-failure-analysis/agents/build-failure-analyst.agent.md
     exclude: true # a gh-aw CI agent: its inputs are workflow env vars and mounted binlogs, and its
-    # output is PR comments through safe outputs, which none of the three harnesses hosts; no
+    # output is PR comments through safe outputs, which no harness here hosts; no
     # harvest: its triage rules would need single-file agent merges
   - source: dotnet-agent-skills/agentic-workflows/msbuild-quality-review/agents/msbuild-quality-reviewer.agent.md
     exclude: true # a PR reviewer whose rules duplicate the msbuild antipatterns references and would

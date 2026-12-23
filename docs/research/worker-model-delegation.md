@@ -2,9 +2,9 @@
 
 Date: 2026-11-16
 
-This dated note holds the evidence behind the original skill
-[`delegating-to-worker-models`](../../skills/deniz-coordination/delegating-to-worker-models/SKILL.md). The
-skill carries the current rules; this note carries the runs, numbers, and calibration they came from.
+This dated note holds the evidence behind the skill `delegating-to-worker-models`: the runs, numbers,
+and calibration its rules came from. The skill was removed later; its last version is at the tag
+`installer-v0.23.0`.
 Facts are from runs on 2026-10-15 to 2026-10-17 in two repositories (an estate configuration
 repository and a .NET SDK); opinions are marked.
 

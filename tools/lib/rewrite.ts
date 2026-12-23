@@ -471,10 +471,6 @@ export function harnessOnlyVocabulary(content: string, harness: Harness): { inde
     .sort((a, b) => a.index - b.index);
 }
 
-export function claudeOnlyVocabulary(content: string): { index: number; match: string }[] {
-  return harnessOnlyVocabulary(content, "claude");
-}
-
 function renderCall(content: string, call: SkillToolCall, style: Exclude<RefStyle, "claude">): string {
   const span = content.slice(call.index, call.end);
   if (style === "opencode") {

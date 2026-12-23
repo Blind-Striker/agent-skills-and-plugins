@@ -73,6 +73,21 @@ An explicitly requested publish runs in a separate `contents: write` job. `sourc
 supported by that workflow revision's verifier. Historical schema-1 evidence is reproduced by
 matching the historical workflow revision, not by a runtime compatibility shim.
 
+### Release steps
+
+1. Change the version in `package.json` and `package-lock.json` and merge it. That commit is the source.
+2. Run the workflow build-only with its exact SHA. Update an installation of the previous Release with
+   the candidate in a clean container: the Plan writes nothing, and a second Apply finds no changes.
+3. Create a draft Release for that SHA, run the workflow with `publish: true`, compare the asset with
+   the candidate, publish the draft, and download the asset again without authentication.
+4. In one change, set `$version` and `$expected` in the
+   [README recipe](../../README.md#opencode-from-a-release-package) and add the record.
+   [`tools/repository-docs.test.ts`](../../tools/repository-docs.test.ts) fails when they disagree.
+
+A release record holds the frontmatter of the last one, the skills that arrive and leave, the Module
+versions and digests, and what this Release did not prove. The method is the steps above; the record
+names only a deviation.
+
 ## Human-only generation proof
 
 For every generated-output change:

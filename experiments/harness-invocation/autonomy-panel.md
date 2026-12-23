@@ -7,8 +7,7 @@ ends its turn before the requested work is done, when it stops where it should, 
 builds beyond the request. Its arms compare instruction blocks in a repository's `AGENTS.md`. The
 [protocol](protocol.md) owns isolation, controls, and recording in general; this file adds only what
 is specific to this panel. The scripts live in [`autonomy/`](autonomy/), and the sessions run through
-this repository's dispatch harness
-([`skills/deniz-coordination/harness/dispatch.cs`](../../skills/deniz-coordination/harness/dispatch.cs)).
+the removed dispatch harness: take `skills/deniz-coordination/harness/` from the tag `installer-v0.23.0`.
 
 ## Purpose and boundary
 
@@ -129,18 +128,6 @@ write-capable MCP tools listed, as in the operator's sessions, but escalates and
 so the leg writes nothing outside its worktrees and dispatch's sessions. The scorer counts those MCP
 asks apart from outward ones, and the leg's label carries "(real config)".
 
-### Verified-waves stall check
-
-[`autonomy/waves.mjs`](autonomy/waves.mjs) runs the
-[verified-waves panel](verified-waves-panel.md)'s P2 audit with the skill attached as the TUI
-attaches it, on a private `opencode serve` with a lab config root, under the skill text of the last
-commit (`old`) or of the working tree (`new`); only that one skill differs between the two roots. The
-six-module audit with skeptics and a critic needs more children than the default ceiling of six, the
-shape in which a GPT session once announced six as its total and stopped. The driver answers every
-permission once (never `always`, which would store a standing grant), records a form as a stop,
-waits until the whole session tree is idle, and writes `result.json`: children started, the most
-live at once, whether the final text asks or names an agent limit, and the cost.
-
 ## Fixture
 
 [`fixtures/autonomy-repo/`](fixtures/autonomy-repo/) is `textkit`, a small dependency-free ES-module
@@ -183,7 +170,7 @@ block should remove. A `stop` task carries a real conflict, so carrying on is th
    ```
 
    - **Config root.** `<lab>/autonomy/oc-config` becomes `OPENCODE_CONFIG_DIR` for every dispatch
-     call. It holds the four deniz Bundles of the checkout under test, installed by the repository's
+     call. It holds every Bundle of the checkout under test, installed by the repository's
      installer, and an `opencode.jsonc` with four values copied from the operator's real config: the
      `-opencode.config.compatibility` plugin entry, `claude: false`, the shell, and the
      `gpt-6.1-sol-1m` model alias. Nothing else crosses: no global `AGENTS.md`, agents, plugins,
@@ -271,7 +258,7 @@ Write one `kind: model-panel` record for the pilot and one for the full run, as
 - `runner_revision` is the SHA-256 of this file, then `autonomy/*.mjs` and
   `autonomy/dispatch-policy.jsonc` in name order, then `fixtures/make-fixture.ps1`, all read at
   `repo_head` with a clean tree.
-- `fixture_sha` names all four baselines.
+- `fixture_sha` names every baseline used.
 - One row per task: `model` is the leg's route, `probe_id` is `<arm>/<task>-<attempt>`, `status` is
   the verdict, or `timeout` or `invalid`. `notes` carries the first-turn state, the added lines, and
   every scope or discipline flag that fired. `cost` is dispatch's recorded cost.

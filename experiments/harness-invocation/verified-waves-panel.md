@@ -2,8 +2,10 @@
 
 Date: 2026-10-12
 
-This file owns the forward-test method for the `deniz-coordination` skill
-[`verified-waves`](../../skills/deniz-coordination/verified-waves/SKILL.md): its fixture, the setup per
+The `verified-waves` skill is removed; this page is kept for its records. The skill's last version is
+at the tag `installer-v0.23.0`.
+
+This file owns the forward-test method for the `deniz-coordination` skill `verified-waves`: its fixture, the setup per
 harness, the prompts, the answer key, the repeat budget, and what each record holds. The
 [protocol](protocol.md) owns isolation, controls, and recording in general; this file adds only what
 is specific to this skill. A fixed prompt set against a deterministic fixture is approach 16 of the

@@ -3,7 +3,6 @@ import { test } from "node:test";
 import { type CurationManifest, HARNESSES } from "./manifest.ts";
 import {
   buildRewriteMap,
-  claudeOnlyVocabulary,
   harnessOnlyVocabulary,
   isBundledText,
   localize,
@@ -314,7 +313,7 @@ test("localize renders the facts after the phrasing", () => {
 
 test("every non-Claude rendering is free of Claude-only vocabulary", () => {
   assert.deepEqual(
-    claudeOnlyVocabulary(PHRASES)
+    harnessOnlyVocabulary(PHRASES, "claude")
       .map((hit) => hit.match)
       .sort(),
     [
@@ -331,7 +330,7 @@ test("every non-Claude rendering is free of Claude-only vocabulary", () => {
     ].sort(),
   );
   for (const style of ["opencode", "codex"] as const) {
-    assert.deepEqual(claudeOnlyVocabulary(renderHarnessPhrasing(PHRASES, style)), [], style);
+    assert.deepEqual(harnessOnlyVocabulary(renderHarnessPhrasing(PHRASES, style), "claude"), [], style);
   }
 });
 
@@ -351,8 +350,6 @@ test("each harness's tool words are matched by its own list", () => {
     harnessOnlyVocabulary("Call the Workflow tool, then pass resumeFromRunId.", "claude").map((h) => h.match),
     ["Workflow tool", "resumeFromRunId"],
   );
-  const sample = "Use the Task tool with subagent_type; `Agent` calls.";
-  assert.deepEqual(claudeOnlyVocabulary(sample), harnessOnlyVocabulary(sample, "claude"));
 });
 
 test("every harness rendering of the phrasing tables is free of the other harnesses' words", () => {
@@ -370,7 +367,7 @@ test("an unbackticked general-purpose subagent inside a code span is left for th
     const rendered = renderHarnessPhrasing(span, style);
     assert.equal(rendered, span, style);
     assert.deepEqual(
-      claudeOnlyVocabulary(rendered).map((hit) => hit.match),
+      harnessOnlyVocabulary(rendered, "claude").map((hit) => hit.match),
       ["general-purpose subagent"],
       style,
     );
@@ -387,7 +384,7 @@ test("a general-purpose subagent anywhere inside a code span is left whole for t
     for (const style of ["opencode", "codex"] as const) {
       const rendered = renderHarnessPhrasing(span, style);
       assert.equal(rendered, span, `${style}: ${span}`);
-      assert.equal(claudeOnlyVocabulary(rendered).length, 1, `${style}: ${span}`);
+      assert.equal(harnessOnlyVocabulary(rendered, "claude").length, 1, `${style}: ${span}`);
     }
   }
 });
@@ -412,7 +409,7 @@ test("a general-purpose subagent outside every code span still renders per harne
       "After the fence, a `general` subagent.",
     ].join("\n"),
   );
-  assert.deepEqual(claudeOnlyVocabulary(renderHarnessPhrasing(text, "codex")), []);
+  assert.deepEqual(harnessOnlyVocabulary(renderHarnessPhrasing(text, "codex"), "claude"), []);
 });
 
 test("an emphasized general-purpose subagent renders per harness and is Claude-only vocabulary", () => {
@@ -423,7 +420,7 @@ test("an emphasized general-purpose subagent renders per harness and is Claude-o
   );
   assert.equal(renderHarnessPhrasing(text, "codex"), "Dispatch a subagent, or a subagent.");
   assert.deepEqual(
-    claudeOnlyVocabulary(text).map((hit) => hit.match),
+    harnessOnlyVocabulary(text, "claude").map((hit) => hit.match),
     ["general-purpose** subagent", "general-purpose* subagent"],
   );
 });
@@ -436,24 +433,24 @@ test("an underscore-emphasized general-purpose subagent renders like the star fo
   );
   assert.equal(renderHarnessPhrasing(text, "codex"), "Dispatch a subagent, or a subagent.");
   assert.deepEqual(
-    claudeOnlyVocabulary(text).map((hit) => hit.match),
+    harnessOnlyVocabulary(text, "claude").map((hit) => hit.match),
     ["general-purpose_ subagent", "general-purpose__ subagent"],
   );
   for (const style of ["opencode", "codex"] as const) {
-    assert.deepEqual(claudeOnlyVocabulary(renderHarnessPhrasing(text, style)), [], style);
+    assert.deepEqual(harnessOnlyVocabulary(renderHarnessPhrasing(text, style), "claude"), [], style);
     const span = "Run `a _general-purpose_ subagent` here.";
     assert.equal(renderHarnessPhrasing(span, style), span, `${style}: a code span stays whole`);
-    assert.equal(claudeOnlyVocabulary(span).length, 1, `${style}: and is left for the vocabulary check`);
+    assert.equal(harnessOnlyVocabulary(span, "claude").length, 1, `${style}: and is left for the vocabulary check`);
   }
   assert.equal(renderHarnessPhrasing("a snake_general-purpose subagent", "codex"), "a snake_general-purpose subagent");
 });
 
 test("Claude Code's TodoWrite tool name is Claude-only vocabulary; OpenCode 1's lowercase word is not", () => {
   assert.deepEqual(
-    claudeOnlyVocabulary("Track it with TodoWrite, or `TodoWrite`.").map((hit) => hit.match),
+    harnessOnlyVocabulary("Track it with TodoWrite, or `TodoWrite`.", "claude").map((hit) => hit.match),
     ["TodoWrite", "TodoWrite"],
   );
-  assert.deepEqual(claudeOnlyVocabulary("The OpenCode 1 `todowrite` tool was removed."), []);
+  assert.deepEqual(harnessOnlyVocabulary("The OpenCode 1 `todowrite` tool was removed.", "claude"), []);
 });
 
 // Every upstream todo phrase the Process bodies carry, in their own line breaks.
