@@ -43,8 +43,8 @@ source the user does not trust.
 1. Make the copy outside the checkout: a detached worktree, or a plain copy of the files.
    - A new worktree has only committed files. Bring over the uncommitted diff, the untracked files,
      and any ignored local file that the build or the tests read.
-   - A plain copy leaves `.git` behind. In a linked worktree, `.git` is a file that points at the
-     user's own index and HEAD, so git commands in the copy would change them.
+   - Do not take `.git` into a plain copy. In a linked worktree it is a file that points at the user's
+     own index and HEAD, so git commands in the copy would change them.
    - Never use `git stash`: all worktrees share one stash.
 2. Run the smallest test selection on the right version. The named tests must run and pass. For a .NET
    command you are not sure of, load the `deniz-dotnet-general:run-tests` skill.
@@ -62,10 +62,10 @@ If the tests cannot run in a copy, report "unverified". Do not change the user's
 
 | Result | When |
 |---|---|
-| detected | The test failed at its assertion with the wrong version and passed with the right one. |
+| detected | With the wrong version the test failed at its assertion, or with the very crash or hang that the fix removes. With the right one it passed. |
 | survived | The test ran and passed with both, and a caller can see the difference. |
 | preserved | A refactor: the same tests passed before and after. |
-| unverified | Everything else: compile error, no test ran, skipped test, crash in setup, timeout, unrelated failure. |
+| unverified | Everything else: compile error, no test ran, skipped test, crash in setup, or a timeout or failure with another cause. |
 
 A fault that no caller can see is not a gap; leave it out.
 

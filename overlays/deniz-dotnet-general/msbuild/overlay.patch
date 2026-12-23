@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index d74a7de..ecc3296 100644
+index d74a7de..b72fec6 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -6,16 +6,17 @@ license: MIT
@@ -31,7 +31,7 @@ index d74a7de..ecc3296 100644
  
 +## Symptom -> specialist skill
 +
-+When a row matches, load that skill instead of a reference below.
++When a row matches, load that skill instead of a reference below. For stale outputs or incorrect skips, read the references first.
 +
 +| Symptom | Skill |
 +| --- | --- |

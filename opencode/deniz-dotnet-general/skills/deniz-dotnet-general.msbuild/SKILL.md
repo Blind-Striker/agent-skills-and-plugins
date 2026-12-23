@@ -53,7 +53,7 @@ reads, file inspection, commands, cache clearing, or stopping shared build serve
 
 ## Symptom -> specialist skill
 
-When a row matches, load that skill instead of a reference below.
+When a row matches, load that skill instead of a reference below. For stale outputs or incorrect skips, read the references first.
 
 | Symptom | Skill |
 | --- | --- |

@@ -36,7 +36,7 @@ repair or new test.
   stronger assertion, and do not search the suite only to prove redundancy.
 - Propose a new test only for an unprotected behavior, and name the defect.
 - A missing case, a low assertion count, or little variety in assertion types
-  is not a finding by itself. Give no grades, scores, or targets.
+  is not a finding by itself. Give no scores, targets, or grades for single tests.
 
 ## When to Use
 

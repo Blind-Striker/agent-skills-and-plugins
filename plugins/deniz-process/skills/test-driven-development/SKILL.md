@@ -230,7 +230,8 @@ Next seam, next failing test, next slice.
 
 ## Tests for Code That Already Exists
 
-Use this when the user asks for tests, not for a change. The code works today, so nothing starts red.
+Use this when the user asks for tests, not for a change. The code works today, so nothing starts
+red, and the red flags and the checklist below that expect a failing start do not apply.
 
 1. **List defects, not methods.** Write down what could go wrong here that a caller would notice.
    Drop what the compiler, an analyzer or an existing test already catches. If a review or a gap

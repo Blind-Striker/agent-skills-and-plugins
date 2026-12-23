@@ -1,7 +1,26 @@
 diff --git a/SKILL.md b/SKILL.md
-index b90e47e..a724935 100644
+index b90e47e..934cea1 100644
 --- a/SKILL.md
 +++ b/SKILL.md
+@@ -6,17 +6,17 @@ description: >
+   and new warnings after updating to the .NET 11 SDK (EditContext.Validate
+   obsolete, BL0011-BL0016, NU1510, SYSLIB0063-SYSLIB0066, NETSDK1242), resolving
+   source and behavioral changes in .NET 11 / C# 15 / ASP.NET Core 11 / EF Core 11,
+   such as double-to-decimal conversion and Math.Round results, automatic CSRF
+   protection on form posts, Cosmos sync calls that throw, and the x86-64-v2
+   minimum hardware requirement, and updating CI/CD pipelines and Dockerfiles
+   for .NET 11.
+   DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier
+-  (use migrate-dotnet9-to-dotnet10 first), greenfield .NET 11 projects, or
++  (move to .NET 10 first), greenfield .NET 11 projects, or
+   cosmetic modernization unrelated to the upgrade.
+ license: MIT
+ ---
+ 
+ # .NET 10 → .NET 11 Migration
+ 
+ Migrate a .NET 10 project or solution to .NET 11. The outcome is a project targeting `net11.0` that builds cleanly, passes tests, and accounts for every breaking change that applies to it.
+ 
 @@ -33,17 +33,17 @@ Upgrading a `net10.0` project to `net11.0`, or fixing the build errors, new warn
  - .NET Framework migrations and projects that start on .NET 11
  

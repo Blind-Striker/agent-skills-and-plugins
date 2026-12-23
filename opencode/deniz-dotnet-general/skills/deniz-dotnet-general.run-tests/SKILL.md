@@ -36,7 +36,7 @@ A bare path and a `--` before the test options are valid here too. `--project` a
 | Project | Command |
 |---|---|
 | VSTest | `dotnet test [<path>] [options]` |
-| MTP, on SDK 8 or 9, or with MTP 1.x | `dotnet test [<path>] -- [test options]`. Needs `TestingPlatformDotnetTestSupport=true`; without it a project that also has a VSTest adapter runs as VSTest. A test option before the `--` is ignored: the whole suite runs. |
+| MTP, on SDK 8 or 9, or with MTP 1.x | `dotnet test [<path>] -- [test options]`. Needs `TestingPlatformDotnetTestSupport=true`; without it a project that also has a VSTest adapter runs as VSTest, and one without an adapter runs nothing and exits with 0. A `--filter` before the `--` is ignored: the whole suite runs. |
 | MTP 2.x on SDK 10 or later (current TUnit, xUnit v3 4.x, MSTest 4.x) | `dotnet test` fails with "Testing with VSTest target is no longer supported", whatever `TestingPlatformDotnetTestSupport` says. Use `dotnet run --project <path> -- [test options]`, and name the `global.json` setting above as the lasting fix. |
 | Classic, not SDK-style (`packages.config`) | The repository's script, or `nuget restore`, `MSBuild.exe`, then `vstest.console.exe <dll> /TestCaseFilter:"..." /Logger:trx` in a Developer Command Prompt. Not `dotnet test`. |
 
@@ -92,9 +92,14 @@ joined by `&` and `|`, for example
 | Diagnostic log | `--diag <file>` | `--diagnostic --diagnostic-output-directory <dir>` |
 
 Collect coverage as Cobertura: the default `.coverage` file is binary. MTP takes
-these options from packages, and exit code 5 means the project lacks one:
+these options from packages, and exit code 5 usually means that the project lacks one:
 `Microsoft.Testing.Extensions.TrxReport`, `.CodeCoverage`, `.CrashDump` or
-`.HangDump`. TUnit brings the first two.
+`.HangDump`. An unknown option gives the same exit code. TUnit brings the first two.
+
+xUnit v3 writes TRX without a package: `--report-xunit-trx` on MTP. Its own runner
+rejects the MTP options and takes `-result-trx <file>` (version 3: `-trx <file>`).
+To use the MTP options with `dotnet run`, add
+`-p:UseMicrosoftTestingPlatformRunner=true` before the `--`.
 
 ## Rerun on each edit
 
@@ -107,6 +112,6 @@ second run fails with `ChannelClosedException`.
 ## Read the result
 
 Zero tests is not a pass. MTP exits with 8, but VSTest exits with 0 and says "No
-test matches". Check that the total fits the scope you asked for. Report the
-command, the counts and the first failure, and keep a failed build apart from a
-failed test.
+test matches", and xUnit's own runner exits with 0 and `Total: 0`. Check that
+the total fits the scope you asked for. Report the command, the counts and the
+first failure, and keep a failed build apart from a failed test.

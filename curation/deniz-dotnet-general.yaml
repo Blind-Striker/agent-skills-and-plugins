@@ -637,7 +637,8 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11
     invocation: manual # curator's call at .NET 11 GA: the net10.0 -> net11.0 upgrade ceremony, typed
     # like every other migration here
-    body: patch # one sentence: upstream forbids any source but its own references, while its own note
+    body: patch # upstream's description names a skill this Module does not have. And one sentence:
+    # upstream forbids any source but its own references, while its own note
     # says that they do not cover every change, so the two official lists are allowed for the rest
   - source: dotnet-agent-skills/plugins/dotnet-upgrade/skills/dotnet-aot-compat
     invocation: manual # trim/AOT ceremony — typed; its in-ceremony process discipline left as shipped

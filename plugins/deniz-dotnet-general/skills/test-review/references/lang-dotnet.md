@@ -14,7 +14,7 @@ Reference data for read-only analysis of .NET test code.
 | Sleep/delay detection | Strong |
 | Skip/ignore detection | Strong |
 | Setup/teardown detection | Strong |
-| Tag support | **auto-edit** — `[TestCategory]`, `[Trait]`, `[Category]`, `[Property]` |
+| Tag support | `[TestCategory]`, `[Trait]`, `[Category]`, `[Property]` |
 
 ## Test File Identification
 
@@ -37,7 +37,7 @@ Reference data for read-only analysis of .NET test code.
 | String | `StringAssert.Contains` | `Assert.Contains(str, sub)` | `Assert.That(str, Does.Contain(sub))` | `await Assert.That(str).Contains(sub)` |
 | Type | `Assert.IsInstanceOfType` | `Assert.IsAssignableFrom` | `Assert.That(x, Is.InstanceOf<T>())` | `await Assert.That(x).IsAssignableTo<T>()` |
 | Inconclusive | `Assert.Inconclusive()` | `[Fact(Skip)]` | `Assert.Inconclusive()` | `Skip.Test("reason")` |
-| Fail | `Assert.Fail()` | `Assert.Fail()` (.NET 10+) | `Assert.Fail()` | `Assert.Fail()` |
+| Fail | `Assert.Fail()` | `Assert.Fail()` | `Assert.Fail()` | `Assert.Fail()` |
 
 **TUnit-specific:** an `Assert.That(...)` chain runs only when awaited. The bundled analyzer makes a missing `await` a build error (`TUnitAssertions0002`), so the test passes silently only where that rule is off. `Assert.Fail(...)`, `Assert.Throws<T>(...)` and `using (Assert.Multiple())` are synchronous and need no `await`. Multiple assertions chainable via `.And` / `.Or` or grouped via `Assert.Multiple()`.
 

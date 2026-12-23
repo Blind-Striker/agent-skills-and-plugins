@@ -52,7 +52,10 @@ repository's own coverage command, or ask for the Cobertura XML.
   `condition-coverage="50% (1/2)"` proves that one outcome ran, not which one.
   Recommend a test for the other outcome. Without the source, do not guess the
   predicate or say whether the true or the false case is missing.
-- Take totals from the root's `lines-covered` and `lines-valid`. A target `T`
+- Take totals from the root's `lines-covered` and `lines-valid`. With several
+  reports, never add the roots, because they count the same code again: use
+  `data.summary` of the first script [below](#crap). If a report counts the test
+  project itself, leave that out and say so. A target `T`
   needs `ceiling(lines-valid × T)` covered lines. The projected total is
   `(covered + newly covered distinct lines) / valid`. State the assumption, such
   as "this method fully covered".
@@ -70,8 +73,9 @@ repository's own coverage command, or ask for the Cobertura XML.
 `CRAP = complexity² × (1 − line coverage)³ + complexity`. More than 30 is
 flagged. A fully covered method scores its own complexity.
 
-Never estimate coverage or work out the score in your head: run the scripts.
-They only read the reports.
+Never estimate coverage or work out the score in your head: run the scripts, in
+PowerShell 7 (`pwsh`). They only read the reports. Windows PowerShell 5.1 calls a
+good report invalid.
 
 ```powershell
 # Project-wide: every method with its score, hotspots first in data.hotspots

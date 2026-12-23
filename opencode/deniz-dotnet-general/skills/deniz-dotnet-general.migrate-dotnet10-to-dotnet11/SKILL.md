@@ -10,9 +10,9 @@ description: >
   Math.Round results, automatic CSRF protection on form posts, Cosmos sync calls
   that throw, and the x86-64-v2 minimum hardware requirement, and updating CI/CD
   pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework
-  migrations, upgrading from .NET 9 or earlier (use migrate-dotnet9-to-dotnet10
-  first), greenfield .NET 11 projects, or cosmetic modernization unrelated to
-  the upgrade.
+  migrations, upgrading from .NET 9 or earlier (move to .NET 10 first),
+  greenfield .NET 11 projects, or cosmetic modernization unrelated to the
+  upgrade.
 metadata:
   opencode/autoinvoke: false
 ---
