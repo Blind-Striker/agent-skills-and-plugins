@@ -215,12 +215,12 @@ Required before declaring done:
 
 **Then ask: what would have prevented this bug?** If the answer is architectural (no good test
 seam, tangled callers, hidden coupling), raise it with your human partner as its own piece of
-work — after the fix is in, when you know the most. See `defense-in-depth.md` for adding
-validation at multiple layers once the root cause is known.
+work — after the fix is in, when you know the most. Validate data where it enters the system; inside,
+trust the types and do not repeat the check, except right before an operation that cannot be undone.
 
-If systematic investigation reveals the issue is truly environmental or external: document what
-you investigated, implement appropriate handling (retry, timeout, error message), add
-monitoring. But 95% of "no root cause" cases are incomplete investigation.
+If systematic investigation reveals the issue is truly environmental or external: report it with what
+you investigated, and change the handling (retry, timeout, error message) only where the task needs
+it. But 95% of "no root cause" cases are incomplete investigation.
 
 ## Red Flags — STOP and Follow the Process
 
@@ -270,5 +270,4 @@ If you catch yourself thinking:
 Available in this directory:
 
 - **`root-cause-tracing.md`** — trace bugs backward through the call stack to the original trigger
-- **`defense-in-depth.md`** — add validation at multiple layers after finding the root cause
 - **`condition-based-waiting.md`** — replace arbitrary timeouts with condition polling

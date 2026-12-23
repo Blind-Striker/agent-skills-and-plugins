@@ -14,38 +14,15 @@ Write the test first. Watch it fail. Write minimal code to pass.
 Two things decide whether the loop produces tests worth keeping, and neither is the loop itself:
 **where** you test — the seam — and **how much** you take per cycle — one slice.
 
-**Violating the letter of the rules is violating the spirit of the rules.**
-
 ## When to Use
 
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
+Use for a bug you can reproduce and for behavior the request names. Refactoring keeps its existing
+tests.
 
 **Exceptions (state the one that applies in one line; do not ask):**
 - Throwaway prototypes the user asked for
 - Generated code
 - Configuration files
-
-Thinking "skip TDD just this once"? Stop. That's rationalization.
-
-## The Iron Law
-
-```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-```
-
-Write code before the test? Delete it. Start over.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-Implement fresh from tests. Period.
 
 ## Seams — Where the Test Goes
 
@@ -268,21 +245,17 @@ that keep tests honest:
 
 | Excuse | Reality |
 |--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
 | "I'll test after" | Tests written after pass immediately — which proves nothing. They may test the wrong thing, test the implementation instead of the behavior, or miss the edge case you forgot. You never watched it fail, so you never proved it can catch the bug. Test-first forces that failure. |
 | "Tests after achieve same goals (spirit not ritual)" | Tests-after answer "what does this do?"; tests-first answer "what should this do?" Tests written after are biased by the code you already wrote — you verify the cases you remembered, not the ones you'd have discovered. Coverage without proof the tests work. |
 | "Already manually tested" | Manual testing is ad-hoc: no record of what you covered, no way to re-run it when the code changes, easy to forget cases under pressure. "Worked when I tried it" ≠ comprehensive. Automated tests run the same way every time. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy — that time is already spent either way. The real choice: rewrite with TDD (high confidence) vs. keep it and bolt tests on after (low confidence, likely bugs). Keeping code you can't trust is the waste. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
 | "Need to explore first" | Fine. Throw away exploration, start with TDD. |
 | "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
 | "TDD will slow me down" | TDD IS the pragmatic path: catches bugs before commit, prevents regressions, lets you refactor without fear. "Pragmatic" shortcuts mean debugging in production — slower, not faster. |
 | "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
-| "Existing code has no tests" | You're improving it. Add tests for existing code. |
 | "I'll write all the tests, then implement" | Bulk tests verify imagined behavior. One slice at a time. |
 | "No clean seam, I'll test the internal instead" | The missing seam is the finding. Say so; don't bury it in a brittle test. |
 
-## Red Flags - STOP and Start Over
+## Red Flags
 
 - Code before test
 - Test after implementation
@@ -292,16 +265,11 @@ that keep tests honest:
 - Writing a batch of tests before any implementation
 - Restructuring a module inside the REFACTOR step
 - Tests added "later"
-- Rationalizing "just this once"
 - "I already manually tested it"
 - "Tests after achieve the same purpose"
-- "It's about spirit not ritual"
-- "Keep as reference" or "adapt existing code"
-- "Already spent X hours, deleting is wasteful"
-- "TDD is dogmatic, I'm being pragmatic"
-- "This is different because..."
 
-**All of these mean: Delete code. Start over with TDD.**
+**Each of these means: stop, and see one failing test for this slice, with its code disabled if you
+already wrote it.**
 
 ## Example: Bug Fix
 
@@ -354,9 +322,8 @@ Before marking work complete:
 - [ ] All tests pass — the project's whole suite, not only your file (see GREEN)
 - [ ] Output pristine (no errors, warnings)
 - [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+Close an unchecked box, or name it in your report.
 
 ## When Stuck
 
@@ -372,13 +339,4 @@ Can't check all boxes? You skipped TDD. Start over.
 
 Bug found? Don't start here — start with the superpowers:systematic-debugging skill, which builds
 the red signal first and finds the root cause. It comes back to this skill for the regression test,
-at a seam that exercises the real bug pattern. Never fix bugs without a test.
-
-## Final Rule
-
-```
-Production code → a test failed first
-Otherwise → not TDD
-```
-
-No other exceptions without your human partner's word.
+at a seam that exercises the real bug pattern.

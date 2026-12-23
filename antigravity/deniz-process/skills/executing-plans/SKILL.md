@@ -283,17 +283,15 @@ weaker than a fresh reviewer, and your human partner decides whether that
 is enough before merge.
 
 Sort the findings before you act on any of them. The reviewer's severity
-labels are advice; the gate is yours. Its "Declined to judge" list is
-yours too: every line there is a ruling you make and ledger, exactly like
-a plan conflict — `Final: Ruling: <behavior the reviewer set aside> —
-<what a reasonable person using this software gets, and why that stands
-or why it is now a finding> — <cost if wrong>`. Re-grade first, by effect: the
+labels are advice; the gate is yours. Re-grade first, by effect: the
 spec is a vision document, and a finding's grade is what a reasonable
 person using this software gets if it ships, not whether the spec names
 the input that triggers it — a reviewer who set a finding at Minor
 because the spec was silent has graded the spec, not the effect. Then:
 
 - **Critical and Important** enter the fix pass.
+- **Can go** items leave in the same pass, unless the request, spec or plan
+  needs them; the green suite is their proof.
 - **Minor** goes to the ledger as `Final: minor (deferred): <one-liner>`
   and to your final message under "Deferred minors". Minors never enter
   the fix pass, and never become rulings — a ruling is a decision about a

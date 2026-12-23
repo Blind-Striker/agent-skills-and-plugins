@@ -637,17 +637,20 @@
       "references/final-review.md": "cf035464bd8b585532b2c01b5a78226ac3ba39dd",
       "references/fix-loop.md": "34e4a48fe16b69171e09a436857bdd57260fff58",
       "references/preflight.md": "170164883949e00aace6297b600b2c5a72bc6d5a",
-      "references/resuming.md": "409b826eb8c875c51dd3799add37fcaab43b69b3"
+      "references/resuming.md": "409b826eb8c875c51dd3799add37fcaab43b69b3",
+      "task-reviewer-prompt.md": "4cf7860a45d386800fc3eaa6f346210146f3c397"
     }
   },
   "deniz-process/systematic-debugging": {
     "source": "superpowers/skills/systematic-debugging",
     "files": {
-      "SKILL.md": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed"
+      "SKILL.md": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+      "root-cause-tracing.md": "0e72e8f9566b7ef85e814633d1feacad9d0c5868"
     },
     "mergeSources": {
       "mattpocock-skills/skills/engineering/diagnosing-bugs": {
-        "SKILL.md": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12"
+        "SKILL.md": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+        "root-cause-tracing.md": null
       }
     }
   },

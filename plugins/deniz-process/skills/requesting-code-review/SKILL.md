@@ -111,17 +111,16 @@ axes against each other is exactly the masking this separation exists to prevent
 
 A merge verdict is still one decision — but it must name what each axis contributed to it.
 
-The reviewer that holds the spec also returns a **Declined to judge** list: behaviors it set aside
-as outside the spec. Rule on every line — it stands, or it is now a finding — and say which; nothing
-on it is dropped silently. Then **re-grade by effect** before acting: a finding's grade is what a
-person using the software gets if it ships, not whether the spec names its trigger. A Minor that was
-Minor only because the spec was silent is graded again.
+**Re-grade by effect** before acting: a finding's grade is what a person using the software gets if it
+ships, not whether the spec names its trigger. A Minor that was Minor only because the spec was
+silent is graded again.
 
 ## 6. Act on Feedback
 
 - Fix Critical issues immediately
 - Fix Important issues before proceeding
 - Note Minor issues for later
+- Remove "Can go" items that the request, spec and plan do not need
 - Push back if the reviewer is wrong, with technical reasoning
 
 How to take the feedback — what to accept, what to question, how to push back without
