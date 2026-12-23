@@ -212,6 +212,16 @@ items:
     invocation: auto # P/Invoke + LibraryImport specialist reference; rare but exactly-when-needed
     frontmatter:
       description: "Call native C/C++ libraries from .NET with P/Invoke or LibraryImport: signatures, string marshalling, memory lifetime, SafeHandle, cross-platform patterns. Use to write or review declarations, wrap a native library, or diagnose crashes, leaks or corruption at the native boundary. Not for COM interop, C++/CLI or purely managed code."
+  - source: dotnet-skills/skills/csharp-unsafe-code
+    invocation: auto # curator's call, for a project with unsafe code: unsafe code outside native calls
+    # (dotnet-pinvoke) and SIMD (vectorization), with proofs, safe replacements, and migration to the
+    # preview memory-safety rules, of which csharp-15 carries the language summary
+    body: patch # one scope paragraph and one heading keep the inventory, matrices, new tests and
+    # benchmarks to a requested audit or migration, since the body has no stop for a small edit. One
+    # sentence warns that LangVersion=preview alone lets safe code call the pointer APIs of .NET 11
+    # without a diagnostic, which upstream says cannot happen. The references flow as shipped
+    frontmatter:
+      description: "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and the preview memory-safety rules (safe, requires-unsafe, CS9360 to CS9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code that compiles without unsafe."
   - source: dotnet-agent-skills/plugins/dotnet11/skills/process-api-net11
     invocation: auto # curator's call, taken without waiting for .NET 11 GA: the new System.Diagnostics.Process APIs
     # (Process.Run, RunAndCaptureText, StartAndForget, KillOnParentExit, InheritedHandles,
@@ -722,12 +732,6 @@ items:
   # --- subsumed / duplicate ---
   - source: dotnet-skills/skills/csharp-type-design-performance
     exclude: true # subset of modern-csharp-coding-standards' own material; two same-job autos would trigger-compete
-  - source: dotnet-skills/skills/csharp-unsafe-code
-    exclude: true # a sound audit and migration guide, but nothing here shows a use for it:
-    # csharp-15 carries the preview memory-safety rules, dotnet-pinvoke native calls, vectorization
-    # SIMD. Its method has no stop for a small edit (inventories, test matrices, benchmarks), and half
-    # of its 94 KB follows a preview. Look again when those rules leave preview, or when a project with
-    # unsafe code starts
   - source: dotnet-skills/skills/verify-email-snapshots
     exclude: true # email-specific subset of snapshot-testing, and misstates Verify's received/verified lifecycle upstream
   - source: dotnet-skills/skills/crap-analysis

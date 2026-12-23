@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
   "version": "0.20.0",
-  "digest": "sha256:8ffc57723e9d3dc7a68b3049e78aed5a0f2fcff5cd72430cb7c0b19cc418ce76",
+  "digest": "sha256:c8c13739f3eb0e737e57abab4f1434a6e0d1c0b668033881e9af38116f929304",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -210,6 +210,18 @@
     },
     "skills/deniz-dotnet-general.csharp-scripts/SKILL.md": {
       "sha256": "sha256:2d5dc9f36465a11c262c0ec729800c4f2ff027be716b73b25dadcb98c768fd05",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.csharp-unsafe-code/SKILL.md": {
+      "sha256": "sha256:d21792f8fbf512496d1ae8971e87d39359d786bbb8e7a4161ab996fb92995228",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.csharp-unsafe-code/unsafe-contexts-and-migration-reference.md": {
+      "sha256": "sha256:c001b72f832055f4fa74fd6ae7f678fef7b687edf151f721fcbcb645c518c433",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.csharp-unsafe-code/unsafe-memory-safety-patterns-reference.md": {
+      "sha256": "sha256:d3f0b0f9b7ea620c92c434a1277f80842943e7ee2de6bb9f6e9f2628619af1e0",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.database-performance/SKILL.md": {

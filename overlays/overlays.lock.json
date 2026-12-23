@@ -165,6 +165,12 @@
     },
     "frontmatter": true
   },
+  "deniz-dotnet-general/csharp-unsafe-code": {
+    "source": "dotnet-skills/skills/csharp-unsafe-code",
+    "files": {
+      "SKILL.md": "3d67aa43fd3f328285c1f1c486396832818d5434"
+    }
+  },
   "deniz-dotnet-general/database-performance": {
     "source": "dotnet-skills/skills/database-performance",
     "files": {

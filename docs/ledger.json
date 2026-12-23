@@ -2495,6 +2495,67 @@
       "transformations": []
     }
   },
+  "deniz-dotnet-general/skill/csharp-unsafe-code": {
+    "source": "dotnet-skills/skills/csharp-unsafe-code",
+    "invocation": "auto",
+    "body": "patch",
+    "description": "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and the preview memory-safety rules (safe, requires-unsafe, CS9360 to CS9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code that compiles without unsafe.",
+    "claude": {
+      "artifacts": [
+        "skill"
+      ],
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "flags": {
+        "user-invocable": false
+      }
+    },
+    "opencode": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general.csharp-unsafe-code",
+      "advertised": true,
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "dropped": []
+    },
+    "codex": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general:csharp-unsafe-code",
+      "sourceKind": "skill",
+      "resolvedKind": "skill",
+      "emittedKind": "skill",
+      "implicit": "enabled",
+      "explicit": "available",
+      "policyFiles": [],
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "dropped": [],
+      "bodyTransformations": []
+    },
+    "antigravity": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general:csharp-unsafe-code",
+      "advertised": true,
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "droppedKeys": [],
+      "transformations": []
+    }
+  },
   "deniz-dotnet-general/skill/database-performance": {
     "source": "dotnet-skills/skills/database-performance",
     "invocation": "auto",
@@ -6418,6 +6479,7 @@
       "csharp-nullable-reference-types",
       "csharp-refactoring",
       "csharp-scripts",
+      "csharp-unsafe-code",
       "database-performance",
       "dependency-injection-patterns",
       "detect-static-dependencies",
@@ -6502,6 +6564,7 @@
           "deniz-dotnet-general:csharp-nullable-reference-types",
           "deniz-dotnet-general:csharp-refactoring",
           "deniz-dotnet-general:csharp-scripts",
+          "deniz-dotnet-general:csharp-unsafe-code",
           "deniz-dotnet-general:database-performance",
           "deniz-dotnet-general:dependency-injection-patterns",
           "deniz-dotnet-general:detect-static-dependencies",
@@ -6639,6 +6702,7 @@
           "deniz-dotnet-general.csharp-nullable-reference-types",
           "deniz-dotnet-general.csharp-refactoring",
           "deniz-dotnet-general.csharp-scripts",
+          "deniz-dotnet-general.csharp-unsafe-code",
           "deniz-dotnet-general.database-performance",
           "deniz-dotnet-general.dependency-injection-patterns",
           "deniz-dotnet-general.detect-static-dependencies",
@@ -6782,6 +6846,7 @@
           "$deniz-dotnet-general:csharp-nullable-reference-types",
           "$deniz-dotnet-general:csharp-refactoring",
           "$deniz-dotnet-general:csharp-scripts",
+          "$deniz-dotnet-general:csharp-unsafe-code",
           "$deniz-dotnet-general:database-performance",
           "$deniz-dotnet-general:dependency-injection-patterns",
           "$deniz-dotnet-general:detect-static-dependencies",
@@ -6921,6 +6986,7 @@
           "deniz-dotnet-general:csharp-nullable-reference-types",
           "deniz-dotnet-general:csharp-refactoring",
           "deniz-dotnet-general:csharp-scripts",
+          "deniz-dotnet-general:csharp-unsafe-code",
           "deniz-dotnet-general:database-performance",
           "deniz-dotnet-general:dependency-injection-patterns",
           "deniz-dotnet-general:detect-static-dependencies",

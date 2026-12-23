@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.13",
-  "digest": "sha256:a1af5521f9a12e37d1ebcad56da7e8d8dd4b9873521ce2422ac775085d42b18d",
+  "version": "0.15.14",
+  "digest": "sha256:23d6e0d68ec35c3241fe1e44c7aaad0f39704c2ca999806388424de30640760c",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -42,7 +42,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
-      "sha256": "sha256:6a9c646c9e2b0799724f66f87990b67edaa6c7d7edb39eac1477d1234d01a534",
+      "sha256": "sha256:0d10b79130404b20ce27955a967cd2fbef6622c5aff9f66b3052ffe05c01a9a0",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/SKILL.md": {

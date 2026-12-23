@@ -727,9 +727,9 @@ Test-That "the ledger derivation reproduces the round's hand-verified numbers" {
     # into General as both: one more skill, and no Process model entry.
     # Since the last baseline, HEAD added two Coordination, one Aspire, ten General and one
     # Process OpenCode skills; writing-skills also moved into the Process model-visible set.
-    # The checked-in OpenCode module directories independently total 1 + 5 + 10 + 69 + 45 = 130,
+    # The checked-in OpenCode module directories independently total 1 + 5 + 10 + 70 + 45 = 131,
     # after Coordination went from six skills (five of them in OpenCode) to the one coordinator page.
-    $want = @{ skills = 130; agents = 2; model = 23 }
+    $want = @{ skills = 131; agents = 2; model = 23 }
     $bad = @($want.Keys | Where-Object { $got[$_] -ne $want[$_] } | ForEach-Object { "$_=$($got[$_]) want $($want[$_])" })
     if ($bad) { $bad -join "; " } else { $true }
 }
