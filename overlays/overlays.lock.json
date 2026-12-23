@@ -36,6 +36,7 @@
     "files": {
       "SKILL.md": "6cfb1de3af86198634bc3478ff82a6d4093003c8",
       "references/azure.md": "2441dc24b30c29dc7881a773478733ed3b0ace67",
+      "references/cicd.md": "d54bdb0ecc3d8c4950d4ff59754e8920fe630ece",
       "references/kubernetes.md": "258f896eb292e209ad8e8154fe457c1c4a5b35c7",
       "references/preflight.md": "41e937f048eb8d8711df271f6d81185c3a95ea4e"
     }

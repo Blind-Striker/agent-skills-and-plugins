@@ -92,6 +92,29 @@ index 2441dc2..c96041c 100644
  Start by confirming the active subscription and resource group:
  
  ```bash
+diff --git a/references/cicd.md b/references/cicd.md
+index d54bdb0..0431cef 100644
+--- a/references/cicd.md
++++ b/references/cicd.md
+@@ -232,16 +232,18 @@ Use `aspire destroy` for teardown workflows that intentionally run the AppHost d
+   if: ${{ github.event_name == 'workflow_dispatch' }}
+   env:
+     Azure__SubscriptionId: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+     Azure__Location: ${{ vars.AZURE_LOCATION }}
+     Azure__ResourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+   run: aspire destroy --environment production --yes --non-interactive
+ ```
+ 
++**A successful run does not prove that anything was deleted.** For Azure and Docker Compose, `aspire destroy` reads the deployment state that `aspire deploy` saved under `~/.aspire/deployments`, not these environment variables. A clean runner has no such state, so the job can report "Nothing to destroy" and pass while the resources keep running and costing money. Check in the cloud that they are gone.
++
+ Keep destroy jobs manually triggered or gated by a protected GitHub Environment. Reuse the same target authentication, AppHost path, environment, and parameter conventions as deploy. Do not put destroy into normal validation or deploy jobs unless the workflow owns temporary infrastructure and teardown is part of the tested lifecycle. If CI also created external infrastructure that is outside the Aspire deployment target, such as a temporary Kubernetes cluster or registry, clean that up in separate explicit provider-specific steps after the Aspire destroy step.
+ 
+ ## Azure GitHub Actions auth
+ 
+ Use the repository's preferred Azure auth pattern. For OIDC with `azure/login`, ensure the workflow has `id-token: write` and the cloud app/federated credential is configured:
+ 
+ ```yaml
+ - name: Azure login
 diff --git a/references/kubernetes.md b/references/kubernetes.md
 index 258f896..37341d5 100644
 --- a/references/kubernetes.md

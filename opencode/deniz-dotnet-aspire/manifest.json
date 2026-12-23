@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "module": "deniz-dotnet-aspire",
   "version": "0.8.0",
-  "digest": "sha256:34f32a3e52701a72f9d7c55540ba8fe098b739b85c4b287f89f7d6b4efbf54f6",
+  "digest": "sha256:a3e09c01f9d1eee122e62066d43b77b1c6828f4f6f56bcc6bfa7284d26cd9411",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -26,7 +26,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-deployment/references/cicd.md": {
-      "sha256": "sha256:df41c445950975b64498a079e99edca6dc459c50f76c784f036e1fe46bf19a42",
+      "sha256": "sha256:214ecdbb08fc2115a345de78cef3d4cf08e267c123acc981106063dc659279eb",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspire-deployment/references/docker-compose.md": {

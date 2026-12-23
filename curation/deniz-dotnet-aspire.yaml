@@ -81,9 +81,10 @@ items:
   - source: aspire-skills/skills/aspire-deployment
     invocation: both # stated so the passthrough posture is explicit; auto would remove the slash command
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
-    body: patch # localize deployment's retained sibling handoffs. Two warnings are added because they
-    # cost money or data: 17.0 moves AKS clusters to a paid tier and can reimage their nodes, and
-    # `aspire destroy` deletes the whole Azure resource group, also what Aspire did not create
+    body: patch # localize deployment's retained sibling handoffs. Three warnings are added because they
+    # cost money or data: 17.0 moves AKS clusters to a paid tier and can reimage their nodes;
+    # `aspire destroy` deletes the whole Azure resource group, also what Aspire did not create; and on
+    # a clean CI runner it can pass without deleting anything, because it needs the saved state
     depends_on: [aspireify, aspire-orchestration, aspire-monitoring]
     frontmatter:
       description: "Deploy or tear down an Aspire app, or publish its artifacts, from the AppHost: Docker Compose, Kubernetes, Azure (Container Apps, App Service, AKS), AWS or Radius. Use for aspire deploy/publish/destroy. Without an Aspire AppHost, use the generic cloud tools."

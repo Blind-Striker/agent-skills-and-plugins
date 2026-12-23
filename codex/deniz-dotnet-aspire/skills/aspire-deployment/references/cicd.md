@@ -237,6 +237,8 @@ Use `aspire destroy` for teardown workflows that intentionally run the AppHost d
   run: aspire destroy --environment production --yes --non-interactive
 ```
 
+**A successful run does not prove that anything was deleted.** For Azure and Docker Compose, `aspire destroy` reads the deployment state that `aspire deploy` saved under `~/.aspire/deployments`, not these environment variables. A clean runner has no such state, so the job can report "Nothing to destroy" and pass while the resources keep running and costing money. Check in the cloud that they are gone.
+
 Keep destroy jobs manually triggered or gated by a protected GitHub Environment. Reuse the same target authentication, AppHost path, environment, and parameter conventions as deploy. Do not put destroy into normal validation or deploy jobs unless the workflow owns temporary infrastructure and teardown is part of the tested lifecycle. If CI also created external infrastructure that is outside the Aspire deployment target, such as a temporary Kubernetes cluster or registry, clean that up in separate explicit provider-specific steps after the Aspire destroy step.
 
 ## Azure GitHub Actions auth
