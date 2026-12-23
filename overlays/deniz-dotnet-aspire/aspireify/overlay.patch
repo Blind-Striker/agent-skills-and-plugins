@@ -1,10 +1,34 @@
 diff --git a/SKILL.md b/SKILL.md
-index 96ede2a..b892c7a 100644
+index fcbc678..32d1442 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -131,30 +131,31 @@ declared beyond the stub):
+@@ -116,19 +116,20 @@ If `.agents/skills/aspireify/SKILL.md` exists, check `aspire --version`.
+ - **Aspire 13.6 and earlier:** `aspire init` or `aspire agent init --skills aspireify`
+   installed it. **Warn the user** that a project-local copy is present and **defer to it**.
+   The plugin version is the fallback.
+ 
+   ```
+   ⚠️ Project-local .agents/skills/aspireify/SKILL.md detected — deferring to it.
+   ```
+ 
+-- **Aspire 17.0 and later:** Aspire registers this plugin instead, so treat the copy as
+-  stale unless the user says they maintain it. Use this skill, tell the user the copy is
+-  stale, and suggest `aspire doctor`, which lists each copy and explains how to remove it.
++- **Aspire 17.0 and later:** Aspire no longer updates it, so treat the copy as stale
++  unless the user says they maintain it. Use this skill, tell the user the copy is
++  stale, and suggest deleting it
++  unless it has edits they want to keep.
+ 
+ ## Prerequisites
+ 
+ | Requirement | Install |
+ |-------------|---------|
+ | .NET 10.0 SDK (C# AppHost) | https://dotnet.microsoft.com/download |
+ | Node.js `^20.19.0`, `^22.13.0`, or `>=24` (TS AppHost) | https://nodejs.org |
+ | Go 1.26+ (Go AppHost, Aspire 17.0+) | https://go.dev/dl/ |
+@@ -145,32 +146,33 @@ declared beyond the stub):
  | Skeleton just dropped | `aspire init` just ran in this session | ✅ Definitive |
- | Empty AppHost stub | `apphost.cs` / `Program.cs` / current `apphost.mts` (or legacy `apphost.ts`) only contains `Build().Run()` | ✅ Definitive |
+ | Empty AppHost stub | `apphost.cs` / `Program.cs` / `apphost.go` / current `apphost.mts` (or legacy `apphost.ts`) only contains `Build().Run()` | ✅ Definitive |
  | `aspire.config.json` without resources | Config present, AppHost has no `AddProject`/`addProject` | High |
  | User asks to "wire" / "scaffold resource graph" | Verb match: wire, scaffold, integrate, hook up, add Postgres/Redis/etc. | High |
  | User asks "what next after aspire init" | Direct handoff request | ✅ Definitive |
@@ -19,12 +43,17 @@ index 96ede2a..b892c7a 100644
  
  | AppHost Style | Detection | Edit Target |
  |---------------|-----------|-------------|
- | **C# SDK-style** | `.csproj` containing `<Sdk Name="Aspire.AppHost.Sdk" />` | `Program.cs` (top-level statements) |
- | **File-based C#** | `apphost.cs` with `#:sdk Aspire.AppHost.Sdk` and `#:package` directives | `apphost.cs` itself |
+-| **C# SDK-style** | `.csproj` containing `<Sdk Name="Aspire.AppHost.Sdk" />` | `Program.cs` (top-level statements) |
+-| **File-based C#** | `apphost.cs` with `#:sdk Aspire.AppHost.Sdk` and `#:package` directives | `apphost.cs` itself |
++| **C# SDK-style** | `.csproj` that references `Aspire.Hosting.AppHost` (17.0 and later) or `Aspire.AppHost.Sdk` (earlier) | `Program.cs` (top-level statements) |
++| **File-based C#** | `apphost.cs` with `#:package Aspire.Hosting.AppHost` (17.0 and later) or `#:sdk Aspire.AppHost.Sdk` (earlier) | `apphost.cs` itself |
  | **TypeScript** | Current `apphost.mts` or legacy `apphost.ts` with generated `.aspire/modules/` | Configured AppHost entry point only — **never edit `.aspire/modules/`** |
+-| **Go** (Aspire 17.0+) | `apphost.go` next to `aspire.config.json` with `appHost.language` = `go` | `apphost.go` only; **never edit `.aspire/modules/`** |
++| **Go** (Aspire 17.0+) | `apphost.go` with `aspire.config.json` beside it or in the parent directory, `appHost.language` = `go` | `apphost.go` only; **never edit `.aspire/modules/`** |
  
- See [references/csharp-authoring.md](references/csharp-authoring.md) and
- [references/typescript-authoring.md](references/typescript-authoring.md).
+ See [references/csharp-authoring.md](references/csharp-authoring.md),
+ [references/typescript-authoring.md](references/typescript-authoring.md), and
+ [references/go-authoring.md](references/go-authoring.md).
  
 -`aspire-orchestration` owns the CLI-driven migration from legacy `apphost.ts`. After it
 +`aspire:aspire-orchestration` owns the CLI-driven migration from legacy `apphost.ts`. After it
@@ -36,7 +65,7 @@ index 96ede2a..b892c7a 100644
  Dependency and toolchain failures belong to this skill. Before recommending a command,
  inspect the AppHost directory and then its immediate eligible parent. Within each directory,
  the first recognized marker wins in this order:
-@@ -185,17 +186,17 @@ command matrix and resolver details.
+@@ -201,17 +203,17 @@ command matrix and resolver details.
  
  ## Workflow Phases
  
@@ -55,7 +84,7 @@ index 96ede2a..b892c7a 100644
  - [docker-compose.md](references/docker-compose.md) — docker-compose migration, profiles, image mapping, ports, volumes, and `depends_on`.
  - [full-solution-apphosts.md](references/full-solution-apphosts.md) — large solution triage, mixed SDK boundaries, solution membership, ServiceDefaults placement, and legacy host migration.
  - [javascript-apps.md](references/javascript-apps.md) — JavaScript resource selection, workspace/monorepo package-manager handling, ports, scripts, and TS AppHost package config.
-@@ -239,17 +240,17 @@ aspire describe --format Json   # sanity check graph
+@@ -256,17 +258,17 @@ aspire describe --format Json   # sanity check graph
  
  Full validation flow + recovery in [references/validation.md](references/validation.md).
  
@@ -74,12 +103,26 @@ index 96ede2a..b892c7a 100644
  Map detected services → Aspire integrations. See
  [references/scan-and-propose.md](references/scan-and-propose.md) for the full
  catalog.
-@@ -278,17 +279,17 @@ catalog.
+@@ -284,30 +286,31 @@ catalog.
+ | Vite SPA | `AddViteApp("web", "./web")` | `addViteApp('web', '../web')` |
+ | Plain Node app | `AddNodeApp("api", "./api", "server.js")` | `addNodeApp('api', './api', 'server.js')` |
+ | Go service (`go.mod`), preview from 13.4 / stable from 17.0 | `AddGoApp("api", "./api")` via `aspire add go` (13.x needs approval and an explicit compatible preview version) | `addGoApp('api', '../api')` |
+ 
+ ## Current Authoring Rules
+ 
+ | Rule | Why |
+ |------|-----|
++| When the AppHost's Aspire packages are 17.0 or later, add .NET services with `AddDotnetProject("api", "../Api/Api.csproj")` / `addDotnetProject(...)` from `Aspire.Hosting.Dotnet` (run `aspire add Aspire.Hosting.Dotnet` first if the AppHost lacks it, as TypeScript AppHosts and AppHosts upgraded from 13.x do), also where this skill shows `AddProject` or `AddCSharpApp`. It needs no `ProjectReference`. Leave existing calls unless the user asks to migrate them | Both are obsolete there, and the 17.0 templates generate no `Projects.*`, so `AddProject<Projects.Api>` does not compile. On 13.x, keep the old methods |
+ | Use **unified `withEnvironment(name, value)`** in TS — never the deprecated per-kind helpers (`withEnvironmentEndpoint`, `withEnvironmentParameter`, etc.) | Single API handles all value kinds; per-kind helpers are deprecated |
+ | Use `AddNextJsApp` / `AddViteApp` over hand-rolled Dockerfiles for JS frontends | First-class lifecycle + `PublishAs*` integration |
+ | Use `PublishAsStaticWebsite` / `PublishAsNodeServer` / `PublishAsPackageScript` for JS publish | Replaces hand-rolled Dockerfiles; SPA → static, SSR Node → NodeServer, package-script SSR → PackageScript |
+ | Add `WithBrowserLogs()` to frontend resources for browser console + screenshots in dashboard | `Aspire.Hosting.Browsers` surfaces browser telemetry in the dashboard |
  | Bind every resource to a compute environment with `WithComputeEnvironment(env)` when multiple environments exist | Multi-environment deploys require explicit binding |
- | **Never edit `.aspire/modules/`** in TS AppHosts | Generated; edits get clobbered. Edit the configured `apphost.mts` (or legacy `apphost.ts`) only |
+ | **Never edit `.aspire/modules/`** in TS and Go AppHosts | Generated; edits get clobbered. Edit the configured `apphost.mts` (or legacy `apphost.ts`) or `apphost.go` only |
  | Use `WithEndpoint("name", e => ...)` to update endpoints | Endpoint callbacks update existing endpoints rather than throwing on duplicates |
  | Mark admin endpoints with `ExcludeReferenceEndpoint = true` | Prevents consumers from receiving admin URLs via `WithReference()` |
- | Look up unfamiliar API: `aspire docs api search <query> --language csharp\|typescript` | Don't guess overloads or builder chains |
+ | Look up unfamiliar API: `aspire docs api search <query> --language csharp\|typescript\|go` (`go` needs the 17.0 CLI) | Don't guess overloads or builder chains |
+ | Prefer first-party `AddGoApp` for Go services: preview from 13.4, stable from 17.0 | On 13.x, require approval and an explicit compatible preview version with `aspire add go --version <version>`. Authoring the AppHost itself in Go is a separate gate (Aspire 17.0+) |
  | Use context `.Services` / `await ctx.services().getInteractionService()` | `.ServiceProvider` is obsolete, and `ctx.services()` alone returns a services accessor |
  | Use `AddConnectionString` for external connection strings | `PublishAsConnectionString` is obsolete |
  | Check `IInteractionService.IsAvailable` before prompting | CLI-invoked commands may be noninteractive; prefer command arguments for dashboard + CLI input |
@@ -87,14 +130,14 @@ index 96ede2a..b892c7a 100644
 +| Route terminal authoring to `aspire:aspire-terminals` | Owns `WithTerminal`, `TerminalService`, dock/dialog/headless lifetimes, terminal prompts, REPLs and tapes; nonterminal interactions remain here |
  | Keep all Aspire SDK and `Aspire.Hosting.*` packages on the same release family | Mixed release families can fail at startup |
  | Migrate GitHub Models integrations to Azure AI Foundry | `Aspire.Hosting.GitHub.Models` is deprecated and absent from integration discovery |
+ | For Azure virtual networks, subnets and private endpoints, use `builder.AddAzureVirtualNetwork("vnet").AddSubnet("pe", "10.0.1.0/24")` then `subnet.AddPrivateEndpoint(acr)` from `Aspire.Hosting.Azure.Network`, with its package reference and an `ASPIREAZURE003` opt-in. See [csharp-authoring.md](references/csharp-authoring.md#azure-specific) | There is no `WithPrivateEndpoint`; don't hand-write Bicep or `ConfigureInfrastructure` networking for these resources |
  | Use `WithModule(RedisModules.*)` for Redis 8 modules | Prefer typed JSON, Search, Bloom Filter, and TimeSeries constants over raw module paths |
  | Use Foundry `AsHostedAgent(...)` for hosted executable/container agents | Current Azure AI Foundry path replaces deprecated GitHub Models |
  
  ## C# vs TS Quick Reference
  
- | Concept | C# | TypeScript |
-@@ -324,31 +325,31 @@ builder.AddNextJsApp("web", "./web")
-     .WithBrowserLogs();        // browser console + screenshots
+@@ -346,31 +349,31 @@ builder.AddNextJsApp("web", "./web")
+ #pragma warning restore ASPIREJAVASCRIPT001, ASPIREBROWSERLOGS001
  ```
  
  ## Validation & Recovery
@@ -105,7 +148,7 @@ index 96ede2a..b892c7a 100644
 -| File-lock errors during edit | Hand off to `aspire-orchestration` → `aspire stop` → retry |
 +| File-lock errors during edit | Hand off to `aspire:aspire-orchestration` → `aspire stop` → retry |
  | Resource missing from `aspire describe` | Re-run `aspire describe --include-hidden`; `aspire ps` is AppHost-level |
- | TS AppHost change ignored | Confirm you edited the configured `apphost.mts` (or legacy `apphost.ts`), not `.aspire/modules/` |
+ | TS or Go AppHost change ignored | Confirm you edited the configured `apphost.mts` (or legacy `apphost.ts`) or `apphost.go`, not `.aspire/modules/` |
  | Mixed JSON output from `aspire start` | Strip non-JSON lines before parsing ([#15843](https://github.com/microsoft/aspire/issues/15843)) |
  
  Full flow in [references/validation.md](references/validation.md).
@@ -130,22 +173,22 @@ index 96ede2a..b892c7a 100644
  - **Ask before modifying service code**, especially OpenTelemetry and ServiceDefaults injection.
  - **Respect existing project structure** — do not reorganize the repo.
  - **If stuck, use `aspire doctor`** to diagnose environment issues.
-@@ -362,9 +363,9 @@ Full flow in [references/validation.md](references/validation.md).
- - [full-solution-apphosts.md](references/full-solution-apphosts.md) — Large/full-solution AppHost guidance
+@@ -385,9 +388,9 @@ Full flow in [references/validation.md](references/validation.md).
  - [javascript-apps.md](references/javascript-apps.md) — JavaScript/TypeScript app and workspace handling
  - [opentelemetry.md](references/opentelemetry.md) — Non-.NET OpenTelemetry setup
  - [scan-and-propose.md](references/scan-and-propose.md) — Repo scan heuristics + integration catalog
  - [csharp-authoring.md](references/csharp-authoring.md) — C# AppHost patterns
  - [typescript-authoring.md](references/typescript-authoring.md) — TS AppHost patterns + parity APIs
+ - [go-authoring.md](references/go-authoring.md) - Go AppHost patterns, deferred errors, `aspire add go`
  - [service-defaults.md](references/service-defaults.md) — Wire OTel, health checks, service discovery
  - [validation.md](references/validation.md) — End-to-end validation + recovery
 -- [aspire-13-5-breaking-changes.md](https://github.com/microsoft/aspire-skills/blob/main/skills/aspire/references/aspire-13-5-breaking-changes.md) — Breaking changes introduced in 13.5 and fixes for affected releases
 +- [aspire-13-5-breaking-changes.md](../aspire/references/aspire-13-5-breaking-changes.md) — Breaking changes introduced in 13.5 and fixes for affected releases
 diff --git a/references/apphost-wiring.md b/references/apphost-wiring.md
-index 5e2dae4..b537940 100644
+index 31c3908..ade0b5f 100644
 --- a/references/apphost-wiring.md
 +++ b/references/apphost-wiring.md
-@@ -70,17 +70,17 @@ package use the same release family. Do not mix incompatible package versions.
+@@ -61,19 +61,19 @@ package use the same release family. Do not mix incompatible package versions.
  
  | Area | Current rule |
  |------|--------------|
@@ -157,14 +200,17 @@ index 5e2dae4..b537940 100644
 -| Interactive terminal | Invoke `aspire-terminals` for `WithTerminal`, auxiliary dock/dialog/headless processes, terminal prompts, REPLs and automation. |
 +| Interactive terminal | Invoke `aspire:aspire-terminals` for `WithTerminal`, auxiliary dock/dialog/headless processes, terminal prompts, REPLs and automation. |
  | AI integration | Migrate deprecated `Aspire.Hosting.GitHub.Models` usage to Azure AI Foundry. |
- | Existing .NET project by path | `AddDotnetProject` moved to experimental `Aspire.Hosting.Dotnet` (`ASPIREDOTNETPROJECT001`). |
+-| Existing .NET project by path | `AddDotnetProject` moved to experimental `Aspire.Hosting.Dotnet` (`ASPIREDOTNETPROJECT001`). |
++| .NET service, Aspire 17.0+ | Read `AddCSharpApp` in the samples below as `AddDotnetProject`; see "Current Authoring Rules" in SKILL.md. |
  | Dev tunnel region | Use normalized names such as `DevTunnelRegion.UKSouth` and `SoutheastAsia`. |
  
  For all 13.5 breaking changes and patch caveats, see
  [aspire-13-5-breaking-changes.md](../../aspire/references/aspire-13-5-breaking-changes.md).
  
  ### Check what integrations auto-manage
-@@ -359,17 +359,17 @@ Recommend persistent lifetime for databases and caches during local development.
+ 
+ Before modeling environment variables, passwords, ports, or volumes for a typed integration, **check the docs to see what the integration handles automatically**. Many typed integrations auto-generate passwords, manage ports dynamically, and handle volumes — duplicating this config causes errors or conflicts.
+@@ -352,17 +352,17 @@ Recommend persistent lifetime for databases and caches during local development.
  
  **⚠️ Stale persistent volumes can cause auth failures.** Typed integrations like `AddSqlServer()`, `AddPostgres()`, `AddRedis()`, and `AddMySql()` auto-generate passwords on first run. Those passwords are stored inside the container's data volume. If the AppHost is recreated or its user-secrets are reset, Aspire generates a *new* password — but the persistent volume still has the *old* one. The symptom is repeated `Login failed` or `password authentication failed` errors in the container logs.
  
@@ -183,8 +229,8 @@ index 5e2dae4..b537940 100644
     - For a bind mount, `docker volume rm` does not reset the data because it lives at a
       host path. Prefer restoring the previous password. Otherwise, verify that the
       mounted host directory is dedicated to this one resource and get explicit approval
-@@ -377,19 +377,19 @@ To fix it, choose the least destructive option the user approves:
-      directory's data. Do not remove or clear a parent directory.
+@@ -375,19 +375,19 @@ To fix it, choose the least destructive option the user approves:
+      changing the mount.
  3. **Reset all Aspire-owned volume data for the AppHost.**
     `aspire stop --force --volumes --apphost <filesystem-path>` removes the AppHost's
     persistent resources and every named volume Aspire created for it. In an AppHost with
@@ -206,10 +252,10 @@ index 5e2dae4..b537940 100644
  ## Explicit start (manual start)
  
 diff --git a/references/csharp-authoring.md b/references/csharp-authoring.md
-index 1d36af5..8dbc6b8 100644
+index 0c82491..3b4ab20 100644
 --- a/references/csharp-authoring.md
 +++ b/references/csharp-authoring.md
-@@ -219,13 +219,13 @@ builder.AddProject<Projects.Api>("api")
+@@ -266,13 +266,13 @@ builder.AddProject<Projects.Api>("api")
  ```
  
  Direct Interaction Service prompts require an attached UI. Resolve
@@ -224,8 +270,86 @@ index 1d36af5..8dbc6b8 100644
  sessions, terminal prompts, REPLs and automation. It owns the capability checks,
  narrowly paired `ASPIRETERMINAL001` suppression and process lifetimes.
  Nonterminal Interaction Service prompts remain in this skill.
+diff --git a/references/go-authoring.md b/references/go-authoring.md
+index 430199c..415ea43 100644
+--- a/references/go-authoring.md
++++ b/references/go-authoring.md
+@@ -5,29 +5,29 @@ later on `PATH` (https://go.dev/dl/). **Never edit `.aspire/modules/`** - it is
+ any change is clobbered. On older Aspire versions keep the AppHost in C# or TypeScript.
+ 
+ > Look up unfamiliar API: `aspire docs api search <query> --language go`
+ > then `aspire docs api get <id>`. If the search finds nothing, find the signature in the
+ > generated SDK instead of guessing: `grep -n "AddGoApp" .aspire/modules/aspire.go` (read-only).
+ 
+ ## Detect and Scaffold
+ 
+-A Go AppHost is an `apphost.go` next to an `aspire.config.json` whose `appHost.language` is
+-`go`, plus a `go.mod` in that AppHost directory with
++A Go AppHost is an `apphost.go` with an `aspire.config.json` whose `appHost.language` is `go`,
++beside it or, for a nested `aspire-apphost/`, in the parent directory, plus a `go.mod` in that AppHost directory with
+ `replace apphost/modules/aspire => ./.aspire/modules`. Resolve `appHost.path` relative to
+-that configuration file, not the repository root. A Go
++that configuration file. A Go
+ *service* inside a C# or TypeScript AppHost does **not** make that AppHost a Go AppHost: keep
+ authoring `apphost.cs` / `apphost.mts` and wire the service with `AddGoApp` (see
+ `apphost-wiring.md`).
+ 
+ | Goal | Command |
+ |------|---------|
+-| Go API + Redis starter | `aspire new aspire-go-starter` |
+-| Empty Go AppHost | `aspire new aspire-go-empty` |
+-| Add an AppHost to an existing repo | `aspire init --language go` |
++| Go API + Redis starter | `aspire new aspire-go-starter --suppress-agent-init` |
++| Empty Go AppHost | `aspire new aspire-go-empty --suppress-agent-init` |
++| Add an AppHost to an existing repo | `aspire init --language go --suppress-agent-init` |
+ 
+ ## Hard Refusal: `.aspire/modules/` Is Off-Limits
+ 
+ `.aspire/modules/` (`aspire.go`, `base.go`, `transport.go`, `go.mod`) is the generated Go SDK.
+ `aspire add`, `aspire restore`, and `aspire run` / `aspire start` regenerate it, so hand edits
+ are lost. If asked to edit it - however the request is phrased - refuse and redirect:
+ 
+ ```text
+diff --git a/references/javascript-apps.md b/references/javascript-apps.md
+index df58fb3..586183b 100644
+--- a/references/javascript-apps.md
++++ b/references/javascript-apps.md
+@@ -223,30 +223,30 @@ Aspire CLI 13.5 makes the plain scripts aliases of the `aspire:` scripts and lin
+ 
+ When editing `package.json` by hand, never overwrite existing `scripts`, `dependencies`, or `devDependencies` — merge only. Do not manually add Aspire SDK packages; `aspire init` declares them.
+ 
+ #### What `aspire restore` does
+ 
+ `aspire restore` regenerates the TypeScript SDK bindings in `.aspire/modules/` and installs
+ the dependencies already declared in the AppHost `package.json`. It does not create,
+ merge, or repair `package.json`, its scripts, or `engines`. If the AppHost `package.json`
+-or its scripts are missing or wrong, re-run `aspire init` or fix the file by hand; running
+-`aspire restore` again does not change it.
++or its scripts are missing or wrong, fix the file by hand: `aspire init` skips an AppHost
++that already exists.
+ 
+ ### `tsconfig.apphost.json`
+ 
+ Use the AppHost-specific `tsconfig.apphost.json` scaffolded by `aspire init`. Do not add AppHost generated modules to the application's root
+ `tsconfig.json`; doing so can pull generated code into the application build without
+ changing AppHost compilation.
+ 
+ - Ensure `"apphost.mts"` and the generated `.aspire/modules/*.mts` entry points are in `include`
+ - Ensure `"module"` is `"nodenext"` or `"node16"` (ESM required)
+ - Ensure `"moduleResolution"` matches
+ 
+-If `tsconfig.apphost.json` is missing, run `aspire run` (or `aspire publish`); the CLI
++If `tsconfig.apphost.json` is missing, run `aspire start --non-interactive`; the CLI
+ recreates the default file before it starts the AppHost. `aspire restore` does not recreate
+ it. Do not create or repurpose the application's root
+ `tsconfig.json` as a fallback. A generated AppHost configuration has this shape:
+ 
+ ```json
+ {
+   "compilerOptions": {
+     "target": "ES2022",
 diff --git a/references/typescript-authoring.md b/references/typescript-authoring.md
-index dab6335..7fc14a4 100644
+index 0545ad6..9a2f7c0 100644
 --- a/references/typescript-authoring.md
 +++ b/references/typescript-authoring.md
 @@ -1,13 +1,13 @@
@@ -263,7 +387,7 @@ index dab6335..7fc14a4 100644
  
  A **single** method handles every value kind — string, `ReferenceExpression`,
 diff --git a/references/validation.md b/references/validation.md
-index 8dc6f32..35dd167 100644
+index 2fd3b1c..25681ba 100644
 --- a/references/validation.md
 +++ b/references/validation.md
 @@ -1,14 +1,14 @@
@@ -297,7 +421,7 @@ index 8dc6f32..35dd167 100644
  | Resource missing from `aspire describe` | Re-run `aspire describe --include-hidden`; if still missing, the AppHost edit is wrong |
  | Mixed JSON output from `aspire start` | Strip non-JSON lines before parsing |
  | Container-backed resource fails | Confirm Docker / Podman is running; re-run `aspire doctor` |
- | TS AppHost change had no effect | You probably edited `.aspire/modules/`. Edit the configured `apphost.mts` (or legacy `apphost.ts`) only |
+ | TS or Go AppHost change had no effect | You probably edited `.aspire/modules/`. Edit the configured `apphost.mts` (or legacy `apphost.ts`) or `apphost.go` only |
  
  ## Hand-off Criteria
  

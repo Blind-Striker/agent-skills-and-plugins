@@ -1,12 +1,10 @@
 ---
 name: aspire-monitoring
-description: "Observe an Aspire app, local or deployed: logs, traces, spans,
-  metrics, resource state, telemetry export, browser logs, the dashboard, App
-  Insights, AKS and container app logs. Use for aspire
-  logs/otel/describe/ps/export/dashboard. Not for start/stop
-  (aspire-orchestration), deploy (aspire-deployment), AppHost edits such as
-  WithBrowserLogs() (aspireify) or terminals (aspire-terminals). Also DevTunnel
-  URLs and describe --include-hidden. Not for Azure provisioning."
+description: "Observe an Aspire app, local or deployed: resource state and URLs,
+  logs, traces, metrics, browser logs, the dashboard, App Insights, AKS and
+  container app logs. Use for aspire logs/otel/describe/ps/export/dashboard. Not
+  for start/stop (aspire-orchestration), deploy (aspire-deployment), AppHost
+  code (aspireify) or terminals (aspire-terminals)."
 license: MIT
 ---
 
@@ -88,8 +86,10 @@ aspire describe --format Json
 # ✅ When a resource you expect is missing, retry with --include-hidden
 aspire describe --include-hidden --format Json
 
-# ✅ Get endpoints from describe, not guessing ports
-ENDPOINT=$(aspire describe apiservice --format Json | jq -r '.endpoints[0].url')
+# ✅ Get endpoints from describe, not guessing ports. Wait first; jq -e fails when
+#    there is no external URL. JSON keeps AppHost order, not the https-first table order.
+aspire wait apiservice
+ENDPOINT=$(aspire describe apiservice --format Json | jq -er '[.resources[0].urls[]? | select(.isInternal | not) | .url][0] // empty')
 
 # ✅ Use --apphost <path> when multiple AppHosts exist
 aspire describe --apphost ./src/MyApp.AppHost/
@@ -187,8 +187,7 @@ Agents inspecting a running dashboard should know:
 - **Terminal view** — resources configured with experimental `WithTerminal()` open as
   interactive sessions in the dashboard. Invoke `deniz-dotnet-aspire:aspire-terminals` for terminal
   authoring, input, dock/dialog lifetimes and tapes; logs/traces remain here.
-- **No dashboard AI Assistant** — it was removed in 13.5. Use `aspire agent init` and the
-  AppHost/CLI agent integration instead.
+- **No dashboard AI Assistant** — it was removed in 13.5. Use the Aspire CLI instead.
 - **VS Code launch is opt-in** — the Aspire extension no longer opens the dashboard
   automatically. Use its in-editor dashboard or configure `dashboardBrowser` /
   `launch.json`.
@@ -214,8 +213,14 @@ The Aspire CLI talks to a *running AppHost* through a local backchannel socket a
 
 ## Project-Local Skill Routing
 
-If `.agents/skills/aspire/SKILL.md` exists (from `aspire agent init`), see its
-`references/monitoring.md` for deeper telemetry workflow guidance.
+If `.agents/skills/aspire/SKILL.md` exists, check `aspire --version`.
+
+- **Aspire 13.6 and earlier:** `aspire agent init` installed it. See its
+  `references/monitoring.md` for deeper telemetry workflow guidance.
+- **Aspire 17.0 and later:** Aspire no longer updates it, so treat the copy as stale
+  unless the user says they maintain it. Use this skill, tell the user the copy is
+  stale, and suggest deleting it
+  unless it has edits they want to keep.
 
 ## References
 

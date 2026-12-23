@@ -26,24 +26,27 @@
   "deniz-dotnet-aspire/aspire": {
     "source": "aspire-skills/skills/aspire",
     "files": {
-      "SKILL.md": "0ed48e9d1117196ec8211b1bc3bd48bea18b376e",
-      "references/aspire-13-3-breaking-changes.md": "3d3783d03c66ba091b0a4f673fe4d8a1f2e4c2fa",
+      "SKILL.md": "70aaf3b6a98fd0fbc02cf416d2fca9f149353739",
+      "references/aspire-13-3-breaking-changes.md": "fed7f240a0396e94bacecd60ea41a283353285c4",
       "references/aspire-13-5-breaking-changes.md": "b60f4859dbb05774d5647220f981198dcaf6ebe6"
     }
   },
   "deniz-dotnet-aspire/aspire-deployment": {
     "source": "aspire-skills/skills/aspire-deployment",
     "files": {
-      "SKILL.md": "62e9bddb6cd116124dc19c720cbe9c426fc3b102",
-      "references/preflight.md": "0d0a8772361820c14943d3bd7f244af862ffe470"
+      "SKILL.md": "6cfb1de3af86198634bc3478ff82a6d4093003c8",
+      "references/azure.md": "2441dc24b30c29dc7881a773478733ed3b0ace67",
+      "references/cicd.md": "d54bdb0ecc3d8c4950d4ff59754e8920fe630ece",
+      "references/kubernetes.md": "258f896eb292e209ad8e8154fe457c1c4a5b35c7",
+      "references/preflight.md": "41e937f048eb8d8711df271f6d81185c3a95ea4e"
     }
   },
   "deniz-dotnet-aspire/aspire-init": {
     "source": "aspire-skills/skills/aspire-init",
     "files": {
-      "SKILL.md": "3dbcead3b0dd2c5b787d7b122ece41e989ce7eac",
-      "references/init-workflow.md": "2dc71ae3cbb2959a60ec5f1c3542dd2ed8151e28",
-      "references/templates.md": "fae2c0216fae91f72b60cae08ee9b904c4cb3dcf"
+      "SKILL.md": "c3afe47daf2d313bff526e6adff352b6c99f1cd5",
+      "references/init-workflow.md": "4c6c1ee458bbbdeb70d7738d1d9b7e14cd170af0",
+      "references/templates.md": "6c5f9539eabf41670bff22829ba24efc7c47c52c"
     }
   },
   "deniz-dotnet-aspire/aspire-integration-testing": {
@@ -56,22 +59,24 @@
   "deniz-dotnet-aspire/aspire-monitoring": {
     "source": "aspire-skills/skills/aspire-monitoring",
     "files": {
-      "SKILL.md": "5ee5225261b94e565c64d1194d3ffaed652b480a",
-      "references/diagnostics-bridge.md": "115d77ea6bb2711a4aca05b48bdabdce7ef007cf",
+      "SKILL.md": "a11f0b974659c05d972e55b4feb57ec8c1905fa4",
+      "references/diagnostics-bridge.md": "b35b417e01d96942057f07481dc9633658125dc7",
       "references/monitoring.md": "9194c704587bfab87c16b32b1e9b36143e46f5ac"
     }
   },
   "deniz-dotnet-aspire/aspire-orchestration": {
     "source": "aspire-skills/skills/aspire-orchestration",
     "files": {
-      "SKILL.md": "81d5e2f5894e206638b0c4bbe64d6699c58a1b49",
-      "references/app-commands.md": "64c19e184aa9e0edda15e517c13791cc01b6830a"
+      "SKILL.md": "8b400d94f120b25c2cd6cbb3643f18bbd22310da",
+      "references/app-commands.md": "478ece9973e8043c960bf524f9d5c0e2d1bcf293",
+      "references/detection.md": "af5909121491ecef741b2103e6ab21d407d76981",
+      "references/safety-guardrails.md": "07dc61c73f4d4714c159e016e1dec0cedebbbcd1"
     }
   },
   "deniz-dotnet-aspire/aspire-project-v2-migration": {
     "source": "aspire-skills/skills/aspire-project-v2-migration",
     "files": {
-      "SKILL.md": "f2a4706ef35da1f277759fd1bee5ad02eea4351b"
+      "SKILL.md": "435a8ad5b629bc34f6e9b9eb2c5a53d489e8a4d3"
     }
   },
   "deniz-dotnet-aspire/aspire-service-defaults": {
@@ -83,18 +88,21 @@
   "deniz-dotnet-aspire/aspire-terminals": {
     "source": "aspire-skills/skills/aspire-terminals",
     "files": {
-      "SKILL.md": "4a9ecec7dd98886dda8a8b03601821c311be47ae",
-      "references/automation-and-cli.md": "9ff184eb324a1f1ae2cbb4ba7ff32ff0a8c1c10f"
+      "SKILL.md": "02dae96e3ae7b66dbed8db9b29d70ec16148b41c",
+      "references/automation-and-cli.md": "9ff184eb324a1f1ae2cbb4ba7ff32ff0a8c1c10f",
+      "references/resource-terminals.md": "346ba5b54c259aaee01bf9a9c50501965ea5099e"
     }
   },
   "deniz-dotnet-aspire/aspireify": {
     "source": "aspire-skills/skills/aspireify",
     "files": {
-      "SKILL.md": "96ede2a23c175f72c25163623cd4ea93760fee1b",
-      "references/apphost-wiring.md": "5e2dae44def40a1038cfb9948d4834bf784883df",
-      "references/csharp-authoring.md": "1d36af5e7e6d66e9d3b8850dd01d2e71ee52472c",
-      "references/typescript-authoring.md": "dab63352081688f0afc07f9a8f9e3927f2de72e2",
-      "references/validation.md": "8dc6f326b890383edad4878488d03962cf277401"
+      "SKILL.md": "fcbc67846419e08a364c02d6721a2d1630c71f61",
+      "references/apphost-wiring.md": "31c3908662c3e8dc8b6321ba575e1c4896e28c81",
+      "references/csharp-authoring.md": "0c8249141d197225275dea1f061278cc5ecbd13d",
+      "references/go-authoring.md": "430199cc41cd4e403a7e3e45365718624dbeea09",
+      "references/javascript-apps.md": "df58fb38ba3026bc83b2e935848c2ef279e792b9",
+      "references/typescript-authoring.md": "0545ad66e25f8500a4fd4652f8562cffe4c9d629",
+      "references/validation.md": "2fd3b1cd6b4c12ba24800971c2b0054700cfc419"
     }
   },
   "deniz-dotnet-general/aot-trimming": {

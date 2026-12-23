@@ -6,7 +6,7 @@ index 5244733..5334da4 100644
  ---
  name: aspire-service-defaults
 -description: Create a shared ServiceDefaults project for Aspire applications. Centralizes OpenTelemetry, health checks, resilience, and service discovery configuration across all services.
-+description: Customize the shared ServiceDefaults project of an Aspire application, which centralizes OpenTelemetry, health checks, resilience, and service discovery configuration across all services. A missing project comes from aspireify or the aspire-servicedefaults template, not a hand-written one.
++description: "Customize an Aspire app's shared ServiceDefaults project: OpenTelemetry, health checks, resilience and service discovery for all services. If it is missing, use aspireify or the aspire-servicedefaults template, not a hand-written one."
  user-invocable: false
  ---
  

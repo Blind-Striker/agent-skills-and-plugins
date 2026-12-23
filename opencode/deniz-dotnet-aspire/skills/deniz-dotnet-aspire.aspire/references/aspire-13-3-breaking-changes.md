@@ -12,10 +12,10 @@ code, scripts, CI snippets, or skill routing. Source:
 | Change | Migration |
 |--------|-----------|
 | `--log-level` → `--pipeline-log-level` on `aspire publish` / `aspire deploy` | Update CI/CD scripts to use `--pipeline-log-level <level>`. |
-| Dashboard MCP server **removed** along with `ASPIRE_DASHBOARD_MCP_ENDPOINT_URL` | Use AppHost-level MCP via `aspire agent init`. On 13.6+, MCP is opt-in: run `aspire agent init --mcp`. See [Dashboard MCP migration](#dashboard-mcp-migration). |
+| Dashboard MCP server **removed** along with `ASPIRE_DASHBOARD_MCP_ENDPOINT_URL` | Use AppHost-level MCP via `aspire agent init`. On 13.6+, MCP is opt-in: run `aspire agent init --mcp --skills none`. See [Dashboard MCP migration](#dashboard-mcp-migration). |
 | `NameOutput` → `NameOutputReference` (Azure Network resources) | Replace every `*.NameOutput` with `*.NameOutputReference`. |
 | `OtlpEndpointEnvironmentVariableName` property removed | Remove the property; OTLP endpoint env var is managed automatically. |
-| `AksSkuTier` enum removed | Delete the reference. AKS control-plane defaults to **Free** SKU. |
+| `AksSkuTier` enum removed | Delete the reference. AKS control-plane defaults to **Free** SKU, and to paid **Standard** from Aspire 17.0. |
 | `AddAndPublishPromptAgent` API removed | Use `AddPromptAgent` — returns a working `AzurePromptAgentResource`. |
 | Kubernetes Ingress / Gateway routing types moved namespaces | Update `using` directives where these types are referenced directly. |
 | `package.json` `engines.node` no longer drives Node image selection | Pin Node version explicitly via `WithDockerfile` or your Dockerfile base image. |
@@ -53,15 +53,16 @@ now connect to your Aspire app through an **AppHost-level MCP server** plus skil
 `aspire agent init`.
 
 ```bash
-# Replace any prior dashboard-MCP setup with:
-aspire agent init
+# Replace any prior dashboard-MCP setup with (13.6+; in 13.5, run it without flags):
+aspire agent init --mcp --skills none
 ```
 
 > **On Aspire 13.6+:** MCP configuration is strictly opt-in. Plain `aspire agent init`,
-> and the agent setup chained from `aspire new` / `aspire init`, install skills but do not
-> configure MCP. To replace a dashboard-MCP setup on 13.6+, run
-> `aspire agent init --mcp`. Add `--non-interactive` for agent execution, and keep any
-> `--skills` / `--skill-locations` selections. In 13.5, select the MCP server option
+> and the agent setup chained from `aspire new` / `aspire init`, configure Aspire agent
+> guidance but do not configure MCP. To replace a dashboard-MCP setup on 13.6+, run
+> `aspire agent init --mcp --skills none`. Add `--non-interactive` for agent execution, and keep
+> any other agent setup flags already chosen: `--skill-locations` in 13.6, or `--agents` and
+> `--scope` in 17.0 and later. In 13.5, select the MCP server option
 > in interactive `aspire agent init`.
 
 Detection covers GitHub Copilot, Claude, Cursor, and any other agent that supports skills or
@@ -76,7 +77,7 @@ In 13.3, `aspire init` drops a skeleton (`aspire.config.json` + AppHost stub) an
 
 Workflow:
 
-1. `aspire init --language csharp|typescript --non-interactive`
+1. `aspire init --language csharp|typescript --non-interactive --suppress-agent-init`
 2. Hand off to the `deniz-dotnet-aspire.aspireify` skill (in-plugin sibling or project-local
    `.agents/skills/aspireify/SKILL.md`) to scan the repo, propose a resource graph, edit the
    AppHost, wire `Aspire.ServiceDefaults` + OTel, and validate via `aspire start`.
@@ -98,12 +99,13 @@ recommending Aspire-related changes against an existing repo.
 4. **Search for breaking-change identifiers** in AppHost code:
    - `NameOutput` → `NameOutputReference`
    - `AddAndPublishPromptAgent` → `AddPromptAgent`
-   - `AksSkuTier` → delete (defaults to Free)
+   - `AksSkuTier` → delete (defaults to Free; Standard from 17.0)
    - `OtlpEndpointEnvironmentVariableName` → delete
    - `ASPIREEXTENSION001` → `ASPIREJAVASCRIPT001`
 5. **Replace `dotnet new aspire-py-starter`** with `aspire new aspire-py-starter`.
 6. **Rerun `aspire agent init`** if you previously relied on the dashboard MCP server or its
-   `ASPIRE_DASHBOARD_MCP_ENDPOINT_URL` env var. On 13.6+, run `aspire agent init --mcp`.
+   `ASPIRE_DASHBOARD_MCP_ENDPOINT_URL` env var. On 13.6+, run
+   `aspire agent init --mcp --skills none`.
    Without `--mcp`, it doesn't configure MCP.
 7. **Re-pin Node versions** in Dockerfiles if you were relying on `package.json`
    `engines.node` for base-image selection.

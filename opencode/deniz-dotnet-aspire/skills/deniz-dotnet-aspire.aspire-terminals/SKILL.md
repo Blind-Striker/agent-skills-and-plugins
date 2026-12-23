@@ -3,13 +3,11 @@ name: deniz-dotnet-aspire.aspire-terminals
 description: "Author and automate terminals in an Aspire app: WithTerminal,
   TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire
   terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for
-  plain shell commands, AppHost wiring or nonterminal prompts (aspireify),
-  start/stop (aspire-orchestration), logs (aspire-monitoring) or deploy
-  (aspire-deployment). Also TerminalLaunchOptions, TerminalPlacement and
-  AspireTerminalKey."
+  plain shell commands, or for other AppHost code and nonterminal prompts
+  (aspireify)."
 metadata:
   author: Microsoft
-  version: 0.0.5
+  version: 0.0.6
 ---
 
 # Aspire Terminals

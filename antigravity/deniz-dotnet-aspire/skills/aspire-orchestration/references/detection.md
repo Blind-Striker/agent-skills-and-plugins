@@ -6,8 +6,8 @@
 
 ### 1. C# AppHost (Definitive — Strongest Signal)
 
-Look for `.csproj` files containing the Aspire AppHost SDK reference, regardless of
-its version:
+Look for `.csproj` files that reference `Aspire.Hosting.AppHost` (Aspire 17.0 and later) or
+`Aspire.AppHost.Sdk` (earlier, shown here):
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -18,13 +18,13 @@ its version:
 </Project>
 ```
 
-**Detection method**: Search for `Aspire.AppHost.Sdk` in `.csproj` files:
+**Detection method**: Search `.csproj` files for either reference:
 
 ```bash
-grep -rl "Aspire.AppHost.Sdk" --include="*.csproj" .
+grep -rlE 'Aspire\.AppHost\.Sdk|"Aspire\.Hosting\.AppHost"' --include="*.csproj" .
 ```
 
-This is the **definitive signal** — if a `.csproj` contains this SDK reference, it is an Aspire AppHost project. All Aspire CLI commands should target this project's directory.
+This is the **definitive signal** — if a `.csproj` contains either reference, it is an Aspire AppHost project. All Aspire CLI commands should target this project's directory.
 
 ### 1b. File-Based C# AppHost (Definitive)
 
@@ -61,9 +61,35 @@ layout. Explain that `aspire update --migrate` updates Aspire packages and migra
 artifacts together, then run `aspire update --migrate --yes --non-interactive` only after
 the user approves both mutation scopes.
 
+### 2b. Go AppHost (Definitive)
+
+Go AppHosts require Aspire 17.0 or later. Look for `apphost.go` with an
+`aspire.config.json` whose `appHost.language` is `go`, beside it or, for a nested `aspire-apphost/`,
+in the parent directory:
+
+Check the configuration of **each** discovered entry point, including AppHosts in
+subdirectories. This Bash example
+uses `jq` to check the nested language property and prints matching Go AppHost paths:
+
+```bash
+while IFS= read -r -d '' APPHOST_FILE; do
+  CONFIG_FILE="$(dirname "$APPHOST_FILE")/aspire.config.json"
+  [ -f "$CONFIG_FILE" ] || CONFIG_FILE="$(dirname "$APPHOST_FILE")/../aspire.config.json"
+  if [ -f "$CONFIG_FILE" ] && jq -e '.appHost.language == "go"' "$CONFIG_FILE" > /dev/null; then
+    printf '%s\n' "$APPHOST_FILE"
+  fi
+done < <(find . -type f -name "apphost.go" -not -path "*/vendor/*" -print0)
+```
+
+The AppHost is its own Go module: a `go.mod` at the AppHost directory root (`module apphost`) whose `replace` points
+`apphost/modules/aspire` at the generated `.aspire/modules` SDK, which `apphost.go` imports to
+call `aspire.CreateBuilder()`. A Go service inside a C# or TypeScript AppHost, or a `go.mod`
+on its own, does **not** make the AppHost a Go AppHost: check which AppHost entry point the
+repository actually has.
+
 ### 3. `.aspire/modules/` Directory (High Confidence)
 
-Aspire generates a `.aspire/modules/` directory for TypeScript AppHost support files. Its presence strongly indicates an Aspire project:
+Aspire generates a `.aspire/modules/` directory for TypeScript and Go AppHost support files. Its presence strongly indicates an Aspire project:
 
 ```bash
 [ -d ".aspire/modules" ] && echo "Aspire project detected"
@@ -106,9 +132,10 @@ When scanning a repository, check signals in this order:
 
 | Priority | Signal | What It Means |
 |----------|--------|---------------|
-| 1 | `Aspire.AppHost.Sdk` in `.csproj` | This IS the AppHost — target for `aspire start` |
+| 1 | `Aspire.Hosting.AppHost` or `Aspire.AppHost.Sdk` in `.csproj` | This IS the AppHost — target for `aspire start` |
 | 1b | `apphost.cs` or `#:sdk Aspire.AppHost.Sdk` in `.cs` | File-based C# AppHost — target for `aspire start` |
 | 2 | `apphost.mts` or legacy `apphost.ts` file | TypeScript AppHost — target for `aspire start` |
+| 2b | `apphost.go` with `aspire.config.json` beside it or in the parent directory, with `appHost.language` `go` | Go AppHost (Aspire 17.0 or later), target for `aspire start` |
 | 3 | `.aspire/modules/` directory | Aspire project — look for the AppHost |
 | 4 | `aspire.config.json` or `.aspire/` | Aspire project — look for the AppHost |
 | 5 | `<IsAspireSharedProject>true` or `*.ServiceDefaults.csproj` references | Part of Aspire solution — AppHost is elsewhere |
@@ -119,14 +146,21 @@ The Aspire CLI commands must be run from the correct context. After detecting an
 
 ```bash
 # Find the AppHost project directory
-APPHOST_DIR=$(dirname $(grep -rl "Aspire.AppHost.Sdk" --include="*.csproj" .))
+APPHOST_DIR=$(dirname $(grep -rlE 'Aspire\.AppHost\.Sdk|"Aspire\.Hosting\.AppHost"' --include="*.csproj" .))
 
 # Or for file-based C# AppHost
 APPHOST_FILE=$(find . -name "apphost.cs" -not -path "*/node_modules/*" | head -1)
 
 # Or for TypeScript
 APPHOST_DIR=$(dirname $(find . \( -name "apphost.mts" -o -name "apphost.ts" \) -not -path "*/node_modules/*" | head -1))
+
+# Or for Go (Aspire 17.0 or later), choose a validated path from the detection above
+APPHOST_FILE="<selected-go-apphost-path>"
+APPHOST_DIR=$(dirname "$APPHOST_FILE")
 ```
+
+If detection returns several Go AppHosts, select the intended one before running lifecycle
+commands; do not use the first unvalidated `apphost.go` found in the repository.
 
 ## Common Project Structures
 
@@ -160,6 +194,20 @@ MyApp/
 │   └── web/                    ← Frontend project
 ├── .aspire/
 │   └── modules/
+└── aspire.config.json
+```
+
+### Typical Go Aspire Project
+
+```
+MyApp/
+├── apphost.go                  ← Go AppHost
+├── go.mod                      ← AppHost module (replace points at .aspire/modules)
+├── api/                        ← Go service project (own go.mod)
+│   ├── go.mod
+│   └── main.go
+├── .aspire/
+│   └── modules/                ← Aspire-generated Go SDK (git-ignored)
 └── aspire.config.json
 ```
 

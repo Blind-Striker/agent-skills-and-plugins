@@ -106,8 +106,8 @@ aspire wait apiservice
 # ✅ Wait with extended timeout for slow resources
 aspire wait postgres --timeout 120
 
-# ✅ Wait then interact
-aspire wait apiservice && curl $(aspire describe apiservice --format Json | jq -r '.endpoints[0].url')
+# ✅ Wait then interact; jq -e stops the chain when there is no external URL
+aspire wait apiservice && ENDPOINT=$(aspire describe apiservice --format Json | jq -er '[.resources[0].urls[]? | select(.isInternal | not) | .url][0] // empty') && curl "$ENDPOINT"
 ```
 
 ### Machine-Readable Output
@@ -354,7 +354,6 @@ AI agents run in non-interactive terminals. Some Aspire CLI commands may prompt 
 # ✅ Agent-safe commands
 aspire start --non-interactive --apphost <filesystem-path>
 aspire deploy --non-interactive
-aspire agent init --non-interactive
 ```
 
 > ⚠️ **Known issue**: `aspire agent init --non-interactive` is broken in some versions ([#16264](https://github.com/microsoft/aspire/issues/16264), [#15071](https://github.com/microsoft/aspire/issues/15071)). If it fails, instruct the user to run it from a standard terminal.

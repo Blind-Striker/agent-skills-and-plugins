@@ -39,8 +39,8 @@ In an owned body, the spelling states the runtime audience:
 
 After localization, an own namespace is authoritative build state. A missing own target or an
 audience mismatch is an error. A recognized upstream namespace left unreplaced is a per-reference
-warning. Other namespaces warn once with occurrence count and example paths, except for a narrow
-exact-address allowlist of known prose lookalikes. Unknown namespaces are not silently promoted into
+warning. Other namespaces warn once with occurrence count and example paths. A narrow
+exact-address allowlist of known lookalikes, such as the npm script `aspire:start`, is exempt from both. Unknown namespaces are not silently promoted into
 dependencies.
 
 ### Paths

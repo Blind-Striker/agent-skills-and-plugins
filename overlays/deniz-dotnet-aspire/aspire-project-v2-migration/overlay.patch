@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index f2a4706..2b17bed 100644
+index 435a8ad..bc27729 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -5,17 +5,17 @@ description: >-
@@ -19,9 +19,33 @@ index f2a4706..2b17bed 100644
  license: MIT
  metadata:
    author: Microsoft
-   version: "0.0.5"
+   version: "0.0.6"
  ---
-@@ -246,13 +246,13 @@ Do not disable file-app Native AOT, replace a custom publishing model, or promis
+@@ -54,19 +54,20 @@ The publishing and TypeScript options changes are merged upstream, but a 13.6
+ version label alone does not prove that a consumer's packages contain them.
+ See [compatibility-and-validation.md](references/compatibility-and-validation.md)
+ for the merged API baseline and publishing boundaries.
+ 
+ ## Project-Local Skill Override
+ 
+ If `.agents/skills/aspire-project-v2-migration/SKILL.md` exists, check `aspire --version`.
+ On Aspire 13.6 and earlier, warn the user and defer to that project-local skill while
+-retaining these safety gates. On Aspire 17.0 and later, treat the copy as stale unless the
+-user says they maintain it. Use this skill, tell the user the copy is stale, and suggest
+-`aspire doctor`, which lists each copy and explains how to remove it.
++retaining these safety gates. On Aspire 17.0 and later, Aspire no longer updates it, so treat
++the copy as stale unless the user says they maintain it. Use this skill, tell the user the copy
++is stale, and suggest deleting it
++unless it has edits they want to keep.
+ 
+ ## Workflow
+ 
+ ### 1. Inventory actual behavior
+ 
+ Keep the assessment read-only in the application workspace. Inspect source and
+ already-resolved metadata; do not restore, build, run, or regenerate SDK files
+ before approval, even for capability discovery. If preparation is necessary to
+@@ -249,13 +250,13 @@ Do not disable file-app Native AOT, replace a custom publishing model, or promis
  unfinished watch/hot-reload/partial-run behavior without explicit evidence and
  approval.
  

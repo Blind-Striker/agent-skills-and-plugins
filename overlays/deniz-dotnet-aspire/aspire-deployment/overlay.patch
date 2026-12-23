@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 5c6266c..66307ac 100644
+index 6cfb1de..69a637c 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -129,17 +129,17 @@ Migrate obsolete 13.5 surfaces while editing deployment code:
+@@ -130,17 +130,17 @@ Migrate obsolete 13.5 surfaces while editing deployment code:
  - use `.Services` instead of hosting context `.ServiceProvider`;
  - use `AddConnectionString` instead of `PublishAsConnectionString`; and
  - migrate deprecated `Aspire.Hosting.GitHub.Models` resources to Azure AI Foundry.
@@ -13,7 +13,7 @@ index 5c6266c..66307ac 100644
     - Start with `aspire ls` to list AppHosts in the current scope, then use `aspire.config.json`, AppHost project files, or `aspire ps` if more context is needed.
 -   - If no AppHost exists, stop deployment work and invoke the `aspireify` skill to initialize/wire the AppHost before continuing.
 +   - If no AppHost exists, stop deployment work and invoke the `aspire:aspireify` skill to initialize/wire the AppHost before continuing.
-    - Identify C# vs TypeScript AppHost.
+    - Identify the AppHost language: C#, TypeScript, or Go (`apphost.go`).
     - Prefer Aspire CLI commands for discovery and state inspection.
  2. **Clarify or infer the deployment target.**
     - If the user named Docker Compose, Kubernetes, Azure Container Apps, Azure App Service, Azure Kubernetes Service (AKS), or AWS, load that target reference without asking again.
@@ -21,7 +21,7 @@ index 5c6266c..66307ac 100644
     - If exactly one target environment already exists, use it and state what was detected.
     - If multiple targets exist, none exists, or the user says only "Azure", ask where to deploy using the choices above.
  3. **Load target and app-type references.**
-@@ -217,31 +217,31 @@ Use `aspire secret list` for AppHost user secrets when appropriate, but do not p
+@@ -218,39 +218,40 @@ Use `aspire secret list` for AppHost user secrets when appropriate, but do not p
  
  - [references/docker-compose.md](references/docker-compose.md) - Docker Compose target, generated files, environment variables, cleanup.
  - [references/kubernetes.md](references/kubernetes.md) - Kubernetes and Azure Kubernetes Service (AKS) target selection, Helm output, registry requirements, kubectl/Helm checks.
@@ -56,12 +56,92 @@ index 5c6266c..66307ac 100644
  
  ## Project-Local Skill Override
  
- If `.agents/skills/aspire-deployment/SKILL.md` exists (dropped by `aspire agent init`),
+ If `.agents/skills/aspire-deployment/SKILL.md` exists, check `aspire --version`.
+ 
+ - **Aspire 13.6 and earlier:** `aspire agent init` installed it. Prefer it over this plugin
+   skill. It is the authoritative project-local version, with content version-aligned to the
+   user's Aspire CLI. This plugin skill is the always-on safety net for repos that have not
+   yet run `aspire agent init`.
+-- **Aspire 17.0 and later:** Aspire registers this plugin instead, so treat the copy as
+-  stale unless the user says they maintain it. Use this skill, tell the user the copy is
+-  stale, and suggest `aspire doctor`, which lists each copy and explains how to remove it.
++- **Aspire 17.0 and later:** Aspire no longer updates it, so treat the copy as stale
++  unless the user says they maintain it. Use this skill, tell the user the copy is
++  stale, and suggest deleting it
++  unless it has edits they want to keep.
+diff --git a/references/azure.md b/references/azure.md
+index 2441dc2..c96041c 100644
+--- a/references/azure.md
++++ b/references/azure.md
+@@ -303,17 +303,17 @@ Published Azure artifacts are for preview or handoff. `aspire deploy` resolves p
+ ## Destroy
+ 
+ Use Aspire to run the Azure target's destroy pipeline:
+ 
+ ```bash
+ aspire destroy --environment <name>
+ ```
+ 
+-For Azure, `aspire destroy` delegates to the Azure deployment target for the selected AppHost/environment. Confirm the Azure subscription, resource group, environment name, and AppHost before running destroy. Use `--yes` only after the user has explicitly approved teardown or in an environment-protected cleanup workflow. Use Azure CLI after destroy to verify resource removal or investigate leftovers; do not start with `az group delete` or target-specific delete commands for resources managed by the Aspire Azure target unless `aspire destroy` cannot complete.
++For Azure, `aspire destroy` delegates to the Azure deployment target for the selected AppHost/environment. It deletes the whole resource group recorded at deploy time, including resources that Aspire did not create. Confirm the Azure subscription, resource group, environment name, and AppHost before running destroy. Use `--yes` only after the user has explicitly approved teardown or in an environment-protected cleanup workflow. Use Azure CLI after destroy to verify resource removal or investigate leftovers; do not start with `az group delete` or target-specific delete commands for resources managed by the Aspire Azure target unless `aspire destroy` cannot complete.
+ 
+ ## Common troubleshooting
+ 
+ Use Azure CLI to inspect live Azure state that Aspire deployed, while keeping deployment changes in the AppHost and `aspire deploy`.
+ 
+ Start by confirming the active subscription and resource group:
+ 
+ ```bash
+diff --git a/references/cicd.md b/references/cicd.md
+index d54bdb0..0431cef 100644
+--- a/references/cicd.md
++++ b/references/cicd.md
+@@ -232,16 +232,18 @@ Use `aspire destroy` for teardown workflows that intentionally run the AppHost d
+   if: ${{ github.event_name == 'workflow_dispatch' }}
+   env:
+     Azure__SubscriptionId: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+     Azure__Location: ${{ vars.AZURE_LOCATION }}
+     Azure__ResourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+   run: aspire destroy --environment production --yes --non-interactive
+ ```
+ 
++**A successful run does not prove that anything was deleted.** For Azure and Docker Compose, `aspire destroy` reads the deployment state that `aspire deploy` saved under `~/.aspire/deployments`, not these environment variables. A clean runner has no such state, so the job can report "Nothing to destroy" and pass while the resources keep running and costing money. Check in the cloud that they are gone.
++
+ Keep destroy jobs manually triggered or gated by a protected GitHub Environment. Reuse the same target authentication, AppHost path, environment, and parameter conventions as deploy. Do not put destroy into normal validation or deploy jobs unless the workflow owns temporary infrastructure and teardown is part of the tested lifecycle. If CI also created external infrastructure that is outside the Aspire deployment target, such as a temporary Kubernetes cluster or registry, clean that up in separate explicit provider-specific steps after the Aspire destroy step.
+ 
+ ## Azure GitHub Actions auth
+ 
+ Use the repository's preferred Azure auth pattern. For OIDC with `azure/login`, ensure the workflow has `id-token: write` and the cloud app/federated credential is configured:
+ 
+ ```yaml
+ - name: Azure login
+diff --git a/references/kubernetes.md b/references/kubernetes.md
+index 258f896..37341d5 100644
+--- a/references/kubernetes.md
++++ b/references/kubernetes.md
+@@ -180,16 +180,17 @@ For existing/external clusters:
+ - Namespace/release/chart settings are understood if Helm settings are customized.
+ 
+ For Azure Kubernetes Service (AKS):
+ 
+ - Azure CLI auth is available (`az login` for local deploy).
+ - Subscription, location, and resource group source are known.
+ - `Azure:SubscriptionId` / `Azure__SubscriptionId` and `Azure:Location` / `Azure__Location` are configured or can be prompted.
+ - Node pool defaults fit the target subscription/region, or the AppHost customizes node pools.
++- On Aspire 17.0 and later, the AKS clusters that Aspire creates use the paid Standard control-plane tier (13.x: Free). Redeploying a cluster made by 13.x also moves it to Standard and changes its identities, which can drain and reimage its nodes. Tell the user before `aspire deploy`. To keep Free, read "Cluster tier" in `aspire docs get "azure-kubernetes-service-aks-integration"`.
+ 
+ ## Preview and publish
+ 
+ Generate Helm artifacts without applying them:
+ 
+ ```bash
+ aspire publish -o k8s-artifacts
+ ```
 diff --git a/references/preflight.md b/references/preflight.md
-index 0d0a877..0e47871 100644
+index 41e937f..fd44934 100644
 --- a/references/preflight.md
 +++ b/references/preflight.md
-@@ -3,17 +3,17 @@
+@@ -3,20 +3,20 @@
  Use this reference for every Aspire deployment target.
  
  ## AppHost discovery
@@ -72,11 +152,15 @@ index 0d0a877..0e47871 100644
  2. If `aspire ls` shows exactly one AppHost, use it.
 -3. If `aspire ls` shows no AppHosts, stop deployment work and invoke the `aspireify` skill to initialize/wire the AppHost before continuing.
 +3. If `aspire ls` shows no AppHosts, stop deployment work and invoke the `aspire:aspireify` skill to initialize/wire the AppHost before continuing.
- 4. If `aspire ls` shows multiple AppHosts or discovery is still ambiguous, inspect `aspire.config.json`, `*.AppHost.csproj`, `apphost.cs`, current `apphost.mts`, or legacy `apphost.ts`.
+ 4. If `aspire ls` shows multiple AppHosts or discovery is still ambiguous, inspect `aspire.config.json`, `*.AppHost.csproj`, `apphost.cs`, current `apphost.mts`, legacy `apphost.ts`, or `apphost.go` (Go AppHost, Aspire 17.0 or later).
  5. For C# project AppHosts, confirm the project references Aspire AppHost support.
- 6. For C# single-file AppHosts, look for the Aspire AppHost SDK directive.
+-6. For C# single-file AppHosts, look for the Aspire AppHost SDK directive.
++6. For C# single-file AppHosts, look for `#:package Aspire.Hosting.AppHost` (17.0 and later) or the Aspire AppHost SDK directive (earlier).
  7. For TypeScript AppHosts, look for the AppHost file and generated module support.
+ 8. For Go AppHosts, look for `apphost.go` next to a `go.mod`, and confirm `aspire.config.json` has `appHost.language` set to `go`. The generated Go SDK lives under `.aspire/modules`, which is git-ignored and regenerated by `aspire restore`.
  
- Use `--apphost <path>` when discovery is ambiguous, multiple AppHosts exist, or CI/CD should pin a specific AppHost. The path can point to an AppHost project file or supported single-file AppHost, such as `apphost.cs`.
+ Use `--apphost <path>` when discovery is ambiguous, multiple AppHosts exist, or CI/CD should pin a specific AppHost. The path can point to an AppHost project file or supported single-file AppHost, such as `apphost.cs`, `apphost.mts`, or `apphost.go`.
  
  ## Docs lookup checklist
+ 
+ Use Aspire docs search before changing target configuration:

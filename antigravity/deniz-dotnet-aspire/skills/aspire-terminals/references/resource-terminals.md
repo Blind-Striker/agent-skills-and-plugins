@@ -20,8 +20,8 @@ This applies to executable, project and container execution paths. The generic
 constraint accepts `IResource`, but that does not give arbitrary non-compute
 resources a process. Don't add a second `WithTerminal` call: duplicates fail.
 
-`TerminalOptions` has only `Columns`, `Rows`, `ShowTerminalHost`; dimensions must
-be positive. There is no `Shell`. To select a shell, configure the resource's
+`TerminalOptions` has only `Columns` and `Rows` (before 17.0 also `ShowTerminalHost`); dimensions
+must be positive. There is no `Shell`. To select a shell, configure the resource's
 executable/entry point using its ordinary API, after resolving the OS and path.
 Defaults are 120x30 in `v13.5.0`, 132x50 in the inspected 13.6 code. Set dimensions
 explicitly for stable fixtures rather than depending on defaults.
@@ -51,8 +51,9 @@ IDE-launched debugger execution path. Explain this tradeoff instead of promising
 simultaneous debugger launch and terminal hosting.
 
 Hidden terminal helpers are run-mode infrastructure and excluded from publishing.
-`ShowTerminalHost = true` makes helpers visible and, in the inspected 13.6 code,
-opts them into diagnostic telemetry. Use it for investigation, not by default.
+To investigate one on 17.0, use the dashboard's **Show hidden resources** or
+`aspire describe --include-hidden`. Before 17.0, set `ShowTerminalHost = true`;
+17.0 removed that property.
 
 ## Dashboard behavior
 
