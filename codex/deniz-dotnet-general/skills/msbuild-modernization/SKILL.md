@@ -285,12 +285,10 @@ After migration, consider enabling modern C# features:
 ```xml
 <PropertyGroup>
   <TargetFramework>net8.0</TargetFramework>
-  <Nullable>enable</Nullable>
   <ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup>
 ```
 
-- `<Nullable>enable</Nullable>` — enables nullable reference type analysis
 - `<ImplicitUsings>enable</ImplicitUsings>` — auto-imports common namespaces (.NET 6+)
 - **Avoid `<LangVersion>latest`** — the effective language version is determined by the SDK/compiler defaults, not just the TFM, so builds can silently vary across machines with different SDKs installed. Omit `<LangVersion>` unless you need to pin a specific version. For reproducible builds, pin the SDK version repo-wide with `global.json` (which indirectly fixes the default language version), or set an explicit numeric `<LangVersion>` (e.g. `<LangVersion>12</LangVersion>`) per project to directly control the language version.
 
@@ -494,5 +492,5 @@ Identify properties repeated across multiple `.csproj` files and move them to sh
 1. Run `try-convert` for a first pass
 2. Review and clean up the output manually
 3. Build and fix any issues
-4. Enable modern features (nullable, implicit usings)
+4. Enable modern features (implicit usings)
 5. Consolidate shared settings into `Directory.Build.props`

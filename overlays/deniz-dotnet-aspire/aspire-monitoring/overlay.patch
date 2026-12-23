@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index a11f0b9..0d16207 100644
+index a11f0b9..ad3ee9a 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -31,25 +31,25 @@ metadata:
@@ -12,7 +12,7 @@ index a11f0b9..0d16207 100644
  | Standalone dashboard | Any (no AppHost) | Aspire CLI | `aspire dashboard run` (foreground/blocking — see below) |
  | Browser console / network / diagnostics | Local dev (frontend) | Aspire CLI + dashboard | Discover `<frontend>-browser-logs`, start its tracked browser, then inspect its console logs |
 -| AppHost / deployment definition | Authoring | aspire-deployment skill | → `aspire-deployment` skill |
-+| AppHost / deployment definition | Authoring | aspire:aspire-deployment skill | → `aspire:aspire-deployment` skill |
++| Deployment definition | Authoring | aspire:aspire-deployment skill | → `aspire:aspire-deployment` skill |
  | AKS workload (pod logs, pod state) | Deployed AKS | kubectl + Container Insights | `kubectl logs <pod>`, `kubectl describe pod <pod>`, Container Insights in Azure Monitor |
  | Azure resource health (App Insights, Front Door, NSP, private endpoint) | Deployed Azure | azure-diagnostics | → `azure-diagnostics` skill |
  | App Service / Container Apps logs | Deployed Azure | azure-diagnostics | → `azure-diagnostics` skill |
@@ -21,7 +21,7 @@ index a11f0b9..0d16207 100644
  **Decision tree:**
  
 -1. Is this about **AppHost code or deployment definition**? → `aspire-deployment` skill.
-+1. Is this about **AppHost code or deployment definition**? → `aspire:aspire-deployment` skill.
++1. Is this about **AppHost code**? → `aspire:aspireify` skill. **Deployment definition**? → `aspire:aspire-deployment` skill.
  2. Is the app **running locally** via `aspire start`? → Aspire CLI.
  3. Is it deployed to **AKS**? → kubectl + Container Insights for workload; `azure-diagnostics` for the cluster's Azure resources.
  4. Is it deployed to **other Azure** (App Service, Container Apps)? → `azure-diagnostics`.
@@ -124,7 +124,7 @@ index a11f0b9..0d16207 100644
  - [monitoring.md](references/monitoring.md) — Telemetry inspection and export patterns
  - [playwright-handoff.md](references/playwright-handoff.md) — Find the correct Aspire frontend URL before browser testing
 diff --git a/references/diagnostics-bridge.md b/references/diagnostics-bridge.md
-index b35b417..3b549fc 100644
+index b35b417..f2f9111 100644
 --- a/references/diagnostics-bridge.md
 +++ b/references/diagnostics-bridge.md
 @@ -2,17 +2,17 @@
@@ -137,7 +137,7 @@ index b35b417..3b549fc 100644
  Is the request about AppHost code or deployment definition?
  │
 -├── YES → Route to aspire-deployment skill (and aspireify for code edits)
-+├── YES → Route to aspire:aspire-deployment skill (and aspire:aspireify for code edits)
++├── YES → AppHost code: aspire:aspireify skill; deployment definition: aspire:aspire-deployment skill
  │
  └── NO → Is the app running locally (via aspire start)?
      │

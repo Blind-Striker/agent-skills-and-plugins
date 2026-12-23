@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 28c09bb..81d18e2 100644
+index 28c09bb..1aae34b 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,38 +1,53 @@
+@@ -1,53 +1,75 @@
  ---
  name: writing-plans
 -description: Use when you have a spec or requirements for a multi-step task, before touching code
@@ -13,7 +13,8 @@ index 28c09bb..81d18e2 100644
  
  ## Overview
  
- Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
++Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which check proves each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. Frequent commits.
  
 -**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 +## Size before ceremony
@@ -57,10 +58,34 @@ index 28c09bb..81d18e2 100644
  
  ## Task Right-Sizing
  
- A task is the smallest unit that carries its own test cycle and is worth a
+-A task is the smallest unit that carries its own test cycle and is worth a
++A task is the smallest unit that carries its own check and is worth a
  fresh reviewer's gate. When drawing task boundaries: fold setup,
  configuration, scaffolding, and documentation steps into the task whose
-@@ -71,25 +86,19 @@ argues from the spec, so the spec travels with it; executors read both]
+ deliverable needs them; split only where a reviewer could meaningfully
+ reject one task while approving its neighbor. Each task ends with an
+ independently testable deliverable.
+ 
++## Which Tasks Get Tests
++
++Plan a test for a bug fix, for a failure mode in Review Focus, and where the user, the spec or the
++repository's rules ask for tests. Every other task drops Steps 1, 2 and 4 and the test paths of the
++template below, and has one step in their place: run a command that shows the behavior, with its
++expected output.
++
+ ## Step Granularity
+ 
+-**Each step is one action with a checkable result:**
++**Each step is one action with a checkable result.** For a task that gets tests:
+ - "Write the failing test" - step
+ - "Run it to make sure it fails" - step
+ - "Implement the minimal code to make the test pass" - step
+ - "Run the tests and make sure they pass" - step
+ - "Commit" - step
+ 
+ ## Plan Document Header
+ 
+@@ -71,25 +93,19 @@ argues from the spec, so the spec travels with it; executors read both]
  
  [The spec's project-wide requirements — version floors, dependency limits,
  naming and copy rules, platform requirements — one line each, with exact
@@ -89,7 +114,26 @@ index 28c09bb..81d18e2 100644
  
  ````markdown
  ### Task N: [Component Name]
-@@ -165,40 +174,37 @@ opposite failure, and the self-review catches both.
+@@ -100,17 +116,17 @@ owns the code, in that task's own step style.]
+ - Test: `tests/exact/path/to/test.py`
+ 
+ **Interfaces:**
+ - Consumes: [what this task uses from earlier tasks — exact signatures]
+ - Produces: [what later tasks rely on — exact function names, parameter
+   and return types. A task's implementer sees only their own task; this
+   block is how they learn the names and types neighboring tasks use.]
+ 
+-- [ ] **Step 1: Write the failing test**
++- [ ] **Step 1: Write the failing test** (Steps 1, 2 and 4: only a task that gets tests)
+ 
+ ```python
+ def test_specific_behavior():
+     result = function(input)
+     assert result == expected
+ ```
+ 
+ - [ ] **Step 2: Run test to verify it fails**
+@@ -165,40 +181,37 @@ opposite failure, and the self-review catches both.
  After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
  
  **1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.

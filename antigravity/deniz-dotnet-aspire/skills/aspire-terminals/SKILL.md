@@ -66,8 +66,7 @@ recommend, including headless alternatives:
    CLI alone does not add hosting APIs to an older AppHost.
 3. `WithTerminal`/parameterless TS `withTerminal` exist in Aspire 13.5.
    `TerminalService`, terminal prompts, headless automation, tape playback and the
-   six integration REPLs below are in the inspected **13.6 development source**.
-   Verify the installed build contains them; do not promise all previews do.
+   six integration REPLs below exist from Aspire 13.6.
 4. Direct C# terminal APIs are experimental (`ASPIRETERMINAL001`): narrowly pair
    `#pragma warning disable ASPIRETERMINAL001` with `#pragma warning restore
    ASPIRETERMINAL001`. The examined integration `WithRepl` methods themselves

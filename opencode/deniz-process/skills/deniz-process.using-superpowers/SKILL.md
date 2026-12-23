@@ -22,7 +22,7 @@ Then announce "Using [skill] to [purpose]" and follow the skill. If it has a che
 
 When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
 
-- "Let's build X" → deniz-process.brainstorming first, then implementation skills.
+- "Let's build X", with what or why still open → deniz-process.brainstorming first, then implementation skills.
 - "Fix this bug" → deniz-process.systematic-debugging first, then domain skills.
 
 ## Platform Adaptation

@@ -8,7 +8,7 @@ Find the AppHost before choosing commands:
 
 1. Run `aspire ls` first. It lists all AppHosts in the current scope and is the preferred discovery command.
 2. If `aspire ls` shows exactly one AppHost, use it.
-3. If `aspire ls` shows no AppHosts, stop deployment work and invoke the `deniz-dotnet-aspire.aspireify` skill to initialize/wire the AppHost before continuing.
+3. If `aspire ls` shows no AppHosts, stop deployment work: `aspire-init` creates it, then invoke the `deniz-dotnet-aspire.aspireify` skill to wire it before continuing.
 4. If `aspire ls` shows multiple AppHosts or discovery is still ambiguous, inspect `aspire.config.json`, `*.AppHost.csproj`, `apphost.cs`, current `apphost.mts`, legacy `apphost.ts`, or `apphost.go` (Go AppHost, Aspire 17.0 or later).
 5. For C# project AppHosts, confirm the project references Aspire AppHost support.
 6. For C# single-file AppHosts, look for `#:package Aspire.Hosting.AppHost` (17.0 and later) or the Aspire AppHost SDK directive (earlier).

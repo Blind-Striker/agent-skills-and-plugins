@@ -70,8 +70,8 @@ Subagent (general):
 
     ## Tests
 
-    The implementer already ran the tests and reported results with TDD
-    evidence for exactly this code. Do not re-run the suite to confirm their
+    The implementer already ran the task's tests or check command and reported
+    the results for exactly this code. Do not re-run the suite to confirm their
     report. Run a test only when reading the code raises a specific doubt
     that no existing run answers — and then a focused test, never a
     package-wide suite, race detector run, or repeated/high-count loop. If
@@ -120,7 +120,7 @@ Subagent (general):
 
     **Tests:**
     - Do the new and changed tests verify real behavior, not mocks?
-    - Are the task's edge cases covered?
+    - Is a test missing that the task, the repository's rules or a bug fix calls for?
 
     **Structure:**
     - Does each file have one clear responsibility with a well-defined interface?

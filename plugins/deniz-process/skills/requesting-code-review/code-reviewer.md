@@ -78,14 +78,13 @@ Subagent (general-purpose):
 
     **Testing:**
     - Tests verify real behavior, not mocks?
-    - Edge cases covered?
-    - Integration tests where they matter?
+    - The tests that the spec, the repository's rules or a bug fix call for?
     - All tests passing?
 
     **Production readiness:**
     - Migration strategy if schema changed?
     - Backward compatibility considered?
-    - Documentation complete?
+    - Documentation complete that the spec or the repository's rules ask for, and existing documentation still true?
     - No obvious bugs?
 
     **Smell baseline.** This applies even when the repo documents nothing.

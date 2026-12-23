@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 5244733..5334da4 100644
+index 5244733..6a071c0 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,11 +1,11 @@
@@ -15,7 +15,7 @@ index 5244733..5334da4 100644
  ## When to Use This Skill
  
  Use this skill when:
-@@ -43,16 +43,21 @@ src/
+@@ -43,22 +43,27 @@ src/
    MyApp.AppHost/
      Program.cs
  ```
@@ -34,6 +34,31 @@ index 5244733..5334da4 100644
  ```xml
  <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-     <TargetFramework>net9.0</TargetFramework>
+-    <TargetFramework>net9.0</TargetFramework>
++    <TargetFramework>net10.0</TargetFramework>
      <IsAspireSharedProject>true</IsAspireSharedProject>
    </PropertyGroup>
+ 
+   <ItemGroup>
+     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+     <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+     <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" />
+     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+@@ -340,16 +345,17 @@ The AppHost automatically configures OTLP endpoints:
+ 
+ ```csharp
+ // AppHost/Program.cs
+ var builder = DistributedApplication.CreateBuilder(args);
+ 
+ var postgres = builder.AddPostgres("postgres");
+ var redis = builder.AddRedis("redis");
+ 
++// Aspire 17.0 and later: AddDotnetProject("api", "../MyApp.Api/MyApp.Api.csproj")
+ var api = builder.AddProject<Projects.MyApp_Api>("api")
+     .WithReference(postgres)
+     .WithReference(redis);
+ 
+ builder.Build().Run();
+ ```
+ 
+ Services receive `OTEL_EXPORTER_OTLP_ENDPOINT` automatically, sending telemetry to the Aspire Dashboard.

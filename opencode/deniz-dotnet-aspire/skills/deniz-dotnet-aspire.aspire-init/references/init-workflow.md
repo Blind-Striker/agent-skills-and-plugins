@@ -47,9 +47,9 @@ aspire init [options]
 
 ### C# Path (`--language csharp`)
 
-- **`apphost.cs`** — single-file AppHost using `#:sdk Aspire.AppHost.Sdk` and `#:package`
+- **`apphost.cs`** — single-file AppHost using `#:package`, and before 17.0 `#:sdk Aspire.AppHost.Sdk`,
   directives. No `.csproj` is created in the file-based mode.
-- The generated AppHost opts into the 13.5 CLI bundle with
+- Before 17.0, the generated AppHost opts into the 13.5 CLI bundle with
   `#:property AspireUseCliBundle=true`.
 - **`aspire.config.json`** at repo root.
 
@@ -107,7 +107,7 @@ Only without `--suppress-agent-init`, which the sequence below passes:
 
 C# has two sub-modes the agent may encounter:
 
-- **Single-file** — `appHost.path` points at `apphost.cs` (uses `#:sdk` directive).
+- **Single-file** — `appHost.path` points at `apphost.cs`.
 - **Full project** — `appHost.path` points at a directory containing a `.csproj` plus
   `Program.cs`. In solution-backed repos, full project mode lets the AppHost participate in IDE and solution workflows.
 

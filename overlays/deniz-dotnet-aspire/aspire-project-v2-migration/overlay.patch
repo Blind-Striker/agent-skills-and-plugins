@@ -1,9 +1,14 @@
 diff --git a/SKILL.md b/SKILL.md
-index 435a8ad..bc27729 100644
+index 435a8ad..5bde179 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -5,17 +5,17 @@ description: >-
-   ProjectResource APIs to experimental DotnetProjectResource APIs after a
+@@ -1,33 +1,33 @@
+ ---
+ name: aspire-project-v2-migration
+ description: >-
+   **WORKFLOW SKILL** - Safely migrates eligible Aspire 13.6+ AppHosts from legacy
+-  ProjectResource APIs to experimental DotnetProjectResource APIs after a
++  ProjectResource APIs to DotnetProjectResource APIs after a
    per-resource assessment and explicit approval of exact edits.
    USE FOR: assess or migrate existing AddProject, addProject, AddCSharpApp,
    addCSharpApp, or AddBlazorGateway resources to Project v2; migrate
@@ -21,6 +26,19 @@ index 435a8ad..bc27729 100644
    author: Microsoft
    version: "0.0.6"
  ---
+ 
+ # Aspire Project v2 migration
+ 
+-Migrate supported legacy .NET project resources to the experimental
++Migrate supported legacy .NET project resources to the
+ `DotnetProjectResource` model without silently changing application behavior.
+ This skill first applies to AppHosts targeting **Aspire 13.6 or newer**.
+ 
+ > **Approval boundary:** A request such as "migrate to Project v2" authorizes an
+ > assessment, not unseen edits. Present the exact per-resource and per-file plan,
+ > then obtain approval before changing AppHost, package, project-reference, or
+ > application files. Apply only explicitly approved subsets.
+ 
 @@ -54,19 +54,20 @@ The publishing and TypeScript options changes are merged upstream, but a 13.6
  version label alone does not prove that a consumer's packages contain them.
  See [compatibility-and-validation.md](references/compatibility-and-validation.md)
@@ -45,7 +63,50 @@ index 435a8ad..bc27729 100644
  Keep the assessment read-only in the application workspace. Inspect source and
  already-resolved metadata; do not restore, build, run, or regenerate SDK files
  before approval, even for capability discovery. If preparation is necessary to
-@@ -249,13 +250,13 @@ Do not disable file-app Native AOT, replace a custom publishing model, or promis
+@@ -102,17 +103,16 @@ An already migrated app or an app with no matching resources is a no-op.
+ Present a table before editing:
+ 
+ | Resource | Current API and source | Proposed replacement | Behavior retained / intentional change | Package and reference edits | Classification |
+ |---|---|---|---|---|---|
+ | `api` | `AddProject<Projects.Api>` → resolved path | `AddDotnetProject("api", path)` | args, profiles, endpoints, env, refs, waits, replicas, publishing | add `Aspire.Hosting.Dotnet`; remove only proven-exclusive edge | supported / decision / unsupported |
+ 
+ Explain:
+ 
+-- `ASPIREDOTNETPROJECT001` is an experimental API diagnostic.
+ - Project v2 resources have executable-based identity and coordinated initial builds.
+ - Known publishing or validation differences, especially Blazor gateway publishing,
+   EF custom build inputs, and cross-OS file-app Native AOT.
+ - Exactly which files and resource subset would change and which legacy resources
+   would remain.
+ 
+ Ask for approval of that exact plan. Do not migrate a "safe-looking" subset until
+ the subset and retained resources are explicitly approved.
+@@ -158,23 +158,17 @@ language-specific mappings.
+   established values from legacy source; do not redesign `addProject`,
+   `addCSharpApp`, or the shared `ProjectResourceOptions` handle.
+ - Use the Aspire CLI's normal integration acquisition/regeneration flow when
+   available; do not hand-edit generated SDK modules.
+ - Preserve fluent configuration and application arguments in their original
+   runtime role.
+ - Update only straightforward local `IResourceBuilder<ProjectResource>` annotations
+   tied to approved resources. Do not broadly rewrite public/custom contracts.
+-- C# migrations **must** handle `ASPIREDOTNETPROJECT001` narrowly so the edited
+-  AppHost compiles. Prefer paired `#pragma warning disable
+-  ASPIREDOTNETPROJECT001` / `#pragma warning restore
+-  ASPIREDOTNETPROJECT001` immediately around the approved Project v2 declarations.
+-  Use a project-level `NoWarn` only when repository convention and the approved
+-  migration scope make that equally narrow. Never suppress unrelated diagnostics
+-  or leave an unbounded disable.
++- Never suppress unrelated diagnostics or leave an unbounded disable.
+   The `AddEFMigrations` overload selected for `IDotnetProgramResource` also requires
+   a paired `ASPIREPROJECTS001` suppression around that EF declaration; the legacy
+   overload did not. Include this compilation-required edit in the approval scope.
+   Preserve existing `ASPIREBLAZOR001` scopes where the client/gateway calls need them.
+ 
+ ### 4. Clean project references conservatively
+ 
+ Remove an AppHost `ProjectReference` or `#:project` only when it is proven to exist
+@@ -249,13 +243,13 @@ Do not disable file-app Native AOT, replace a custom publishing model, or promis
  unfinished watch/hot-reload/partial-run behavior without explicit evidence and
  approval.
  
@@ -64,3 +125,58 @@ index 435a8ad..bc27729 100644
 +| Start, stop, wait, or rebuild only | `aspire:aspire-orchestration` |
 +| Deploy or publish after migration | `aspire:aspire-deployment` |
 +| Diagnose runtime behavior | `aspire:aspire-monitoring` |
+diff --git a/references/compatibility-and-validation.md b/references/compatibility-and-validation.md
+index c10c40e..0959aae 100644
+--- a/references/compatibility-and-validation.md
++++ b/references/compatibility-and-validation.md
+@@ -104,18 +104,17 @@ expected hidden coordinated-build resources, but do not broadly scrub the model.
+ | Scale and health | replicas, health checks, lifecycle relationships |
+ | Build | clean initial build, shared-library build correctness, required SDK |
+ | Publish | manifest inclusion, generated environment artifacts, selected pipeline, container options, and separately built image/archive |
+ | Approved gateway image changes | exact accepted framework/runtime, base/OS/platform and process user; entrypoint, directory and ports; all unapproved image settings unchanged |
+ | References | only proven-obsolete AppHost build edges removed |
+ 
+ Compilation must cover overload changes, not just creation calls.
+ `AddEFMigrations` on `IDotnetProgramResource` requires a narrow, paired
+-`ASPIREPROJECTS001` suppression in addition to `ASPIREDOTNETPROJECT001` on Project
+-v2 creation calls. Preserve necessary existing Blazor diagnostic scopes.
++`ASPIREPROJECTS001` suppression. Preserve necessary existing Blazor diagnostic scopes.
+ 
+ Run the repository's smallest relevant restore/build checks, then validate the
+ exact AppHost through Aspire:
+ 
+ ```text
+ aspire start --non-interactive --isolated --apphost <path>
+ aspire wait <resource> --apphost <path> --non-interactive
+ aspire describe --apphost <path> --include-hidden --format Json --non-interactive
+diff --git a/references/migration-patterns.md b/references/migration-patterns.md
+index 610659b..268dfed 100644
+--- a/references/migration-patterns.md
++++ b/references/migration-patterns.md
+@@ -51,26 +51,16 @@ builder.AddDotnetProject("api", "../Api/Api.csproj",
+ builder.AddProject<Projects.Api>("api", launchProfileName: null);
+ builder.AddDotnetProject("api", "../Api/Api.csproj",
+     options => options.ExcludeLaunchProfile = true);
+ ```
+ 
+ Preserve existing `ProjectResourceOptions`, including
+ `ExcludeKestrelEndpoints`. Do not confuse an omitted argument with explicit null.
+ 
+-Because `AddDotnetProject` is experimental, wrap approved C# Project v2
+-declarations in a paired, local suppression unless the repository has an equally
+-narrow established convention:
+-
+-```csharp
+-#pragma warning disable ASPIREDOTNETPROJECT001
+-var api = builder.AddDotnetProject("api", "../Api/Api.csproj");
+-#pragma warning restore ASPIREDOTNETPROJECT001
+-```
+-
+ Do not add an unbounded file-wide disable or suppress unrelated diagnostics.
+ 
+ ## TypeScript AppHosts
+ 
+ Use the generated 13.6 API in the configured AppHost entry point. Never edit
+ `.aspire/modules/`.
+ 
+ ```typescript

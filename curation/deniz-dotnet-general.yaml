@@ -32,7 +32,7 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.21.0
+  version: 0.21.1
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written, or a C# repository gets its first test
@@ -167,6 +167,7 @@ items:
   # --- application architecture / persistence / configuration ---
   - source: dotnet-skills/skills/microsoft-extensions-dependency-injection
     invocation: auto # feature-registration composition root patterns
+    body: patch # one false comment: disposing a scope does not save DbContext changes
   - source: dotnet-skills/skills/microsoft-extensions-configuration
     invocation: auto # Options/IValidateOptions/ValidateOnStart — clean, current
   - source: dotnet-skills/skills/efcore-patterns
@@ -208,7 +209,8 @@ items:
   - source: dotnet-agent-skills/plugins/dotnet-aspnetcore/skills/dotnet-webapi
     invocation: auto # HTTP semantics/endpoints — complementary to api-design's library/wire focus
     body: patch # EF handoff pointed at the excluded optimizing-ef-core-queries; rewired to the two
-    # kept homes with bare references
+    # kept homes with bare references. A `.http` file and an interface for each service come only where
+    # the project has them or the user asks: upstream ordered both every time
     frontmatter:
       description: "Create or change ASP.NET Core Web API endpoints, as controllers or minimal APIs, with correct HTTP semantics, OpenAPI metadata, .http files and global error handling. Not for general C# style, EF Core queries (efcore-patterns, database-performance), frontend or Blazor work, gRPC or SignalR."
   - source: dotnet-agent-skills/plugins/dotnet-advanced/skills/csharp-scripts
@@ -245,7 +247,7 @@ items:
     # user asks to run a sample
     body: patch # upstream makes every use end with a running net11.0 program that prints its JSON;
     # that proof now applies to a requested runnable sample, and an edit in an existing project is
-    # proven by its build and tests
+    # proven by its build and tests. The preview install advice is gone since GA
     frontmatter:
       description: "Use the System.Text.Json APIs added in .NET 11: JsonNamingPolicy.PascalCase, and the generic JsonSerializerOptions.GetTypeInfo and TryGetTypeInfo, which return a typed JsonTypeInfo. For PascalCase JSON names without a custom policy, or to check for type metadata without an exception. Only for net11.0 or later. Not for earlier targets, older naming policies or another JSON library."
   - source: dotnet-agent-skills/plugins/dotnet-advanced/skills/vectorization
@@ -261,13 +263,16 @@ items:
     # with Directory.Packages.props, but converting existing projects points the user at the manual
     # convert-to-cpm ceremony, as directory-build-organization's patch does: a repository-mutating
     # conversion never runs on the model's initiative. An existing Directory.Packages.props stays in
-    # scope for its placement and layering
+    # scope for its placement and layering. Its versions are current ones, and LangVersion=latest goes,
+    # which csharp-15 and msbuild-modernization advise against; a netstandard2.0 project then needs
+    # its own LangVersion, which a comment in the sample says
   - source: dotnet-skills/skills/package-management
     invocation: auto # daily CPM/NuGet CLI discipline; its "never edit XML" absolutism is upstream content, tolerated
     body: patch # its "Enable CPM" section converted an existing solution inline; a new solution may
     # still start with Directory.Packages.props, but converting existing projects points the user at
     # the manual convert-to-cpm ceremony, as directory-build-organization's patch does. An existing
-    # Directory.Packages.props stays in scope for its placement and layering
+    # Directory.Packages.props stays in scope for its placement and layering. A central version is edited
+    # by hand, as the body itself shows, so the never-edit rule names that exception
   - source: dotnet-skills/skills/local-tools
     invocation: auto # dotnet-tools.json manifest discipline; pairs with project-structure
   - source: dotnet-skills/skills/sdk-container-publishing
@@ -408,7 +413,8 @@ items:
     # fallback runs when the binlog server is unavailable or a call fails, the Module's server-first
     # rule. Its closing "clean and rebuild" now verifies in a disposable copy or cleans only
     # user-approved outputs, and the confirming build deletes nothing, as msbuild's repair rule says,
-    # so a model never cleans the user's working checkout
+    # so a model never cleans the user's working checkout. The metadata is GlobalPropertiesToRemove;
+    # upstream's RemoveGlobalProperties is in no SDK targets file and does nothing
     depends_on: [msbuild]
     frontmatter:
       description: "Find projects or variants (TFM, PublishReadyToRun, SetTargetFramework) that write to the same bin/obj path. Use for missing or overwritten outputs or project.assets.json, and for parallel 'Cannot create a file when that file already exists' or 'file is being used by another process'. Not for repeated work or generation races (find-repeated-work-within-one-build) or OS locks. Also for a missing AppendTargetFrameworkToOutputPath. Not for builds with a single project instance."
@@ -451,7 +457,8 @@ items:
     # the real routes, Visual Studio's migration or a manual conversion. Its Central Package
     # Management Migration section converted the projects inline, and msbuild reaches this item
     # through a model fact, so the section points the user at the manual convert-to-cpm ceremony
-    # instead, as directory-build-organization's patch does
+    # instead, as directory-build-organization's patch does. Nullable goes from the conversion: turning
+    # it on is the manual migrate-nullable-references ceremony
     frontmatter:
       description: "Convert legacy .csproj/.vbproj files to SDK-style: packages.config to PackageReference, generated assembly info, implicit globs, and shared settings in Directory.Build.props. Legacy signs: ToolsVersion, an Import of Microsoft.CSharp.targets, long explicit file lists. Not for projects that are already SDK-style, .NET Framework projects that cannot move, or other build systems."
   # --- testing ---
@@ -527,12 +534,12 @@ items:
     invocation: auto # general Verify knowledge: API, HTTP, serialization, objects, rendered output
     body: patch # email-authoring branches and their handoff to the excluded email skills are outside
     # the curator's flow. Its install step also carries a TUnit guard, curator's call: Verify.TUnit,
-    # never Verify.Xunit, the xUnit packages, or Microsoft.NET.Test.Sdk in a TUnit project
+    # never Verify.Xunit, the xUnit packages, or Microsoft.NET.Test.Sdk in a TUnit project or a repository with no test project yet
   - source: dotnet-skills/skills/testcontainers
     invocation: auto # real-infra integration testing without Aspire — no substitute in the corpus.
     # Upstream now teaches the Testcontainers 4.x module-builder API itself
     body: patch # one
-    # TUnit guard, curator's call: in a TUnit project, never add xUnit or Microsoft.NET.Test.Sdk,
+    # TUnit guard, curator's call: in a TUnit project, or a repository with no test project yet, never add xUnit or Microsoft.NET.Test.Sdk,
     # which break TUnit's discovery, and use the TUnit equivalents; the examples stay as written.
     # Its CI example drops upstream's `docker container prune -f` step: on a shared Docker daemon it
     # removes stopped containers the suite does not own, and Testcontainers already cleans up its own
@@ -549,7 +556,7 @@ items:
   - source: dotnet-skills/skills/playwright-blazor
     invocation: auto # Blazor UI *testing* knowledge; the Blazor authoring estate is deferred, this is not
     body: patch # one
-    # TUnit guard, curator's call: in a TUnit project, never add xUnit or Microsoft.NET.Test.Sdk,
+    # TUnit guard, curator's call: in a TUnit project, or a repository with no test project yet, never add xUnit or Microsoft.NET.Test.Sdk,
     # which break TUnit's discovery, and use the TUnit equivalents; the examples stay as written
   - source: dotnet-skills/skills/slopwatch
     invocation: both # the curator runs Slopwatch after LLM code changes — the description's
@@ -568,10 +575,11 @@ items:
     # (`dotnet tool run slopwatch`) when its tool manifest lists slopwatch, because a plain call runs
     # the global tool and a version gap stops on the baseline; the version-2 baseline and its
     # regeneration; SW021 (`dynamic`); and the generated-code default. Shrink the patch when upstream
-    # covers 0.5.0
+    # covers 0.5.0. A pragma pair that opts in to an experimental API is no slop: Aspire needs it
   # --- diagnostics & performance ---
   - source: dotnet-agent-skills/plugins/dotnet-diag/skills/microbenchmarking
     invocation: auto # BenchmarkDotNet design/run/interpret — won the benchmark job outright
+    body: patch # one dead link to a file in the same folder
     frontmatter:
       description: "Design, run, configure or review BenchmarkDotNet benchmarks, including side-by-side comparisons. Use whenever BenchmarkDotNet is involved, or when a .NET performance question needs a measurement that it could give. Not for profiling or tracing (dotnet-trace, PerfView), production telemetry, or load and stress tests (Crank, k6)."
   - source: dotnet-agent-skills/plugins/dotnet-diag/skills/analyzing-dotnet-performance

@@ -19,7 +19,7 @@
 plugin:
   name: deniz-dotnet-aspire
   description: "Deniz's curated .NET Aspire skills"
-  version: 0.8.0
+  version: 0.8.1
 items:
   - source: aspire-skills/skills/aspire
     invocation: both # stated so the passthrough posture is explicit: the model routes Aspire work here and
@@ -110,7 +110,7 @@ items:
     frontmatter:
       description: "Author and automate terminals in an Aspire app: WithTerminal, TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for plain shell commands, or for other AppHost code and nonterminal prompts (aspireify)."
   - source: aspire-skills/skills/aspire-project-v2-migration
-    invocation: manual # approval-first rewrite of experimental 13.6+ project resources; only an explicit user
+    invocation: manual # approval-first rewrite to the project resources of 13.6+; only an explicit user
     # decision starts it, unlike the primary workflows above, which the model must be able to reach
     omit: ["evals/**"] # upstream evaluation assets are not harness runtime content
     body: patch # localize the sibling handoffs; approval gates and project-local precedence stay upstream-owned
@@ -119,7 +119,7 @@ items:
     invocation: auto # Aspire-native testing target required by the guarded Akka/Aspire cookbook handoff;
     # its upstream companions remain unowned despite known example/API proof limits
     body: patch # one
-    # TUnit guard, curator's call: in a TUnit project, never add xUnit or Microsoft.NET.Test.Sdk,
+    # TUnit guard, curator's call: in a TUnit project, or a repository with no test project yet, never add xUnit or Microsoft.NET.Test.Sdk,
     # which break TUnit's discovery, and use the TUnit equivalents; the examples stay as written.
     # Its CI-and-tooling MCP section dated from Aspire 13.1 (`aspire mcp init`, an MCP endpoint
     # printed by `aspire run`) and would add a project-level server beside a user-level one, so it

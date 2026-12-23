@@ -21,7 +21,7 @@ https://aspire.dev/reference/cli/commands/aspire-new/
 > C#. The TypeScript AppHost orchestrates the FastAPI service plus the React frontend.
 >
 > Aspire 13.5 templates use `apphost.mts` for TypeScript AppHosts. New C# AppHost templates
-> enable `AspireUseCliBundle=true` and can target .NET 11 preview in addition to the current
+> enable `AspireUseCliBundle=true` and can target .NET 11 in addition to the current
 > .NET 10 LTS.
 
 > **Go templates require Aspire 17.0 or later.** `aspire-go-starter` creates a Go AppHost, Redis,

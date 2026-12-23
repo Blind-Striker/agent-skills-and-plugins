@@ -11,7 +11,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.18.0
+  version: 0.18.1
 original_skills:
   gardener:
     invocation: manual # it proposes deletions across a repository, so the user starts it, or a scheduled
@@ -85,7 +85,10 @@ items:
     # verification as adequate as without it. A ban, not "surface it as an optional task": the
     # softer wording left 1 of 9 and its optional-task route was never used.
     # Review Focus lists what a user would hit that no test catches, and accepts "None": upstream
-    # asks for five failure modes the spec does not state and a test for each
+    # asks for five failure modes the spec does not state and a test for each. A task gets test steps
+    # only for a bug fix, a Review Focus item, or where tests are asked for, curator's call: upstream
+    # gives every task a failing test, which then counted as "tests asked for" and started TDD for every
+    # feature
     depends_on: [executing-plans, subagent-driven-development, using-git-worktrees] # the handoff names both executors; worktree note in the header
   - source: superpowers/skills/subagent-driven-development
     invocation: both # "subagent'la ilerle" should be reachable by the model mid-conversation, and writing-plans' handoff invokes it.
@@ -136,6 +139,7 @@ items:
     # v7 made it an autonomous inline executor — rule, ledger, continue; only four conditions stop
     # it — accepted, curator's call: a bad ruling surfaces in the closing "Rulings I made" list.
     body: patch
+    # Each task's own check is its gate, not TDD, because a plan gives tests only to some tasks.
     # A body gate returns one-sitting work without a written plan to direct execution instead of
     # manufacturing another plan/workspace, a bug fix still test-first and root-cause debugged; a
     # written plan,
@@ -471,12 +475,14 @@ items:
   - source: mattpocock-skills/skills/engineering/research
     invocation: both # curator's call: "şunu araştır" is as natural typed as model-delegated
     # First cross-framework stitch, curator's idea: the background-agent dispatch is crafted per
-    # superpowers' dispatching-parallel-agents — one-line patch, namespaced so each tree localizes it
+    # superpowers' dispatching-parallel-agents — one-line patch, namespaced so each tree localizes it.
+    # The note goes into the repository only where the repository already keeps such notes
     body: patch
     depends_on: [dispatching-parallel-agents] # the stitch above
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/engineering/prototype
     invocation: both # curator's call: a deliberate "bir prototip yap" is as real as the model reaching for it
+    body: patch # the agent asks before it commits the prototype to a branch, and deletes it otherwise
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/productivity/teach
     invocation: manual # upstream's own flag; stateful learning workspace, wanted around. Stays a
@@ -797,7 +803,9 @@ items:
     body: patch # strips the session-sticky mode line and the lite/full/ultra levels table, keeping
     # the full rules only, curator's call: lite asks the user to pick between two builds, ultra pushes
     # back before building, and a sticky mode needs the hook state that is not shipped. The
-    # argument-hint that named the levels goes with them, and the description drops its level list
+    # argument-hint that named the levels goes with them, and the description drops its level list.
+    # New logic is run once instead of leaving a test, curator's call: tests come with a bug fix or on
+    # request. A vague request gets the smallest version at once; brainstorming does not run first
     frontmatter:
       description: "Use when the user asks for the simplest solution, says \"be lazy\" or \"yagni\", names ponytail, or complains about over-engineering or bloat: the smallest change that fully solves the task, and a reply a busy human understands in one read."
   - source: ponytail/skills/ponytail-review

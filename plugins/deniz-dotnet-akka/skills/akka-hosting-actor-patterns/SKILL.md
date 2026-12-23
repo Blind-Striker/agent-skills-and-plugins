@@ -251,7 +251,7 @@ public class SubscriptionActor : ReceiveActor
     {
         _timeProvider = timeProvider;
 
-        // Use _timeProvider.GetUtcNow() instead of DateTime.UtcNow
+        // Use _timeProvider.Now instead of DateTime.UtcNow
         // This allows tests to control time
     }
 }
@@ -440,7 +440,7 @@ public sealed class OrderProcessingActor : ReceiveActor
         var order = await orderRepository.GetByIdAsync(msg.OrderId);
         var payment = await paymentService.ProcessAsync(order);
 
-        // DbContext changes committed when scope disposes
+        // Disposing the scope does not save DbContext changes; await SaveChangesAsync before it ends
     }
 }
 ```

@@ -324,7 +324,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("postgres");
 var db = postgres.AddDatabase("appdb");
 
-// Migrations run first, then exit
+// Migrations run first, then exit (Aspire 17.0 and later: AddDotnetProject(name, path), not AddProject)
 var migrations = builder.AddProject<Projects.MyApp_MigrationService>("migrations")
     .WaitFor(db)
     .WithReference(db);

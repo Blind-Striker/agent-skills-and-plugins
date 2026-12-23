@@ -121,7 +121,7 @@ The Azure deployment path in this skill is `aspire add <azure-target>`, AppHost 
 
 ### Keep Aspire packages on one release family
 
-Before publish or deploy, verify that `Aspire.AppHost.Sdk` and the hosting packages use
+Before publish or deploy, verify that the hosting packages (and `Aspire.AppHost.Sdk` before 17.0) use
 compatible versions in the project's selected release family. Preview-only integrations
 need compatible preview builds selected by `aspire add` or integration docs.
 The CLI version does not make incompatible hosting packages safe; mixed graphs can
@@ -137,7 +137,7 @@ Migrate obsolete 13.5 surfaces while editing deployment code:
 
 1. **Orient to the Aspire workspace.**
    - Start with `aspire ls` to list AppHosts in the current scope, then use `aspire.config.json`, AppHost project files, or `aspire ps` if more context is needed.
-   - If no AppHost exists, stop deployment work and invoke the `deniz-dotnet-aspire.aspireify` skill to initialize/wire the AppHost before continuing.
+   - If no AppHost exists, stop deployment work: `aspire-init` creates it, then invoke the `deniz-dotnet-aspire.aspireify` skill to wire it before continuing.
    - Identify the AppHost language: C#, TypeScript, or Go (`apphost.go`).
    - Prefer Aspire CLI commands for discovery and state inspection.
 2. **Clarify or infer the deployment target.**

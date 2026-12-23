@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index dda2c25..0e077f2 100644
+index dda2c25..7b094a4 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -13,24 +13,25 @@ Use this skill when:
@@ -33,7 +33,43 @@ index dda2c25..0e077f2 100644
  
  ## Project Structure
  
-@@ -633,29 +634,29 @@ builder.Services.AddHealthChecks()
+@@ -76,16 +77,17 @@ YourSolution/
+   <PackageReference Include="Akka.Discovery.Config.Hosting" />
+   <PackageReference Include="Petabridge.Cmd.Host" />
+   <PackageReference Include="Petabridge.Cmd.Cluster" />
+ </ItemGroup>
+ ```
+ 
+ ### For AppHost (YourApp.AppHost.csproj)
+ ```xml
++<!-- Aspire 17.0 and later: no Sdk line; reference Aspire.Hosting.Dotnet instead -->
+ <Sdk Name="Aspire.AppHost.Sdk" Version="$(AspireVersion)" />
+ 
+ <ItemGroup>
+   <PackageReference Include="Aspire.Hosting.AppHost" />
+   <PackageReference Include="Aspire.Hosting.Azure.Storage" />
+   <PackageReference Include="Aspire.Hosting.SqlServer" />
+ </ItemGroup>
+ ```
+@@ -427,16 +429,17 @@ var sqlServer = builder.AddSqlServer("sql", saPassword);
+ 
+ if (config.UseVolumes)
+ {
+     sqlServer.WithDataVolume();
+ }
+ 
+ var db = sqlServer.AddDatabase("YourDb");
+ 
++// Aspire 17.0 and later: AddDotnetProject(name, path), with DotnetProjectResource (using Aspire.Hosting.Dotnet) for ProjectResource below
+ var app = builder.AddProject<Projects.YourApp>("yourapp")
+     .WithReplicas(config.Replicas)
+     .WithReference(db, "DefaultConnection")
+     .ConfigureAkkaManagementForApp(config);
+ 
+ builder.Build().Run();
+ 
+ public class YourAppConfiguration
+@@ -633,29 +636,29 @@ builder.Services.AddHealthChecks()
  **Solution:**
  1. Use `FilterOnFallbackPort = false` in local development
  2. Ensure all replicas use the same discovery configuration
@@ -65,7 +101,7 @@ index dda2c25..0e077f2 100644
  {
      private DistributedApplication? _app;
  
-@@ -700,17 +701,17 @@ public class AkkaAspireIntegrationTests : IAsyncLifetime
+@@ -700,17 +703,17 @@ public class AkkaAspireIntegrationTests : IAsyncLifetime
      public async Task DisposeAsync()
      {
          if (_app is not null)

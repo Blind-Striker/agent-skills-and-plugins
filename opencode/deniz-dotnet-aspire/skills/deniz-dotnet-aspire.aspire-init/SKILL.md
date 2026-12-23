@@ -91,7 +91,7 @@ and need an AppHost added alongside them:
    aspire init --language go --non-interactive --suppress-agent-init
    ```
 3. `aspire init` drops:
-   - The AppHost skeleton (`apphost.cs` with `#:sdk` directives, **or** `apphost.mts` with the
+   - The AppHost skeleton (`apphost.cs` with `#:package` directives, `#:sdk` before 17.0, **or** `apphost.mts` with the
      generated `.aspire/modules/` folder, **or** `apphost.go` with a `go.mod` and the generated
      `.aspire/modules/` Go SDK)
    - AppHost configuration describing language + AppHost path

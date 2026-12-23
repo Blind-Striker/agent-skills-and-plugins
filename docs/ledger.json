@@ -3,7 +3,7 @@
     "source": "skills/deniz-coordination/coordinator",
     "original": true,
     "invocation": "both",
-    "description": "Use when a job is split between several agents, or when you hand a piece of work to another agent. Not for a subagent that only searches or reads.",
+    "description": "Use when a job is split between several agents, or when you hand a piece of work to another agent. Not for a subagent that only searches or reads, several independent failures (dispatching-parallel-agents), or a written plan that one session runs task by task (subagent-driven-development).",
     "claude": {
       "artifacts": [
         "skill"
@@ -1047,7 +1047,7 @@
       "aspire-orchestration",
       "aspireify"
     ],
-    "description": "**WORKFLOW SKILL** - Safely migrates eligible Aspire 13.6+ AppHosts from legacy ProjectResource APIs to experimental DotnetProjectResource APIs after a per-resource assessment and explicit approval of exact edits. USE FOR: assess or migrate existing AddProject, addProject, AddCSharpApp, addCSharpApp, or AddBlazorGateway resources to Project v2; migrate ProjectResource to DotnetProjectResource; clean up the resulting obsolete AppHost ProjectReference edges. DO NOT USE FOR: upgrading Aspire versions, creating/wiring a new AppHost, Azure Functions migration, generic source modernization, ordinary C# resource wiring or adding a new AddProject resource (use deniz-dotnet-aspire:aspireify), publishing, or build/lifecycle diagnostics. INVOKES: Aspire docs/API lookup, aspire add/restore/start/wait, AppHost and package edits. FOR SINGLE OPERATIONS: Assess first; never edit from a generic migration request alone.",
+    "description": "**WORKFLOW SKILL** - Safely migrates eligible Aspire 13.6+ AppHosts from legacy ProjectResource APIs to DotnetProjectResource APIs after a per-resource assessment and explicit approval of exact edits. USE FOR: assess or migrate existing AddProject, addProject, AddCSharpApp, addCSharpApp, or AddBlazorGateway resources to Project v2; migrate ProjectResource to DotnetProjectResource; clean up the resulting obsolete AppHost ProjectReference edges. DO NOT USE FOR: upgrading Aspire versions, creating/wiring a new AppHost, Azure Functions migration, generic source modernization, ordinary C# resource wiring or adding a new AddProject resource (use deniz-dotnet-aspire:aspireify), publishing, or build/lifecycle diagnostics. INVOKES: Aspire docs/API lookup, aspire add/restore/start/wait, AppHost and package edits. FOR SINGLE OPERATIONS: Assess first; never edit from a generic migration request alone.",
     "claude": {
       "artifacts": [
         "skill"
@@ -2539,6 +2539,7 @@
   "deniz-dotnet-general/skill/dependency-injection-patterns": {
     "source": "dotnet-skills/skills/microsoft-extensions-dependency-injection",
     "invocation": "auto",
+    "body": "patch",
     "description": "Organize DI registrations using IServiceCollection extension methods. Group related services into composable Add* methods for clean Program.cs and reusable configuration in tests.",
     "claude": {
       "artifacts": [
@@ -3960,6 +3961,7 @@
   "deniz-dotnet-general/skill/microbenchmarking": {
     "source": "dotnet-agent-skills/plugins/dotnet-diag/skills/microbenchmarking",
     "invocation": "auto",
+    "body": "patch",
     "description": "Design, run, configure or review BenchmarkDotNet benchmarks, including side-by-side comparisons. Use whenever BenchmarkDotNet is involved, or when a .NET performance question needs a measurement that it could give. Not for profiling or tracing (dotnet-trace, PerfView), production telemetry, or load and stress tests (Crank, k6).",
     "claude": {
       "artifacts": [
@@ -7986,6 +7988,7 @@
   "deniz-process/skill/prototype": {
     "source": "mattpocock-skills/skills/engineering/prototype",
     "invocation": "both",
+    "body": "patch",
     "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
     "claude": {
       "artifacts": [
@@ -8188,7 +8191,7 @@
     "dependsOn": [
       "dispatching-parallel-agents"
     ],
-    "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+    "description": "Investigate a question against high-trust primary sources and capture the findings in a cited Markdown note. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
     "claude": {
       "artifacts": [
         "skill"

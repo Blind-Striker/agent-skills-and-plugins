@@ -1,11 +1,18 @@
 diff --git a/SKILL.md b/SKILL.md
-index e13004a..901ddf6 100644
+index e13004a..6e8f29a 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -31,27 +31,39 @@ Run slopwatch to validate the changes don't introduce "slop."
+@@ -25,33 +25,45 @@ Run slopwatch to validate the changes don't introduce "slop."
+ |---------|---------|--------------|
+ | Disabled tests | `[Fact(Skip="flaky")]` | Hides failures instead of fixing them |
+ | Warning suppression | `#pragma warning disable CS8618` | Silences compiler without fixing issue |
+ | Empty catch blocks | `catch (Exception) { }` | Swallows errors, hides bugs |
+ | Arbitrary delays | `await Task.Delay(1000);` | Masks race conditions, makes tests slow |
+ | Project-level suppression | `<NoWarn>CS1591</NoWarn>` | Disables warnings project-wide |
  | CPM bypass | `Version="1.0.0"` inline | Undermines central package management |
  
- **Never accept these patterns.** If an LLM introduces slop, reject the change and require a proper fix.
+-**Never accept these patterns.** If an LLM introduces slop, reject the change and require a proper fix.
++**Never accept these patterns.** If an LLM introduces slop, reject the change and require a proper fix. One `#pragma` pair around a call, to opt in to an API marked experimental, is not slop.
  
  ---
  
@@ -64,6 +71,25 @@ index e13004a..901ddf6 100644
  ### After Every Code Change
  
  Run slopwatch after any LLM-generated code modification:
+ 
+@@ -177,17 +194,17 @@ jobs:
+   slopwatch:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+ 
+       - name: Setup .NET
+         uses: actions/setup-dotnet@v4
+         with:
+-          dotnet-version: '9.0.x'
++          dotnet-version: '10.0.x'
+ 
+       - name: Install Slopwatch
+         run: dotnet tool install --global Slopwatch.Cmd
+ 
+       - name: Run Slopwatch
+         run: slopwatch analyze -d . --fail-on warning
+ ```
  
 @@ -212,16 +229,23 @@ jobs:
  | Rule | Severity | What It Catches |

@@ -254,7 +254,7 @@ public async Task<ActionResult<ProductResponse>> GetById(
 
 // Minimal API example — TypedResults with explicit return type (recommended)
 app.MapGet("/api/products/{id}", async Task<Results<Ok<ProductResponse>, NotFound>> (
-    int id, IProductService service, CancellationToken cancellationToken) =>
+    int id, ProductService service, CancellationToken cancellationToken) =>
 {
     var product = await service.GetByIdAsync(id, cancellationToken);
     return product is null ? TypedResults.NotFound() : TypedResults.Ok(product);
@@ -384,41 +384,29 @@ project root.
 ### Step 6: Use a service layer
 
 Do not inject data stores directly into controllers or endpoint handlers.
-Create a service interface and a sealed implementation class that owns the
+Create a sealed service class that owns the
 data access logic and mapping between entities and request/response types.
 
-Always define an interface for every service — this enables unit testing with
-mocks and follows the Dependency Inversion Principle:
-
 ```csharp
-// Services/IProductService.cs
-public interface IProductService
-{
-    Task<IReadOnlyList<ProductResponse>> GetAllAsync(CancellationToken ct);
-    Task<ProductResponse?> GetByIdAsync(int id, CancellationToken ct);
-    Task<ProductResponse> CreateAsync(CreateProductRequest request, CancellationToken ct);
-}
-
 // Services/ProductService.cs
-public sealed class ProductService(...) : IProductService
+public sealed class ProductService(...)
 {
     // Data access logic, entity-to-DTO mapping
 }
-```
 
-Register with the interface, not the concrete type:
-
-```csharp
 // In Program.cs
-builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<ProductService>();
 ```
+
+Add an interface, and register with it, only when the project already gives its
+services one or the service has a second implementation.
 
 For EF Core data access patterns (migrations, Fluent API configuration,
 `AsNoTracking`, seed data), see the `efcore-patterns` skill.
 
 ### Step 7: Create a .http test file
 
-After implementing endpoints, create a `.http` file in the project root that
+If the project already uses `.http` files or the user asks for one, write one that
 demonstrates how to call every new endpoint. This serves as living
 documentation and a quick manual test harness.
 
@@ -452,7 +440,7 @@ paths (e.g., non-existent IDs). Match the port to `launchSettings.json`.
 
 1. Run `dotnet build` — confirm zero errors and zero warnings.
 2. Start the app and verify the OpenAPI document loads (default: `/openapi/v1.json`).
-3. Run the requests in the `.http` file and confirm correct status codes.
+3. Send a request to each new endpoint and confirm correct status codes.
 
 ## Validation
 
@@ -468,11 +456,9 @@ paths (e.g., non-existent IDs). Match the port to `launchSettings.json`.
 - [ ] Domain entities are not exposed directly in API request/response bodies
 - [ ] All API-exposed DTOs have `<summary>` XML doc comments
 - [ ] Date and time properties use `DateTimeOffset`, not `DateTime`
-- [ ] A `.http` file exists with a request for every new endpoint
 - [ ] `dotnet build` passes with zero errors and zero warnings
 - [ ] All DTOs are `sealed record` types (not mutable classes)
 - [ ] Minimal API handlers use `TypedResults` with explicit `Results<T1, T2>` return types
-- [ ] Every service has a corresponding interface registered in DI
 - [ ] Exception handlers are placed in the `Middleware/` folder
 
 ## Common Pitfalls
@@ -483,11 +469,10 @@ paths (e.g., non-existent IDs). Match the port to `launchSettings.json`.
 | Forgetting `CancellationToken` | Add to every endpoint and forward through the entire async call chain. |
 | Returning `200 OK` from POST create | Return `201 Created` with a `Location` header. |
 | Missing OpenAPI metadata | Chain `.WithName()`, `.WithSummary()`, `.WithDescription()`, `.Produces<T>()` on every endpoint. |
-| Injecting data stores directly into endpoints | Use a service layer with an interface for separation and testability. |
+| Injecting data stores directly into endpoints | Use a service layer for separation and testability. |
 | Mixing controller and minimal API styles | Pick one per project and be consistent. |
 | `TypedResults` in ternary without explicit return type | `Ok<T>` and `NotFound` have no common base — annotate with `Task<Results<Ok<T>, NotFound>>` or fall back to `Results` factory. |
 | Using mutable classes for DTOs | Use `sealed record` with positional syntax (responses) or `init` properties (requests). |
-| Registering services without interfaces | Define `IService` and register with `AddScoped<IService, Service>()`. |
 | Adding any `Swashbuckle.*` package to new .NET 9+ projects | Use built-in `AddOpenApi()` + `MapOpenApi()`. Do not add `Swashbuckle.AspNetCore`, `Swashbuckle.AspNetCore.SwaggerUI`, or any other Swashbuckle package. |
 | Missing XML doc comments on DTOs | Add `<summary>` XML doc comments to every request and response type. These flow into the generated OpenAPI spec automatically. |
 | Using `DateTime` for date/time properties | Use `DateTimeOffset` instead — it preserves UTC offset, avoids timezone ambiguity, and serializes correctly in JSON. |

@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index ae884c2..2c3ec6f 100644
+index ae884c2..8c3795a 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -6,17 +6,17 @@ user-invocable: false
@@ -21,7 +21,66 @@ index ae884c2..2c3ec6f 100644
  
  - **`dotnet-local-tools`** - Managing local .NET tools with dotnet-tools.json
  - **`microsoft-extensions-configuration`** - Configuration validation patterns
-@@ -239,16 +239,20 @@ SourceLink enables step-through debugging of NuGet packages:
+@@ -128,34 +128,34 @@ dotnet sln add src/MyApp/MyApp.csproj
+     <PackageProjectUrl>https://github.com/yourorg/yourrepo</PackageProjectUrl>
+     <RepositoryUrl>https://github.com/yourorg/yourrepo</RepositoryUrl>
+     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+     <PackageTags>your;tags;here</PackageTags>
+   </PropertyGroup>
+ 
+   <!-- C# Language Settings -->
+   <PropertyGroup>
+-    <LangVersion>latest</LangVersion>
+     <Nullable>enable</Nullable>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+     <NoWarn>$(NoWarn);CS1591</NoWarn> <!-- Missing XML comments -->
+   </PropertyGroup>
+ 
+   <!-- Version Management -->
+   <PropertyGroup>
+     <VersionPrefix>1.0.0</VersionPrefix>
+     <PackageReleaseNotes>See RELEASE_NOTES.md</PackageReleaseNotes>
+   </PropertyGroup>
+ 
+   <!-- Target Framework Definitions (reusable properties) -->
+   <PropertyGroup>
++    <!-- A netstandard2.0 project sets its own numeric LangVersion: its default, C# 7.3, has no nullable -->
+     <NetStandardLibVersion>netstandard2.0</NetStandardLibVersion>
+-    <NetLibVersion>net8.0</NetLibVersion>
+-    <NetTestVersion>net9.0</NetTestVersion>
++    <NetLibVersion>net10.0</NetLibVersion>
++    <NetTestVersion>net11.0</NetTestVersion>
+   </PropertyGroup>
+ 
+   <!-- SourceLink Configuration -->
+   <PropertyGroup>
+     <PublishRepositoryUrl>true</PublishRepositoryUrl>
+     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+     <IncludeSymbols>true</IncludeSymbols>
+     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+@@ -195,18 +195,18 @@ Uses MSBuild property functions to insert current year at build time. No manual
+ 
+ #### Reusable Target Framework Properties
+ 
+ Define target frameworks once, reference everywhere:
+ 
+ ```xml
+ <!-- In Directory.Build.props -->
+ <PropertyGroup>
+-  <NetLibVersion>net8.0</NetLibVersion>
+-  <NetTestVersion>net9.0</NetTestVersion>
++  <NetLibVersion>net10.0</NetLibVersion>
++  <NetTestVersion>net11.0</NetTestVersion>
+ </PropertyGroup>
+ 
+ <!-- In MyApp.csproj -->
+ <PropertyGroup>
+   <TargetFramework>$(NetLibVersion)</TargetFramework>
+ </PropertyGroup>
+ 
+ <!-- In MyApp.Tests.csproj -->
+@@ -239,34 +239,38 @@ SourceLink enables step-through debugging of NuGet packages:
  ---
  
  ## Directory.Packages.props - Central Package Management
@@ -42,3 +101,42 @@ index ae884c2..2c3ec6f 100644
  
    <!-- Define version variables for related packages -->
    <PropertyGroup>
+     <AkkaVersion>1.5.35</AkkaVersion>
+-    <AspireVersion>9.1.0</AspireVersion>
++    <AspireVersion>17.0.0</AspireVersion>
+   </PropertyGroup>
+ 
+   <!-- Application Dependencies -->
+   <ItemGroup Label="App Dependencies">
+     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
+     <PackageVersion Include="Akka.Cluster" Version="$(AkkaVersion)" />
+     <PackageVersion Include="Akka.Persistence" Version="$(AkkaVersion)" />
+-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
++    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+   </ItemGroup>
+ 
+   <!-- Build/Tooling Dependencies -->
+   <ItemGroup Label="Build Dependencies">
+     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+   </ItemGroup>
+ 
+   <!-- Test Dependencies -->
+@@ -309,17 +313,17 @@ Central Package Management (CPM) provides a single source of truth for all NuGet
+ 
+ ## global.json - SDK Version Pinning
+ 
+ Pin the .NET SDK version for consistent builds across all environments.
+ 
+ ```json
+ {
+   "sdk": {
+-    "version": "9.0.200",
++    "version": "11.0.100",
+     "rollForward": "latestFeature"
+   }
+ }
+ ```
+ 
+ ### Roll Forward Policies
+ 
+ | Policy | Behavior |
