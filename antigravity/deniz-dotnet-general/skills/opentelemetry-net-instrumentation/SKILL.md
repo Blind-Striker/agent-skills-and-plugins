@@ -141,6 +141,7 @@ async Task HelperAsync()
 - Never start activities in async helper methods (`Activity.Current` uses `AsyncLocal`)
 - Guard expensive tag computation behind `activity.IsAllDataRequested`
 - Use W3C TraceContext. .NET Core 3.0+ / .NET 5+ uses it by default; older TFMs or .NET Framework apps may set `Activity.DefaultIdFormat = ActivityIdFormat.W3C` at startup and use `Activity.ForceDefaultIdFormat = true` to override hierarchical parents.
+- A library that must force W3C without touching process-wide statics calls `activity.SetIdFormat(ActivityIdFormat.W3C)` on its own `Activity` — only where the parent comes from outside its control (an incoming request, a legacy `Request-Id` header, a host span). Children inherit the ID format of their parent, so spans nested below the library's own W3C spans, including user-created spans in between (middleware, pipeline behaviors), need no check. `SetIdFormat` only works **before** `Start()`; on a started activity the runtime ignores it.
 
 ### Activity Naming
 
@@ -206,6 +207,8 @@ activity?.SetTag("myapp.order-id", orderId);    // ❌ Wrong delimiter
 - Attribute values: string, boolean, double, int64, byte arrays, homogeneous arrays (null/empty valid per [AnyValue spec](https://opentelemetry.io/docs/specs/otel/common/#anyvalue))
 - **Business/domain attributes**: use your own namespace (`myapp.*`).
 - **HTTP, database, messaging, or RPC concepts you manually instrument**: use [semantic conventions](https://opentelemetry.io/docs/specs/semconv/). Do not duplicate attributes already emitted by auto-instrumentation. Do not use OTel namespaces as prefixes for custom attributes.
+- **Layered instrumentation**: emit a semantic-convention attribute only if no other layer in the same call path emits the same key. If a layer below or above you uses that key with a *different* value, use your own namespace instead. Example: a messaging framework's logical message ID is not the broker's native message ID, so the framework uses `myframework.message_id` and leaves `messaging.message.id` to the broker SDK span. The same key with two values in one trace makes queries match the wrong span.
+- **Only tag what characterizes this operation.** Host, process, and environment data (machine name, IP address, runtime version) belongs on the [Resource](sdk-resources-and-logs-reference.md#resources), which the application configures once — not on every span. Each tag is public API, adds storage and export cost on every span, and can leak personal data.
 
 ### Activity Status and Errors
 
@@ -288,6 +291,42 @@ ownedActivity?.SetTag("myapp.key", value);
 ```
 **Rules**: Do not rely on `Activity.Current` for spans you own; user code can replace it via `AsyncLocal`. Pass/store captured `Activity` only while alive. Store `ActivityContext` for propagation identity.
 
+### Treat Tags as Write-Only
+
+```csharp
+// ❌ WRONG: Using a tag as state
+activity?.SetTag("myapp.retry_count", retries);
+// ... later
+var retries = (int?)activity?.GetTagItem("myapp.retry_count") ?? 0; // ❌ null when not sampled, user-overwritable
+
+// ✅ CORRECT: Keep state in your own context, write the tag as output only
+context.RetryCount++;
+activity?.SetTag("myapp.retry_count", context.RetryCount);
+```
+
+**Rules**:
+- Tags are output for the backend, not state for your code. Do not read them back with `GetTagItem`, `Tags`, or `TagObjects` to make decisions.
+- A tag may not exist: tags you guard behind `IsAllDataRequested` (as this skill recommends) are absent when the activity was created for propagation only, so logic that reads them works only for sampled traces.
+- User code (middleware, pipeline behaviors, processors) can overwrite a tag with `SetTag` on the same key.
+- Lookups walk the activity's internal tag list on every call — a hidden cost in hot paths.
+- Exception: tests and diagnostics tools that *assert* on emitted telemetry. Use `TagObjects` there — `Tags` returns only string-valued tags and skips arrays and numbers.
+
+### Span Events
+
+```csharp
+// ✅ Modest number of events that add context to this span
+activity?.AddEvent(new ActivityEvent("cache.miss"));
+
+// ❌ WRONG: One event per item in a loop
+foreach (var item in batch)
+    activity?.AddEvent(new ActivityEvent("item.processed")); // ❌ use a child span, a log, or a counter
+```
+
+**Rules**:
+- Events are kept in an in-memory list on the `Activity` until the span ends and is exported. A long-running span with many events holds all of them. Exporters cap the count (OTLP: `OTEL_SPAN_EVENT_COUNT_LIMIT`, default 128) and drop the rest silently.
+- Traces are sampled, so events are too. Never derive counts or rates from span events — at 10% sampling you see about 10% of them. Use a `Counter` (metrics are not sampled).
+- Use an event only when it adds context to *this* span. If an event has a duration or its own outcome, make it a child span. Verbose detail belongs in a log line, which has a level and can be filtered.
+
 ### Span Links
 
 Links connect a span to other spans that are causally related but not in a direct parent-child relationship — batch processing, scatter/gather, trace boundary crossings.
@@ -310,81 +349,5 @@ See [traces-and-propagation-reference.md](traces-and-propagation-reference.md) f
 Distributed tracing requires propagating trace context across process boundaries (HTTP calls, message queues, etc.) using W3C `traceparent` headers. In .NET, this is handled by `DistributedContextPropagator`. The OTel SDK configures W3C TraceContext propagation by default.
 
 See [traces-and-propagation-reference.md](traces-and-propagation-reference.md) for propagation patterns, custom propagators, and manual inject/extract for non-standard transports.
-
-## Metrics
-
-### Meter and Metrics Class Setup
-
-```csharp
-public sealed class OrderProcessingMetrics : IDisposable
-{
-    private readonly Meter meter = new("MyApp.OrderProcessing", "1.0.0");
-    private readonly Histogram<double> processingDuration =
-        meter.CreateHistogram<double>("myapp.order.processing.duration", unit: "s");
-    private readonly Counter<long> itemsProcessed =
-        meter.CreateCounter<long>("myapp.order.processing.count", unit: "{order}");
-
-    public void Dispose() => meter.Dispose();
-}
-```
-
-**Naming Conventions** (follow [OTel semantic conventions](https://opentelemetry.io/docs/specs/semconv/general/metrics/)):
-- Singular names, nested hierarchy: `myapp.order.processing.duration`
-- Define units (s, ms, {item}, {connection}); avoid technical suffixes (`_counter`, `_histogram`)
-- Start with pre-1.0.0 version until adoption proven
-
-### Instrument Type Overview
-
-.NET provides 7 metric instrument types. Choose the right one for your measurement:
-
-| Instrument | .NET API | Behavior | Typical Use |
-|------------|---------|----------|-------------|
-| **Counter** | `CreateCounter<T>` | Monotonically increasing | Request counts, error counts |
-| **UpDownCounter** | `CreateUpDownCounter<T>` | Increases or decreases | Queue size, active connections |
-| **Histogram** | `CreateHistogram<T>` | Distribution of values | Durations, response sizes |
-| **Gauge** | `CreateGauge<T>` (.NET 9+) | Synchronous instant value | Current measurement recording |
-| **ObservableCounter** | `CreateObservableCounter<T>` | Async callback, monotonic | Periodically polled totals |
-| **ObservableGauge** | `CreateObservableGauge<T>` | Async callback, non-monotonic | CPU/memory usage |
-| **ObservableUpDownCounter** | `CreateObservableUpDownCounter<T>` | Async callback, bi-directional | Active tasks by priority |
-
-See [metrics-and-instruments-reference.md](metrics-and-instruments-reference.md) for full creation/recording examples and observable callback patterns.
-
-### Metric Recording Method Naming
-
-```csharp
-// ✅ Action/outcome-based naming, separate methods per outcome
-public void OrderProcessingSucceeded(string orderType, TimeSpan duration) { /* Record */ }
-public void OrderProcessingFailed(string orderType, Exception ex, TimeSpan duration) { /* Record */ }
-public void ConnectionOpened() => connectionsOpen.Add(1);
-public void ConnectionClosed() => connectionsOpen.Add(-1);
-
-// ❌ WRONG: Name after metric, confusing signature
-public void RecordOrderProcessingDuration(...) { } // ❌ don't name after metric
-public void RecordError(bool succeeded, Exception? ex) { } // ❌ confusing signature
-```
-
-**Rules**:
-- Name after action/outcome (`OrderProcessingSucceeded`), NOT after metric (`RecordXxx`)
-- Separate methods per outcome (avoid boolean flags + optional exceptions)
-- Event-based naming for state changes: `ConnectionOpened()`, `ItemQueued()`
-
-### Metric Dimensions
-
-```csharp
-// ✅ Low-cardinality, predefined dimensions
-processingDuration.Record(duration.TotalSeconds,
-    new KeyValuePair<string, object?>("myapp.order_type", orderType),  // bounded set
-    new KeyValuePair<string, object?>("outcome", "success"));         // bounded set
-
-// ❌ High-cardinality: unbounded values cause cardinality explosion
-failureCount.Add(1, new KeyValuePair<string, object?>("order_id", orderId)); // ❌ unbounded
-```
-
-**Rules**:
-- Dimensions MUST be predefined and low-cardinality (item type, queue name, outcome)
-- Avoid unbounded values (each unique value = new time series row → cardinality explosion)
-- High-cardinality dimensions MUST be opt-in configuration
-- Consistent names across components: `myapp.region` means the same everywhere
-- Users can enable [exemplars](https://opentelemetry.io/docs/languages/dotnet/metrics/exemplars/) for trace correlation (not via dimensions)
 
 Read [the remaining instructions](SKILL-CONTINUATION.md) to continue.

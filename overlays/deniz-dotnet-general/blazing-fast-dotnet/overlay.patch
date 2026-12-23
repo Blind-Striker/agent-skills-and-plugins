@@ -1,0 +1,118 @@
+diff --git a/SKILL.md b/SKILL.md
+index 4cbdb2d..826bfdb 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -62,17 +62,17 @@ dotnet-counters collect -p <pid> --format csv -o counters.csv      # save for po
+ ```
+ 
+ See the `System.Runtime` [built-in metrics](https://learn.microsoft.com/dotnet/core/diagnostics/built-in-metrics-runtime) (.NET 9+) for what each counter means. Typical readings:
+ 
+ | Symptom | Counters | Next step |
+ | --- | --- | --- |
+ | Low CPU, rising latency | `dotnet.thread_pool.queue.length` grows, `dotnet.thread_pool.thread.count` keeps creeping up | [Thread pool starvation](#thread-pool-starvation) |
+ | Throughput doesn't scale with cores | `dotnet.monitor.lock_contentions` rate | `dotnet-trace --clrevents contention`, [Contention on shared state](#contention-on-shared-state) |
+-| High CPU, much of it in GC | `dotnet.gc.pause.time`, `dotnet.gc.collections` (gen2 share), `dotnet.gc.heap.total_allocated` rate | [Allocations and GC](#allocations-and-gc) |
++| High CPU, much of it in GC | `dotnet.gc.pause.time`, `dotnet.gc.collections` (gen2 share), `dotnet.gc.heap.total_allocated` rate | `gc-verbose` under [dotnet-trace](#dotnet-trace), then the GC rows in [Magic knobs](#magic-knobs-to-tune-net-performance) |
+ | Unexplained slow requests | `dotnet.exceptions` rate | `dotnet-trace --clrevents exception` |
+ | Numbers still drifting | `dotnet.jit.compiled_methods` still growing | Not at steady state yet: warm up longer |
+ 
+ ## dotnet-trace
+ 
+ [dotnet-trace](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace) collects EventPipe traces on any OS without root or a native profiler (managed frames only):
+ 
+ ```sh
+@@ -176,16 +176,18 @@ DOTNET_JitDisasmOnlyOptimized=1    # show only Tier-1/FullOpts code
+ - NativeAOT: pass the same options to ILC, e.g. `<IlcArg Include="--codegenopt:JitDisasm=Test" />` and `<IlcArg Include="--codegenopt:JitStdOutFile=jit.txt" />`.
+ - Inlining decisions: `DOTNET_JitPrintInlinedMethods` needs a Checked JIT. On the Release runtime, collect the `MethodJitInliningSucceeded`/`MethodJitInliningFailed` events (with the reason) via `dotnet-trace collect --providers Microsoft-Windows-DotNETRuntime:0x1000:5`.
+ 
+ # Best practices for high-performance C# code
+ 
+ > [!IMPORTANT]
+ > Only safe C# code is considered in these best practices. Unsafe code is highly discouraged and not covered here.
+ 
++Apply these tips only to code that the task covers and that a measurement shows to be hot, one change at a time.
++
+ ## Quick tips
+ 
+ - Use [source-generated System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/source-generation): pass generated `JsonTypeInfo<T>` to avoid reflection-based metadata discovery and enable supported serialization fast paths. Preserve existing serialization options and behavior.
+ - Use [`[LoggerMessage]`](https://learn.microsoft.com/dotnet/core/extensions/logging/source-generation) source-generated logging to avoid template parsing, boxing, and temporary allocations. Still guard expensive argument computation with `IsEnabled`.
+ - Use [`[GeneratedRegex]`](https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-source-generators) for compile-time-known patterns instead of runtime pattern compilation. Preserve options, culture, and match timeouts.
+ - Prefer optimized bulk APIs over handwritten loops: `Span.CopyTo`, `Clear`, `Fill`, `SequenceEqual`, and `IndexOf` already have specialized implementations, including SIMD where appropriate.
+ - Use RVA-backed spans `static ReadOnlySpan<long> RVA => [1, 2, 3];` for immutable data (only primitives, e.g., `long`, `byte`, `char`) - the data will be embedded into metadata, the JIT can constant-fold it without static-base checks, and indexing a 256-entry RVA span by `byte` eliminates the bounds check too.
+ - Prefer static lambdas and state-passing overloads in hot paths to avoid capturing closures.
+@@ -195,17 +197,17 @@ DOTNET_JitDisasmOnlyOptimized=1    # show only Tier-1/FullOpts code
+ - Use dictionary alternate lookups from spans: `dictionary.GetAlternateLookup<ReadOnlySpan<char>>()` avoids allocating temporary string keys when the comparer supports it. Use `TryGetAlternateLookup` when comparer support is not known.
+ - Implement `IEquatable<T>` and a good `GetHashCode` for struct dictionary/set keys. This can avoid expensive default equality paths, boxing, and collision-heavy hashes.
+ - Try [`TensorPrimitives`](https://learn.microsoft.com/dotnet/api/system.numerics.tensors.tensorprimitives) before hand-vectorizing numeric operations. Its span-based implementations handle SIMD and tails; prefer it over manual SIMD loops or LINQ for things like finding min/max, sums, etc.
+ - Prefer [`[LibraryImport]`](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation) over `[DllImport]` for supported signatures to generate marshalling at build time; both `DllImport` and `LibraryImport` require `AllowUnsafeBlocks=true` under unsafe-v2, but if interop is not avoidable, `LibraryImport` is generally preferred.
+ - Use `static readonly` flags for genuinely immutable process-wide configuration. Optimized JIT code can fold their values and eliminate disabled branches.
+ - Cache fields in locals in synchronous hot loops (`var items = _items;`). The JIT often can't do it for you: calls and stores through references may modify the field, and the memory model restricts hoisting reads. Locals also enable bounds check elimination for arrays/spans. **Exception:** do *not* copy fields into locals that stay live across an `await`, as `this` is already captured and extra live locals bloat the async state machine or runtime-async continuation.
+ - Consider `Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping` for UTF-8 JSON-only responses ([documentation](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/character-encoding#serialize-all-characters)). Never embed its raw output in HTML or `<script>`; any custom encoder disables STJ's generated serialization fast path, so benchmark rather than assuming the gains add up.
+ - Create `JsonSerializerOptions` once and reuse it (CA1869). A new instance with the same settings still pays a global cache lookup; one that also creates converter instances (`Converters = { new JsonStringEnumConverter() }`) misses that cache, since converters compare by reference, and rebuilds metadata for every type it touches on each call.
+-- For most bit/byte and hex manipulations, prefer `BitOperations`, `BinaryPrimitives`, `BitConverter`, SIMD-vectorized `Convert.FromHexString` / `Convert.ToHexStringLower` (up to ~9x faster than scalar hex loops on non-repeating inputs), or static numeric helpers such as `uint.Log2`, `uint.Log10` (.NET 11+, exact division-free digit count without `(int)Math.Log10` `double` rounding bugs), `uint.PopCount`, and `uint.TrailingZeroCount`.
++- For most bit/byte and hex manipulations, prefer `BitOperations`, `BinaryPrimitives`, `BitConverter`, SIMD-vectorized `Convert.FromHexString` / `Convert.ToHexStringLower` (up to ~9x faster than scalar hex loops on non-repeating inputs), or static numeric helpers such as `uint.Log2`, `uint.Log10` (.NET 11+, exact and division-free; the digit count is `uint.Log10(x) + 1`), `uint.PopCount`, and `uint.TrailingZeroCount`.
+ - Span/ReadOnlySpan have many optimized extension methods via `MemoryExtensions` (`SequenceEqual`, `IndexOf`, `IndexOfAnyExcept`, `IndexOfAnyWhiteSpace` / `IndexOfAnyExceptWhiteSpace` in .NET 11+, `LastIndexOf`, `StartsWith`, `CommonPrefixLength`) - prefer these over manual loops. Prefer `span.Contains(x)` over `span.IndexOf(x) >= 0` when the index is not needed, as it skips trailing-zero lane extraction after a SIMD match.
+ - Don't pin benchmarks to a single core - doing so might significantly affect internal VM heuristics (e.g. tiered compilation timing).
+ - For BenchmarkDotNet methodology, see the [dotnet/runtime microbenchmark skill](https://github.com/dotnet/runtime/blob/main/.github/skills/microbenchmark/SKILL.md).
+ - `AggressiveOptimization` is usually a deoptimization.
+ - Overusing `AggressiveInlining` may hurt performance (e.g. by exhausting the inliner's time budget or increasing the number of tracked local variables).
+ - Moving rarely taken paths (grow/resize, slow fallback) into a separate method marked with `[MethodImpl(MethodImplOptions.NoInlining)]` may improve performance (as `List<T>.Add` does with `AddWithResize`), but it may also hinder escape analysis. Avoid passing hot loop locals by `ref` into that helper (including `Array.Resize(ref arr, ...)`): doing so address-takes them for the whole method, causing stack spills and breaking BCE; return updated `(arr, cursor)` by value instead.
+ - Don't put too much data into TLS (Thread-Local Storage) - excessive use can lead to increased memory usage and cache pressure, reducing overall performance (there can be a lot of threads, each with its own copy).
+ - Consider `CollectionsMarshal.AsSpan(list)` for `List<T>` (there is no `List<T>.AsSpan()`), or `.AsSpan()` on collections that support it, to avoid unnecessary overhead from bound and covariance checks, and to enable span-based algorithms directly on the collection's underlying memory. Don't add or remove list items while the span is in use.
+@@ -238,17 +240,17 @@ Symptoms: low CPU and rising latency while `dotnet.thread_pool.queue.length` gro
+ dotnet-stack report -p <pid>   # all managed stacks: many threads parked in the same Wait/GetResult frame is the culprit
+ dotnet-trace collect -p <pid> --providers Microsoft-Windows-DotNETRuntime:0x40000000000:5  # .NET 9+: wait events with stacks
+ ```
+ 
+ The fix is to make the blocked path async end to end; wrapping it in `Task.Run` only moves the blocked thread. As a stopgap, raise the minimum worker count with `ThreadPool.SetMinThreads` or `DOTNET_ThreadPool_ForceMinWorkerThreads` (see the knobs table).
+ 
+ ## Async and runtime-async
+ 
+-- Under .NET 11+ runtime-async (`<Features>runtime-async=on</Features>`), non-`async` wrapper methods that directly return `InnerAsync(...)`, `Task.FromResult(x)`, `Task.CompletedTask`, or `ValueTask` compile to zero-allocation fast paths when awaited by a runtime-async caller. **Cliff:** storing that `Task` into a local or field first (`Task t = InnerAsync(); _pending = t; return t;`) forces materializing a real heap `Task` object. Track in-progress state with a `bool` plus `try/finally` instead.
++- Under .NET 11+ runtime-async (`<Features>runtime-async=on</Features>`), non-`async` wrapper methods that directly return `InnerAsync(...)`, `Task.FromResult(x)`, `Task.CompletedTask`, or `ValueTask` compile to zero-allocation fast paths when awaited by a runtime-async caller. **Cliff:** storing that `Task` into a local or field first (`Task t = InnerAsync(); _pending = t; return t;`) forces materializing a real heap `Task` object. If nothing awaits or inspects the stored `Task`, track in-progress state with a `bool` plus `try/finally` instead.
+ - Runtime-async currently ignores `[AsyncMethodBuilder(typeof(PoolingAsyncValueTaskMethodBuilder<>))]`, silently losing state-machine pooling unless the method opts out via `[RuntimeAsyncMethodGeneration(false)]` (declared as `internal sealed class RuntimeAsyncMethodGenerationAttribute(bool runtimeAsync) : Attribute` in `System.Runtime.CompilerServices`). Benchmark before assuming runtime-async reduces allocations on pooled `ValueTask` hot paths.
+ - Keep fewer than 16 distinct `AsyncLocal<T>` values per execution flow on .NET 10/11: at 17+ entries, `ExecutionContext` switches to a dictionary cloned on every write (~4-5x jump). Group related context fields into a single immutable object stored in one `AsyncLocal`.
+ - Long-lived background registrations (`new Timer(...)`, `ThreadPool.RegisterWaitForSingleObject`) capture the caller's `ExecutionContext` and pin request `AsyncLocal` graphs for the lifetime of the timer/wait. Use `ThreadPool.UnsafeQueueUserWorkItem`, `ThreadPool.UnsafeRegisterWaitForSingleObject`, or `ExecutionContext.SuppressFlow()` for shared infrastructure.
+ - In `IValueTaskSource.OnCompleted` and pipelined producer-to-consumer handoffs, queue continuations with the generic `ThreadPool.UnsafeQueueUserWorkItem(continuation, state, preferLocal: true)` overload: async machinery recognizes its own callback object to skip allocating a work item, and `preferLocal: true` keeps pipelined data warm in the current core's L1/L2 cache.
+ 
+ ## Contention on shared state
+ 
+ Writes to one shared location from many threads (`Interlocked.Increment` on a global counter, a shared "total" field, etc.) serialize all of them on a single cache line, so throughput can get *worse* as cores are added. Split the state, update only the local part, and combine on read. Two options:
+@@ -612,17 +614,17 @@ Code-level advice for HTTP throughput benchmarks. To run the TechEmpower apps ag
+ ## Hosting and logging
+ 
+ - Start from `WebApplication.CreateSlimBuilder(args)` (or `CreateEmptyBuilder` + `builder.WebHost.UseKestrelCore()`) and add only what's needed. Every middleware component (HTTPS redirection, auth, CORS, response compression, static files, developer exception page) costs something per request. The slim builder drops HTTPS configuration, HTTP/3, regex route constraints, IIS integration and hosting startup assemblies, but still reads `appsettings.json` and still adds a console logger.
+ - Logging: without an `appsettings.json` that raises `Microsoft.AspNetCore` to `Warning`, the default level is `Information` and the host logs every request to the console - a massive bottleneck. Raising the level removes the log writes, but while any provider is registered the host still creates an `Activity` and a logging scope per request; `builder.Logging.ClearProviders()` removes those too.
+ - Measure in the `Production` environment. `Development` turns on DI `ValidateScopes`/`ValidateOnBuild`, and `dotnet run` picks it up from `launchSettings.json`: run the published output, or `dotnet run -c Release --no-launch-profile`.
+ 
+ ## JSON and response writing
+ 
+-- JSON: register source-generated metadata with `builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonContext.Default));`. **Critical:** annotate `AppJsonContext` with `[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]` so its naming policy matches ASP.NET Core's `CamelCase` defaults - without it, `IsCompatibleWithOptions` returns `false` and System.Text.Json **silently disables the generated `SerializeHandler` fast path for every endpoint** without warnings! Also note that adding *any* converter to `options.Converters` or setting `options.Encoder` (even `JavaScriptEncoder.Default`) disables `SerializeHandler` globally, and putting `[JsonConverter]`, `[JsonNumberHandling]`, `object`, or `[JsonExtensionData]` on even one property disables `SerializeHandler` for that entire DTO.
++- JSON: register source-generated metadata with `builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonContext.Default));`. **Critical:** this alone does not enable the generated `SerializeHandler` fast path, and nothing warns about it. It also needs `[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]` on `AppJsonContext`, so that its naming policy matches ASP.NET Core's `CamelCase` defaults, and `o.SerializerOptions.Encoder = null`, because ASP.NET Core sets `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` there by default. With `null`, the response also escapes `<`, `>`, `&`, `+`, quotes and non-ASCII characters as `\uXXXX`: the same JSON value in different, often more, bytes. Also note that adding *any* converter to `options.Converters` or setting `options.Encoder` (even `JavaScriptEncoder.Default`) disables `SerializeHandler` globally, and putting `[JsonConverter]`, `[JsonNumberHandling]`, `object`, or `[JsonExtensionData]` on even one property disables `SerializeHandler` for that entire DTO.
+ - Streaming JSON (`WriteAsJsonAsync` / `SerializeAsync` / `Serialize(Stream, ...)`): System.Text.Json skips `SerializeHandler` for the first 10 calls on each `JsonTypeInfo<T>` (a warmup trap in short benchmarks) and **permanently disables `SerializeHandler` for `T`** if even *one* serialized payload ever exceeds `Options.DefaultBufferSize / 2` (8 KiB by default). Raise `DefaultBufferSize` (`> 2 * maxPayloadBytes`) when occasional responses exceed 8 KiB, or serialize synchronously to a reused `Utf8JsonWriter` (`writer.Reset(response.BodyWriter)` + `JsonSerializer.Serialize(writer, dto, typeInfo)`), which uses `SerializeHandler` from call #1 at any payload size.
+ - Make response DTOs `sealed` (or structs). A minimal API handler returning a sealed `T` gets a direct serialization path chosen once when the endpoint is built; for a non-sealed class the framework calls `GetType()` on every response and falls back to serializing as `object` when the runtime type differs.
+ - On the hottest endpoints return `T` itself. `TypedResults.Ok(value)` and `Results.Json(value)` do a type-info lookup and a `GetType()` check per call even for sealed types.
+ - `WriteAsJsonAsync` never sets `Content-Length`, and Kestrel only fills it in for empty bodies, so HTTP/1.1 responses go out chunked. When the exact size is known up front, set `Response.ContentLength` (a mismatch is an error).
+ - Static payloads: keep a pre-encoded `static readonly byte[]`, set `ContentLength`, write once. `Results.Text(utf8Span, ...)` copies the span into a new array on each call; the result object is immutable, so create it once in a static field. Don't pass `statusCode` to it on hot paths: that resolves `ILoggerFactory` and creates a logger per request.
+ - Set headers through the typed properties (`response.Headers.ContentType = ...`, analyzer ASP0015): on Kestrel they are direct field writes, while the string indexer goes through a name lookup.
+ 
+ ## Routing and middleware
+@@ -638,17 +640,17 @@ Code-level advice for HTTP throughput benchmarks. To run the TechEmpower apps ag
+ Configure with `builder.WebHost.UseSockets(o => ...)`:
+ 
+ - `WaitForDataBeforeAllocatingBuffer = false` trades memory per idle connection for throughput.
+ - `IOQueueCount` sets the number of I/O queues that socket continuations are scheduled on (default is based on the processor count); `0` schedules them directly on the thread pool.
+ 
+ ## Beyond benchmarks
+ 
+ - Output caching (`AddOutputCache`, `.CacheOutput()`): the default policy caches only unauthenticated `GET`/`HEAD` 200 responses without `Set-Cookie`.
+-- Serve static files with `MapStaticAssets` rather than `UseStaticFiles`: precompressed variants and ETags are computed at build time.
++- Serve static files that exist at build time with `MapStaticAssets` rather than `UseStaticFiles`: precompressed variants and ETags are computed at build time. Files added later, such as uploads, still need `UseStaticFiles`: the published app returns 404 without it, even when a local run serves them.
+ - Response compression is CPU per request and is off for HTTPS by default; prefer precompressed assets or the reverse proxy.
+ - `-p:EnableRequestDelegateGenerator=true` moves minimal API handler codegen from startup to build time (startup win; on by default with `PublishAot` or `PublishTrimmed`).
+ 
+ # Magic knobs to Tune .NET Performance
+ 
+ > [!WARNING]
+ > It is highly recommended to keep the default settings unless you have measured and understood the performance implications of changing them. 
+ 

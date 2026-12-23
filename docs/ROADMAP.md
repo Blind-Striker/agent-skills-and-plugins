@@ -12,13 +12,13 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.13, General 0.19.4, Akka
+  both repository marketplaces. Checkout Module versions are Process 0.15.14, General 0.20.0, Akka
   0.5.0, Aspire 0.8.0, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
   ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
   skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
   item posture, source pins, transformations, exclusions, and reasons live in
   [`curation/*.yaml`](../curation/) and the generated [ledger](ledger.json), not in this roadmap.
-- Native Antigravity Plugins live under `antigravity/` (130 skills and 2 native agents across the
+- Native Antigravity Plugins live under `antigravity/` (131 skills and 2 native agents across the
   five Modules). All five Modules fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior
   and full-estate runtime compliance remain unmeasured
   ([research](research/antigravity-native-plugin-and-skill-surfaces.md)).
@@ -109,8 +109,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   Microsoft.Testing.Platform 2.x has no VSTest bridge, `run-tests` collects coverage as Cobertura,
   and the reference husks stay loadable through facts against upstream's new read-only stance.
   General keeps its report-only, manual-ceremony, TUnit-first, and targeted-CRAP boundaries.
-- `dotnet-skills` is reviewed through `5ca5db8`, three commits past v1.7.1 that change only its
-  README and release scripts; waves W2 and W2b are done. General
+- `dotnet-skills` is reviewed through `7a51516`, nine commits past v1.7.1, and `blazing-fast-dotnet`
+  through `21b6165`. General
+  takes the new `csharp-unsafe-code` as `auto`, with a stop for small edits in its patch. It also
   takes `aot-trimming` as the `auto` partner of the `manual` `dotnet-aot-compat` ceremony, which
   now carries the warning-approval baseline; `aot-trimming` also owns turning on `PublishAot` and
   `PublishTrimmed` in an app, new or existing. General also takes `cscheck` and
@@ -125,8 +126,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   rename.
   `opentelemetry-net-instrumentation`'s exporter guard was reported upstream as
   [Aaronontheweb/dotnet-skills#98](https://github.com/Aaronontheweb/dotnet-skills/issues/98), currently
-  open with no comments. The next sync checks whether the patch can shrink; retiring it remains the
-  curator's decision.
+  open with no comments. The guard still holds for OpenTelemetry .NET 1.22.0. The next sync checks
+  whether the patch can shrink; retiring it remains the curator's decision.
 - `aspire-skills` is reviewed through `e529b60`, its v0.0.6 release. Its guidance adds Go AppHosts and
   the Aspire 17.0 agent setup, but parts of it still describe 13.6. The official workflow patches
   therefore own package-local routing and a few corrections for 17.0, each recorded beside its item in

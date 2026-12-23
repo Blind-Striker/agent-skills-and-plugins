@@ -98,11 +98,22 @@ export function splitAntigravitySkillBody(body: string): { body: string; continu
       /\n\r?\n$/.test(body.slice(0, index)) &&
       Buffer.byteLength(body.slice(0, index) + ANTIGRAVITY_CONTINUATION_LINK) <= MAX_ANTIGRAVITY_SKILL_BODY_BYTES,
   );
-  const cut = eligible.findLast((heading) => (heading[1]?.length ?? 0) <= 2)?.index ?? eligible.at(-1)?.index;
-  if (cut === undefined) {
-    return undefined;
+  const isSection = (heading: RegExpExecArray): boolean => (heading[1]?.length ?? 0) <= 2;
+  // Latest section first, then the latest smaller heading. Retargeting a table of contents can
+  // increase the measured size, so a cut that no longer fits gives way to the one before it.
+  for (const { index } of [
+    ...eligible.filter(isSection).reverse(),
+    ...eligible.filter((heading) => !isSection(heading)).reverse(),
+  ]) {
+    const split = splitAt(body, headings, index);
+    if (Buffer.byteLength(split.body) <= MAX_ANTIGRAVITY_SKILL_BODY_BYTES) {
+      return split;
+    }
   }
+  return undefined;
+}
 
+function splitAt(body: string, headings: RegExpExecArray[], cut: number): { body: string; continuation: string } {
   // Anchors in the old document keep working when their heading moves to the companion.
   const anchors = new Map<string, { moved: boolean; anchor: string }>();
   const used = new Set<string>();
@@ -135,12 +146,10 @@ export function splitAntigravitySkillBody(body: string): { body: string; continu
       const file = target.moved === moved ? "" : target.moved ? ANTIGRAVITY_CONTINUATION : "SKILL.md";
       return `](${file}#${target.anchor})`;
     });
-  // Retargeting a table of contents can increase the measured size.
-  const leading = rewriteAnchors(body.slice(0, cut), false) + ANTIGRAVITY_CONTINUATION_LINK;
-  if (Buffer.byteLength(leading) > MAX_ANTIGRAVITY_SKILL_BODY_BYTES) {
-    return undefined;
-  }
-  return { body: leading, continuation: rewriteAnchors(body.slice(cut), true) };
+  return {
+    body: rewriteAnchors(body.slice(0, cut), false) + ANTIGRAVITY_CONTINUATION_LINK,
+    continuation: rewriteAnchors(body.slice(cut), true),
+  };
 }
 
 function windowsSafeSegment(segment: string): boolean {

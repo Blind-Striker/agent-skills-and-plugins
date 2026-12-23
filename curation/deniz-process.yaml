@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.13
+  version: 0.15.14
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -615,6 +615,7 @@ items:
       - csharp-nullable-reference-types
       - csharp-refactoring
       - csharp-scripts
+      - csharp-unsafe-code
       - database-performance
       - dependency-injection-patterns
       - detect-static-dependencies
