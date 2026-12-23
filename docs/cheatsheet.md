@@ -58,7 +58,7 @@ and its idea-only sources are in [`skills/deniz-coordination/NOTICE.md`](../skil
 | Specify | `to-spec` | The conversation is settled enough to become a specification without another interview |
 | Plan | `writing-plans` / `to-tickets` | Turn sealed decisions into executable steps or tracer-bullet issue tickets |
 | Map a long effort | `wayfinder` | The work is larger than one agent session and needs a decision/ticket map |
-| Build | `implement`, `implement-spec`, `executing-plans`, `subagent-driven-development`, `test-driven-development` | A plan or tickets exist: `implement` works tickets one at a time, `implement-spec` builds a spec's whole ticket graph with parallel subagents on one integration branch, `executing-plans` runs a written plan inline in this session, `subagent-driven-development` runs it with a fresh subagent per task, and `test-driven-development` is the test-first discipline under each |
+| Build | `implement`, `implement-spec`, `executing-plans`, `subagent-driven-development`, `test-driven-development` | A plan or tickets exist: `implement` works tickets one at a time, `implement-spec` builds a spec's whole ticket graph with parallel subagents on one integration branch, `executing-plans` runs a written plan inline in this session, `subagent-driven-development` runs it with a fresh subagent per task, and `test-driven-development` is the test-first loop for a bug fix or requested tests |
 | Verify | `verification-before-completion` | Before saying done, fixed, passing, or complete |
 | Review | `requesting-code-review` then `receiving-code-review` | After a major feature, before a merge, or on request; and when acting on review feedback |
 | Close | `finishing-a-development-branch` | Decide integration and perform merge/cleanup checks |
@@ -96,8 +96,8 @@ scope, executor, and current checkout; an explicit plan-only request still autho
 The agent picks the process weight (inline, one delegated subagent, or a full executor) by judgment
 and asks once only when genuinely torn. An explicit plan request is not sized again; an approved
 design from brainstorming is, so a small change is built from it without a plan. A resumed plan
-keeps the executor its ledger records, and the default branch needs your earlier answer or a
-standing instruction before the first commit there.
+keeps the executor its ledger records, and it works on the default branch without asking,
+unless you or the repository's rules want a branch.
 
 ## `deniz-dotnet-general`: mostly self-triggering reference
 
@@ -139,6 +139,6 @@ every consumer environment.
 ## The arc a feature often follows
 
 `research` -> `brainstorming` -> optional `prototype` -> `grilling` -> `writing-plans` or
-`to-tickets` -> execution with TDD/SDD -> `dotnet-slopwatch` plus verification -> review -> finish
+`to-tickets` -> execution -> `dotnet-slopwatch` plus verification -> review -> finish
 branch -> `retro`. This is a route through the selected upstream methods, not a claim that every
 task needs every ceremony.

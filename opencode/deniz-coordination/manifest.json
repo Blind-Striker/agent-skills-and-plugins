@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-coordination",
-  "version": "0.3.8",
-  "digest": "sha256:1adbc8ff51541b305f8c7d13f9596d8fc7615aeb0dedd630f8efa1ba646de70b",
+  "version": "0.3.9",
+  "digest": "sha256:dffda770e02e63f69acc50a4844ee535bbcda18bbcfbdab59b0ec9d886277019",
   "requiredModules": [
     "deniz-process"
   ],
@@ -84,7 +84,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.t3-delegation/SKILL.md": {
-      "sha256": "sha256:20d12c472906442f98a99d31af049db377133b7409f9a534b7e050b515adb465",
+      "sha256": "sha256:c73ffaee6cbad3b8d4919721bc1c260009795d0f737433a7d5a8f54f73ff19a2",
       "mode": "100644"
     },
     "skills/deniz-coordination.verified-waves/SKILL.md": {

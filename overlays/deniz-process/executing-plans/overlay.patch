@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index b6c166c..96203aa 100644
+index b6c166c..9e148aa 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,35 +1,44 @@
@@ -19,7 +19,7 @@ index b6c166c..96203aa 100644
 +For ordinary work that fits one sitting and has no written plan, carry out the approved steps
 +directly; do not create another plan or execution workspace just because this skill loaded. Use
 +focused checks while editing, then the repository's full completion gate and one final review when
-+required. Behavior changes still go test-first (superpowers:test-driven-development), and an
++required. A bug fix still goes test-first (superpowers:test-driven-development), and an
 +unexplained failure still goes through superpowers:systematic-debugging. On the ordinary path,
 +return to the task without running that setup. Preserve an execution method the user explicitly
 +chose, and never treat a plan-only request as permission to implement.
@@ -115,7 +115,7 @@ index b6c166c..96203aa 100644
  live view; the ledger is the record.
  
  The workspace and ledger are shared with superpowers:subagent-driven-development
-@@ -145,18 +144,25 @@ and the new one resumes from the same ledger.
+@@ -145,30 +144,37 @@ and the new one resumes from the same ledger.
    directory is never yours to read or write.
  - Check for this plan's ledger at `<workspace>/progress.md`. If its first
    line names your plan file, tasks with a `Task <N>: complete` line are
@@ -143,6 +143,19 @@ index b6c166c..96203aa 100644
  todo per task. If the plan names a Spec, read that too: the spec is the
  authority the plan argues from, and conflicts inside the plan resolve
  against it. A plan with no reachable spec gets a ledger note saying so —
+ rulings made without one are provisional.
+ 
+ **REQUIRED SUB-SKILL:** load superpowers:test-driven-development now,
+-before Task 1. It governs every step of every task below; a plan whose
++before Task 1, when the plan's steps include tests or a bug fix. It governs every step of every task below; a plan whose
+ steps already say "write the failing test first" does not exempt you
+ from reading it.
+ 
+ Before Task 1, scan the plan for conflicts between tasks. The plan's
+ Interfaces blocks tell you where to look: for every task that consumes
+ what an earlier task produces, one ledger row — the two tasks, what one
+ produces against what the other consumes, and what you found. Tasks that
+ share nothing get no row; a plan whose tasks share nothing gets the single
 @@ -245,59 +251,49 @@ if they pass — appends the completion line to the ledger:
  
  `Task <N>: complete (commits <base7>..<head7>, tests: <command> → exit 0 — <last line> (log: task-<N>-tests.log))`
@@ -233,10 +246,10 @@ index b6c166c..96203aa 100644
  | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
 diff --git b/references/checkout.md b/references/checkout.md
 new file mode 100644
-index 0000000..a95b85b
+index 0000000..06c0640
 --- /dev/null
 +++ b/references/checkout.md
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,15 @@
 +# The Checkout
 +
 +Part of superpowers:executing-plans. Read it at skill start, before the
@@ -247,10 +260,11 @@ index 0000000..a95b85b
 +conflict requires it; otherwise retain the current workspace. A new checkout choice still needs
 +approval, and this setup grants no permission to discard existing work.
 +
-+The default branch (main/master) is approved only by your human partner: an earlier answer in this
-+work or a standing preference in their instructions (AGENTS.md, CLAUDE.md, or similar). Without one,
-+ask once before the first commit there, in the same message as any other question you have at
-+start, and keep the answer for the rest of the plan.
++The default branch (main/master) is a fine place to work: do not ask about it, and do not open a branch
++on your own. When the repository's rules or your human partner ask for a branch, follow that.
++
++No plan path given? Look in `~/.superpowers/plans/<project>/`, where `<project>` is the main
++repository's folder name, and pass scripts the full path.
 diff --git b/references/final-review.md b/references/final-review.md
 new file mode 100644
 index 0000000..9ee2371

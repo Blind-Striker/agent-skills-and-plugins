@@ -7428,6 +7428,7 @@
   "deniz-process/skill/brainstorming": {
     "source": "superpowers/skills/brainstorming",
     "invocation": "both",
+    "body": "patch",
     "dependsOn": [
       "writing-plans"
     ],
@@ -9498,7 +9499,7 @@
       "requesting-code-review",
       "systematic-debugging"
     ],
-    "description": "Use when implementing any feature or bugfix, before writing implementation code — the red-green loop, the seam to test at, and one slice at a time",
+    "description": "Use when fixing a bug, or when tests are asked for — the red-green loop, the seam to test at, and one slice at a time",
     "claude": {
       "artifacts": [
         "skill"

@@ -15,7 +15,7 @@ however little work is left: never re-size a resumed plan (see Setup for its rec
 For ordinary work that fits one sitting and has no written plan, carry out the approved steps
 directly; do not create another plan or execution workspace just because this skill loaded. Use
 focused checks while editing, then the repository's full completion gate and one final review when
-required. Behavior changes still go test-first (deniz-process.test-driven-development), and an
+required. A bug fix still goes test-first (deniz-process.test-driven-development), and an
 unexplained failure still goes through deniz-process.systematic-debugging. On the ordinary path,
 return to the task without running that setup. Preserve an execution method the user explicitly
 chose, and never treat a plan-only request as permission to implement.
@@ -171,7 +171,7 @@ against it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
 
 **REQUIRED SUB-SKILL:** load deniz-process.test-driven-development now,
-before Task 1. It governs every step of every task below; a plan whose
+before Task 1, when the plan's steps include tests or a bug fix. It governs every step of every task below; a plan whose
 steps already say "write the failing test first" does not exempt you
 from reading it.
 

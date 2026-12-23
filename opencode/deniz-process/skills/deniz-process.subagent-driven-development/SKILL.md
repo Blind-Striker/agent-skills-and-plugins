@@ -18,8 +18,8 @@ Without a plan, dispatch the requested child with a self-contained brief
 reviewer.
 
 For small or coupled work, use ordinary inline work, focused checks, and a single final review when
-required; do not create a plan, ledger, or child merely because this skill loaded. Behavior changes
-still go test-first (deniz-process.test-driven-development), and an unexplained failure still goes
+required; do not create a plan, ledger, or child merely because this skill loaded. A bug fix
+still goes test-first (deniz-process.test-driven-development), and an unexplained failure still goes
 through deniz-process.systematic-debugging. Choose by judgment and state the choice in one line; only
 when you are genuinely torn, ask once, with your recommendation. The rest applies only to the
 selected workflow, whose review and whole-suite gates remain mandatory.

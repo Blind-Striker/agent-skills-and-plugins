@@ -10,10 +10,11 @@ this skill loaded. Use $deniz-process:using-git-worktrees only when isolation is
 conflict requires it; otherwise retain the current workspace. A new checkout choice still needs
 approval, and this setup grants no permission to discard existing work.
 
-The default branch (main/master) is approved only by your human partner: an earlier answer in this
-work or a standing preference in their instructions (AGENTS.md, CLAUDE.md, or similar). Without one,
-ask once before the first commit there, in the same message as any other question you have at
-start, and keep the answer for the rest of the plan.
+The default branch (main/master) is a fine place to work: do not ask about it, and do not open a branch
+on your own. When the repository's rules or your human partner ask for a branch, follow that.
+
+No plan path given? Look in `~/.superpowers/plans/<project>/`, where `<project>` is the main
+repository's folder name, and pass scripts the full path.
 
 ## The scan
 

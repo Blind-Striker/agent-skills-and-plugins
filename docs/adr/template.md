@@ -3,8 +3,8 @@
 Date: 2026-08-19
 
 Copy this file to the next `NNNN-<kebab-title>.md`, replace the skeleton, and delete everything above
-the horizontal rule (`---`). [The ADR guide](README.md) owns admission, numbering, format, revision,
-and supersession.
+the horizontal rule (`---`). [The ADR guide](README.md) owns admission, numbering, format, and
+revision.
 
 ---
 

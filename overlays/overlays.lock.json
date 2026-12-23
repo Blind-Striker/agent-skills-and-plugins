@@ -487,8 +487,7 @@
     "source": "superpowers/skills/brainstorming",
     "files": {
       "SKILL.md": "742286abdee17f63de7dde95b3e665ab0ebea124"
-    },
-    "frontmatter": true
+    }
   },
   "deniz-process/diagnosing-superpowers": {
     "source": "superpowers/skills/diagnosing-superpowers",

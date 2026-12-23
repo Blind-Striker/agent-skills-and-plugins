@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 28c09bb..cf3e504 100644
+index 28c09bb..81d18e2 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,20 +1,33 @@
+@@ -1,38 +1,53 @@
  ---
  name: writing-plans
 -description: Use when you have a spec or requirements for a multi-step task, before touching code
@@ -33,12 +33,16 @@ index 28c09bb..cf3e504 100644
  
  **Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
  
- **Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
- - (User preferences for plan location override this default)
+-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
+-- (User preferences for plan location override this default)
++**Save plans to:** `~/.superpowers/plans/<project>/YYYY-MM-DD-<feature-name>.md`, outside the repository and uncommitted; `<project>` is the main repository's folder name
++- If the write is refused, ask for access to that folder; do not save into the repository instead
++- (User preferences for plan location override this default; a plan goes into the repository only when the user asks)
  
  ## Scope Check
  
-@@ -23,16 +36,17 @@ If the spec covers multiple independent subsystems, it should have been broken i
+ If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+ 
  ## File Structure
  
  Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
@@ -56,7 +60,7 @@ index 28c09bb..cf3e504 100644
  A task is the smallest unit that carries its own test cycle and is worth a
  fresh reviewer's gate. When drawing task boundaries: fold setup,
  configuration, scaffolding, and documentation steps into the task whose
-@@ -71,25 +85,19 @@ argues from the spec, so the spec travels with it; executors read both]
+@@ -71,25 +86,19 @@ argues from the spec, so the spec travels with it; executors read both]
  
  [The spec's project-wide requirements — version floors, dependency limits,
  naming and copy rules, platform requirements — one line each, with exact
@@ -85,7 +89,7 @@ index 28c09bb..cf3e504 100644
  
  ````markdown
  ### Task N: [Component Name]
-@@ -165,40 +173,37 @@ opposite failure, and the self-review catches both.
+@@ -165,40 +174,37 @@ opposite failure, and the self-review catches both.
  After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
  
  **1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
@@ -127,7 +131,7 @@ index 28c09bb..cf3e504 100644
 -
 -**If Native chosen:**
 -- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
-+After saving and self-reviewing the plan, give the user its path and a short summary. What comes
++After saving and self-reviewing the plan, give the user its full path and a short summary. What comes
 +next depends on what the user asked for, not on the design approval alone:
 +
 +- A request to build, add, fix, or change something ("let's add X") is a request to execute, and so

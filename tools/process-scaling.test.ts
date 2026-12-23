@@ -147,7 +147,7 @@ test("small paths keep test-first and root-cause debugging", () => {
     ["executing-plans", "Size before execution setup"],
   ] as const) {
     const gate = section(body(name), heading);
-    assert.match(gate, /Behavior changes still go test-first/, name);
+    assert.match(gate, /A bug fix still goes test-first/, name);
     assert.match(gate, /unexplained failure still goes through superpowers:systematic-debugging/, name);
   }
 });
@@ -173,15 +173,14 @@ test("a resumed plan keeps its formal path and recorded executor", () => {
   assert.match(sddResume, /A resumed plan is never re-sized/);
 });
 
-test("the default branch needs an earlier answer or standing preference, else one question", () => {
+test("both executors work on the default branch without a question or a branch of their own", () => {
   // Each executor keeps its checkout rule in a reference file its Setup points at.
   for (const [name, file] of [
     ["subagent-driven-development", "references/preflight.md"],
     ["executing-plans", "references/checkout.md"],
   ] as const) {
     const checkout = body(name, file).replace(/\s+/g, " ");
-    assert.match(checkout, /default branch \(main\/master\) is approved only by your human partner/, name);
-    assert.match(checkout, /standing preference/, name);
-    assert.match(checkout, /ask once before the first commit there/, name);
+    assert.match(checkout, /do not ask about it, and do not open a branch on your own/, name);
+    assert.match(checkout, /repository's rules or your human partner ask for a branch, follow that/, name);
   }
 });

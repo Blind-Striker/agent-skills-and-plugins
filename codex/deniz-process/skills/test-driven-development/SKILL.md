@@ -1,8 +1,7 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing
-  implementation code — the red-green loop, the seam to test at, and one slice
-  at a time
+description: Use when fixing a bug, or when tests are asked for — the red-green
+  loop, the seam to test at, and one slice at a time
 ---
 
 # Test-Driven Development (TDD)
@@ -18,8 +17,8 @@ Two things decide whether the loop produces tests worth keeping, and neither is 
 
 ## When to Use
 
-Use for a bug you can reproduce and for behavior the request names. Refactoring keeps its existing
-tests.
+Use when you fix a bug you can reproduce, or when the user, a ticket or a plan asks for tests.
+Refactoring keeps its existing tests.
 
 **Exceptions (state the one that applies in one line; do not ask):**
 - Throwaway prototypes the user asked for

@@ -12,8 +12,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.11, General 0.19.3, Akka
-  0.5.0, Aspire 0.7.3, and Coordination 0.3.8. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
+  both repository marketplaces. Checkout Module versions are Process 0.15.12, General 0.19.3, Akka
+  0.5.0, Aspire 0.7.3, and Coordination 0.3.9. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
   `verified-waves`, both moved out of Process, `model-profiles`, the `harness` skill with its bundled
   .NET source, and `t3-delegation` ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); `harnesses` narrows
   `harness` to Claude Code, Codex, and Antigravity and `verified-waves` to OpenCode, Codex, and
@@ -151,11 +151,11 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   v0.0.5 each drops upstream's trailing "FOR SINGLE OPERATIONS" sentence to fit 1,024 characters.
 - `superpowers` is reviewed through v7.1.0 (`522986d`) and `asd-ste100` through `d0840dc`. `asd-ste100`'s later linter fixes flow
   unpatched, and its own Claude plugin packaging (`.claude-plugin/`) is omitted. v7 rebuilt
-  `brainstorming`, which flows pristine under a description override: v7.0.2 writes a short
+  `brainstorming`, which flows with two small edits (design docs stay outside the repository) under a
+  description override: v7.0.2 writes a short
   design doc for a small change and sends every approved design doc to `writing-plans`, whose
   patch sizes that work again, so a small change is built from its doc without a plan; since v7.1.0 a change shown whole in a
-  message needs no doc. v7.1.0's rule to branch from `main` without asking is held back for the
-  curator. v7.0.2 also
+  message needs no doc. v7.0.2 also
   moved much of `subagent-driven-development` and `writing-skills` into reference files for
   Claude Code's 20,000-character re-attach cut; `writing-skills` is now `both`, and `AGENTS.md`
   makes its test process wait for the maintainer here. An autonomy audit removed routine stops from the finish, worktree, review-taking,
@@ -172,14 +172,14 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   execution/workspace choices are preserved. Process weight is the agent's judgment, with one
   question only when it is genuinely torn; an explicit plan request is not sized again, while an
   approved design from brainstorming is; a resumed plan keeps the executor its ledger records; a
-  delegation request without a plan is plain delegation; and the default branch needs an earlier
-  answer or a standing instruction before its first commit. The selected heavy SDD workflow retains
+  delegation request without a plan is plain delegation; and work on the default branch is fine
+  without a question or a branch of the agent's own. The selected heavy SDD workflow retains
   per-task review and whole-suite checks. `ask-deniz` keeps its .NET, Aspire, and Akka maps in a
   reference file read only for .NET work, and `verified-waves` treats a sequential chain as
   not-small rather than solo by default. These authored contracts have structural regression tests, not new
   model-compliance measurements; intent remains beside the items in curation.
-- `mattpocock-skills` is reviewed through `6634aff`. Its new rule to delete an ADR once the code
-  moves on is held back for the curator. Process adopts upstream's `GLOSSARY.md` name for the domain glossary,
+- `mattpocock-skills` is reviewed through `6634aff`. An ADR whose decision changes is rewritten in
+  place here, where upstream deletes it. Process adopts upstream's `GLOSSARY.md` name for the domain glossary,
   and this repository's own glossary moved with it; `setup-matt-pocock-skills` reads the old
   `CONTEXT.md` name only to offer a `git mv` to the new one. Its taken skills that dispatch
   subagents now start them with a fresh context window, as upstream does, and

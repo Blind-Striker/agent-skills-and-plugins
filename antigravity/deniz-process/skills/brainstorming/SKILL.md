@@ -44,8 +44,7 @@ Message).
 
 If the whole change fits in a message (the actual lines you'd add or
 edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes. With their yes, make it, test-first
-where there's behavior to test. There's no design doc and no plan for a
+why this way, and ask for their yes. With their yes, make it. There's no design doc and no plan for a
 change you showed whole.
 
 Two things aren't implementing: a spike they said yes to (see Spike to
@@ -280,12 +279,11 @@ For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the
 builder check.
 
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
-so nothing else already staged goes in with it:
-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
+**Where it goes:** outside their repository, uncommitted:
+`~/.superpowers/specs/<project>/YYYY-MM-DD-<topic>-design.md`, or the
+place their instructions name (`<project>` is the main repository's folder
+name). Give the full path. If the write is refused, ask for access. Write it into the repository, or
+commit it, only when they ask for that.
 
 **Builder check** (for a project): dispatch a fresh subagent with
 `builder-check-prompt.md` in this directory. When you tell your human

@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index a58a664..131d8ff 100644
+index a58a664..018c804 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,15 +1,33 @@
@@ -22,8 +22,8 @@ index a58a664..131d8ff 100644
 +reviewer.
 +
 +For small or coupled work, use ordinary inline work, focused checks, and a single final review when
-+required; do not create a plan, ledger, or child merely because this skill loaded. Behavior changes
-+still go test-first (superpowers:test-driven-development), and an unexplained failure still goes
++required; do not create a plan, ledger, or child merely because this skill loaded. A bug fix
++still goes test-first (superpowers:test-driven-development), and an unexplained failure still goes
 +through superpowers:systematic-debugging. Choose by judgment and state the choice in one line; only
 +when you are genuinely torn, ask once, with your recommendation. The rest applies only to the
 +selected workflow, whose review and whole-suite gates remain mandatory.
@@ -328,10 +328,10 @@ index 34e4a48..8764fe4 100644
  clean for coordination, and controller fixes skip review.
  
 diff --git a/references/preflight.md b/references/preflight.md
-index 1701648..5967ece 100644
+index 1701648..f771dba 100644
 --- a/references/preflight.md
 +++ b/references/preflight.md
-@@ -1,12 +1,26 @@
+@@ -1,12 +1,27 @@
  # The Pre-flight Scan
  
 -Part of superpowers:subagent-driven-development. Run it once, before
@@ -346,10 +346,11 @@ index 1701648..5967ece 100644
 +conflict requires it; otherwise retain the current workspace. A new checkout choice still needs
 +approval, and this setup grants no permission to discard existing work.
 +
-+The default branch (main/master) is approved only by your human partner: an earlier answer in this
-+work or a standing preference in their instructions (AGENTS.md, CLAUDE.md, or similar). Without one,
-+ask once before the first commit there, in the same message as any other question you have at
-+start, and keep the answer for the rest of the plan.
++The default branch (main/master) is a fine place to work: do not ask about it, and do not open a branch
++on your own. When the repository's rules or your human partner ask for a branch, follow that.
++
++No plan path given? Look in `~/.superpowers/plans/<project>/`, where `<project>` is the main
++repository's folder name, and pass scripts the full path.
 +
 +## The scan
  

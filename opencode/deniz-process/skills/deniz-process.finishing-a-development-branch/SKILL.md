@@ -15,7 +15,7 @@ description: Use when implementation is complete, all tests pass, and you need
 ## Never-committed files are not yours to delete
 
 A file in a worktree that was never committed (anything `git status
---porcelain` lists) exists nowhere else: not on any branch, not in git
+--porcelain` lists, and an ignored file such as `.env`) exists nowhere else: not on any branch, not in git
 history, not recoverable. Do not delete it yourself, by any route: no
 `rm`, no `git clean`, no `git stash`, no `git checkout`/`git restore`, no
 `git worktree remove --force`. "Clean up", "remove the worktree" and
@@ -75,6 +75,12 @@ persisted `--project-dir` brainstorm session) counts alongside the
 `git status` listing above and stops cleanup until your human partner
 decides (see Step 6).
 
+`git worktree remove` deletes ignored files without refusing, too. List
+them with `git status --porcelain -uall --ignored=matching`, and count alongside the
+listings above each one that cannot be produced again, such as `.env` or a
+local database. Build output, package folders, caches, and exact copies of a
+file in the main checkout do not count.
+
 This determines which menu to show and how cleanup works:
 
 | State | Menu | Cleanup |
@@ -99,6 +105,11 @@ option the way the repository's instructions require, and report. The
 repository's instructions say how to integrate; they do not choose to
 integrate. Otherwise present the menu as the run's one closing question,
 with your recommendation in one line above it.
+
+**Work committed on the base branch itself** (a plan run on main): there is
+nothing to merge and no branch to delete. Skip the menu and name the
+commits. Push only when the request or the repository's instructions ask for
+it; a pull request needs a new branch first.
 
 **Normal repo and named-branch worktree — present exactly these 3 options:**
 
@@ -171,6 +182,9 @@ tooling — its CLI if one is available, or the creation URL most forges
 print when you push — following the repo's PR template and conventions if
 present, and report the URL to your human partner.
 
+If this work leaves a real defect unfixed on purpose, name it in one line in the PR description. Smaller notes, deferred
+minors included, stay in the final message.
+
 Keep the worktree — your human partner iterates on PR feedback there.
 
 ### Option 3: Keep As-Is
@@ -180,7 +194,8 @@ Report: "Keeping branch <name>. Worktree preserved at <path>."
 ### If your human partner asks to discard the work
 
 This path exists only as a response to an explicit request to throw the
-work away. Confirm first:
+work away. Never delete the base branch: for work committed on it, ask how
+to undo those commits. Otherwise confirm first:
 
 ```
 This will permanently delete:
@@ -217,11 +232,11 @@ Step 2, from before that directory change.
 **If `WORKTREE_PATH` is under `.worktrees/` or `worktrees/`, or under the worktree directory your instructions declare:** Superpowers
 created this worktree — we own cleanup:
 
-Run the block below only when both Step 2 checks, re-run against
+Run the block below only when the Step 2 checks, re-run against
 `"$WORKTREE_PATH"` (`git -C "$WORKTREE_PATH" status --porcelain -uall` and
 `find "$WORKTREE_PATH/.superpowers/sdd" "$WORKTREE_PATH/.superpowers/brainstorm" -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true`),
 print nothing (`git worktree remove` deletes `.superpowers/` without
-refusing):
+refusing), and its ignored listing holds nothing that counts:
 
 ```bash
 git worktree remove "$WORKTREE_PATH"
@@ -229,7 +244,7 @@ git worktree prune  # Self-healing: clean up any stale registrations
 ```
 
 **If removal is refused** (`contains modified or untracked files`), or
-Step 2 listed files: the worktree holds files that exist nowhere else —
+Step 2 found files that count: the worktree holds files that exist nowhere else —
 uncommitted plans, notes, or scratch work. Stop cleanup here. Leave the
 worktree, its files, and its branch exactly as they are, and ask:
 
@@ -248,14 +263,14 @@ d. Leave the worktree as it is
 Which?
 ```
 
-Act only on the choice they pick. No answer means (d), leave the
+Leave out option (a) for ignored files. Act only on the choice they pick. No answer means (d), leave the
 worktree. Never pick (c), delete, for them, and never describe deleted
 files as recoverable.
 
-Directories under `.superpowers/` are local scratch and mockups, not
+Ignored files, and the scratch and mockups under `.superpowers/`, are not
 branch commits — move them into `<main repo root>`, delete them, or leave
 the worktree as it is; never commit or force-add (`git add -f`) them.
-Once both Step 2 checks print nothing, remove the worktree.
+Once nothing that counts is left, remove the worktree.
 
 **Otherwise:** The host environment owns this workspace — leave it in
 place. If your platform provides a workspace-exit tool, use it.
@@ -274,7 +289,7 @@ place. If your platform provides a workspace-exit tool, use it.
 | Excuse | Reality |
 |--------|---------|
 | "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
-| "They obviously want it merged" | Integration is your human partner's decision. Unless the request named it, present the menu and wait. |
+| "They obviously want it merged" | Integration is your human partner's decision. Unless the request named it or the work is on the base branch itself, present the menu and wait. |
 | "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |

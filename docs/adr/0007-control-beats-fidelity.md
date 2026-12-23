@@ -62,5 +62,5 @@ material, not a standard to track. Concretely:
   triggers needs the opposite: a human-facing line for a person browsing a menu.
 - The canon itself bends. When a need and an ADR disagree, follow the ADR guide's
   [current-canon agreement](README.md#current-canon-agreement) and
-  [living-revision governance](README.md#living-revision-and-supersession) — learning on the road is
+  [living-revision governance](README.md#living-revision) — learning on the road is
   expected to reshape these documents.

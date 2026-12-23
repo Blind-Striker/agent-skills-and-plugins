@@ -72,7 +72,8 @@ reply reports it, not as the route asked for it.
   submodule store). Once its work is landed, or it left no commits and a clean working tree, remove it
   with `git worktree remove <path>`, adding `--force` only after that check, because a worktree with
   initialized submodules needs it. Deleting the folder alone leaves its store until
-  `git worktree prune`. One that holds work that is uncommitted or not landed stays, and its removal is
+  `git worktree prune`. One that holds work that is uncommitted or not landed, or an ignored file that
+  cannot be produced again, such as `.env`, stays, and its removal is
   a reserved action.
 
 ## Lanes and other machines
