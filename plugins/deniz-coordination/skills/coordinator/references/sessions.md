@@ -46,9 +46,8 @@ Read before you brief a lane that runs in a session of its own.
   update every handoff the decision touches before anyone resumes from it: the status file (what is in flight, who holds it, each lane's next step); the decisions file (the
   user's words quoted, with the date and the scope); and one chapter per lane, written by that lane
   (its method, guards, traps and where it stands). A message is not a record.
-- Keep two running lists beside them, fed by the lanes in one line each: findings (each one ends as
-  an issue, a note, or a decline with its reason) and tool or skill friction, which goes to the
-  skill's owner at a natural boundary.
+- Keep two running lists beside them, fed by the lanes in one line each: findings that somebody
+  must act on later, and tool or skill friction, which goes to the skill's owner at a natural boundary.
 
 ## Pause, compaction and handoff
 

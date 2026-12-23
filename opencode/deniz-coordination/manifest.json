@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-coordination",
-  "version": "0.3.6",
-  "digest": "sha256:96b1a93d33691b1e985b1b8a21eec09ab5ff5813f77c6f0288b53104becd0c20",
+  "version": "0.3.7",
+  "digest": "sha256:a2ae5f568fc7c1bc99479b1df6118f05f631d3144df9d8ea6be5f718dc3591b1",
   "requiredModules": [
     "deniz-process"
   ],
@@ -16,15 +16,15 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.coordinator/SKILL.md": {
-      "sha256": "sha256:5e11fc49ceb764e69a9a38dae42ce05866f09bd1e2052e9f46408295bc9c575b",
+      "sha256": "sha256:d8009e5ac58c11cdec04855be8f515913b96a43c0fc62036dd670f5145188f4d",
       "mode": "100644"
     },
     "skills/deniz-coordination.coordinator/references/sessions.md": {
-      "sha256": "sha256:07705bb1424a7c6e4f924829883db26334a2e9367a7654b0f1c18b463672f09f",
+      "sha256": "sha256:20a8e2741da7a53a396980085a00edc92c14d305747ae44b721d37f13c75d9e7",
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/SKILL.md": {
-      "sha256": "sha256:6b1b72a9a77f887d6fef3bf6a744c2c2c28a99df637cacb040bc229d95549ba5",
+      "sha256": "sha256:ec20d9ece0fa19b3db592e7ccb0aaa67135a02f3e3d203694925475835256fa4",
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/failure-modes.md": {

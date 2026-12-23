@@ -7,9 +7,8 @@ do what was asked — before either failure cascades into more work.
 
 Dispatching **two** subagents (only when the spec is a genuinely separate document — see the
 skill): give each the same range, the Read-Only, You Do Not Dispatch Subagents, Calibration and
-Output sections, and only its own axis's material. The Declined to judge section and its output
-heading are Spec material: they go to the reviewer that holds the spec, because the Standards
-reviewer never sees it and has nothing to set aside against it. Neither gets the other's brief.
+Output sections, and only its own axis's material. "Can go" belongs to the reviewer that holds the
+spec. Neither gets the other's brief.
 Otherwise dispatch one with the whole template.
 
 ```
@@ -115,31 +114,23 @@ Subagent:
 
     The spec is a vision document. It says what the software must do. It
     does not enumerate every input, environment, or condition the software
-    will meet. For behavior a supplied spec is silent on, judge by what a
-    reasonable person using this software would expect: a reasonable
-    person's expectation is a requirement, and a spec's silence is not
-    permission. This reads the spec you were given; it never stands in for
-    a missing one.
+    will meet. Where a supplied spec is silent, report a problem only if
+    you can say how a user, caller, attacker or failure reaches it, and
+    what is lost. It does not need to have happened yet. This reads the
+    spec you were given; it never stands in for a missing one.
 
     - Requirements the spec asked for that are missing or partial.
     - When the user's own request is supplied beside a plan, places where the
       change follows the plan but misses the request: report each as a Spec
       finding, because a plan can narrow what the user asked for.
-    - Behaviour in the diff that neither the spec nor a reasonable user's
-      expectation asked for (scope creep).
+    - Behaviour in the diff that the spec did not ask for and the change does
+      not need (scope creep): list it under "Can go".
     - Requirements that look implemented but where the implementation looks wrong.
     - Deviations from the plan: justified improvements, or problematic departures?
 
     Quote the spec line for each finding, or, where the spec is silent,
-    name the reasonable-user expectation the finding rests on. If you find
-    issues with the spec itself rather than the implementation, say so.
-
-    ## Declined to judge
-
-    Before your verdict, list every behavior you considered and set aside
-    as outside the plan or spec, one line each, with the reason. Whoever
-    requested this review rules on each line; nothing you set aside is
-    dropped silently. An empty list means you set nothing aside.
+    that path and that loss. If you find issues with the spec itself rather
+    than the implementation, say so.
 
     ## Calibration
 
@@ -180,12 +171,9 @@ Subagent:
     - Which standard or spec line it comes from
     - How to fix (if not obvious)
 
-    ### Declined to judge
-    [The reviewer that holds the spec: one line per behavior set aside as
-    outside the plan or spec, with the reason — or "None".]
-
-    ### Recommendations
-    [Improvements for code quality, architecture, or process]
+    ### Can go
+    [Code, tests, guards, options or documents this diff added and the
+    change does not need, or "None".]
 
     ### Assessment
 
@@ -223,8 +211,7 @@ Subagent:
 - `[BASE_SHA]` — starting commit
 - `[HEAD_SHA]` — ending commit
 
-**Reviewer returns:** Strengths, Standards issues, Spec issues, Declined to judge (the spec holder),
-Recommendations, Assessment
+**Reviewer returns:** Strengths, Standards issues, Spec issues, Can go, Assessment
 
 ## Example Output
 
@@ -257,14 +244,8 @@ Recommendations, Assessment
    - Issue: the parameter is accepted and ignored
    - Fix: apply the range to the query, and validate ISO format
 
-#### Minor
-1. **Progress indicators not requested**
-   - File: indexer.ts:130
-   - Issue: scope creep — no spec line asks for this, and nobody searching would expect it
-   - Impact: harmless, but it is untested surface
-
-### Declined to judge
-- Concurrent writes to the index: the spec covers a single local user, so locking was set aside.
+### Can go
+- Progress indicators (indexer.ts:130): no spec line asks for them.
 
 ### Assessment
 

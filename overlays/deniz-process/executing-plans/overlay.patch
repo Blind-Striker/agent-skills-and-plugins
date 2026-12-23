@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index ea23196..cce7896 100644
+index ea23196..2460989 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,15 +1,28 @@
@@ -179,6 +179,37 @@ index ea23196..cce7896 100644
  tests do not exercise — the reviewer checks each deliberately), and a
  pointer to the ledger's `Ruling:` lines so it can weigh the calls you
  made. Specify the model
+@@ -255,27 +276,25 @@ skip it, and do not replace it with your own read of the diff.
+ **Without a subagent tool:** read code-reviewer.md and perform that review
+ yourself against the package, as a separate pass after the last task's
+ ledger line. Write `Final review: self-review (no subagent tool)` to the
+ ledger, and say so in your final message: a self-review by the author is
+ weaker than a fresh reviewer, and your human partner decides whether that
+ is enough before merge.
+ 
+ Sort the findings before you act on any of them. The reviewer's severity
+-labels are advice; the gate is yours. Its "Declined to judge" list is
+-yours too: every line there is a ruling you make and ledger, exactly like
+-a plan conflict — `Final: Ruling: <behavior the reviewer set aside> —
+-<what a reasonable person using this software gets, and why that stands
+-or why it is now a finding> — <cost if wrong>`. Re-grade first, by effect: the
++labels are advice; the gate is yours. Re-grade first, by effect: the
+ spec is a vision document, and a finding's grade is what a reasonable
+ person using this software gets if it ships, not whether the spec names
+ the input that triggers it — a reviewer who set a finding at Minor
+ because the spec was silent has graded the spec, not the effect. Then:
+ 
+ - **Critical and Important** enter the fix pass.
++- **Can go** items leave in the same pass, unless the request, spec or plan
++  needs them; the green suite is their proof.
+ - **Minor** goes to the ledger as `Final: minor (deferred): <one-liner>`
+   and to your final message under "Deferred minors". Minors never enter
+   the fix pass, and never become rulings — a ruling is a decision about a
+   conflict, not a note that you declined a polish suggestion.
+ 
+ Fix the Critical and Important findings yourself — you are the
+ implementer here — in ONE pass. Each fix is verified by TDD, not by a
+ second reviewer: write the test that reproduces the finding, watch it
 diff --git b/references/checkout.md b/references/checkout.md
 new file mode 100644
 index 0000000..a95b85b

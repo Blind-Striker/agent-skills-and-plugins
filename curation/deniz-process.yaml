@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.9
+  version: 0.15.10
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -76,7 +76,9 @@ items:
     # (TRX validators in Python, a throwaway project for package pins, a dated evidence doc), and the
     # executor then built it; with the bullet, 0 of 9, and a blind repository-grounded review found
     # verification as adequate as without it. A ban, not "surface it as an optional task": the
-    # softer wording left 1 of 9 and its optional-task route was never used
+    # softer wording left 1 of 9 and its optional-task route was never used.
+    # Review Focus lists what a user would hit that no test catches, and accepts "None": upstream
+    # asks for five failure modes the spec does not state and a test for each
     depends_on: [executing-plans, subagent-driven-development, using-git-worktrees] # the handoff names both executors; worktree note in the header
   - source: superpowers/skills/subagent-driven-development
     invocation: both # "subagent'la ilerle" should be reachable by the model mid-conversation, and writing-plans' handoff invokes it.
@@ -110,8 +112,9 @@ items:
     # connective text and keeps every guarded phrase; SKILL.md still ships about 1,200 over.
     # The re-review reports that run as GREEN, RED, or MISSING: a MISSING run keeps the round open,
     # and a red test goes to New Breakage when the fix caused it, else out of scope. The
-    # final whole-branch review triages the reviewer's "Declined to judge" list as ledgered rulings,
-    # as executing-plans does; upstream's SDD never read that list. Before the first dispatch the
+    # final whole-branch review acts on the reviewer's "Can go" list, as executing-plans does, and the
+    # task reviewer lets a reason for leaving something out stand unless it can name a user's loss.
+    # Before the first dispatch the
     # controller reads the one tool-notes file using-superpowers ships to every tree
     # (references/harness-tools.md), as executing-plans' no-subagent pointer does: upstream reached
     # those notes through its session bootstrap, which this estate does not ship, and on Codex and
@@ -184,17 +187,16 @@ items:
     # code-reviewer.md keeps its name and place: SDD reaches it by relative path from
     # references/final-review.md, and validate guards that (ADR-0008 path tier).
     # Superpowers v7's two reviewer sections are ported into that design, curator's call. "The spec
-    # is a vision document" is split: its silence-is-not-permission half sits in the Spec axis and
-    # reads only a supplied spec, its grade-by-effect half in Calibration for both axes. The
-    # "Declined to judge" list goes to whichever reviewer holds the spec, and the typed "review
-    # since X" path also rules on that list, as both executors do, and re-grades by effect, as
-    # executing-plans does.
+    # is a vision document" is split: its grade-by-effect half sits in Calibration for both axes, and
+    # its silence-is-not-permission half is replaced: where the spec is silent, a finding names who
+    # reaches the problem and what is lost. Upstream's "Declined to judge" list is dropped, since it
+    # turned every idea a reviewer set aside into a ruling, and "Recommendations" became "Can go",
+    # because reviews only ever added.
     # From code-review's later revisions, curator's call: the standards search must list
     # CODING_STANDARDS.md, where retro's judgement rules land, and CONTRIBUTING.md whenever they
     # exist, in SKILL.md and in the template's placeholder; and the coordinator waits for every
     # reviewer before reading or acting on any review, the outcome behind upstream's "foreground",
-    # which is a Claude Code mechanism. The scope-creep and spec-quote wording stays ours: a finding
-    # where the spec is silent may cite a reasonable user's expectation. Dispatch also takes its
+    # which is a Claude Code mechanism. The scope-creep and spec-quote wording stays ours. Dispatch also takes its
     # fresh-context rule, one sentence for one reviewer or two: Codex's subagent tool forks the
     # whole transcript by default, which defeats "never your session's history".
     # The description names only the body's mandatory moments (each subagent-driven-development
@@ -223,8 +225,8 @@ items:
   # --- passive disciplines ---
   - source: superpowers/skills/test-driven-development
     invocation: auto # invoked from systematic-debugging's body and from implement's
-    # Both files are a merge, curator's call: superpowers' discipline (Iron Law, watch-it-fail,
-    # the rationalization tables) is the spine, and mattpocock tdd's one idea our set was missing
+    # Both files are a merge, curator's call: superpowers' discipline (watch-it-fail, the
+    # rationalization tables) is the spine, and mattpocock tdd's one idea our set was missing
     # is installed as an organ — the SEAM. Two items we already ship point at the word and had
     # nowhere to send a reader: systematic-debugging Phase 6 ("at a correct seam") and implement
     # ("at pre-agreed seams"). Its second idea, one slice at a time / tracer bullets, names the
@@ -245,10 +247,12 @@ items:
     # gets a one-line note on what it catches and what it misses.
     # The three exceptions (a prototype the user asked for, generated code, configuration) are stated
     # in one line, not asked, curator's call: the item fires unprompted, so "ask your human partner"
-    # turned every configuration edit into a question; any other skip still needs their word.
-    # The checklist and the final rule ask for proof of every behavior, not a kept test for each,
-    # curator's call: a test stays only for a defect nothing else catches, as the worker contract in
-    # Coordination says. The red-green loop itself is unchanged.
+    # turned every configuration edit into a question.
+    # The checklist asks for proof of every behavior, not a kept test for each, curator's call: a test
+    # stays only for a defect nothing else catches, as the worker contract in Coordination says. The
+    # red-green loop itself is unchanged. The scope is a reproducible bug and behavior the request
+    # names, curator's call: the Iron Law, its delete-and-start-over rule, and the rows that asked for
+    # tests on existing code and every edge case contradicted the exceptions and the kept-test rule.
     body: overlay
     merged_from:
       - source: mattpocock-skills/skills/engineering/tdd
@@ -265,7 +269,7 @@ items:
     depends_on: [test-driven-development, verification-before-completion] # Phase 6 invokes both
     # SKILL.md is a merge, curator's call: superpowers' root-cause armor + mattpocock
     # diagnosing-bugs' feedback-loop engineering, in seven phases. The overlay covers SKILL.md
-    # only, so the sibling technique files keep flowing from upstream; the merge source is
+    # and root-cause-tracing.md; the other technique files keep flowing from upstream; the merge source is
     # blessed below — its drift stops the build exactly like the primary's.
     # diagnosing-bugs' later forced-red check sits in Phase 6 step 1 only: a red forced by mutating
     # code or a fixture is diffed against a pristine copy before it is trusted. Its route to retro
@@ -273,6 +277,10 @@ items:
     # After three failed fixes the agent stops fix attempts on that bug, finishes independent work,
     # and brings the architecture question with evidence and a recommendation, curator's call: the
     # stop guards against an unasked rewrite, but it blocks only this bug.
+    # Data is validated where it enters, not at every layer, curator's call: defense-in-depth.md
+    # taught four layers of checks per bug, so it is omitted and root-cause-tracing.md loses the
+    # steps that sent there.
+    omit: [defense-in-depth.md]
     body: overlay
     merged_from: [mattpocock-skills/skills/engineering/diagnosing-bugs]
     frontmatter:

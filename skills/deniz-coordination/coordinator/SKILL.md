@@ -63,8 +63,8 @@ including how to choose a model and a mechanism for it.
   or two sentences per item and without waiting for an answer, and put the open questions into the next
   progress message, each with its options and your recommendation. In a single run they wait for the
   end.
-- Every finding gets a record before the work moves on: an issue, a line in your run notes, or a
-  decline with its reason. A message is not a record.
+- Record a finding only when somebody must act on it later: an issue or a line in your run notes. A
+  message is not a record.
 - Update every handoff a decision touches before anyone resumes from it.
 - When the user asks for a goal-driven run, run until the request's acceptance is met or only
   reserved actions remain, with no check-ins at phase ends. A goal tool your host offers may hold that

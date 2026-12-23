@@ -15,11 +15,8 @@ deniz-process.requesting-code-review's
 the ledger's deferred-minor and parked lines so it can triage which must be
 fixed before merge.
 
-Its "Declined to judge" list is yours to triage: every line there is a
-ruling you make and ledger — `Final: Ruling: <behavior the reviewer set
-aside> — <what a reasonable person using this software gets, and why that
-stands or why it is now a finding> — <cost if wrong>`. A line that is now a
-finding joins the findings below; nothing on the list is dropped silently.
+Items on its "Can go" list that the request, spec and plan do not need join
+the findings below; the green suite is their proof.
 
 If the final whole-branch review returns findings, dispatch ONE fix subagent
 with the complete findings list — not one fixer per finding — and a

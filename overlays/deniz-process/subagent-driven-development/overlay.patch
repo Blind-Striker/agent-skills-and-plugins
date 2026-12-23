@@ -225,10 +225,10 @@ index eb520df..1cc5a08 100644
  **Placeholders:**
  - `[MODEL]` — REQUIRED: reviewer model per SKILL.md Model Selection; scoped
 diff --git a/references/final-review.md b/references/final-review.md
-index cf03546..05652d5 100644
+index cf03546..b60e410 100644
 --- a/references/final-review.md
 +++ b/references/final-review.md
-@@ -10,18 +10,27 @@ branch started from, e.g. `git merge-base main HEAD`) and include the
+@@ -10,18 +10,24 @@ branch started from, e.g. `git merge-base main HEAD`) and include the
  printed path in the final review dispatch, so the final reviewer reads
  one file instead of re-deriving the branch diff with git commands. Dispatch
  on the most capable available model (see SKILL.md's Model Selection), using
@@ -237,11 +237,8 @@ index cf03546..05652d5 100644
  the ledger's deferred-minor and parked lines so it can triage which must be
  fixed before merge.
  
-+Its "Declined to judge" list is yours to triage: every line there is a
-+ruling you make and ledger — `Final: Ruling: <behavior the reviewer set
-+aside> — <what a reasonable person using this software gets, and why that
-+stands or why it is now a finding> — <cost if wrong>`. A line that is now a
-+finding joins the findings below; nothing on the list is dropped silently.
++Items on its "Can go" list that the request, spec and plan do not need join
++the findings below; the green suite is their proof.
 +
  If the final whole-branch review returns findings, dispatch ONE fix subagent
 -with the complete findings list — not one fixer per finding.
@@ -354,3 +351,30 @@ index 409b826..225ba63 100644
 +`Executor:` line keeps the executor that loaded it; add the line. When
 +your human partner switches executor, rewrite the line to the one now
 +running. A resumed plan is never re-sized: SKILL.md's size gate does not apply to it.
+diff --git a/task-reviewer-prompt.md b/task-reviewer-prompt.md
+index 4cf7860..40066e2 100644
+--- a/task-reviewer-prompt.md
++++ b/task-reviewer-prompt.md
+@@ -60,20 +60,18 @@ Subagent (general-purpose):
+     reviewer you spawn duplicates one of them at full cost, and its
+     verdict counts for nothing. If the diff feels too large for one
+     pass, review it in passes yourself and say so in your report.
+ 
+     ## Do Not Trust the Report
+ 
+     Treat the implementer's report as unverified claims about the code. It
+     may be incomplete, inaccurate, or optimistic. Verify the claims against
+-    the diff. Design rationales in the report are claims too: "left it per
+-    YAGNI," "kept it simple deliberately," or any other justification is the
+-    implementer grading their own work. Judge the code on its merits — a
+-    stated rationale never downgrades a finding's severity.
++    the diff. A reason for leaving out something the brief did not ask for
++    stands unless you can name what a user loses.
+ 
+     ## Tests
+ 
+     The implementer already ran the tests and reported results with TDD
+     evidence for exactly this code. Do not re-run the suite to confirm their
+     report. Run a test only when reading the code raises a specific doubt
+     that no existing run answers — and then a focused test, never a
+     package-wide suite, race detector run, or repeated/high-count loop. If
