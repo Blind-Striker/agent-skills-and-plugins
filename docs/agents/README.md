@@ -1,6 +1,6 @@
 # Agent handovers
 
-Date: 2026-10-11
+Date: 2026-12-23
 
 This directory holds session handover prompts and agent playbooks. For handovers, start from
 [`handover-prompts/session-pickup-template.md`](handover-prompts/session-pickup-template.md), consume
@@ -18,6 +18,8 @@ behavior remains in research: the [adapter research](../research/harness-adapter
 Code and OpenCode 1, the [OpenCode 2 research](../research/opencode-2-target.md) for the
 current OpenCode target, and the
 [Codex surface research](../research/codex-native-plugin-and-skill-surfaces.md) with its
-[generated-estate audit](../research/codex-generated-estate-audit.md) for Codex. Experiment method and
+[generated-estate audit](../research/codex-generated-estate-audit.md) for Codex, the
+[Antigravity research](../research/antigravity-native-plugin-and-skill-surfaces.md), and the
+[Grok Build research](../research/grok-build-native-plugin-surface.md). Experiment method and
 operator guidance live in the [protocol](../../experiments/harness-invocation/protocol.md), while
 committed observations live in the [records index](../../experiments/harness-invocation/records/README.md).

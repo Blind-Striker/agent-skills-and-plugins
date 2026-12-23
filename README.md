@@ -18,12 +18,13 @@ To find out which skill fits a situation, ask `ask-deniz`, or read
 ## Why this mix
 
 `deniz-process` is a transformed personal mix, not either upstream framework wholesale. At the
-current pins it takes all 15 Superpowers skills and 24 of Matt Pocock's 38 scanned skills directly;
+current pins it takes all 15 Superpowers skills and 25 of Matt Pocock's 39 scanned skills directly;
 Matt's TDD, debugging, and code-review material is folded into three corresponding
 Superpowers-based skills, while 11 other Matt skills are excluded. Superpowers supplies most of the
 plan, build, and verify spine; Matt supplies mostly human-started ceremonies plus routing,
-domain/design, research, and teaching tools. The Superpowers SessionStart bootstrap is not shipped,
-and ASD-STE100 contributes one additional controlled-English skill. Exact item decisions and reasons remain beside the items in
+domain/design, research, and teaching tools. The Superpowers SessionStart bootstrap is not shipped.
+Ponytail contributes four skills on small changes and quality audits, and ASD-STE100 one
+controlled-English skill. Exact item decisions and reasons remain beside the items in
 [`curation/deniz-process.yaml`](curation/deniz-process.yaml).
 
 `deniz-coordination` holds one skill, `coordinator`
@@ -246,8 +247,8 @@ codex plugin add deniz-process@deniz-skills --json
 Each plugin contains only native Codex skills and its own `.codex-plugin/plugin.json`. Commands and
 agents selected by curation are adapted to skills rather than shipped in compatibility directories.
 The Codex IDE extension does not currently load Plugins, and this repository does not install native
-`.codex/agents/*.toml` custom agents. Isolated CLI marketplace installation of all four plugins is
-[measured](experiments/harness-invocation/records/2026-09-07-codex-plugin-structural.md). A separate
+`.codex/agents/*.toml` custom agents. Isolated CLI marketplace installation of the four plugins of
+that date is [measured](experiments/harness-invocation/records/2026-09-07-codex-plugin-structural.md). A separate
 [Luna panel](experiments/harness-invocation/records/2026-09-07-codex-plugin-behaviour.md) measures
 explicit and implicit invocation, manual suppression, cross-skill handoff, bundled references, an
 uninstalled negative control, and two generated-skill paths. The installed 117-skill catalog caused
@@ -322,22 +323,23 @@ retrying.
 
 ### OpenCode from a Release Package
 
-The current Package is attached to GitHub Release `installer-v0.26.0`, targeting commit `72e0f20`.
-It carries OpenCode 2 Bundles: Process 0.17.0, General 0.21.0, Akka 0.5.0, Aspire 0.8.0, and
-Coordination 0.4.0. The Bundles
-need OpenCode 2 at v2.0.4 or later; OpenCode 1 is not supported and there is no compatibility layer.
+This recipe installs the current Release Package, which carries all five OpenCode 2 Bundles. A copy of
+this file inside a Package still shows the Release before it; use the
+[repository README](https://github.com/Blind-Striker/agent-skills-and-plugins#opencode-from-a-release-package).
+The Bundles need OpenCode 2 at v2.0.4 or later; OpenCode 1 is not supported and there is no compatibility layer.
 It was built on Linux and verified through manifest-backed tar-mode checks, zero-write Plan, Apply,
 status, and a remote re-download. Verify its repository-recorded SHA-256 before first execution. The
 digest detects replacement or corruption but cannot prevent an authorized re-upload. The Package is
 an npm-format transport artifact, not an npm publication or Git package install:
 
 ```powershell
-$download = Join-Path $env:TEMP "deniz-skills-installer-v0.26.0"
-New-Item -ItemType Directory -Path $download -Force | Out-Null
-gh release download installer-v0.26.0 --repo Blind-Striker/agent-skills-and-plugins `
-  --pattern "deniz-agent-skills-0.26.0.tgz" --dir $download
-$package = Join-Path $download "deniz-agent-skills-0.26.0.tgz"
+$version = "0.26.0"
 $expected = "2d26f0ecfa3faa6a5b450af186aedeb1ce21a0215f0838342bc6c68172a61730"
+$download = Join-Path $env:TEMP "deniz-skills-installer-v$version"
+New-Item -ItemType Directory -Path $download -Force | Out-Null
+gh release download "installer-v$version" --repo Blind-Striker/agent-skills-and-plugins `
+  --pattern "deniz-agent-skills-$version.tgz" --dir $download
+$package = Join-Path $download "deniz-agent-skills-$version.tgz"
 $actual = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actual -ne $expected) { throw "downloaded Package SHA-256 mismatch: $actual" }
 
@@ -364,8 +366,8 @@ Release is refused, and there is no supported upgrade path from it. Current boun
 mechanics are in [distribution and installation](docs/architecture/distribution-and-installation.md);
 the dated [adapter research](docs/research/harness-adapters.md) and
 [experiment protocol](experiments/harness-invocation/protocol.md) retain measured evidence and its
-verification method. The exact asset identity and source-snapshot boundary are in the
-[v0.26.0 release record](experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.26.0.md).
+verification method. Each Release's exact asset identity is in its
+[release record](experiments/harness-invocation/records/).
 
 ## Limits and support
 

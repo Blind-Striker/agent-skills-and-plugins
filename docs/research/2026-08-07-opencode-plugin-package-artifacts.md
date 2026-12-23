@@ -21,7 +21,7 @@ mutated. Questions not established by that evidence session are identified in th
 
 > **Dated source analysis and decision history, not current local policy.** The OpenCode, npm, and
 > ecosystem findings are bounded by the pins below. For the repository's current terms and product
-> mechanics, follow [`CONTEXT.md`](../../CONTEXT.md),
+> mechanics, follow [`GLOSSARY.md`](../../GLOSSARY.md),
 > [Transformation and emission](../architecture/transformation-and-emission.md), and
 > [Distribution and installation](../architecture/distribution-and-installation.md). The root
 > [README](../../README.md) owns the runnable consumption recipe; experiment records own observed
@@ -297,7 +297,7 @@ record
 
 Current documentary authority is intentionally elsewhere:
 
-- [`CONTEXT.md`](../../CONTEXT.md) owns Module, Bundle, Package, Destination, Selection, Ownership,
+- [`GLOSSARY.md`](../../GLOSSARY.md) owns Module, Bundle, Package, Destination, Selection, Ownership,
   Plan, Apply, and Recovery vocabulary.
 - [Transformation and emission](../architecture/transformation-and-emission.md) owns the
   compile/install/runtime boundary and generated Bundle handoff;
@@ -455,7 +455,7 @@ selection, and recovery were separate design criteria in the comparison.
   [root installer entrypoint](https://github.com/homeruntech/claude-plugin-marketplace/blob/54c5a4a046000026a9e0b359232c8d741723912b/tools/install.mjs)
   and [owned install-tree design](https://github.com/homeruntech/claude-plugin-marketplace/blob/54c5a4a046000026a9e0b359232c8d741723912b/docs/ARCHITECTURE.md).
 - **[LOCAL-CANON]** Current local vocabulary and mechanics:
-  [`CONTEXT.md`](../../CONTEXT.md),
+  [`GLOSSARY.md`](../../GLOSSARY.md),
   [Transformation and emission](../architecture/transformation-and-emission.md),
   [Distribution and installation](../architecture/distribution-and-installation.md), and
   [References and linking](../architecture/references-and-linking.md). Accepted rationale:

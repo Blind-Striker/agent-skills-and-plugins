@@ -1,21 +1,13 @@
 # Intended sources: every Superpowers skill, the selected Matt Pocock skills and Matt merge
-# sources, and the ASD-STE100 root skill. The result is a personal transformation, not either
+# sources, the Ponytail skills, and the ASD-STE100 root skill. The result is a personal transformation, not either
 # upstream framework wholesale: overlapping TDD, debugging, and review material is merged; the Matt
 # items read and rejected stay listed as excludes; no upstream hooks ship; triggers are tuned per
 # item.
 #
-# Batch 1: the daily-flow spine — brainstorm/grill → plan →
-# execute → review/verify — plus the passive disciplines. Invocation rule that shaped it:
-# `manual` is unreachable even from another skill's body, so every link another taken skill
+# Invocation rule: `manual` is unreachable even from another skill's body, so every link another taken skill
 # invokes is `both` or `auto`; only true entry points are `manual`.
-#
-# Batch 2 closes the module: the selected Matt production chain, with its runtime setup behavior
-# preserved but dead harness metadata omitted, plus the authoring pair and Superpowers' last two.
-#
-# Both merge passes have landed — the TDD mix (superpowers test-driven-development × matt tdd,
-# which also repointed implement's two bare slash references) and the review mix
-# (requesting-code-review × matt code-review). Every source item in both upstreams' promoted sets
-# now has an answer here: taken, merged, or excluded with the reason beside it.
+# Every source item in both upstreams' promoted sets has an answer here: taken, merged, or excluded
+# with the reason beside it.
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
@@ -48,8 +40,8 @@ items:
       # Scoped to a brainstorm or design ask, or a build request that leaves what or why open, curator's
       # call: "before anything is built" matched every build request, and the body's approval gate then
       # stopped work the request had already named, which non-Claude models (Sol) took as a reason to
-      # wait. A request that already says what to build is not this skill's. No body is owned here, so
-      # the lock stamps upstream's SKILL.md under this override and an upstream rewrite stops the build.
+      # wait. A request that already says what to build is not this skill's. The
+      # patch's stamp covers SKILL.md, so an upstream rewrite stops the build.
       description: "Use when the user wants to brainstorm or design something, or a build request leaves what or why open; not for a request that already says what to build. Draws out what they want, sizes the work, and agrees it before building."
     depends_on: [writing-plans]
   - source: superpowers/skills/writing-plans
@@ -256,8 +248,6 @@ items:
     # is design prescription and belongs to codebase-design (taken). tests.md is not drawn from:
     # superpowers' own writing-good-tests.md is denser on the same ground, and its one unique
     # example — verifying around the interface instead of through it — was written fresh.
-    # writing-good-tests.md is owned rather than patched because its citation of writing-skills is
-    # a dangling model-edge in our set (that target is manual), so the file could not flow pristine.
     # Superpowers v7's whole-suite paragraph is ported verbatim under GREEN, with a one-line relay at
     # the checklist; subagent-driven-development's fix rounds are patched to match it.
     # matt tdd's later seam note is ported into the conditional seam paragraph: each proposed seam
@@ -346,7 +336,7 @@ items:
       - references/pi-tools.md
   # --- mattpocock grilling core ---
   # All matt items omit agents/** — every matt skill bundles an agents/openai.yaml, which is
-  # Codex/OpenAI harness config; dead weight in both of our target harnesses.
+  # Codex/OpenAI harness config; the Codex emitter writes its own policy file.
   - source: mattpocock-skills/skills/productivity/grill-me
     invocation: manual # 7-line trigger whose whole body is "Run a /grilling session" — the composition pattern's cleanest example
     body: patch # namespaces the grilling handle, so each harness renders a skill-tool sentence it can follow

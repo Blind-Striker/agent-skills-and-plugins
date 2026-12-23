@@ -24,7 +24,7 @@ An item, or an original-skill declaration, can carry an optional allowlist
 `harnesses: [<harness>, ...]`. When the key is absent, the item ships to all four harnesses, so
 existing manifests retain their all-harness intent. When the key is present, an unlisted harness
 gets nothing from the item: no skill, command or agent, no marketplace or Bundle entry, and no
-ledger or inventory row for that tree. Absence is decided in the emitted trees, because Claude Code
+ledger row for that tree. Absence is decided in the emitted trees, because Claude Code
 and Codex read their Plugin trees from the marketplace without the installer.
 
 The key states a decision for all four trees, as ADR-0007 requires. It is never a "not yet

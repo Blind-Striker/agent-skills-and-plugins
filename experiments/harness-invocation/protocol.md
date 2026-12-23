@@ -215,7 +215,7 @@ marketplace carries nonsense positive and negative plugins plus `auto`, `manual`
 invocation fixtures, a cross-skill handoff, and a bundled-reference probe.
 
 The credential-free structural path must exercise marketplace add/list, available-plugin listing,
-plugin add/list/remove, and all four generated plugins. Record the Codex version, exact plugin IDs,
+plugin add/list/remove, and every generated plugin. Record the Codex version, exact plugin IDs,
 installed cache containment, native skill and manual-policy counts, repository status identity, and
 byte identity of the real profile's Codex plugin state. These observations prove distribution and
 installation structure, not model discovery.
@@ -231,7 +231,7 @@ plugins from skill discovery.
 Pin both `-Model` and `-ReasoningEffort`; the defaults are `gpt-5.6-luna` and `low`. Require a
 one-token liveness pass before the panel; pair the manual implicit negative with its explicit
 positive, and record repeated `auto` and `both` outcomes as propensity rather than a guarantee. With
-`-GeneratedPlugins`, keep the fixture installed while all four repository plugins load so the same
+`-GeneratedPlugins`, keep the fixture installed while every repository plugin loads so the same
 nonsense controls measure catalog pressure, then probe one generated manual skill explicitly and
 one generated auto skill implicitly. Also require the installed cross-skill handoff, bundled
 reference, and uninstalled-plugin negative controls. Kill and record timeouts. Keep credentialed

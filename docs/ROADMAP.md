@@ -10,256 +10,46 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 ## Current State
 
-- The five current curation manifests pass through one common assembly and emit matching Claude
-  Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.17.0, General 0.21.0, Akka
-  0.5.0, Aspire 0.8.0, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
-  ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
-  skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
-  item posture, source pins, transformations, exclusions, and reasons live in
-  [`curation/*.yaml`](../curation/) and the generated [ledger](ledger.json), not in this roadmap.
-- Native Antigravity Plugins live under `antigravity/` (124 skills and 2 native agents across the
-  five Modules). All five Modules fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior
-  and full-estate runtime compliance remain unmeasured
+- The curation manifests pass through one common assembly and emit matching Claude Code Plugins,
+  OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus both repository
+  marketplaces. Module versions, item posture, source pins, transformations, exclusions, and reasons
+  live in [`curation/*.yaml`](../curation/), the submodule pins, and the generated
+  [ledger](ledger.json), not in this roadmap.
+- OpenCode 2 is the only OpenCode target
+  ([runtime](architecture/distribution-and-installation.md#target-opencode-runtime),
+  [emission](architecture/transformation-and-emission.md#opencode)).
+- The Antigravity Plugins fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior and
+  full-estate runtime compliance remain unmeasured
   ([research](research/antigravity-native-plugin-and-skill-surfaces.md)).
 - The Grok Build CLI installs the Claude Code Plugins unchanged; there is no `grok/` tree
   ([distribution](architecture/distribution-and-installation.md#grok-build-distribution),
   [research](research/grok-build-native-plugin-surface.md)).
-- OpenCode 2 is the only OpenCode target. Canon now states the decided OpenCode 2 rules: the runtime
-  floor and dropped OpenCode 1 support in
-  [distribution and installation](architecture/distribution-and-installation.md#target-opencode-runtime),
-  the invocation mapping and `<plugin>.<name>` IDs in
-  [transformation and emission](architecture/transformation-and-emission.md#opencode), and their rationale in
-  [ADR-0002](adr/0002-multi-harness-output.md) and
-  [ADR-0005](adr/0005-invocation-intent-in-the-manifest.md). The checkout implements them in
-  emission, reference rewriting, validation, the ledger, and the installer Destination, and the
-  committed `opencode/` tree is OpenCode 2 output: one skill folder per skill item under its
-  `<plugin>.<name>` ID, `manual` skills hidden with `opencode/autoinvoke: false`, namespaced
-  agents, and no stubs, `both` duplicate commands, inline manual commands, or parked `BODY.md`
-  files. Localization renders the skill-tool call and the subagent-dispatch words per harness and
-  OpenCode's todo instructions as Markdown checklists, and `validate` runs the handoff-template,
-  harness-vocabulary, OpenCode todo, and path-claim checks of
-  [references and linking](architecture/references-and-linking.md). The OpenCode experiment
-  scripts target OpenCode 2: the OpenCode 1 probes are retired, and `oc2-discovery.ps1` checks
-  discovery against an isolated `opencode serve`. On v2.0.23 that check discovered the installed
-  estate identically on the Windows workstation and the Linux host (115 dotted skills, the 26
-  `manual` skills unadvertised, both agents as subagents), and an empty `OPENCODE_CONFIG_DIR` fell
-  back like an unset one on Linux
-  ([discovery record](../experiments/harness-invocation/records/2026-10-09-opencode2-discovery.md)).
-  A tier-2 model panel on the same version measured the decided `manual` meaning: the hidden skill
-  is absent from the model's offered skill guidance, `@`-attachable, and loadable by an explicit
-  instruction naming its exact ID
-  ([manual-skill record](../experiments/harness-invocation/records/2026-10-09-opencode2-manual-skill.md)).
-  The curator's real OpenCode 2 profiles on the Windows workstation and the Linux host were moved
-  once from `installer-v0.3.0` schema-1 state to the checkout's schema-2 output, with every unowned
-  file byte-identical, by a recorded manual procedure that is not a product path
-  ([profile migration record](../experiments/harness-invocation/records/2026-10-09-opencode2-profile-migration.md)).
-  The rollout is done: the public `installer-v0.4.0` Package installed the four Modules fresh into
-  the real OpenCode 2.0.26 profiles of the macOS workstation (the first macOS measurement) and the
-  WSL distro on the Windows workstation, with every foreign file byte-identical; every existing
-  Claude Code and Codex installation of the marketplace moved to the Module versions of that rollout;
-  real-profile smoke tests on the Windows workstation and the Linux host, both now on 2.0.26, passed
-  self-diagnostics and 10 of 10 skill tries with `openai/gpt-5.6-luna` at variant `low`; and the
-  migration backups were deleted
-  ([rollout record](../experiments/harness-invocation/records/2026-10-09-opencode2-rollout.md)).
-  The `installer-v0.5.0` rollout then updated all four real OpenCode profiles to that Package's
-  Module versions with one identical Plan and moved every Claude Code and Codex installation of the
-  marketplace to them; Codex in the WSL distro and on the Linux host gained the marketplace and all
-  four Plugins, enabled, and approved rollout leftovers, including an unused OpenCode 1 plugin SDK
-  install in two config roots, were deleted
-  ([v0.5.0 rollout record](../experiments/harness-invocation/records/2026-10-11-v0.5.0-rollout.md)).
-  The `installer-v0.6.0` rollout updated all four real OpenCode profiles to Process 0.8.1, General
-  0.13.0, Akka 0.4.1, and Aspire 0.6.0 with one identical finding-free Plan and moved every Claude
-  Code and Codex installation of the marketplace to them, changing only `deniz-skills` configuration
-  entries; its discovery checks used a throwaway database
-  ([v0.6.0 rollout record](../experiments/harness-invocation/records/2026-10-12-v0.6.0-rollout.md)).
-  The `installer-v0.7.0` rollout updated all four real OpenCode profiles to the checkout Module
-  versions with one identical finding-free Plan, which added `verified-waves`, hidden, and moved
-  every Claude Code and Codex installation of the marketplace to them, changing only `deniz-skills`
-  configuration entries; its discovery checks used a throwaway database
-  ([v0.7.0 rollout record](../experiments/harness-invocation/records/2026-10-12-v0.7.0-rollout.md)).
-  The `installer-v0.7.1` rollout updated all four real OpenCode profiles to Process 0.10.1 with one
-  identical finding-free Plan of 2 replaces and moved every Claude Code and Codex installation of
-  the marketplace to it, changing only `deniz-skills` configuration entries; its discovery checks
-  used throwaway data, state, cache, and database roots and left the real ones unchanged
-  ([v0.7.1 rollout record](../experiments/harness-invocation/records/2026-10-12-v0.7.1-rollout.md)).
-  The operator's separate machine-configuration repository owns installation on each machine, the
+- The current Release Package is the
+  [latest Release](https://github.com/Blind-Striker/agent-skills-and-plugins/releases/latest). Each
+  Release has a [record](../experiments/harness-invocation/records/). Releases through
+  `installer-v0.3.0` are schema-1 snapshots with OpenCode 1 shapes.
+- The operator's separate machine-configuration repository owns installation on each machine, the
   real-profile discovery method, and new per-machine rollout records. This repository keeps Package
   release records and preserves existing rollout records as historical evidence.
-- `dotnet/skills` is reviewed through `33c0c74` (main, 2026-12-18; it has no release-shaped
-  tag). General takes upstream's consolidated `msbuild` skill as the auto entry for build
-  failures, build performance, and build-file review; it routes to ten kept MSBuild specialists
-  through checked facts, and nine former specialists are excluded as merged into it. W-D added two
-  of those ten, `find-repeated-work-within-one-build` and `eliminate-redundant-restores`, and took
-  `troubleshoot-binlog-mcp` as a `manual` repair for a binlog MCP server that will not start.
-  `msbuild` keeps its own description, which leaves every project-file edit and custom-target
-  repairs to the specialists. W-D also took `dotnet-breaking-changes` as `auto`, the compatibility
-  partner that `csharp-refactoring` now hands public-contract decisions to through checked facts,
-  and `process-api-net11` as `auto`. The EF Core passages that `efcore-patterns` and
-  `database-performance` imported follow upstream's corrections. `csharp-refactoring` is `both`.
-  Upstream merged its 24 test skills into five folders, and General's 13 became six jobs: `run-tests`,
-  `coverage-analysis`, `test-review`, `test-evidence`, `detect-static-dependencies`, and the `manual`
-  `dotnet-testability`. Four of them are short pages of this repository, so an upstream correction does
-  not reach them by itself; each sync compares them. `code-testing` is gone:
-  `test-driven-development` says how to test code that already exists. General still requires the
-  Process and Aspire Modules, and keeps its report-only, manual-ceremony, TUnit-first, and
-  targeted-CRAP boundaries. In a trial of `run-tests` on nine models, strong models needed little of
-  it and weaker ones gained most; triggering is unmeasured.
-- `dotnet-skills` is reviewed through `7a51516`, nine commits past v1.7.1, and `blazing-fast-dotnet`
-  through `21b6165`. General
-  takes the new `csharp-unsafe-code` as `auto`, with a stop for small edits in its patch. It also
-  takes `aot-trimming` as the `auto` partner of the `manual` `dotnet-aot-compat` ceremony, which
-  now carries the warning-approval baseline; `aot-trimming` also owns turning on `PublishAot` and
-  `PublishTrimmed` in an app, new or existing. General also takes `cscheck` and
-  `sdk-container-publishing`.
-  Upstream v1.7.1 fixed the `sdk-container-publishing` defects this repository reported, so its
-  patch keeps only this curation's own guard, its `PublishAot` route to `aot-trimming`, and its
-  trigger description; its real-world examples file now ships.
-  Upstream now teaches the Testcontainers 4.x API, so `testcontainers-integration-tests` owns only
-  a TUnit guard, as `aspire-integration-testing` and `playwright-blazor-testing` do;
-  `snapshot-testing`'s patch carries the same guard beside its removal of the email-authoring
-  branches. Akka and Aspire moved only through upstream's `invocable:` to `user-invocable:` key
-  rename.
-  `opentelemetry-net-instrumentation`'s exporter guard was reported upstream as
-  [Aaronontheweb/dotnet-skills#98](https://github.com/Aaronontheweb/dotnet-skills/issues/98), currently
-  open with no comments. The guard still holds for OpenTelemetry .NET 1.22.0. The next sync checks
-  whether the patch can shrink; retiring it remains the curator's decision.
-- `aspire-skills` is reviewed through `e529b60`, its v0.0.6 release. Its guidance adds Go AppHosts and
-  the Aspire 17.0 agent setup, but parts of it still describe 13.6. The official workflow patches
-  therefore own package-local routing and a few corrections for 17.0, each recorded beside its item in
-  [`curation/deniz-dotnet-aspire.yaml`](../curation/deniz-dotnet-aspire.yaml); the next sync drops
-  those that upstream carries. Following merged main ahead of release tags is the reviewed choice, not
-  a claim about upstream Releases. The seven main workflow items
-  state `both`, which keeps their passthrough posture. Aspire takes
-  `aspire-project-v2-migration` as `manual`, reached by a user-pointer in the router, and
-  `aspire-init` declares its edge to the router. Aspire takes `aspire-terminals` as `both`:
-  upstream split terminal authoring and automation out of `aspireify` and `aspire-orchestration`,
-  and the router, those two, and `aspire-monitoring` now hand terminal work to it. The nine
-  model-visible Aspire descriptions total 2,802 characters, down from 3,866.
-- `superpowers` is reviewed through v7.1.0 (`522986d`) and `asd-ste100` through `d0840dc`. `asd-ste100`'s later linter fixes flow
-  unpatched, and its own Claude plugin packaging (`.claude-plugin/`) is omitted. v7 rebuilt
-  `brainstorming`, which flows with two small edits (design docs stay outside the repository) under a
-  description override: v7.0.2 writes a short
-  design doc for a small change and sends every approved design doc to `writing-plans`, whose
-  patch sizes that work again, so a small change is built from its doc without a plan; since v7.1.0 a change shown whole in a
-  message needs no doc. v7.0.2 also
-  moved much of `subagent-driven-development` and `writing-skills` into reference files for
-  Claude Code's 20,000-character re-attach cut; `writing-skills` is now `both`, and `AGENTS.md`
-  makes its test process wait for the maintainer here. An autonomy audit removed routine stops from the finish, worktree, review-taking,
-  TDD, debugging, triage, and executor skills; the reasons sit beside each item in
-  [`curation/deniz-process.yaml`](../curation/deniz-process.yaml). The four
-  items that share one review contract landed together: `executing-plans` is the autonomous inline
-  executor, `subagent-driven-development` and `writing-plans` carry small patches, and the
-  `requesting-code-review` overlay holds v7's two reviewer sections in its two-axis design. Each
-  harness gets only its own tool notes from `using-superpowers`, OpenCode's authored here. Process
-  takes `diagnosing-superpowers` as `both`. `asd-ste100` names its linter's interpreter, bounds when
-  it runs, and states its limits; its invalid test fixture is omitted.
-  The checkout now puts size/authority gates in `writing-plans`, both plan executors, and
-  `using-git-worktrees`: ordinary work does not manufacture another ceremony, and already approved
-  execution/workspace choices are preserved. Process weight is the agent's judgment, with one
-  question only when it is genuinely torn; an explicit plan request is not sized again, while an
-  approved design from brainstorming is; a resumed plan keeps the executor its ledger records; a
-  delegation request without a plan is plain delegation; and work on the default branch is fine
-  without a question or a branch of the agent's own. The selected heavy SDD workflow retains
-  per-task review and whole-suite checks. `ask-deniz` keeps its .NET, Aspire, and Akka maps in a
-  reference file read only for .NET work. These authored contracts have structural regression tests, not new
-  model-compliance measurements; intent remains beside the items in curation.
-- `mattpocock-skills` is reviewed through `6634aff`. An ADR whose decision changes is rewritten in
-  place here, where upstream deletes it. Process adopts upstream's `GLOSSARY.md` name for the domain glossary,
-  and this repository's own glossary moved with it; `setup-matt-pocock-skills` reads the old
-  `CONTEXT.md` name only to offer a `git mv` to the new one. Its taken skills that dispatch
-  subagents now start them with a fresh context window, as upstream does, and
-  `requesting-code-review` says the same; the superpowers dispatchers do not yet. Process takes
-  the in-progress `software-factory` as `manual`.
-  `resolving-merge-conflicts` left with its upstream deletion, its `ask-deniz` route included.
-  Process takes `implement-spec`, `retro`, and `pr` as `manual`; `pr`'s Summary guidance comes
-  from HumanLayer's `show-me`, so `humanlayer/skills` is an attribution-only submodule whose
-  license ships in every Process notice pack and whose every component is excluded, `show-me` as
-  `pr`'s merge source. `ea` (renamed from `chief-of-staff`) and `perfect-docs` are
-  excluded while they are in progress upstream. `setup-matt-pocock-skills` writes its block to `AGENTS.md`, which OpenCode and
-  Codex read, and proposes importing it into `CLAUDE.md`. `ask-deniz` is the one
-  `both` router and the only usage guide for the whole estate, written by hand: all General items, its manual ceremonies explicitly,
-  Aspire's router/migration and two extra specialists, and the Akka set. Its 73 cross-Module
-  `optional_refs` are checked facts under installed-Module guards and stay out of `requiredModules`,
-  so Process remains independently installable. Manual ceremonies remain conditional human pointers;
-  the two agents are descriptive specialist options, not fake skill-load or slash commands. Routing
-  tests check its names; runtime compliance of the routing and guards is unmeasured.
 - The repository is public with MIT licensing for original work, source-specific notices and exact
   upstream license copies, a public noreply marketplace contact, least-privilege secret and
   machine-path CI checks, private vulnerability reporting, and an explicit personal/no-SLA boundary.
-- OpenCode supports two installation transports: a recursive clone using the repository installer,
-  and the compiled npm-format Package attached to GitHub Release `installer-v0.26.0`. The Linux-built
-  asset carries the schema-2 OpenCode 2 Bundles of Process 0.17.0, General 0.21.0, Akka 0.5.0,
-  Aspire 0.8.0, and Coordination 0.4.0 with the installer of Package 0.5.0, unchanged, and passed the manual release
-  workflow's source gate, tar-mode verifier, isolated Plan/Apply/status, publication, and remote
-  re-download checks. Its exact identity and proof boundary are in the
-  [release record](../experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.26.0.md).
-  The previous schema-2 Releases `installer-v0.25.0`
-  ([record](../experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.25.0.md)),
-  `installer-v0.24.0`
-  ([record](../experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.24.0.md)),
-  `installer-v0.23.0`
-  ([record](../experiments/harness-invocation/records/2026-12-22-opencode-installer-v0.23.0.md)),
-  `installer-v0.22.0`
-  ([record](../experiments/harness-invocation/records/2026-11-23-opencode-installer-v0.22.0.md)),
-  `installer-v0.21.0`
-  ([record](../experiments/harness-invocation/records/2026-11-17-opencode-installer-v0.21.0.md)),
-  `installer-v0.20.0`
-  ([record](../experiments/harness-invocation/records/2026-11-17-opencode-installer-v0.20.0.md)),
-  `installer-v0.19.0`
-  ([record](../experiments/harness-invocation/records/2026-11-15-opencode-installer-v0.19.0.md)),
-  `installer-v0.18.0`
-  ([record](../experiments/harness-invocation/records/2026-11-10-opencode-installer-v0.18.0.md)),
-  `installer-v0.17.0`
-  ([record](../experiments/harness-invocation/records/2026-11-07-opencode-installer-v0.17.0.md)),
-  `installer-v0.16.0`
-  ([record](../experiments/harness-invocation/records/2026-11-01-opencode-installer-v0.16.0.md)),
-  `installer-v0.15.0`
-  ([record](../experiments/harness-invocation/records/2026-10-29-opencode-installer-v0.15.0.md)),
-  `installer-v0.14.0`
-  ([record](../experiments/harness-invocation/records/2026-10-26-opencode-installer-v0.14.0.md)),
-  `installer-v0.13.0`
-  ([record](../experiments/harness-invocation/records/2026-10-22-opencode-installer-v0.13.0.md)),
-  `installer-v0.12.0`
-  ([record](../experiments/harness-invocation/records/2026-10-21-opencode-installer-v0.12.0.md)),
-  `installer-v0.11.0`
-  ([record](../experiments/harness-invocation/records/2026-10-20-opencode-installer-v0.11.0.md)),
-  `installer-v0.10.0`
-  ([record](../experiments/harness-invocation/records/2026-10-17-opencode-installer-v0.10.0.md)),
-  `installer-v0.9.0`
-  ([record](../experiments/harness-invocation/records/2026-10-17-opencode-installer-v0.9.0.md)),
-  `installer-v0.8.0`
-  ([record](../experiments/harness-invocation/records/2026-10-13-opencode-installer-v0.8.0.md)),
-  `installer-v0.7.1`
-  ([record](../experiments/harness-invocation/records/2026-10-12-opencode-installer-v0.7.1.md)),
-  `installer-v0.7.0`
-  ([record](../experiments/harness-invocation/records/2026-10-12-opencode-installer-v0.7.0.md)),
-  `installer-v0.6.0`
-  ([record](../experiments/harness-invocation/records/2026-10-12-opencode-installer-v0.6.0.md)),
-  `installer-v0.5.0`
-  ([record](../experiments/harness-invocation/records/2026-10-11-opencode-installer-v0.5.0.md)), and
-  `installer-v0.4.0`
-  ([record](../experiments/harness-invocation/records/2026-10-09-opencode-installer-v0.4.0.md)) remain
-  published. The older Releases through `installer-v0.3.0` remain schema-1 historical snapshots with
-  OpenCode 1 shapes, and their assets were not replaced.
-- Dependency-aware Module Selection is implemented in the checkout and ships since Package 0.4.0:
-  schema-2 Bundles and Install state, compile-time `requiredModules` derivation, final-Selection
-  presence checks, actual-versus-proposed status, and metadata-only Apply with exact Recovery. Feature source is
-  four commits through `8be80489cd721b08f0ffa3bee711d8348d1e0ac1`; the independently reviewed tree
-  `6e111fbcdcfae83d3401e89a9db27d898d8d001f` equals that source HEAD tree. Linux Package proof is a
-  build-only workflow artifact that shares the 0.3.0 Package filename; it was not a public Release
-  and was not installed into a real profile. Exact artifact identity, both workflow runs,
-  and the presence-only proof boundary are in the
-  [schema-2 record](../experiments/harness-invocation/records/2026-09-06-module-selection-schema2.md).
 - Aspire CLI, TypeScript, testing, and package examples remain intentionally upstream-owned. Build,
   generation, and linking do not prove every example in a consumer environment; this is an accepted
   public limitation, not a claim to repair by silently forking the bodies.
-- Codex CLI and a fresh Codex app-server share the default same-machine Codex plugin profile in both
-  directions. The public Git marketplace and Process 0.6.0 were installed from each surface,
-  discovered and executed from the other, then removed with byte-identical configuration recovery.
-  This does not claim visual Desktop UI behavior, hot reload in an existing chat, or account-level
-  cross-device synchronization; exact evidence lives in the
-  [state-sharing record](../experiments/harness-invocation/records/2026-09-07-codex-desktop-cli-plugin-sharing.md).
+
+### For the next upstream sync
+
+- `dotnet/skills`: compare the pages that this repository wrote itself, `run-tests`,
+  `coverage-analysis`, `test-evidence`, and `detect-static-dependencies`; an upstream correction does
+  not reach them by itself.
+- `dotnet-skills`: `opentelemetry-net-instrumentation`'s exporter guard is reported as
+  [Aaronontheweb/dotnet-skills#98](https://github.com/Aaronontheweb/dotnet-skills/issues/98), open. It
+  still holds for OpenTelemetry .NET 1.22.0. Check whether the patch can shrink; retiring it is the
+  curator's decision.
+- `aspire-skills`: drop the corrections for Aspire 17.0 that upstream carries by then.
+- `mattpocock-skills`: its dispatching skills start subagents with a fresh context window, and
+  `requesting-code-review` says the same; the superpowers dispatchers do not yet.
 
 ## Next Up
 
@@ -268,9 +58,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
    named tasks Sol neither stopped early nor overbuilt, with or without a persistence block and
    under the operator's real OpenCode config, while an arm carrying an old-style repository approval
    gate (category list plus approval words) stopped 15 of 18 times with "Reply go". Next: write the
-   pilot record and build the open-ended task set for the scope-fence arms from mined overbuilding
-   sessions. The panel starts its runs with the removed dispatcher, so a new session needs
-   `dispatch.cs` from the tag `installer-v0.23.0`, or another way to start them.
+   pilot record, then run the open-ended tasks of the scope-fence arms. The panel starts its runs
+   with the removed dispatcher, so a new session needs `dispatch.cs` from the tag
+   `installer-v0.23.0`, or another way to start them.
 
 2. **Claude plugin-shipped workflows.** Claude Code runs a saved Workflow script that a plugin ships
    in its `workflows/` directory as `/<plugin>:<meta.name>`
@@ -429,9 +219,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   the Bundle digest detects it, but validation does not enforce the human-facing version rule.
 - **Inventory descriptions truncate silently:** long descriptions stop at 140 characters without an
   ellipsis marker.
-- **Test-project scaffolding repair is uncovered:** `scaffold-dotnet-test-project` stays excluded
-  because it has no TUnit path, and no taken item adds a missing project reference, registers a test
-  project in its solution, or diagnoses a CI run that discovers zero tests.
+- **Test-project scaffolding repair is uncovered:** `test-authoring`, which holds upstream's
+  scaffolding, stays excluded, and no taken item adds a missing project reference or registers a test
+  project in its solution.
 - **`dotnet-agent-skills` has no release-shaped current pin:** its rolling tool tag and stale v1.0.0
   are not suitable boundaries, so each sync is a reviewed hold-or-main-commit decision.
 - **Non-empty `hooks.include` is unsupported:** implement it only for a concrete wanted hook.

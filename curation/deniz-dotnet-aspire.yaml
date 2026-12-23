@@ -9,12 +9,12 @@
 # says. Upstream eval and plugin-level hook machinery is not shipped.
 #
 # Description rule (curator's call): Grok Build cuts a description at about 400 characters, and
-# Antigravity drops the longest ones first. So a description over 400 characters is rewritten in
+# Antigravity drops the longest ones first. So a model-visible description over 400 characters is rewritten in
 # `frontmatter:`: when to use the skill and what it is not for come first, within 400 characters, and
 # rarer triggers follow. The shorter ones are trimmed too, because Codex shows all descriptions in one
 # limited list. Text that only repeats itself or the body is dropped. The reasons are
 # in docs/architecture/transformation-and-emission.md#description-length.
-# `aspire` stays the entry point: some guardrails exist only in its body and its siblings do not link
+# `aspire` stays the entry point: some guardrails exist only in its body and most siblings do not link
 # back to it, so its description says to load it first.
 plugin:
   name: deniz-dotnet-aspire

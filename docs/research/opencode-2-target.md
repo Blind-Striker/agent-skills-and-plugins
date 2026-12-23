@@ -12,7 +12,7 @@ Date: 2026-10-08
 > Destination and installer mechanics in
 > [Distribution and installation](../architecture/distribution-and-installation.md), the per-harness
 > invocation table in [`curation/SCHEMA.md`](../../curation/SCHEMA.md), vocabulary in
-> [`CONTEXT.md`](../../CONTEXT.md), and the implementation gaps and follow-up measurements in
+> [`GLOSSARY.md`](../../GLOSSARY.md), and the implementation gaps and follow-up measurements in
 > [`docs/ROADMAP.md`](../ROADMAP.md). The earlier OpenCode 1.18.x evidence stays in
 > [Skill invocation across harnesses](skill-invocation-across-harnesses.md),
 > [Harness adapters](harness-adapters.md), and
@@ -588,7 +588,7 @@ that carries the resolution:
   compensating leak rule in the roadmap's validation work.
 - ADR-0002 rejected mandatory Module prefixes, and `CONTEXT.md` said a Module "is not an OpenCode
   namespace". The namespace probe and the shadowing evidence reverse that for OpenCode. Owners:
-  [ADR-0002](../adr/0002-multi-harness-output.md) and [`CONTEXT.md`](../../CONTEXT.md).
+  [ADR-0002](../adr/0002-multi-harness-output.md) and [`GLOSSARY.md`](../../GLOSSARY.md).
 - The installer refused a non-empty `OPENCODE_CONFIG_DIR` on the OpenCode 1 reasoning that the
   variable only adds a location. In OpenCode 2 it is the root. Owner:
   [Distribution and installation](../architecture/distribution-and-installation.md#destination-selection-and-ownership).

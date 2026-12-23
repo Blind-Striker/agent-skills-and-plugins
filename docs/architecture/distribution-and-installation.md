@@ -178,8 +178,8 @@ reference intent, not a Bundle schema field or installer dependency; the install
 or rewrite them ([References and linking](references-and-linking.md#conditional-cross-module-facts)).
 
 Bundles and Install state are schema 2, in the checkout and in the Release Packages from
-`installer-v0.4.0` on, which carry OpenCode 2 output; the current one is `installer-v0.26.0`
-([release record](../../experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.26.0.md)).
+`installer-v0.4.0` on, which carry OpenCode 2 output
+([schema-2 measurement](../../experiments/harness-invocation/records/2026-09-06-module-selection-schema2.md)).
 The Packages of earlier Releases, through `installer-v0.3.0`, are schema-1 historical source
 snapshots whose Bundles carry OpenCode-1-shaped output; their assets stay published and were not
 replaced. There is no compatibility reader between the two formats: the installer has no schema-1
@@ -190,7 +190,7 @@ Bundle verification rejects missing, extra, tampered, or linked files and checks
 on POSIX. Repository validation also runs the case-insensitive alias checks, requires exactly the
 Module roots named by curation, and checks each manifest's Module name and version against its
 manifest source. These are integrity checks over final emitted bytes, not another transformation
-pass ([`verifyModuleManifest`](../../tools/lib/opencode-bundle.ts#L354-L446)).
+pass ([`verifyModuleManifest`](../../tools/lib/opencode-bundle.ts)).
 
 The npm-format Package contains package metadata, README, the repository license and notices,
 committed `dist/` installer JavaScript, and every generated Bundle. Each Bundle also carries its
@@ -198,7 +198,7 @@ source-specific notice and exact upstream license copies. The Package excludes T
 sources, upstream worktrees, Claude, Codex, and Antigravity Plugin output, overlays, experiments, and other documentation. Focused
 package tests require the packed installer, licenses and notices, and every Bundle file and manifest
 to match the committed emit byte-for-byte
-([`tools/install-opencode.test.ts`](../../tools/install-opencode.test.ts#L1046-L1107)). Consumers do
+([`tools/install-opencode.test.ts`](../../tools/install-opencode.test.ts)). Consumers do
 not compile the installer.
 
 Remote delivery uses that exact tarball as a GitHub Release asset, not an npm publication or Git
@@ -207,10 +207,8 @@ intended source point, while the repository-recorded Package SHA-256 detects rep
 corruption but does not prevent an authorized re-upload. A runnable recipe is published only after a
 current asset passes the release gate; the root [`README.md`](../../README.md#opencode-from-a-release-package)
 owns consumer instructions. Those instructions describe the published Release, so they change only
-in the release step. A new Release moves the `package.json` version, which names the Package asset,
-and updates the recipe pins guarded by
-[`tools/repository-docs.test.ts`](../../tools/repository-docs.test.ts) in the same change. A
-Release requires a documented mitigation for the Windows bulk-Apply crash; the post-Apply warning
+in the release step. The steps are in
+[quality gates](../engineering/quality-gates.md#release-steps). A Release requires a documented mitigation for the Windows bulk-Apply crash; the post-Apply warning
 described under [Target OpenCode runtime](#target-opencode-runtime) is that mitigation.
 
 ## Byte-preserving composition
@@ -242,7 +240,7 @@ discovery root is resolved by OpenCode's own precedence, outside Ownership.
 The resulting Native tree is therefore a composition of already transformed Bundle Native payloads,
 not a copy of Bundle distribution metadata. The
 packed-bin integration test compares its paths, bytes, Install state, and status output with the
-checkout CLI ([`tools/install-opencode.test.ts`](../../tools/install-opencode.test.ts#L1125-L1198)).
+checkout CLI ([`tools/install-opencode.test.ts`](../../tools/install-opencode.test.ts)).
 
 ## Destination, Selection, and Ownership
 
@@ -261,7 +259,7 @@ from the root OpenCode reads. There is no project-local target. OpenCode may dis
 through other locations, including project `.opencode` directories found by its ancestor walk and
 the always-on compatibility roots `~/.claude/skills` and `~/.agents/skills`; that harness capability
 does not make those locations supported installer Destinations
-([`resolveDestination`](../../tools/lib/opencode-install-state.ts#L504-L522)).
+([`resolveDestination`](../../tools/lib/opencode-install-state.ts)).
 
 The installer resolves the Destination from its own environment. By default the OpenCode 2 CLI talks
 to a long-lived managed background service that keeps the environment it started with, so the
@@ -353,7 +351,7 @@ requirements or Module identity changed. Apply does not invent a dummy file muta
 Unknown files and non-empty directories survive pruning, and the top-level Native roots are retained.
 Apply refuses a Plan with findings, a stale or unheld lock, cross-filesystem rename topology,
 ambiguous path evidence, or a pending transaction
-([`applyPlan`](../../tools/lib/opencode-install-apply.ts#L2258-L2518)).
+([`applyPlan`](../../tools/lib/opencode-install-apply.ts)).
 
 Every rename of the lock and the transaction, from taking and releasing the lock to journal
 snapshots, backups, placement, and the Install-state commit, goes through one helper. On Windows a
@@ -380,8 +378,8 @@ journal and persisted evidence before classifying Recovery:
 
 Recovery restores the prior state or finalizes cleanup of an already committed state. It does not
 resume or finish the original Install, Update, or Remove request. The classification and execution
-are in [`inspectRecovery`](../../tools/lib/opencode-install-apply.ts#L1527-L1603) and
-[`applyRecovery`](../../tools/lib/opencode-install-apply.ts#L2520-L2560).
+are in [`inspectRecovery`](../../tools/lib/opencode-install-apply.ts) and
+[`applyRecovery`](../../tools/lib/opencode-install-apply.ts).
 
 ## Full estate versus installed Selection
 
