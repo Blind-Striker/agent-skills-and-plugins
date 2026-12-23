@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "module": "deniz-process",
   "version": "0.18.0",
-  "digest": "sha256:916bed384928168e7d195d22befa5a93194d65515ba9361ae23647f9f95920bf",
+  "digest": "sha256:194c1a979f5314f235443483d8c480b299a0a20c57bff256ffd32a878c1ec613",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -210,7 +210,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.gardener/SKILL.md": {
-      "sha256": "sha256:3e3dd44b09e5f07f58dc3e6843c5116af7f023e393a022697097a7b0ad6ea666",
+      "sha256": "sha256:bd06deda0715433c0d3827be89ba1d2a8d59ffca97cdbf610461b4e97d41a9ef",
       "mode": "100644"
     },
     "skills/deniz-process.grill-me/SKILL.md": {
@@ -246,7 +246,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ketchup/SKILL.md": {
-      "sha256": "sha256:bd75e72c8ee2a988dc091b2287bdc4998a71f180f63a2f39c6b3a86161180e52",
+      "sha256": "sha256:7a15fd066954e135838e555e97991d30c3e8659191eeb41e876710f6f18a9913",
       "mode": "100644"
     },
     "skills/deniz-process.ponytail-audit/SKILL.md": {
