@@ -322,13 +322,8 @@ retrying.
 
 ### OpenCode from a Release Package
 
-Package 0.26.0 is being prepared: Process 0.17.0, General 0.21.0, Akka 0.5.0, Aspire 0.8.0, and
-Coordination 0.4.0. The recipe below stays on the last published Release until the new asset passes
-its checks. After publication, use the
-[repository README](https://github.com/Blind-Striker/agent-skills-and-plugins#opencode-from-a-release-package).
-
-The current Package is attached to GitHub Release `installer-v0.25.0`, targeting commit `9de2cd0`.
-It carries OpenCode 2 Bundles: Process 0.16.0, General 0.20.0, Akka 0.5.0, Aspire 0.8.0, and
+The current Package is attached to GitHub Release `installer-v0.26.0`, targeting commit `72e0f20`.
+It carries OpenCode 2 Bundles: Process 0.17.0, General 0.21.0, Akka 0.5.0, Aspire 0.8.0, and
 Coordination 0.4.0. The Bundles
 need OpenCode 2 at v2.0.4 or later; OpenCode 1 is not supported and there is no compatibility layer.
 It was built on Linux and verified through manifest-backed tar-mode checks, zero-write Plan, Apply,
@@ -337,12 +332,12 @@ digest detects replacement or corruption but cannot prevent an authorized re-upl
 an npm-format transport artifact, not an npm publication or Git package install:
 
 ```powershell
-$download = Join-Path $env:TEMP "deniz-skills-installer-v0.25.0"
+$download = Join-Path $env:TEMP "deniz-skills-installer-v0.26.0"
 New-Item -ItemType Directory -Path $download -Force | Out-Null
-gh release download installer-v0.25.0 --repo Blind-Striker/agent-skills-and-plugins `
-  --pattern "deniz-agent-skills-0.25.0.tgz" --dir $download
-$package = Join-Path $download "deniz-agent-skills-0.25.0.tgz"
-$expected = "c9240fd4329833cc51c81f4791bdc4521b953f9cd9bfe9199026cad029836bbb"
+gh release download installer-v0.26.0 --repo Blind-Striker/agent-skills-and-plugins `
+  --pattern "deniz-agent-skills-0.26.0.tgz" --dir $download
+$package = Join-Path $download "deniz-agent-skills-0.26.0.tgz"
+$expected = "2d26f0ecfa3faa6a5b450af186aedeb1ce21a0215f0838342bc6c68172a61730"
 $actual = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actual -ne $expected) { throw "downloaded Package SHA-256 mismatch: $actual" }
 
@@ -370,7 +365,7 @@ mechanics are in [distribution and installation](docs/architecture/distribution-
 the dated [adapter research](docs/research/harness-adapters.md) and
 [experiment protocol](experiments/harness-invocation/protocol.md) retain measured evidence and its
 verification method. The exact asset identity and source-snapshot boundary are in the
-[v0.25.0 release record](experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.25.0.md).
+[v0.26.0 release record](experiments/harness-invocation/records/2026-12-23-opencode-installer-v0.26.0.md).
 
 ## Limits and support
 

@@ -51,16 +51,16 @@ test("README verifies the current Release digest before package execution", () =
   const readme = readFileSync(join(root, "README.md"), "utf8");
   assert.doesNotMatch(
     readme,
-    /installer-v0\.(?:[123456789]|1[0123456789]|2[01234])\.[01]|deniz-agent-skills-0\.(?:[123456789]|1[0123456789]|2[01234])\.[01]\.tgz/,
+    /installer-v0\.(?:[123456789]|1[0123456789]|2[012345])\.[01]|deniz-agent-skills-0\.(?:[123456789]|1[0123456789]|2[012345])\.[01]\.tgz/,
   );
   assert.doesNotMatch(readme, /refuses\s+alternate\s+config-dir\s+mounts/);
   const section = readme.slice(readme.indexOf("### OpenCode from a Release Package"));
   assert.match(section, /`OPENCODE_CONFIG_DIR`/);
   // PowerShell's npm.ps1 shim consumes a bare `--`, so npm would take the installer's flags as its own.
   assert.doesNotMatch(section, /npm exec [^\n]* -- deniz-skills/);
-  const download = "gh release download installer-v0.25.0 --repo Blind-Striker/agent-skills-and-plugins";
-  const asset = '"deniz-agent-skills-0.25.0.tgz"';
-  const digest = "c9240fd4329833cc51c81f4791bdc4521b953f9cd9bfe9199026cad029836bbb";
+  const download = "gh release download installer-v0.26.0 --repo Blind-Striker/agent-skills-and-plugins";
+  const asset = '"deniz-agent-skills-0.26.0.tgz"';
+  const digest = "2d26f0ecfa3faa6a5b450af186aedeb1ce21a0215f0838342bc6c68172a61730";
   const compute = "Get-FileHash -LiteralPath $package -Algorithm SHA256";
   const compare = "if ($actual -ne $expected) { throw";
   const execute = "npm exec --yes --package $package '--' deniz-skills install --all";
