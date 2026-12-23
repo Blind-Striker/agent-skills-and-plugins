@@ -1,6 +1,6 @@
 # ADR-0010: An item can be emitted for some harnesses only
 
-Date: 2026-11-20
+Date: 2026-12-23
 Status: Accepted
 
 ## Context
@@ -13,14 +13,10 @@ express "this skill does not belong in this harness".
 trees at once, and [ADR-0006](0006-output-is-a-transformation.md) resolves each axis per harness.
 "Absent from this tree" is one of those per-harness outcomes that needed an explicit declaration.
 
-Two items in `deniz-coordination` ([ADR-0009](0009-coordination-ships-in-its-own-module.md)) need it.
-`verified-waves` gives OpenCode, Codex, and Antigravity a verified multi-agent ceremony that the user starts. Claude
-Code already has a native workflow tool the user opts into, so it does not carry the skill. The
-roadmap already anticipated this split: Claude Code gets the scripted form of a playbook, and
-OpenCode, Codex, and Antigravity get the model-driven form of the same playbook. The dispatch `harness` starts
-worker models of other families, and OpenCode already reaches many families natively, so it ships to
-Claude Code, Codex, and Antigravity. The need is not specific to these items: any skill that supplies what one
-harness has natively meets the same problem.
+The need came from two skills that `deniz-coordination` has since dropped
+([ADR-0009](0009-coordination-ships-in-its-own-module.md)): each supplied what one harness already had
+natively. The need is not specific to them: any skill that supplies what one harness has natively meets
+the same problem.
 
 ## Decision
 
@@ -46,8 +42,7 @@ Each tree must prove the result is whole. The rules extend ones that exist today
   ([References and linking](../architecture/references-and-linking.md#depends_on-and-audience-reachability)).
   An item that a tree does not emit has no surface in that tree. So a fact may name a narrowed item
   only from files that ship exactly in trees that emit it. The usual way is a `harness_files`
-  source for those harnesses. For example, a skill that ships everywhere names the harness from a
-  notes file that only the Claude Code, Codex, and Antigravity trees ship. `depends_on` stays one list per item,
+  source for those harnesses. `depends_on` stays one list per item,
   and the two-way agreement with the facts stays exact. The target is listed because some tree
   ships the fact; reachability is checked only in those trees.
 - **Links, paths and guarded facts.** The same per-tree reading applies to Markdown links, path
@@ -83,13 +78,8 @@ Rejected:
   for the others.
 - Trigger and description probes become per tree. A description tuned in one tree no longer proves
   the others.
-- Current uses, in `deniz-coordination`:
-  - `verified-waves`: `harnesses: [opencode, codex, antigravity]`. Its `harness_files` mapping leaves the `claude` side empty.
-  - `harness`: `harnesses: [claude, codex, antigravity]`.
-  - `delegating-to-worker-models` ships everywhere and names the harness only from a notes file that
-    the Claude Code, Codex, and Antigravity trees ship. That is the case the reachability rule above exists for.
-  - In Process, `ask-deniz` ships everywhere, so its `verified-waves` and `harness` rows live in
-    files that only the matching trees ship.
+- No item uses the key today. The reversal trigger below is therefore met, and removing the key is its
+  own change.
 - Records under `experiments/` and notes under `docs/research/` are dated evidence. They keep the
   old paths and names, and nobody "fixes" them.
 - Work owned by this ADR:

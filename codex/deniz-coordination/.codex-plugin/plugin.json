@@ -1,7 +1,7 @@
 {
   "name": "deniz-coordination",
-  "version": "0.3.9",
-  "description": "Deniz's coordination skills (the coordinator mode, the delegation craft, model profiles, the dispatch harness and T3 Code as delegation mechanisms, verified waves)",
+  "version": "0.4.0",
+  "description": "Deniz's coordination skill: split a job between agents, brief them, join and review the result",
   "author": {
     "name": "Deniz İrgin",
     "email": "1965259+Blind-Striker@users.noreply.github.com"
@@ -16,8 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Deniz Coordination",
-    "shortDescription": "Deniz's coordination skills (the coordinator mode, the delegation craft, model profiles, the dispatch harness and T3 Code as delegation mechanisms, verified waves)",
-    "longDescription": "Deniz's coordination skills (the coordinator mode, the delegation craft, model profiles, the dispatch harness and T3 Code as delegation mechanisms, verified waves)",
+    "shortDescription": "Deniz's coordination skill: split a job between agents, brief them, join and review the result",
+    "longDescription": "Deniz's coordination skill: split a job between agents, brief them, join and review the result",
     "developerName": "Deniz İrgin",
     "category": "Productivity",
     "capabilities": [

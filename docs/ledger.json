@@ -3,18 +3,13 @@
     "source": "skills/deniz-coordination/coordinator",
     "original": true,
     "invocation": "both",
-    "dependsOn": [
-      "delegating-to-worker-models"
-    ],
-    "description": "Use only when the user, or the brief of a lead the user started, asks you to work as the coordinator or as a lane lead of a task or project. You own the goal, plan the work, hand it to other agents, review what comes back, and carry it through to verified completion with as few questions as possible.",
+    "description": "Use when a job is split between several agents, or when you hand a piece of work to another agent. Not for a subagent that only searches or reads.",
     "claude": {
       "artifacts": [
         "skill"
       ],
       "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
+        "model": [],
         "pointer": []
       }
     },
@@ -25,9 +20,7 @@
       "identity": "deniz-coordination.coordinator",
       "advertised": true,
       "edges": {
-        "model": [
-          "deniz-coordination.delegating-to-worker-models"
-        ],
+        "model": [],
         "pointer": []
       },
       "dropped": []
@@ -44,9 +37,7 @@
       "explicit": "available",
       "policyFiles": [],
       "edges": {
-        "model": [
-          "$deniz-coordination:delegating-to-worker-models"
-        ],
+        "model": [],
         "pointer": []
       },
       "dropped": [],
@@ -58,361 +49,6 @@
       ],
       "identity": "deniz-coordination:coordinator",
       "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-coordination/skill/delegating-to-worker-models": {
-    "source": "skills/deniz-coordination/delegating-to-worker-models",
-    "original": true,
-    "invocation": "both",
-    "dependsOn": [
-      "delegating-to-worker-models",
-      "harness",
-      "model-profiles",
-      "requesting-code-review",
-      "t3-delegation"
-    ],
-    "harnessFiles": {
-      "references/host-tools.md": {
-        "claude": "references/claude-code-tools.md",
-        "codex": "references/codex-tools.md",
-        "opencode": "references/opencode-tools.md",
-        "antigravity": "references/antigravity-tools.md"
-      }
-    },
-    "description": "Use when you hand off implementation, a plan, research a decision will rely on, or a review, and you brief the worker and check what comes back. Not for a subagent that only searches, reads in parallel or keeps your context small. Covers choosing the model and mechanism, the walls preflight, the brief, the worker contract, a worker's lifetime, evidence, review and fix-ups.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-coordination:harness",
-          "deniz-coordination:model-profiles",
-          "deniz-coordination:t3-delegation",
-          "deniz-process:requesting-code-review"
-        ],
-        "pointer": []
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination.delegating-to-worker-models",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination.model-profiles",
-          "deniz-coordination.t3-delegation",
-          "deniz-process.requesting-code-review"
-        ],
-        "pointer": []
-      },
-      "dropped": []
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:delegating-to-worker-models",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [
-          "$deniz-coordination:harness",
-          "$deniz-coordination:model-profiles",
-          "$deniz-coordination:t3-delegation",
-          "$deniz-process:requesting-code-review"
-        ],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:delegating-to-worker-models",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination:harness",
-          "deniz-coordination:model-profiles",
-          "deniz-coordination:t3-delegation",
-          "deniz-process:requesting-code-review"
-        ],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-coordination/skill/harness": {
-    "source": "skills/deniz-coordination/harness",
-    "original": true,
-    "invocation": "both",
-    "harnesses": [
-      "antigravity",
-      "claude",
-      "codex"
-    ],
-    "description": "The bundled dispatch harness, which runs a task file on worker models through OpenCode or Codex, fences their writes, escalates their asks to the operator, settles each result from git and its verify commands, and records every step in a ledger. Its commands, task file, modes and write fence, configuration, runs and their recovery, ledger and exit codes.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": []
-      }
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:harness",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:harness",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-coordination/skill/model-profiles": {
-    "source": "skills/deniz-coordination/model-profiles",
-    "original": true,
-    "invocation": "both",
-    "dependsOn": [
-      "delegating-to-worker-models"
-    ],
-    "description": "Use when the user, a brief, or the repository addendum names these model profiles for delegated work. Says which model takes which role, how to brief it, the worker block it gets, and where to look when you review its work.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": [
-          "deniz-coordination:coordinator"
-        ]
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination.model-profiles",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination.delegating-to-worker-models"
-        ],
-        "pointer": [
-          "@deniz-coordination.coordinator"
-        ]
-      },
-      "dropped": []
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:model-profiles",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [
-          "$deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": [
-          "$deniz-coordination:coordinator"
-        ]
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:model-profiles",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": [
-          "/deniz-coordination:coordinator"
-        ]
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-coordination/skill/t3-delegation": {
-    "source": "skills/deniz-coordination/t3-delegation",
-    "original": true,
-    "invocation": "both",
-    "dependsOn": [
-      "delegating-to-worker-models"
-    ],
-    "description": "Use when you hand work to other agents inside T3 Code, through `delegate_task` children, lane threads, or another machine.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": []
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination.t3-delegation",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination.delegating-to-worker-models"
-        ],
-        "pointer": []
-      },
-      "dropped": []
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:t3-delegation",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [
-          "$deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:t3-delegation",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-coordination:delegating-to-worker-models"
-        ],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-coordination/skill/verified-waves": {
-    "source": "skills/deniz-coordination/verified-waves",
-    "original": true,
-    "invocation": "manual",
-    "harnessFiles": {
-      "references/harness-tools.md": {
-        "claude": null,
-        "codex": "references/codex-tools.md",
-        "opencode": "references/opencode-tools.md",
-        "antigravity": "references/antigravity-tools.md"
-      }
-    },
-    "harnesses": [
-      "antigravity",
-      "codex",
-      "opencode"
-    ],
-    "description": "Run one task as verified multi-agent waves. Plans the fan-out, sends findings to fresh skeptics, keeps a ledger, and reports N of M done; small tasks stay solo.",
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination.verified-waves",
-      "advertised": false,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": []
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:verified-waves",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "disabled",
-      "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-coordination:verified-waves",
-      "advertised": false,
       "edges": {
         "model": [],
         "pointer": []
@@ -3692,7 +3328,7 @@
     "source": "skills/deniz-dotnet-general/dotnet-walls",
     "original": true,
     "invocation": "auto",
-    "description": "Walls for a .NET change in a repository without its own quality gates — pinned, ephemeral analyzer, format, clone and scanner commands for the verify step, their identity ratchet, and the build traps. Use during a walls preflight, or when a worker's verify step needs .NET quality gates.",
+    "description": "Walls for a .NET change in a repository without its own quality gates — pinned, ephemeral analyzer, format, clone and scanner commands for the verify step, their identity ratchet, and the build traps. Use when the user or a brief asks for .NET quality gates.",
     "claude": {
       "artifacts": [
         "skill"
@@ -6782,7 +6418,6 @@
       "csharp-refactoring",
       "csharp-scripts",
       "database-performance",
-      "delegating-to-worker-models",
       "dependency-injection-patterns",
       "detect-static-dependencies",
       "directory-build-organization",
@@ -6802,7 +6437,6 @@
       "filter-syntax",
       "find-repeated-work-within-one-build",
       "generate-testability-wrappers",
-      "harness",
       "ilspy-decompile",
       "including-generated-files",
       "item-management",
@@ -6811,7 +6445,6 @@
       "migrate-dotnet10-to-dotnet11",
       "migrate-nullable-references",
       "migrate-static-to-wrapper",
-      "model-profiles",
       "modern-csharp-coding-standards",
       "msbuild",
       "msbuild-modernization",
@@ -6828,7 +6461,6 @@
       "serialization",
       "snapshot-testing",
       "system-text-json-net11",
-      "t3-delegation",
       "target-authoring",
       "test-analysis-extensions",
       "test-anti-patterns",
@@ -6838,17 +6470,8 @@
       "thread-abort-migration",
       "troubleshoot-binlog-mcp",
       "vectorization",
-      "verified-waves",
       "writing-tunit-tests"
     ],
-    "harnessFiles": {
-      "references/coordination.md": {
-        "claude": "references/coordination-claude.md",
-        "codex": "references/coordination-codex.md",
-        "opencode": "references/coordination-opencode.md",
-        "antigravity": "references/coordination-antigravity.md"
-      }
-    },
     "description": "Use when unsure which skill or ceremony fits, or when asked which to use, across installed deniz Modules: process workflows, .NET, Aspire, and Akka. Manual ceremonies stay user-started.",
     "claude": {
       "artifacts": [
@@ -6857,10 +6480,6 @@
       "edges": {
         "model": [
           "deniz-coordination:coordinator",
-          "deniz-coordination:delegating-to-worker-models",
-          "deniz-coordination:harness",
-          "deniz-coordination:model-profiles",
-          "deniz-coordination:t3-delegation",
           "deniz-dotnet-akka:akka-hosting-actor-patterns",
           "deniz-dotnet-akka:akka-net-aspire-configuration",
           "deniz-dotnet-akka:akka-net-best-practices",
@@ -6998,9 +6617,6 @@
       "edges": {
         "model": [
           "deniz-coordination.coordinator",
-          "deniz-coordination.delegating-to-worker-models",
-          "deniz-coordination.model-profiles",
-          "deniz-coordination.t3-delegation",
           "deniz-dotnet-akka.akka-hosting-actor-patterns",
           "deniz-dotnet-akka.akka-net-aspire-configuration",
           "deniz-dotnet-akka.akka-net-best-practices",
@@ -7081,7 +6697,6 @@
           "deniz-process.verification-before-completion"
         ],
         "pointer": [
-          "@deniz-coordination.verified-waves",
           "@deniz-dotnet-aspire.aspire-project-v2-migration",
           "@deniz-dotnet-general.code-testing",
           "@deniz-dotnet-general.convert-to-cpm",
@@ -7145,10 +6760,6 @@
       "edges": {
         "model": [
           "$deniz-coordination:coordinator",
-          "$deniz-coordination:delegating-to-worker-models",
-          "$deniz-coordination:harness",
-          "$deniz-coordination:model-profiles",
-          "$deniz-coordination:t3-delegation",
           "$deniz-dotnet-akka:akka-hosting-actor-patterns",
           "$deniz-dotnet-akka:akka-net-aspire-configuration",
           "$deniz-dotnet-akka:akka-net-best-practices",
@@ -7229,7 +6840,6 @@
           "$deniz-process:verification-before-completion"
         ],
         "pointer": [
-          "$deniz-coordination:verified-waves",
           "$deniz-dotnet-aspire:aspire-project-v2-migration",
           "$deniz-dotnet-general:code-testing",
           "$deniz-dotnet-general:convert-to-cpm",
@@ -7289,10 +6899,6 @@
       "edges": {
         "model": [
           "deniz-coordination:coordinator",
-          "deniz-coordination:delegating-to-worker-models",
-          "deniz-coordination:harness",
-          "deniz-coordination:model-profiles",
-          "deniz-coordination:t3-delegation",
           "deniz-dotnet-akka:akka-hosting-actor-patterns",
           "deniz-dotnet-akka:akka-net-aspire-configuration",
           "deniz-dotnet-akka:akka-net-best-practices",
@@ -7373,7 +6979,6 @@
           "deniz-process:verification-before-completion"
         ],
         "pointer": [
-          "/deniz-coordination:verified-waves",
           "/deniz-dotnet-aspire:aspire-project-v2-migration",
           "/deniz-dotnet-general:code-testing",
           "/deniz-dotnet-general:convert-to-cpm",

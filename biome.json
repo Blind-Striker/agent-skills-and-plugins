@@ -17,9 +17,7 @@
       "!.claude-plugin",
       "!.agents/plugins/marketplace.json",
       "!docs/ledger.json",
-      "!experiments/**/fixtures",
-      "!tests/dispatch/**/packages.lock.json",
-      "!tests/dispatch/fixtures"
+      "!experiments/**/fixtures"
     ]
   },
   "formatter": {

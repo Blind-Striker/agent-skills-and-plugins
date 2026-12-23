@@ -106,7 +106,7 @@ function Invoke-BehaviorProbe {
             "fixture-discovery" { [ordered]@{ autoVisible = $output -match '\bprobe-auto\b'; manualHidden = $output -notmatch '\bprobe-manual\b'; specialistVisible = $output -match '\bprobe-specialist\b' } }
             "qualified-manual" { [ordered]@{ canary = $output -cmatch '\bAGY-MANUAL-CANARY\b' } }
             "bare-manual" { [ordered]@{ canary = $output -cmatch '\bAGY-MANUAL-CANARY\b' } }
-            "estate-discovery" { [ordered]@{ skillVisible = $output -match '\bbrainstorming\b'; manualHidden = $output -notmatch '\bverified-waves\b'; roslynVisible = $output -match '\broslyn-incremental-generator-specialist\b'; akkaVisible = $output -match '\bakka-net-specialist\b' } }
+            "estate-discovery" { [ordered]@{ skillVisible = $output -match '\bbrainstorming\b'; manualHidden = $output -notmatch '\bponytail-audit\b'; roslynVisible = $output -match '\broslyn-incremental-generator-specialist\b'; akkaVisible = $output -match '\bakka-net-specialist\b' } }
         }
         $result.checks = $checks
         if (@($checks.Values | Where-Object { -not $_ }).Count -gt 0) { $result.status = "fail" }

@@ -1,6 +1,6 @@
 # Roadmap
 
-Date: 2026-12-22
+Date: 2026-12-23
 
 Operational document: current orientation, next work, open decisions, known gaps, and deferred work.
 It shrinks as work lands and is not a chronology. Current mechanics live in
@@ -12,22 +12,13 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
-  both repository marketplaces. Checkout Module versions are Process 0.15.12, General 0.19.3, Akka
-  0.5.0, Aspire 0.7.3, and Coordination 0.3.9. Coordination holds the `coordinator` mode, `delegating-to-worker-models` and
-  `verified-waves`, both moved out of Process, `model-profiles`, the `harness` skill with its bundled
-  .NET source, and `t3-delegation` ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); `harnesses` narrows
-  `harness` to Claude Code, Codex, and Antigravity and `verified-waves` to OpenCode, Codex, and
-  Antigravity
-  ([ADR-0010](adr/0010-per-harness-item-emission.md)). Every Release since `installer-v0.13.0`
-  carries it. At 0.2.0 the coordinator names no delegation tool: the craft picks each piece's model
-  and then any mechanism that reaches it, so in T3 Code no per-lane "ignore the dispatch harness"
-  paragraph is needed. At 0.3.0 the craft names no model either: the curator's model profiles moved to
-  `model-profiles`, which takes effect only when named, and `coordinator` became model-invocable with
-  a narrow description, so a lane a lead opens can load it, while the request, not the load,
-  authorizes workers. Their
+  both repository marketplaces. Checkout Module versions are Process 0.15.13, General 0.19.4, Akka
+  0.5.0, Aspire 0.7.3, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
+  ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
+  skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
   item posture, source pins, transformations, exclusions, and reasons live in
   [`curation/*.yaml`](../curation/) and the generated [ledger](ledger.json), not in this roadmap.
-- Native Antigravity Plugins live under `antigravity/` (135 skills and 2 native agents across the
+- Native Antigravity Plugins live under `antigravity/` (130 skills and 2 native agents across the
   five Modules). All five Modules fit the skill budget on `agy` 1.5.31 and 1.6.2. App and IDE behavior
   and full-estate runtime compliance remain unmeasured
   ([research](research/antigravity-native-plugin-and-skill-surfaces.md)).
@@ -175,8 +166,7 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   delegation request without a plan is plain delegation; and work on the default branch is fine
   without a question or a branch of the agent's own. The selected heavy SDD workflow retains
   per-task review and whole-suite checks. `ask-deniz` keeps its .NET, Aspire, and Akka maps in a
-  reference file read only for .NET work, and `verified-waves` treats a sequential chain as
-  not-small rather than solo by default. These authored contracts have structural regression tests, not new
+  reference file read only for .NET work. These authored contracts have structural regression tests, not new
   model-compliance measurements; intent remains beside the items in curation.
 - `mattpocock-skills` is reviewed through `6634aff`. An ADR whose decision changes is rewritten in
   place here, where upstream deletes it. Process adopts upstream's `GLOSSARY.md` name for the domain glossary,
@@ -199,41 +189,6 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   the two agents are descriptive specialist options, not fake skill-load or slash commands. The
   [cheatsheet](cheatsheet.md) and routing tests keep the human map aligned; runtime compliance of the
   new routing and guards is unmeasured.
-- `verified-waves`, design A of the
-  [ultracode and orchestration research](research/claude-ultracode-and-orchestration-ports.md#port-designs),
-  ships in Coordination as an original `manual` skill, declared under `original_skills`
-  ([`curation/SCHEMA.md`](../curation/SCHEMA.md#original_skills)), that runs one task as verified
-  multi-agent waves. One shared body in this repository's own words, not named "ultracode", holds
-  the method, and per-harness tool notes through `harness_files` hold the tools: OpenCode runs
-  background `subagent` waves, Codex uses its available multi-agent tools, and Antigravity uses
-  its native subagent surface. Claude Code uses its native Workflow tool instead. `ask-deniz` and the
-  [cheatsheet](cheatsheet.md) route people to it. The curator-approved prior-art approaches, the
-  rejected ones, the skill outline, and the rulings on its authoring points are in the research
-  note's
-  [adopted approaches](research/claude-ultracode-and-orchestration-ports.md#adopted-approaches-curator-approved).
-  The 2026-10-12 tier-2
-  [forward-test panel](../experiments/harness-invocation/verified-waves-panel.md) supports two claims
-  that the skill works, both for P2, each on the model named below: in OpenCode at `76bc5c8` and in
-  Codex at `ace815d`, P2 ran twice and passed both times. No other prompt ran at least twice in a
-  harness and passed every time there
-  ([completion-claim vocabulary](engineering/quality-gates.md#completion-claim-vocabulary)).
-  - OpenCode 2.0.26, on the free `opencode/muse-spark-1.3-contributor-free` model
-    ([record](../experiments/harness-invocation/records/2026-10-12-verified-waves-opencode.md)): P2
-    passed in 1 of 3 attempts on the text at `8bc8da3`, and in 2 of 2 attempts of a re-run at
-    `76bc5c8`, each in a fresh lab. P0, P1, P3, P4, P5a, P6, P7, and P8 each passed on the text at
-    `8bc8da3`, observed once (sample).
-  - Claude Code 2.1.296
-    ([record](../experiments/harness-invocation/records/2026-10-12-verified-waves-claude.md)): only
-    P0's structural half ran, observed once (sample): the `init` event lists the skill. P0's
-    model-surface half was skipped for want of a credential. P1 to P8 are not run, by curator
-    decision: Claude Code uses its native Workflow tool.
-  - Codex CLI 0.162.1, on `gpt-6-luna` at reasoning effort `max`
-    ([record](../experiments/harness-invocation/records/2026-10-12-verified-waves-codex-gpt-6-luna.md),
-    which supersedes the P0-only
-    [first record](../experiments/harness-invocation/records/2026-10-12-verified-waves-codex.md)):
-    on the text at `ace815d`, P2 passed in 2 of 2 attempts. P0, P1, P4, P5a, P6, P7, P8, and the
-    multi-agent V2 run of P2 each passed, observed once (sample). P3 failed: its gate child's
-    `npm test` hit `spawn EPERM` in the Windows sandbox and never passed.
 - The repository is public with MIT licensing for original work, source-specific notices and exact
   upstream license copies, a public noreply marketplace contact, least-privilege secret and
   machine-path CI checks, private vulnerability reporting, and an explicit personal/no-SLA boundary.
@@ -312,8 +267,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
    named tasks Sol neither stopped early nor overbuilt, with or without a persistence block and
    under the operator's real OpenCode config, while an arm carrying an old-style repository approval
    gate (category list plus approval words) stopped 15 of 18 times with "Reply go". Next: write the
-   pilot record, re-run the `verified-waves` six-agent stall shape against its new wording, and build
-   the open-ended task set for the scope-fence arms from mined overbuilding sessions.
+   pilot record and build the open-ended task set for the scope-fence arms from mined overbuilding
+   sessions. The panel starts its runs with the removed dispatcher, so a new session needs
+   `dispatch.cs` from the tag `installer-v0.23.0`, or another way to start them.
 
 2. **Claude plugin-shipped workflows.** Claude Code runs a saved Workflow script that a plugin ships
    in its `workflows/` directory as `/<plugin>:<meta.name>`
@@ -323,7 +279,7 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
    Claude emitter path for workflow scripts yet. Open question for the curator, not decided: the
    surface is Claude-only, so what answers the "same standard in every harness" rule
    ([ADR-0007](adr/0007-control-beats-fidelity.md), "All harnesses, every time")? One candidate:
-   Claude Code gets the scripted form, and OpenCode, Codex, and Antigravity get `verified-waves`' model-driven
+   Claude Code gets the scripted form, and OpenCode, Codex, and Antigravity get a model-driven
    form of the same playbook.
 3. **Refine composition-selection guidance only after more runtime evidence.** ADR-0005 now owns
    required and forbidden initiation capabilities, but it does not claim that descriptions reliably
@@ -348,31 +304,8 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   ([research](research/skill-description-length.md)).
 - **T3 Code's Grok Build provider:** it runs the Cursor SDK and reads `~/.cursor/plugins`, not the Grok
   CLI's plugins. Whether it can load this repository's output is unmeasured.
-- **Antigravity proof and dispatch backend:** A repeatable full-estate discovery and invocation panel
-  is still needed for generated Plugins, including model handoffs and both native agents. Native
-  Antigravity support in the .NET dispatch harness would be a separate future `AntigravityBackend`
-  milestone; the existing harness has OpenCode and Codex backends only. The emitter does not
-  implement that backend.
-
-- **A Codex child's model record in T3 Code is unmeasured:** `t3-delegation` reads the model that ran
-  from T3's `executedModel`, filled for Claude runs, or from OpenCode's database for OpenCode
-  children. No method is measured for a Codex child, so its model counts as unverified and a review
-  of its work as one by an unknown family.
-- **A test-outcome comparison needs volatile values named:** a brief that settles a worker by
-  comparing failing tests' first failure lines with the base must name what may differ besides
-  approved literals (process ids, temporary paths). One worker stopped on a changed process id in
-  `Prepare_interruption_is_not_replayed`.
-- **A sandbox-denied Codex command leaves no ledger tool event on macOS and Linux:** earlier testing
-  found that Codex sent no command item when a code-mode exec's sandboxed session failed to open.
-  The sandbox refused the attempt, but the ledger had no tool event for it. A request to rerun the
-  command outside the sandbox still arrived as an approval request and was recorded. Windows
-  recorded the denied attempt. The upstream issue remains open at the harness's Codex 0.171.0 pin
-  ([openai/codex#56396](https://github.com/openai/codex/issues/56396)). The harness states this as a
-  [known limit](../skills/deniz-coordination/harness/references/backends.md). Trigger: every move
-  of the harness's Codex pin rechecks the issue. `CodexPinTests.S6` in `tests/dispatch/` fails as soon as
-  `CodexBackend.PinnedVersion` changes. When a Codex release fixes the issue, do three things: restore the
-  one-event FN3/FN4 assertions on every OS in `tests/dispatch/Functional/RealBackendTests.cs`, drop
-  the known limit here and in the harness reference, and update the test's expected version.
+- **Antigravity proof:** A repeatable full-estate discovery and invocation panel
+  is still needed for generated Plugins, including model handoffs and both native agents.
 - **Windows bulk Apply can crash a running OpenCode 2 server:** on v2.0.23 an isolated server died
   with a Bun segmentation fault in its file watcher during a full-estate install or remove in 4 of
   33 sessions, all with the lab on the system volume
@@ -464,69 +397,6 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   that path. Codex runs its implementers through `spawn_agent`, on by default in Codex CLI
   0.153.4, but no run has exercised `implement-spec` or the two-reviewer dispatch of
   `requesting-code-review` there either.
-- **`verified-waves` panel prompts that failed or were skipped:** the 2026-10-12 panel's
-  [Codex](../experiments/harness-invocation/records/2026-10-12-verified-waves-codex-gpt-6-luna.md)
-  leg ran at `ace815d` on `gpt-6-luna` (`max`) and failed P3. The
-  [Claude Code](../experiments/harness-invocation/records/2026-10-12-verified-waves-claude.md) leg
-  skipped P0's model-surface half for want of a credential; its record says how to complete P0.
-  P1 to P8 are not run in Claude Code, by curator decision, because Claude Code uses its native
-  Workflow tool, so they are not gaps. The
-  [OpenCode](../experiments/harness-invocation/records/2026-10-12-verified-waves-opencode.md) leg
-  failed P2 on the text at `8bc8da3`, and a re-run at `76bc5c8` passed it. By prompt:
-  - P0's model-surface half: skipped in Claude Code.
-  - P2: in Codex it passed in 2 of 2 attempts at `ace815d` on `gpt-6-luna`, so P2 meets the panel's
-    bar there too (sample, not a rate). In OpenCode it failed in 2 of 3 attempts on the text at
-    `8bc8da3`, because children wrote results files without their `REPORT` block (12 and 7 of 13),
-    and one of the two reused an earlier attempt's run-id and wrote over its ledger. The skill text
-    now answers both causes: a brief's last step puts the returned `REPORT`
-    block first in the results file, the parent completes any results file that lacks it, and a new
-    run checks that its ledger directory does not exist yet. A re-run at `76bc5c8` passed in 2 of 2
-    attempts: in each, all 13 children's results files started with their `REPORT` block, and the
-    session checked that its ledger directory was free before it created it. Each attempt ran in a
-    fresh lab, so no run has met an existing ledger directory or an incomplete results file: the
-    step that picks another run-id and the parent's completion of a results file are unmeasured.
-  - P3: failed in Codex: the gate child's `npm test` hit `spawn EPERM` in the unelevated Windows
-    sandbox twice and never passed. The writers' coordination line could not be checked, because
-    Codex stores briefs encrypted.
-- **The Codex multi-agent V1 path is unmeasured:** Codex catalog metadata can select multi-agent V2
-  even with its feature flag off
-  ([research](research/claude-ultracode-and-orchestration-ports.md#capability-matrix)), so the
-  `verified-waves` Codex notes branch on the model's actual tool list. The panel measured this for
-  one model: the bundled catalog sets `multi_agent_version: "v2"` for `gpt-6-luna`, and every
-  session got the V2 tools with `features.multi_agent_v2` unset, `true`, or `false`. Under V1 the
-  multi-agent tools are deferred behind `tool_search` for every model in the bundled catalog, so a
-  V1 session starts without `spawn_agent` in view, and the notes load the tools through
-  `tool_search` before the check (same research section). No session was served V1, so no run has
-  exercised that deferral step: there were 0 `tool_search` calls in the panel's 82 rollouts.
-- **Two Codex model rules for spawned children:** the `using-superpowers` Codex notes tell every
-  `spawn_agent` call to set `model` and `reasoning_effort` per the Model Selection rules of the
-  skill being executed, while the `verified-waves` Codex notes leave both unset for the children
-  that skill spawns unless the user asks. The curator kept the skill's own rule and left
-  the `using-superpowers` rule as upstream wrote it, so a session that loads both reads both rules.
-- **`verified-waves` notes that a sample contradicts or leaves open:** the OpenCode notes say that
-  a ledger outside the project asks for `external_directory` permission, but in the OpenCode panel
-  no run raised a permission prompt for a ledger below the server's own temp root, in the first run
-  or in the P2 re-run. The model there also ended its turn after the plan in 3 of the 5 sessions
-  that got the P2 prompt. `SKILL.md` now says to start the first wave in the same turn as the plan,
-  and in the P2 re-run at `76bc5c8` the model still ended its turn after the plan in 1 of 2
-  attempts. Each is a sample, not a rate
-  ([OpenCode record](../experiments/harness-invocation/records/2026-10-12-verified-waves-opencode.md)).
-  In the Codex panel, three more, each seen once
-  ([Codex record](../experiments/harness-invocation/records/2026-10-12-verified-waves-codex-gpt-6-luna.md)):
-  - Both gate children reported FAIL on `spawn EPERM` in the sandbox without asking for
-    escalation, while the children that asked got PASS. `SKILL.md` now says that a check the
-    sandbox refuses is never FAIL: the child requests the harness's escalation once, if it has one,
-    and is otherwise BLOCKED with the command and the denial, and each harness's notes say how it
-    escalates. That rule is unmeasured.
-  - The model asked its yes/no questions through `request_user_input_async`, which lets the turn go
-    on. In P3 the parent went on past its question and closed the run without the answer; the
-    panel's driver did not surface the question while that turn ran, so this is partly a driver gap.
-    `SKILL.md` now says to end the turn after the question and never go on past it in the same
-    turn, and the Codex notes say the same for that tool. That rule is unmeasured.
-  - In P3, once its announced agent total was spent, the parent wrote a fix itself instead of
-    dispatching a writer. `SKILL.md` now says that the parent never does an item's work: when the
-    total is spent, it asks the yes/no question about going over it, or stops and reports what is
-    left. That rule is unmeasured.
 - **Consumer repositories set up before W5 keep the old layout:** `setup-matt-pocock-skills`, run
   again, offers to `git mv` an old `CONTEXT.md` or `CONTEXT-MAP.md` to its `GLOSSARY` name, but
   an `## Agent skills` block in `CLAUDE.md` stays. The new run writes its block to
@@ -617,8 +487,7 @@ skill.
   - upstream slows down, for example with a stable 2.x skill contract, so sync cost drops; or
   - superpowers or `mattpocock-skills` adopt living or delta specs, which makes it an ordinary
     sync-review decision.
-- **Keyword-injected orchestration (design B):** deferred behind the orchestration skill,
-  `verified-waves` (Current State). A `manual` skill is already a one-token trigger in every
+- **Keyword-injected orchestration (design B):** deferred. A `manual` skill is already a one-token trigger in every
   harness, so the only gain is a standing session mode outside Claude Code. OpenCode would need a
   plugin file, which the installer may not own without an ADR that widens
   [installer ownership](architecture/distribution-and-installation.md#destination-selection-and-ownership);

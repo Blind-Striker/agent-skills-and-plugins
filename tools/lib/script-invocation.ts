@@ -29,7 +29,7 @@ const BY_EXTENSION: Record<string, Interpreter> = {
   ".cjs": "node",
   ".mjs": "node",
   ".py": "python",
-  // A .NET file-based app's entry file (ADR-0009); `dotnet <file>.cs` builds and runs it.
+  // A .NET file-based app's entry file; `dotnet <file>.cs` builds and runs it.
   ".cs": "dotnet",
 };
 const BY_SHEBANG: Record<string, Interpreter> = {

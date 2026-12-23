@@ -143,7 +143,7 @@ read each harness's source is owned by
 item ships to ([ADR-0010](../docs/adr/0010-per-harness-item-emission.md)):
 
 ```yaml
-harnesses: [opencode, codex, antigravity] # Claude Code starts the same run through its own workflow tool
+harnesses: [opencode, codex, antigravity] # Claude Code has the same thing natively
 ```
 
 Without the key, an item ships to every harness. With it, an unlisted harness gets nothing from

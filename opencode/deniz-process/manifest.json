@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.12",
-  "digest": "sha256:5757f5c9c0888b2bf6742103da915c490ad67d835b0492bc3dc37db61f09bac7",
+  "version": "0.15.13",
+  "digest": "sha256:a1af5521f9a12e37d1ebcad56da7e8d8dd4b9873521ce2422ac775085d42b18d",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -38,15 +38,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:705bd0a6b97d1c6cc55ee44d5d5531a67351640e9a4d311fc6e2d571246d7a02",
-      "mode": "100644"
-    },
-    "skills/deniz-process.ask-deniz/references/coordination.md": {
-      "sha256": "sha256:178fa99778ea0ac19868c41ded2253070ff44c370f2b31789a6547ddd5278b94",
+      "sha256": "sha256:0939c1e7069391d02248ce5c6ea900ab4d3e757a4877d94babcdb8f09b79a25e",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
-      "sha256": "sha256:a01fde2435fe467440418f06cb80d29c7a091dd6cbe9e50cff7e2c1ef61648ec",
+      "sha256": "sha256:6a9c646c9e2b0799724f66f87990b67edaa6c7d7edb39eac1477d1234d01a534",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/SKILL.md": {

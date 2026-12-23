@@ -2,13 +2,13 @@
 name: deniz-dotnet-general.dotnet-walls
 description: Walls for a .NET change in a repository without its own quality
   gates — pinned, ephemeral analyzer, format, clone and scanner commands for the
-  verify step, their identity ratchet, and the build traps. Use during a walls
-  preflight, or when a worker's verify step needs .NET quality gates.
+  verify step, their identity ratchet, and the build traps. Use when the user or
+  a brief asks for .NET quality gates.
 ---
 
 # .NET walls
 
-Defaults; the coordinator may change them with a recorded reason. Run every wall on the base first and
+Defaults; whoever leads the work may change them with a recorded reason. Run every wall on the base first and
 gate only findings that are new by identity, never by line number. A repository that names its own
 analyzer configuration, clone gate or slop scanner in its agent instructions uses those instead.
 

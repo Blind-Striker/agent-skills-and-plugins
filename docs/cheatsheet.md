@@ -1,6 +1,6 @@
 # Skills cheatsheet: which skill, when
 
-Date: 2026-11-20
+Date: 2026-12-23
 
 Convenience routing map for the five curated Modules. This is not an authorship claim or a new
 methodology: it describes how upstream work is selected, combined, renamed, and invoked in this
@@ -21,21 +21,16 @@ emitted as a command. Antigravity uses `/<plugin>:<name>` for explicit skill inv
 | [`deniz-dotnet-general`](../curation/deniz-dotnet-general.yaml) | [dotnet-skills](https://github.com/Aaronontheweb/dotnet-skills) by Aaron Stannard; [dotnet/skills](https://github.com/dotnet/skills) by .NET Foundation contributors; [Blazing Fast .NET](https://github.com/EgorBo/BlazingFastDotnet) by Egor Bogatov | Selects the .NET areas used here, merges a few overlapping skills, adapts manual ceremonies, and adds the original `writing-tunit-tests` and `dotnet-walls` skills and the verbatim third-party `csharp-15` skill by Nick Chapsas / Dometrain (outside the MIT license; see [notices](../THIRD_PARTY_NOTICES.md#unlicensed-third-party-files)); requires the Aspire and Process Modules, Process for two reasons: `code-testing` hands a repair or flaky-test request to `systematic-debugging`, and `writing-tunit-tests` hands what to test, and in what order, to `test-driven-development` |
 | [`deniz-dotnet-akka`](../curation/deniz-dotnet-akka.yaml) | [dotnet-skills](https://github.com/Aaronontheweb/dotnet-skills) | Keeps the Akka specialist and reference set together, repairs/localizes handoffs, and links the cross-Module Aspire and General dependencies |
 | [`deniz-dotnet-aspire`](../curation/deniz-dotnet-aspire.yaml) | [Microsoft Aspire skills](https://github.com/microsoft/aspire-skills); selected Aspire material from [dotnet-skills](https://github.com/Aaronontheweb/dotnet-skills) | Packages the official Aspire workflow closure, localizes its internal routes, and adds the selected testing and ServiceDefaults specialists |
-| [`deniz-coordination`](../curation/deniz-coordination.yaml) | none; original work | Holds coordination ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)): the original `coordinator` mode, the original `delegating-to-worker-models` craft, the original `model-profiles` list a user may name for it, the `harness` dispatcher shipped as .NET source for Claude Code, Codex, and Antigravity, the original `t3-delegation` notes for delegating inside T3 Code, and the original `verified-waves` orchestration skill for OpenCode, Codex, and Antigravity ([ADR-0010](adr/0010-per-harness-item-emission.md)); requires Process, whose `requesting-code-review` is the coordinator's review read |
+| [`deniz-coordination`](../curation/deniz-coordination.yaml) | none; original work | Holds one skill, the original `coordinator` page for splitting a job between several agents ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)); idea sources in [`skills/deniz-coordination/NOTICE.md`](../skills/deniz-coordination/NOTICE.md) |
 
 Install a Module's required Modules beside it. OpenCode's installer refuses a Selection that has
-General without Aspire and Process, Akka without Aspire and General, or Coordination without Process; Claude Code, Codex, and Antigravity
+General without Aspire and Process, or Akka without Aspire and General; Claude Code, Codex, and Antigravity
 install each Plugin on its own, so add the required ones yourself. The README's
 [requirement table](../README.md#opencode-from-this-checkout) lists every Module's requirements.
 
 The root [third-party notices](../THIRD_PARTY_NOTICES.md) carry the copyright holders and exact
 license route. `writing-tunit-tests` was authored from the official [TUnit documentation](https://tunit.dev/docs),
 with topic-outline inspiration credited in [`skills/deniz-dotnet-general/NOTICE.md`](../skills/deniz-dotnet-general/NOTICE.md).
-`verified-waves` was written here from the approaches in the
-[orchestration research](research/claude-ultracode-and-orchestration-ports.md#adopted-approaches-curator-approved),
-and its idea-only sources are in [`skills/deniz-coordination/NOTICE.md`](../skills/deniz-coordination/NOTICE.md).
-`delegating-to-worker-models` was written here from the evidence in the
-[worker-model delegation research](research/worker-model-delegation.md).
 
 ## The process distinction that matters
 
@@ -74,11 +69,7 @@ Cross-cutting routes:
 - `systematic-debugging`: a bug, test failure, regression, or unexpected behavior needs isolation.
 - `diagnosing-superpowers`: a session went wrong (repeated work, an ignored plan, a skill that did not fire, too slow or too costly) and you want the evidence; it posts an upstream issue or comment only after you approve the exact text. It gives no advice; `retro` is the one that proposes environment changes.
 - `dispatching-parallel-agents` / `using-git-worktrees`: independent tasks or branches can proceed in parallel.
-- `verified-waves` (Coordination; OpenCode, Codex, and Antigravity): run one task as waves of sub-agents with every finding checked by a fresh skeptic; `manual`, so you start it.
-- `coordinator` (Coordination): make the agent own a task end to end, plan it, hand the work to other agents, review what comes back, and finish with as few questions as possible; it loads only when you, or a lead's brief, ask for a coordinator or a lane lead.
-- `delegating-to-worker-models`: hand one piece of work to another agent: pick the model first, then any delegation mechanism that reaches it, with what stays with you, the worker contract, a worker's lifetime, evidence from your own run, and review. It names no model.
-- `model-profiles` (Coordination): one curator's profiles of the models they delegate to (roles, cost, briefing, worker blocks, review focus); it takes effect only when you, a brief, or the repository addendum name it.
-- `t3-delegation` (Coordination): hand work to other agents inside T3 Code, through `delegate_task` children, lane threads, or another machine, with the record of the model that ran.
+- `coordinator` (Coordination): split a job between several agents, or hand a piece of work to one: roles, a short card per agent, one writer per file, one join and one review.
 - `triage`: move issues and external PRs through the repository's intake state machine.
 - `wizard`: generate a human-operated setup script for credentials, infrastructure, or CI steps; it is deliberately manual.
 - `writing-for-agents`: design any document consumed by an agent, including `AGENTS.md` and skill prose.
@@ -119,7 +110,7 @@ Most reference skills activate when their topic appears. These are the useful de
 | Diagnostics and upgrade | `dotnet-trace-collect`, `dump-collect`, `thread-abort-migration`, `migrate-dotnet10-to-dotnet11` for net10.0 to net11.0 | `ilspy-decompile` and focused framework references; collection is not analysis |
 | Language experiments and native interop | `csharp-scripts` only for an explicit project-free C# request, `dotnet-pinvoke` for native interop | `process-api-net11` and `system-text-json-net11` for the .NET 11 Process and System.Text.Json APIs; neither entry point is a generic shell-script or pure-managed debugging route |
 | HTTPS dev trust | `dotnet-devcert-trust` for the exact Linux/WSL certificate-trust error | generation, trust and system CA bundle guidance, not a general machine-configuration rollout |
-| Guardrail | `dotnet-slopwatch` after code changes | `dotnet-walls` for a worker's verify gates in a repository without its own, static-dependency detection and other passive review knowledge |
+| Guardrail | `dotnet-slopwatch` after code changes | `dotnet-walls` when the user or a brief asks for quality gates in a repository without its own, static-dependency detection and other passive review knowledge |
 
 The delegated `roslyn-incremental-generator-specialist` and `akka-net-specialist` are native agents
 in Claude Code, OpenCode, and Antigravity, and skills in Codex. Use the harness's actual specialist

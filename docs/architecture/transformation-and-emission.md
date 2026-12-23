@@ -1,6 +1,6 @@
 # Transformation and emission
 
-Date: 2026-11-20
+Date: 2026-12-23
 
 ## Responsibility
 
@@ -378,10 +378,8 @@ References, harness phrasing, and OpenCode's sibling-item and item-root paths ar
 after all four artifact trees exist, independently for each address space. Facts and phrasing are
 rendered in Markdown; OpenCode path respelling also covers every other bundled text file of a skill
 folder and rewrites a file only when its bytes change. That includes the source of an application a
-skill bundles, such as the `harness` skill's .NET file-based app
-([ADR-0009](../adr/0009-coordination-ships-in-its-own-module.md)): its `#:include` targets stay
-inside its own skill folder, and its source never spells a sibling-skill climb or an item-root
-`skills/<name>/` path, which respelling would rewrite.
+skill bundles, so such source never spells a sibling-skill climb or an item-root `skills/<name>/`
+path, which respelling would rewrite.
 Module manifests are then written over final OpenCode bytes. A file copied into a skill folder takes
 the Git index mode of its committed Claude Plugin counterpart, or, for an item the Claude tree does
 not ship, of its Codex copy and then of an original skill's own file, so an executable script keeps
