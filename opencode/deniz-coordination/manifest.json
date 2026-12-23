@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-coordination",
-  "version": "0.3.7",
-  "digest": "sha256:a2ae5f568fc7c1bc99479b1df6118f05f631d3144df9d8ea6be5f718dc3591b1",
+  "version": "0.3.8",
+  "digest": "sha256:1adbc8ff51541b305f8c7d13f9596d8fc7615aeb0dedd630f8efa1ba646de70b",
   "requiredModules": [
     "deniz-process"
   ],
@@ -32,7 +32,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/host-tools.md": {
-      "sha256": "sha256:f962263c38a4d2b69c46b0fb73d41aaa2cf96197759cfb028cdaa0d3e92b1612",
+      "sha256": "sha256:82ef423922a93c504da638dc8560e06c4f57c749256a3643a02aa606d36fde44",
       "mode": "100644"
     },
     "skills/deniz-coordination.delegating-to-worker-models/references/prompt-template.md": {
@@ -92,7 +92,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.verified-waves/references/harness-tools.md": {
-      "sha256": "sha256:ec481dbe291ccb4b5033af6d7ef88f0a184b1bc1123498947192c85c7072f13c",
+      "sha256": "sha256:94e0b782d06a54342a2e17017aec1db6daa8fba20818a643fad4562938873fa6",
       "mode": "100644"
     }
   }

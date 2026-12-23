@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 73d36c2..20cf838 100644
+index df8aaa3..d28871f 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,17 +1,17 @@
@@ -19,7 +19,7 @@ index 73d36c2..20cf838 100644
  
  The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
  
- Start every subagent with a fresh context window.
+ Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
  
  Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 @@ -21,22 +21,24 @@ Communication to and from subagents should be sparse. Communicate primarily thro
@@ -48,6 +48,7 @@ index 73d36c2..20cf838 100644
 -7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 +7. Once all tickets are complete, call the Skill tool with "superpowers:requesting-code-review" on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**. Then re-check only the fixed findings and run the project's whole test suite; start no second broad review.
  
- 8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+-8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
++8. If a draft PR exists, rewrite its body (keeping the closing references) and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
  
  9. Clean up all **implementer subagent** worktrees.

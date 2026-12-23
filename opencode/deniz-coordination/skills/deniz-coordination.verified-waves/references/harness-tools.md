@@ -11,14 +11,12 @@ Call `subagent` with these inputs:
   from that report. The read-only rule lives in the brief.
 - `description`: 3–5 words that start with the item id.
 - `prompt`: the brief.
-- `background`: `true`.
 - `model`: when the agent belongs to a routing skill the user installed, that skill's rules set
   `model` and any tier; otherwise leave it unset unless the user asks for one. This skill never
   picks a model.
 - `sessionID`: set it only to continue a child of this session.
 
-A `general` child cannot ask the user or start children of its own. A child that lacks information
-returns BLOCKED.
+A `general` child cannot ask the user. A child that lacks information returns BLOCKED.
 
 Record each child's `sessionID` as its handle in the ledger.
 
@@ -30,15 +28,19 @@ turn. When one completes, record it and launch the next PENDING item in that sam
 completion is not a check-in, so never ask the user whether to go on. Never sleep, poll, or ask a
 child for its status.
 
-Depth is `experimental.subagent_depth`, default 1, so a child cannot start children.
+Depth is `experimental.subagent_depth`. Before OpenCode 2.6 the default is 1, so a child cannot start
+children. From 2.6 it is 2 and a `general` child can: say in the brief's SCOPE that it starts none.
 
 ## Completion
 
-Completion is a `<subagent sessionID state description>` message that holds the child's whole final
-text. The state `error` is FAILED, and so is a `completed` message whose text is "Subagent
-completed without a text response." or holds no `REPORT` block. The state `cancelled` means the
-user stopped the child: it is FAILED with the reason "stopped by the user" and is not retried
-unless the user asks.
+Completion is a `<background-result kind="subagent" sessionID state description>` message that holds
+the child's whole final text. The state `running` is not a completion: work the child started is
+still running, so keep the item RUNNING, keep the message's text, and wait for the next message,
+which holds only what the child says later. If the only work listed is a shell that never ends by
+itself (a server, a watcher), treat this message as the completion. The state `error` is FAILED,
+and so is a `completed` message whose text is "Subagent completed without a text response." or holds
+no `REPORT` block, unless an earlier `running` message from this child held it. The state `cancelled` means the user stopped the child: it is FAILED with the
+reason "stopped by the user" and is not retried unless the user asks.
 
 ## Questions
 
@@ -61,11 +63,12 @@ recorded `sessionID` only within the live session.
 
 ## Restart
 
-After a session restart, a RUNNING item's old child cannot be reached: from a new session,
-`subagent` refuses its `sessionID` as not a child of the current session. A server restart ends
-the child's run, so do not wait for it to report. After either restart, inspect the item's write
-set with `git status` and `git diff`, then dispatch it again as a new child, without a
-`sessionID`.
+From a new session, a RUNNING item's old child cannot be reached: `subagent` refuses its `sessionID`
+as not a child of the current session. Inspect the item's write set with `git status` and `git diff`,
+then dispatch it again as a new child, without a `sessionID`. After a server
+restart inside the same session, OpenCode's background service resumes the running child and its
+result still arrives: do not dispatch that item again while its child runs. A plain `opencode serve`
+does not resume it: inspect the write set and dispatch a new child.
 
 ## The ledger
 

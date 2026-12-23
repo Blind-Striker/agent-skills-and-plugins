@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: Use after each task in subagent-driven development, after completing a major feature, before merging to main, or when asked to review changes since a commit, branch or tag — pins the range, then reports Standards and Spec separately
+description: Use after completing a major feature, before merging to main, or when asked to review a branch, changes since a commit or tag, or uncommitted work — pins the range, then reports Standards and Spec separately
 ---
 
 # Requesting Code Review
@@ -22,7 +22,6 @@ A change can pass one and fail the other, which is the whole reason to keep them
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-driven development
 - After completing major feature
 - Before merge to main
 
@@ -31,12 +30,17 @@ A change can pass one and fail the other, which is the whole reason to keep them
 - Before refactoring (baseline check)
 - After fixing complex bug
 
-**On request:** "review the branch", "review since `main`", "review what changed since that tag".
-Same process — the fixed point is whatever the human named.
+**On request:** "review the branch", "review since `main`", "review what changed since that tag",
+"review my uncommitted changes". Same process — the fixed point is whatever the human named.
+
+**Executing a plan?** subagent-driven-development reviews each task with its own task reviewer, and
+both it and executing-plans end with one whole-branch review that uses
+[code-reviewer.md](code-reviewer.md). Follow their review steps; do not add a review of your own,
+after a task or before the merge.
 
 ## 1. Pin the Range
 
-Every review is a diff between `HEAD` and a fixed point. Get it from the human if they named one,
+A review is a diff between `HEAD` and a fixed point. Get it from the human if they named one,
 otherwise derive it:
 
 ```bash
@@ -51,6 +55,18 @@ burned its context discovering it.
 
 For a branch review prefer the three-dot form (`git diff BASE...HEAD`) so the comparison is against
 the merge-base rather than against whatever `main` has since collected.
+
+**Uncommitted work, only when the human asks for it.** The review then runs to the working tree, from
+the point they named or else from `HEAD`. In the template, write "working tree" as the Head and put
+these in place of its two diff commands:
+
+```bash
+git diff --merge-base [BASE_SHA]   # commits since the base, plus staged and unstaged edits
+git status --short -uall           # ?? is a new file, which no diff shows: read it
+```
+
+Here the range is non-empty when either command prints something. In every other case review commits
+only. If the work under review is not committed, in whole or in part, say so instead of dispatching.
 
 ## 2. Find the Spec
 

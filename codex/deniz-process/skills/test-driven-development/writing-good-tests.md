@@ -147,6 +147,12 @@ in reality — all documented fields — not just the ones your test reads.
 Partial mocks fail silently when downstream code reads an omitted field:
 the test passes while integration breaks.
 
+**Mirror real behavior too.** A mock that returns, raises, or writes
+something the real dependency never would makes the test pass against
+behavior that does not exist. Take the mock's behavior from the
+dependency's docs or types, a recorded response, or a contract test the
+project already has.
+
 **Production classes carry production methods only.** Cleanup that only
 tests need lives in test utilities, never as a `destroy()` on the
 production class. Ask: is this method called only from tests? Does this

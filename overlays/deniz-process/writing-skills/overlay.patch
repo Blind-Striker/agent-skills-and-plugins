@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 09d76b7..cc488b6 100644
+index fc60efb..be5fa1b 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -4,17 +4,17 @@ description: Use when creating new skills, editing existing skills, or verifying
@@ -11,7 +11,7 @@ index 09d76b7..cc488b6 100644
  
  **Writing skills IS Test-Driven Development applied to process documentation.**
  
--**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see [codex-tools.md](../using-superpowers/references/codex-tools.md) or [gemini-tools.md](../using-superpowers/references/gemini-tools.md) for the path on those runtimes. Codex, Copilot CLI, and Gemini CLI all also recognize `~/.agents/skills/` as a cross-runtime alias.
+-**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see [gemini-tools.md](../using-superpowers/references/gemini-tools.md) for the path on Gemini CLI. Codex, Copilot CLI, and Gemini CLI all also recognize `~/.agents/skills/` as a cross-runtime alias.
 +**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code). Codex, Copilot CLI, and Gemini CLI all also recognize `~/.agents/skills/` as a cross-runtime alias.
  
  You write test cases (pressure scenarios with subagents), watch them fail (baseline behavior), write the skill (documentation), watch tests pass (agents comply), and refactor (close loopholes).
@@ -40,26 +40,3 @@ index 09d76b7..cc488b6 100644
  This applies to NEW skills AND EDITS to existing skills.
  
  Write skill before testing? Delete it. Start over.
-diff --git a/references/testing-skills-with-subagents.md b/references/testing-skills-with-subagents.md
-index e5bf682..02a90c7 100644
---- a/references/testing-skills-with-subagents.md
-+++ b/references/testing-skills-with-subagents.md
-@@ -17,17 +17,17 @@ You run scenarios without the skill (RED - watch agent fail), write skill addres
- ## When to Use
- 
- Test skills that:
- - Enforce discipline (TDD, testing requirements)
- - Have compliance costs (time, effort, rework)
- - Could be rationalized away ("just this once")
- - Contradict immediate goals (speed over quality)
- 
--Don't test:
-+Don't pressure-test:
- - Pure reference skills (API docs, syntax guides)
- - Skills without rules to violate
- - Skills agents have no incentive to bypass
- 
- ## TDD Mapping for Skill Testing
- 
- | TDD Phase | Skill Testing | What You Do |
- |-----------|---------------|-------------|

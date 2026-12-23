@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.10
+  version: 0.15.11
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -27,17 +27,18 @@ items:
     # skill-driven session may open the ceremony itself (using-superpowers routes "build X" here);
     # the exit after an approved design doc invokes writing-plans (taken), whose patch sizes that
     # work again. Measured before flipping, against the v7.0.0 body: the only jump-pressure was the
-    # upstream description (overridden below). v7.0.2's body has its own "you must, in order" list
-    # (approaches, design doc, approval, writing-plans); the description below still scopes when the
-    # skill fires, so `both` stays.
+    # upstream description (overridden below). The body has its own "you must, in order" list since
+    # v7.0.2 (approaches, design doc, approval, writing-plans); the description below still scopes
+    # when the skill fires, so `both` stays.
     # v7 rebuilt the body around drawing out intent first and sizing the work after, which fits the
-    # no-heavy-ceremony-for-small-asks taste better than v6 did. Taken pristine again at v7.0.2,
-    # curator's call, to stay close to upstream: the patch that built a small change the request
-    # named without approval is dropped for upstream's one-message design plus approval, and the
-    # recon hunk is dropped for upstream's "Do recon", which looks into the project, the user's own
-    # files and the web without asking. A small change now gets a short design doc and goes on to
-    # writing-plans, whose patch builds it without a plan. v7 writes superpowers:writing-plans
-    # itself, so no handoff namespacing.
+    # no-heavy-ceremony-for-small-asks taste better than v6 did. Taken pristine since v7.0.2,
+    # curator's call, to stay close to upstream: no patch builds a small change without approval, and
+    # "Do recon" looks into the project, the user's own files and the web without asking. v7.1.0
+    # shortens the small path itself: a change shown whole in a message needs one yes and no design
+    # doc, and a new one-file tool with obvious defaults is built at once. A small change too large to
+    # show that way still gets a short design doc and goes on to writing-plans, whose patch builds it
+    # without a plan; upstream has no such size gate. v7 writes superpowers:writing-plans itself, so
+    # no handoff namespacing.
     frontmatter:
       # replaces upstream's coercive trigger prose ("You MUST use this before any creative work");
       # read by a human browsing the / menu and by the model matching triggers — honest, no pressure.
@@ -50,22 +51,21 @@ items:
     depends_on: [writing-plans]
   - source: superpowers/skills/writing-plans
     invocation: both # typed directly ("spec ve plan yazdır"), and brainstorming's exit invokes it — manual would break the chain
-    body: patch # drops "(recommended)" from the plan header's subagent-driven-development option: the
-    # handoff now recommends an executor for each plan, and a fixed label in every plan header would
-    # pre-empt that choice. The description narrows upstream's "a multi-step task" to multi-session
+    body: patch # the description narrows upstream's "a multi-step task" to multi-session
     # work, or several people's worth, as ask-deniz's heavy ladder and brainstorming's sizing put it,
     # so a change that fits one sitting never automatically opens a plan document. The body now
     # enforces that gate before artifact creation. Work that arrives already sized is not sized
     # again: an explicit written-plan request (a typed invocation included). Work brainstorming hands
-    # over with an approved design doc is sized again, curator's call: upstream v7.0.2 sends every
-    # approved design doc, the short one for a small change included, to this skill, so a small
-    # change is built from its doc without a plan, and only multi-session work gets one. That
+    # over with an approved design doc is sized again, curator's call: upstream sends every
+    # approved design doc, the short one for a small change included, to this skill (since v7.1.0 only
+    # a change shown whole in one message skips both), so a small change is built from its doc without a plan, and only multi-session work gets one. That
     # small-work branch names the design-only exception itself, because the handoff's "authorizes no
     # implementation" rule sits below the line that ends the gate, so a design-only request stops
     # after the design instead of being built.
     # The handoff distinguishes plan-only delivery from authorized execution: it preserves an
     # approved scope and chosen method instead of asking for the same approval again. Curator's
-    # call: a request to build/add/fix ("let's add X") is a request to execute, so the agent goes on
+    # call: a request to build/add/fix ("let's add X") is a request to execute, and so is a yes to
+    # brainstorming's offer to build it, so the agent goes on
     # into execution after summarizing the plan; only a plan-only or design-only request stops there. Without a
     # chosen method the agent picks the executor by judgment (context/isolation cost, not a fixed
     # subagent-first label) and asks once only when genuinely torn, curator's call: process weight
@@ -96,6 +96,8 @@ items:
     # an already approved current checkout, so loading another skill does not reopen that choice; the
     # default branch counts as approved only by an earlier answer or a standing instruction, else one
     # question before the first commit there (upstream's main/master consent, kept without the loop).
+    # v7.1.0's references/branch-guard.md branches from main/master without asking, which contradicts
+    # that rule, so it is omitted with its pointer until the curator decides it.
     # That checkout rule sits in references/preflight.md, and Setup opens with a pointer to it.
     # After the four stops, one line puts the repository's own instructions above the skill and the
     # plan, the worker contract's precedence: a stop they add holds and a question they answer is not
@@ -109,7 +111,9 @@ items:
     # v7.0.2 moved the fix loop and the final review out of SKILL.md and deleted the Example
     # Workflow, so its whole-suite fix round went with it. Toward the 20,000-character cut at which
     # Claude Code re-attaches a skill after compaction, curator's call, the size gate drops its
-    # connective text and keeps every guarded phrase; SKILL.md still ships about 1,200 over.
+    # connective text and keeps every guarded phrase; SKILL.md still ships about 1,400 over, and only the
+    # rationalization table falls past the cut. One script line is ours: sdd-workspace accepts a
+    # backslash plan path on Windows, which v7.1.0 stopped doing.
     # The re-review reports that run as GREEN, RED, or MISSING: a MISSING run keeps the round open,
     # and a red test goes to New Breakage when the fix caused it, else out of scope. The
     # final whole-branch review acts on the reviewer's "Can go" list, as executing-plans does, and the
@@ -119,26 +123,24 @@ items:
     # (references/harness-tools.md), as executing-plans' no-subagent pointer does: upstream reached
     # those notes through its session bootstrap, which this estate does not ship, and on Codex and
     # OpenCode they say how to give a child a clean context and resume it.
+    omit: [references/branch-guard.md]
     depends_on: [dispatching-parallel-agents, executing-plans, finishing-a-development-branch, requesting-code-review, systematic-debugging, test-driven-development, using-git-worktrees] # plain delegation's brief, the ledger's other executor, end-of-run finish, the reviewer template, small-path discipline, worktree setup
   - source: superpowers/skills/executing-plans
     invocation: both # SDD's no-subagent sibling; writing-plans' handoff names both — skipping it would need a body patch for zero gain.
     # v7 made it an autonomous inline executor — rule, ledger, continue; only four conditions stop
     # it — accepted, curator's call: a bad ruling surfaces in the closing "Rulings I made" list.
-    body: patch # the prose runs this skill's scripts and SDD's through `bash`, and the
-    # scripts exec SDD's helpers through "${BASH:-bash}" as SDD's own helpers do, so a packager that
-    # strips executable bits cannot break the chain (upstream's own writing-skills rule). The
-    # no-subagent pointer names the one tool-notes file using-superpowers ships to every tree
-    # (references/harness-tools.md) instead of the folder of per-platform maps.
+    body: patch
     # A body gate returns one-sitting work without a written plan to direct execution instead of
     # manufacturing another plan/workspace, still test-first and root-cause debugged; a written plan,
     # or one that already has a ledger, always runs the formal path however little is left, and
     # the ledger's second line records the executor so a resume keeps it. Setup respects an approved
     # current checkout and requests isolation only for a concrete need; the default branch needs an
     # earlier answer or a standing instruction, else one question before its first commit. That
-    # checkout rule sits in references/checkout.md, which Setup reads first, so SKILL.md stays under
-    # the 20,000-character cut at which Claude Code re-attaches a skill after compaction. v7.0.2
-    # appended "by its absolute path, from the working tree you're executing in" to the four helper
-    # runs, which keep their `bash`, and deleted the Example Workflow. The
+    # checkout rule sits in references/checkout.md, which Setup reads first, so v7.1.0's rule to branch
+    # from main/master without asking is left out of SKILL.md until the curator decides it. The plan's
+    # closing checks and the review without a subagent tool sit in references/final-review.md. Both
+    # files keep SKILL.md under the 20,000-character cut at which Claude Code re-attaches a skill
+    # after compaction. The
     # description and When to Use say inline execution "was chosen", by the user or by the handoff's
     # judgment, since the handoff no longer always asks. After the four stops, the same precedence
     # line as subagent-driven-development: the repository's own instructions win over skill and plan.
@@ -156,7 +158,9 @@ items:
     # Otherwise the menu stays the run's one closing question, with a recommendation above it, and the
     # base-branch check rides in the same message. Every plan run reaches this skill, so upstream's
     # always-wait menu asked again for an integration the request had named. The discard, refused
-    # worktree removal, and failing-suite stops stay as upstream wrote them
+    # worktree removal, never-committed-files, and failing-suite stops stay as upstream wrote them.
+    # v7.1.0's copy of deferred minors and parked findings into the PR description is left out until the
+    # curator decides it
   - source: superpowers/skills/using-git-worktrees
     invocation: auto # only ever reached from other skills' bodies or model judgment; asks consent itself before creating anything
     body: patch # an isolation gate respects the user's existing workspace choice and returns to
@@ -166,10 +170,12 @@ items:
     # run only for the gate to send it back. An unignored worktree directory goes to
     # .git/info/exclude, not a committed .gitignore edit: upstream committed a file nobody named,
     # against repositories that commit only on request. A failing baseline is recorded as
-    # pre-existing and work continues; the agent asks only when it covers the area the work changes
+    # pre-existing and work continues; the agent asks only when it covers the area the work changes.
+    # A base the user named replaces upstream's START_HEAD, which would otherwise fast-forward the
+    # current branch's commits into a worktree meant to start elsewhere
   # --- review pair ---
   - source: superpowers/skills/requesting-code-review
-    invocation: both # typed as a ceremony ("review since main"), and the model fires it after a task; SDD also uses its code-reviewer.md template (cross-skill file dep)
+    invocation: both # typed as a ceremony ("review since main"), and the model fires it after a major feature or before a merge; SDD also uses its code-reviewer.md template (cross-skill file dep)
     # Both files are a merge, curator's call: superpowers brings the dispatch protocol, the
     # severity calibration, the read-only discipline and the output format — the weight is in
     # code-reviewer.md, not the skill. mattpocock code-review brings what superpowers had no word
@@ -199,9 +205,13 @@ items:
     # which is a Claude Code mechanism. The scope-creep and spec-quote wording stays ours. Dispatch also takes its
     # fresh-context rule, one sentence for one reviewer or two: Codex's subagent tool forks the
     # whole transcript by default, which defeats "never your session's history".
-    # The description names only the body's mandatory moments (each subagent-driven-development
-    # task, a major feature, a merge to main) and the typed range review, where upstream's
-    # "completing a task" dispatched a reviewer after every small edit. Its route to
+    # Uncommitted work is reviewed only when the user asks for it, curator's call: matt's code-review
+    # now always adds the working tree, which pulls unrelated edits into a review. The commands sit
+    # in SKILL.md, so the template both plan executors fill keeps its fixed range.
+    # The description names only the body's mandatory moments (a major feature, a merge to main) and
+    # the typed review, where upstream's "completing tasks" dispatched a reviewer after every small
+    # edit. A plan run is neither: subagent-driven-development reviews each task itself and both
+    # executors end with one whole-branch review, so the body adds none. Its route to
     # receiving-code-review excepts a plan executor's run, whose ruling rules win there, as that
     # skill's patch says.
     body: overlay
@@ -244,7 +254,9 @@ items:
     # Superpowers v7's whole-suite paragraph is ported verbatim under GREEN, with a one-line relay at
     # the checklist; subagent-driven-development's fix rounds are patched to match it.
     # matt tdd's later seam note is ported into the conditional seam paragraph: each proposed seam
-    # gets a one-line note on what it catches and what it misses.
+    # gets a one-line note on what it catches and what it misses. Its mock-drift note is ported into
+    # writing-good-tests.md; a contract test counts there only when the project already has one, so the
+    # note asks for no new test.
     # The three exceptions (a prototype the user asked for, generated code, configuration) are stated
     # in one line, not asked, curator's call: the item fires unprompted, so "ask your human partner"
     # turned every configuration edit into a question.
@@ -294,8 +306,11 @@ items:
     # apparatus has no one left to persuade.
     # Platform Adaptation stays, as one neutral line: each harness reads only its own tool notes at
     # references/harness-tools.md (harness_files below), so no tree carries another harness's tool
-    # words. Claude Code and Codex get upstream's notes. OpenCode gets ours, added by the patch:
-    # upstream's OpenCode 2 map lives only in its bootstrap plugin, which does not ship here.
+    # words. Claude Code gets upstream's notes. Codex gets them with two sentences patched: v7.1.0 says a
+    # full-history fork rejects model, effort and agent_type, but Codex 0.177.4 applies all three under
+    # V2, and V2 refuses unknown model names, not every model outside its presets. OpenCode gets ours,
+    # added by the patch: upstream's OpenCode 2 map lives only in its bootstrap plugin, which does not
+    # ship here. Ours hold for OpenCode 2.4 and later, read at 2.5.1 and 2.6.7.
     # The one exception is Grok Build: it installs the Claude tree as it is and has no Skill or Agent
     # tool, so the patch adds a short Grok section to the Claude notes. A grok/ tree was measured and
     # not built (docs/research/grok-build-native-plugin-surface.md).
@@ -307,7 +322,7 @@ items:
     harness_files:
       references/harness-tools.md:
         claude: references/claude-code-tools.md
-        codex: references/codex-tools.md
+        codex: references/codex-tools.md # two sentences patched
         opencode: references/opencode-tools.md # authored in overlay.patch
         antigravity: references/agy-tools.md # authored in overlay.patch for CLI and T3
     omit: # tool notes for harnesses this estate does not emit
@@ -334,6 +349,9 @@ items:
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/engineering/domain-modeling
     invocation: auto # vocabulary layer grill-with-docs drives; other skills reach it by name
+    body: patch # holds ADR-FORMAT.md at its earlier text: upstream now removes the optional Status
+    # field and tells the agent to delete an ADR once the code moves on. Deleting or superseding is
+    # the curator's open call; until then nothing changes
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/productivity/handoff
     invocation: manual # small, dependency-free, immediately useful session bridge. Stays a skill,
@@ -371,7 +389,9 @@ items:
     invocation: manual # upstream's own flag; the ceremony that opens an implementation run
     # Two-line patch, curator's call: upstream's own skill-tool sentences, their handles namespaced to
     # the merged TDD and review items that replace matt's tdd and code-review here; each harness
-    # renders the call natively. No setup pointer for the ticket fetch.
+    # renders the call natively. The review sentence also names the range, the parent of the session's
+    # first commit: requesting-code-review otherwise derives `git merge-base main HEAD`, which is
+    # empty on main and takes in earlier commits on a branch. No setup pointer for the ticket fetch.
     body: patch
     depends_on: [requesting-code-review, test-driven-development]
     omit: ["agents/**"]
@@ -390,6 +410,8 @@ items:
     # no second broad review, while the project's whole test suite still runs, as the TDD overlay
     # and subagent-driven-development's fix rounds require. Codex CLI ships a subagent tool,
     # spawn_agent, on by default, so the parallel path applies there too; no run has measured it.
+    # Upstream's PR comment with the review reports is left out: a record nobody asked for, and the
+    # reports predate the fixes.
     body: patch
     depends_on: [requesting-code-review, test-driven-development]
     omit: ["agents/**"]
@@ -418,7 +440,10 @@ items:
     # the ticket skills blind in both. Section B always runs, since triage ships in this plugin: the
     # "is triage installed?" probe could miss OpenCode's unadvertised deniz-process.triage, and a
     # model edge into a manual item cannot be declared. The draft lists the labels step 4 will
-    # create on a remote tracker, so that change is approved before it runs.
+    # create on a remote tracker, so that change is approved before it runs. Upstream's GitLab line that
+    # sends merge request descriptions to `pr` is left out: `pr` is manual, so no model can load it.
+    # The GitLab template adds `--resolvable=false` to `glab mr note create`, whose default opens a
+    # thread that can block a merge.
     omit: ["agents/**"]
   # --- mattpocock design & standalone (batch 2) ---
   - source: mattpocock-skills/skills/engineering/codebase-design
@@ -427,7 +452,8 @@ items:
   - source: mattpocock-skills/skills/engineering/improve-codebase-architecture
     invocation: manual # upstream's own flag; spare-moment architecture survey
     body: patch # make the load-bearing codebase-design, grilling, and domain-modeling edges harness-native;
-    # the closing question names the candidate the agent would explore first, so it is not a bare menu
+    # HTML-REPORT.md only mentions codebase-design by name, so it stays upstream's. The closing
+    # question names the candidate the agent would explore first, so it is not a bare menu
     depends_on: [codebase-design, domain-modeling, grilling]
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/engineering/research
@@ -443,7 +469,7 @@ items:
   - source: mattpocock-skills/skills/productivity/teach
     invocation: manual # upstream's own flag; stateful learning workspace, wanted around. Stays a
     # skill, not as: command: upstream ships /teach as a skill body, and a command would drop its
-    # four *-FORMAT.md files in OpenCode
+    # three *-FORMAT.md files in OpenCode
     body: patch # one line: workspace paths resolve from "the directory this skill was started in",
     # where upstream named `/teach`, a spelling no harness uses for this skill
     omit: ["agents/**"]
@@ -665,11 +691,15 @@ items:
     exclude: true # article-writing hat trick (exploit) — same reason as writing-fragments
   - source: mattpocock-skills/skills/in-progress/claude-handoff
     exclude: true # overlaps the taken handoff, and its name binds it to one harness
-  - source: mattpocock-skills/skills/in-progress/chief-of-staff
-    exclude: true # once started it runs an environment pass on every turn and asks for convention
-    # fixes before feature work, against the smallest correct change; its dispatch parts are taken
-    # already (subagent-driven-development, dispatching-parallel-agents, research), and retro covers
-    # its environment track as a skill you start. Re-raise it if it graduates out of in-progress.
+  - source: mattpocock-skills/skills/in-progress/ea
+    exclude: true # chief-of-staff renamed and rewritten. It takes over the whole session, delegates
+    # every task, and keeps its own wiki, where Coordination's coordinator and the dispatch skills do
+    # the delegating on request; and it starts retro, to-spec, to-tickets, and implement-spec by reading
+    # their SKILL.md, all manual here. Re-raise it if it graduates out of in-progress.
+  - source: mattpocock-skills/skills/in-progress/perfect-docs
+    exclude: true # a target state for a library's docs site with five CI checks and a hand-written entry
+    # per export. Its trigger ("deciding where a piece of documentation belongs") would fire on ordinary
+    # docs work. Self-contained, so it can be taken as manual when a docs site is planned.
   - source: mattpocock-skills/skills/in-progress/software-factory
     invocation: manual # upstream's own flag. Taken while still in-progress, curator's call: a glossary
     # for designing a remote, ticket-triggered agent factory (tasks, triggers, runners, trackers, git
@@ -682,8 +712,6 @@ items:
     exclude: true # test migration bound to one library (@total-typescript/shoehorn)
   - source: mattpocock-skills/skills/misc/scaffold-exercises
     exclude: true # scaffolds course exercise directories — upstream author's own teaching workflow
-  - source: mattpocock-skills/skills/misc/setup-pre-commit
-    exclude: true # installs Husky + lint-staged + Prettier; this estate formats with Biome
   - source: mattpocock-skills/docs/agents/triage-labels.md
     exclude: true # upstream's own repository configuration: the label strings of its own issue
     # tracker, which the scanner lists as an agent; setup-matt-pocock-skills writes a consumer's own
@@ -701,20 +729,16 @@ items:
     # own guard lives in AGENTS.md, where its test process (subagent pressure scenarios,
     # RED-GREEN-REFACTOR) waits for the maintainer's agreement
     depends_on: [systematic-debugging, test-driven-development]
-    # A one-line SKILL.md edit, re-cut at v7.0.2, where only its context moved: the clause sent the reader to
-    # codex-tools.md or gemini-tools.md for the personal-skills path "on those runtimes", but
-    # codex-tools.md names no skills path and
-    # gemini-tools.md is for a harness this estate does not ship (using-superpowers omits it). The
-    # clause named nothing but those two links; the runtime paths it wrapped stay, because they are
-    # the ones our harnesses actually use. A second one-word edit: the testing reference's "Don't
-    # test:" list reads "Don't pressure-test:", its own subject, so once testing is authorized a pure
-    # reference skill still gets the body's retrieval testing instead of none
+    # Two SKILL.md edits. The personal-skills sentence linked gemini-tools.md, a file for a harness this
+    # estate does not ship (using-superpowers omits it); the link goes, and the runtime paths around it
+    # stay, because they are the ones our harnesses actually use. The heading "The Iron Law (Same as
+    # TDD)" loses its parenthesis: our test-driven-development no longer has an Iron Law
     body: patch
   - source: superpowers/skills/diagnosing-superpowers
     invocation: both # curator's call: upstream designs it to be selected when the human describes a
     # session that went wrong ("it took too long", "a skill that didn't fire"), and it can be typed.
     # Body taken unchanged: its post-mortem dimensions, the skill timeline included, are the field
-    # evidence trigger tuning needs. It files a GitHub issue only after the human approves the exact
+    # evidence trigger tuning needs. It files a GitHub issue or comment only after it scrubs the draft and the human approves the exact
     # text, so upstream's maintainer-triage framing rides along as written.
     frontmatter:
       # upstream keys the trigger to "a superpowers session", a label no catalog entry here shows:
@@ -754,7 +778,7 @@ items:
   # UserPromptSubmit hooks, a band, a statusline, and a mode tracker that keep the rule on in every
   # session. This estate ships no hooks and no always-on skill, so only the skill bodies are taken,
   # and the rule fires when the user asks for it. skills/ is upstream's canonical set; the
-  # .openclaw/skills/ copies below are another harness's packaging of the same six.
+  # .openclaw/skills/ copies below are another harness's packaging of the same set.
   - source: ponytail/.openclaw/skills/ponytail
     exclude: true # OpenClaw packaging of skills/ponytail, taken below; listed first because both
     # copies resolve to one output name and the taken entry must be the one that stands
@@ -768,6 +792,8 @@ items:
     exclude: true # OpenClaw packaging of skills/ponytail-gain, excluded below
   - source: ponytail/.openclaw/skills/ponytail-help
     exclude: true # OpenClaw packaging of skills/ponytail-help, excluded below
+  - source: ponytail/.openclaw/skills/ponytail-task-to-pr
+    exclude: true # OpenClaw packaging of skills/ponytail-task-to-pr, excluded below
   - source: ponytail/skills/ponytail
     invocation: both # curator's call: the user can start it by name, and the model may load it when
     # the user asks for the simplest solution or complains about bloat; upstream's "Use on any coding
@@ -791,6 +817,10 @@ items:
     frontmatter:
       # manual → menu text only; the /ponytail-audit spelling goes, as for ponytail-review
       description: "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing."
+  - source: ponytail/skills/ponytail-task-to-pr
+    exclude: true # a second ticket-to-PR process beside implement-spec, requesting-code-review,
+    # finishing-a-development-branch, and pr. It runs up to ten review rounds, fixes every real finding
+    # down to "nice to have", and posts each round under the user's GitHub account
   - source: ponytail/skills/ponytail-debt
     invocation: manual # curator's call: the debt ledger is a report the user asks for
     body: patch # its own-marker example named upstream's /ponytail-debt spelling, which no harness

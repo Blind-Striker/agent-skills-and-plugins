@@ -9,5 +9,6 @@ names an agent for delegated work, such as a routing agent, use it and follow it
 
 ## Background runs
 
-Start a long worker with `background: true`. A completion is not a check-in: read it and take the
-next step.
+`subagent` returns at once, and the worker runs in the background. Its result arrives as a message
+in your session. A message with `state="running"` is not the final report: work the worker started
+is still running. Keep its text, because the next message holds only what the worker says later. A completion is not a check-in: read it and take the next step.

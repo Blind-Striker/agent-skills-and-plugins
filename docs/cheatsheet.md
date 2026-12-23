@@ -50,7 +50,7 @@ and its idea-only sources are in [`skills/deniz-coordination/NOTICE.md`](../skil
 |---|---|---|
 | Route | `ask-deniz` | You know the situation but not which ceremony or skill fits; available to user and model across installed Modules, with manual ceremonies left for the user to start |
 | Know | `research` | Facts are missing; primary-source legwork should land as a repository document |
-| Explore | `brainstorming` | What you want is not settled yet; it draws that out, then sizes the work: a quick task is just done, a small change gets a short design doc and is built from it, a project gets a full design and then a plan |
+| Explore | `brainstorming` | What you want is not settled yet; it draws that out, then sizes the work: a quick task or a one-file tool is just done, a change shown whole needs only your yes, a larger small change gets a short design doc and is built from it, a project gets a full design, and multi-session work then gets a plan |
 | Probe | `prototype` | One narrow design question needs runnable throwaway code |
 | Re-pitch | `wait-what` | The previous explanation did not land and should be restated using project vocabulary and controlled English |
 | Decide | `grilling` / `grill-me` / `grill-with-docs` | An artifact exists and needs hole-finding plus sealed decisions; `grill-me` is the stateless entry, while `grill-with-docs` also maintains qualifying vocabulary and ADRs through `domain-modeling` |
@@ -60,7 +60,7 @@ and its idea-only sources are in [`skills/deniz-coordination/NOTICE.md`](../skil
 | Map a long effort | `wayfinder` | The work is larger than one agent session and needs a decision/ticket map |
 | Build | `implement`, `implement-spec`, `executing-plans`, `subagent-driven-development`, `test-driven-development` | A plan or tickets exist: `implement` works tickets one at a time, `implement-spec` builds a spec's whole ticket graph with parallel subagents on one integration branch, `executing-plans` runs a written plan inline in this session, `subagent-driven-development` runs it with a fresh subagent per task, and `test-driven-development` is the test-first discipline under each |
 | Verify | `verification-before-completion` | Before saying done, fixed, passing, or complete |
-| Review | `requesting-code-review` then `receiving-code-review` | At task/branch close and when acting on review feedback |
+| Review | `requesting-code-review` then `receiving-code-review` | After a major feature, before a merge, or on request; and when acting on review feedback |
 | Close | `finishing-a-development-branch` | Decide integration and perform merge/cleanup checks |
 | Publish | `pr` | The work goes up as a pull request: shape its body with the smallest visual, before/after evidence, and a one-way or two-way door call, inside any template the repository already has |
 | Look back | `retro` | A build is done, especially one that went sideways: propose changes to the agent's environment (checks, standards, steering files, tooling); it edits nothing |
@@ -72,7 +72,7 @@ Cross-cutting routes:
 - `codebase-design`: use deep-module/interface vocabulary and design-it-twice at a real seam.
 - `improve-codebase-architecture`: periodically inspect existing code for deepening opportunities.
 - `systematic-debugging`: a bug, test failure, regression, or unexpected behavior needs isolation.
-- `diagnosing-superpowers`: a session went wrong (repeated work, an ignored plan, a skill that did not fire, too slow or too costly) and you want the evidence; it drafts an upstream issue only when you approve the text. It gives no advice; `retro` is the one that proposes environment changes.
+- `diagnosing-superpowers`: a session went wrong (repeated work, an ignored plan, a skill that did not fire, too slow or too costly) and you want the evidence; it posts an upstream issue or comment only after you approve the exact text. It gives no advice; `retro` is the one that proposes environment changes.
 - `dispatching-parallel-agents` / `using-git-worktrees`: independent tasks or branches can proceed in parallel.
 - `verified-waves` (Coordination; OpenCode, Codex, and Antigravity): run one task as waves of sub-agents with every finding checked by a fresh skeptic; `manual`, so you start it.
 - `coordinator` (Coordination): make the agent own a task end to end, plan it, hand the work to other agents, review what comes back, and finish with as few questions as possible; it loads only when you, or a lead's brief, ask for a coordinator or a lane lead.

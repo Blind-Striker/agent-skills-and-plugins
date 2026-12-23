@@ -6,6 +6,8 @@ description: 'Rewrite English so that it cannot be misread: tool descriptions,
   "Simplified Technical English", "plain-language rewrite", "controlled
   language" or "so an agent cannot misread this". Not for creative or marketing
   copy.'
+metadata:
+  version: 0.4.1
 user-invocable: false
 ---
 
@@ -93,7 +95,7 @@ These six habits cover most of what makes machine-written English hard to parse.
 
 1. Pick the mode (Strict or STE-flavored). Say which only when the user asked for the rule table — see Output Format.
 2. Read the input text once for meaning — do not start rewriting before you understand what it must still say afterward.
-3. Walk it sentence by sentence. Flag every rule violation from the Core Rewrite Rules tables and every habit from the Scan Checklist. In STE-flavored mode, flag the lexical rules but do not enforce them. For multi-sentence or document-length input, a mechanical first pass over the structural rules can run `python3 scripts/ste-lint.py` (on Windows, `py -3 scripts/ste-lint.py`) on stdin or file args, with `--json` for structured output; never run it for a one-line rewrite or a conversational re-pitch. It checks semicolons, sentence length, phrasal verbs, nominalization, marketing adjectives, synonym rotation, dangling-conjunction in supported list items, passive voice, and compound tenses, and by design never flags hedges or modality. Its phrasal-verb list is short and fixed and it does not check noun-cluster length, so a clean run proves neither compliance nor that the meaning survived. `--baseline N` tolerates N hard violations (for adopting on existing docs); `--disable rule1,rule2` silences named rules.
+3. Walk it sentence by sentence. Flag every rule violation from the Core Rewrite Rules tables and every habit from the Scan Checklist. In STE-flavored mode, flag the lexical rules but do not enforce them. For multi-sentence or document-length input, a mechanical first pass over the structural rules can run `python3 scripts/ste-lint.py` (on Windows, `py -3 scripts/ste-lint.py`) on stdin or file args, with `--json` for structured output; never run it for a one-line rewrite or a conversational re-pitch. It checks semicolons, sentence length, phrasal verbs, nominalization, marketing adjectives, synonym rotation, dangling-conjunction in supported list items, passive voice, and compound tenses, and by design never flags hedges or modality. It has no flavored mode: synonym rotation stays a hard finding, so pass `--disable synonym-rotation` for a STE-flavored text. Its phrasal-verb list is short and fixed and it does not check noun-cluster length, so a clean run proves neither compliance nor that the meaning survived. `--baseline N` tolerates N hard violations (for adopting on existing docs); `--disable rule1,rule2` silences named rules.
 4. Rewrite each flagged sentence to fix the violation while preserving the original meaning exactly. If a rewrite would drop necessary precision (a safety condition, a scope qualifier, a number), keep the longer phrasing and flag it instead of silently simplifying.
    - **Check modality before you commit to a rewrite.** Hedges ("may", "could", "sometimes", "is likely to") carry the author's confidence, and confidence is content. A shorter sentence that upgrades a hedge to a fact is not a simplification — it is a different claim. This is the most common way a well-intentioned STE rewrite goes wrong, because hedges are exactly what a length cap tempts you to cut.
    - Never add a fact the source did not state. A rewrite that reads better because it supplies a cause, a frequency, or a mechanism has stopped being a rewrite.
@@ -140,5 +142,5 @@ Follow the table with a one-line note on anything you deliberately did **not** s
 ## Additional Resources
 
 - **`references/writing-rules.md`** — fuller summary of the 9 rule sections and dictionary structure, with citations to the official standard and secondary sources.
-- **`examples/before-after.md`** — worked examples, including official STE examples and agent-output examples built for this skill.
+- **`examples/before-after.md`** — worked examples: rule illustrations, and agent-output examples built for this skill.
 - **`scripts/ste-lint.py`** — deterministic, stdlib-only linter for the structural rules, including dangling-conjunction in supported list items, plus a synonym-rotation check (one word, one meaning) scoped per file. Exit 1 when hard violations exceed `--baseline` (default 0); advisory findings (passive voice, compound tenses) never fail the run; `--disable` silences named rules. It never flags hedges or modality: those are content, not style, and `--selftest` asserts that "may have failed" passes clean.

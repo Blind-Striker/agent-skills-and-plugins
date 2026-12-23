@@ -3,10 +3,19 @@
 Part of $deniz-process:subagent-driven-development. Every task in the plan is
 complete.
 
+Before building the review package, finish the plan's own closing sections.
+The last task's brief ends at the first plan-level heading after that task
+(`task-brief` names it on stderr when it stops), so nothing from that heading
+to the end of the plan was in any task brief. Read those sections in the plan
+and run every check they name, comparing each `Expected:` line (dispatching a
+fix subagent if a check fails) before starting the final review. Notes the
+author wrote about writing or handing off the plan (self-review, execution
+handoff) are not steps.
+
 The final whole-branch review gets a package too: run
 `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` by its absolute path,
 from the working tree you're executing in (MERGE_BASE = the commit the
-branch started from, e.g. `git merge-base main HEAD`) and include the
+branch started from, e.g. `git merge-base main HEAD`; for work done on main itself, the BASE of Task 1 from its ledger line) and include the
 printed path in the final review dispatch, so the final reviewer reads
 one file instead of re-deriving the branch diff with git commands. Dispatch
 on the most capable available model (see SKILL.md's Model Selection), using
@@ -41,13 +50,14 @@ finishing-a-development-branch presents the options.
 Before you delete anything, collect every ledger line containing `Ruling:` —
 preflight rulings, parked findings, breaker adjudications, all of them — into
 your final message under "Rulings I made", in the order you made them, each
-with what it costs if wrong. The list is exhaustive: if the ledger holds a
+with what it costs if wrong, and every `minor (deferred)` line under
+"Deferred minors". Both lists are exhaustive: if the ledger holds a
 ruling, the list holds it. That list is the only place the decisions you
 took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
 
-When the final whole-branch review is clean and its fixes are merged,
+When the final whole-branch review is clean and its fixes are committed,
 delete this plan's workspace (`rm -rf <workspace>`) — the git history is
 the record now. Sibling directories belong to other plans; leave them
 alone.

@@ -12,7 +12,7 @@ You don't remember every skill, so ask.
 These summaries orient you; they are not the skills. Never recommend skipping a step on the strength
 of a summary here: say what that step produces and let the user decide.
 
-A **flow** is a path through the skills. Most work travels one **main flow**, two **on-ramps** merge
+A **flow** is a path through the skills. Most work travels one **main flow**, three **on-ramps** merge
 onto it, and everything else is standalone or a vocabulary layer running underneath.
 
 Two forms below mark who starts the workflow. A **bold skill pointer** is an explicit action for the
@@ -52,10 +52,11 @@ find environment facts rather than asking you for them.
 ### 2. Decide, and get the gate
 
 **`/deniz-process:brainstorming`** is where an idea becomes an approved design. It draws out what you
-want first, then sizes the work out loud — a quick, clear task it simply does, a small change gets a
-short design document, and a project gets a full one. Past a quick task, **it does not build until
-you approve.** After approval a small change is built straight from its short document; only a
-project goes on to a written plan. That gate is the reason to route through it rather than around it.
+want first, then sizes the work out loud — a quick, clear task or a new one-file tool with obvious
+defaults it simply does, a change it can show you whole in one message needs only your yes, a larger
+small change gets a short design document, and a project gets a full one. Past a quick task or
+a one-file tool, **it does not build until you approve.** After approval a small change is built straight from what you
+approved; only multi-session work goes on to a written plan. That gate is the reason to route through it rather than around it.
 
 Grilling and brainstorming are not rivals. Grilling sharpens what you think; brainstorming decides
 what to do about it and makes you say yes. On small work you will often only want one of them.
@@ -98,7 +99,7 @@ tree.
 ### 5. Close out
 
 - **`/deniz-process:requesting-code-review`** reviews the diff on two axes, Standards and Spec, against a fixed
-  point. Ask for it on a branch or a PR whenever you want the two-axis read.
+  point. Ask for it on a branch, a PR, or your uncommitted work whenever you want the two-axis read.
 - `deniz-process:receiving-code-review` is the other half: how to take findings without capitulating or getting
   defensive.
 - `deniz-process:verification-before-completion` is the discipline that stops "it works" from being a claim you
@@ -176,7 +177,7 @@ Reach for these directly; they are not on any flow.
 | **`/deniz-process:writing-skills`** | The testing methodology for skills: pressure scenarios, baselines, closing loopholes. Pairs with the one above rather than competing with it. |
 | **`/deniz-process:software-factory`** | Shared words for designing a software factory: agents that turn tickets, PRs and schedules into merged code on remote runners. Load it beside a grilling session. |
 | **`/deniz-process:using-superpowers`** | Switch this session to skill-driven working. Flipped by hand, never automatically. |
-| **`/deniz-process:diagnosing-superpowers`** | A session went wrong — repeated work, an ignored plan, a skill that did not fire, too slow or too costly. It finds out why, with cited evidence, and drafts an issue for the superpowers maintainers only when you approve the text. |
+| **`/deniz-process:diagnosing-superpowers`** | A session went wrong — repeated work, an ignored plan, a skill that did not fire, too slow or too costly. It finds out why, with cited evidence, and posts an issue or a comment for the superpowers maintainers only after you approve the exact text. |
 | **`/deniz-process:setup-matt-pocock-skills`** | One-time setup for the issue-tracker conventions the ticket flow assumes. |
 | `deniz-process:dispatching-parallel-agents` | How to brief a subagent so it comes back with something usable. Model-reachable; it arrives for independent failures or investigations run in parallel. |
 | `deniz-process:asd-ste100` | Rewrite ambiguous machine- or agent-facing text in controlled English; not creative copy or a new execution ceremony. |
