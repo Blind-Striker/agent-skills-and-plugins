@@ -1,11 +1,11 @@
 diff --git a/SKILL.md b/SKILL.md
-index f096afe..3439276 100644
+index 01f17a1..ea8c2d4 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,27 +1,32 @@
  ---
  name: aot-trimming
--description: "Guidelines for making .NET libraries and applications trimming-safe and Native AOT compatible. Covers the trimming/AOT model, the MSBuild properties that enable analysis (IsTrimmable, IsAotCompatible, PublishTrimmed, PublishAot), the trimming attributes (RequiresUnreferencedCode, RequiresDynamicCode, DynamicallyAccessedMembers, UnconditionalSuppressMessage), IL2xxx/IL3xxx warning codes, and a pattern playbook: source generators and UnsafeAccessor, generated-interception diagnostic suppressors, intentional runtime scanning boundaries, trimming-safe islands and feature switches, migration analyzers, and temporary warning-approval baselines. Use when introducing trimming/AOT support, resolving IL2xxx/IL3xxx warnings, or making reflection-heavy code trimming-safe in C# / .NET codebases. For System.Text.Json AOT scenarios, see also the serialization skill."
+-description: "Guidelines for making .NET libraries and applications trimming-safe and Native AOT compatible. Covers the trimming/AOT model, the MSBuild properties that enable analysis (IsTrimmable, IsAotCompatible, PublishTrimmed, PublishAot), the trimming attributes (RequiresUnreferencedCode, RequiresDynamicCode, DynamicallyAccessedMembers, UnconditionalSuppressMessage), IL2xxx/IL3xxx warning codes, and a pattern playbook: source generators and UnsafeAccessor, generated-interception diagnostic suppressors, intentional runtime scanning boundaries, trimming-safe islands, feature switches that guard trimming-unsafe code (FeatureSwitchDefinition + FeatureGuard) so the linker removes it, verifying removal in published output, migration analyzers, and temporary warning-approval baselines. Use when introducing trimming/AOT support, resolving IL2xxx/IL3xxx warnings, or making reflection-heavy code trimming-safe in C# / .NET codebases. For System.Text.Json AOT scenarios, see also the serialization skill."
 +description: "Turn on PublishAot/PublishTrimmed in any .NET app; write or review trim/AOT-safe code and its IL warnings. Not for existing-library adoption or project-wide IL-warning migration: user-invoked dotnet-aot-compat."
  version: 1.0.0
  tags:
@@ -76,14 +76,14 @@ index f096afe..3439276 100644
    <PublishAot>true</PublishAot>
  </PropertyGroup>
  ```
-@@ -89,17 +100,17 @@ A **test app** that roots the library is the standard way to validate a library:
-   <PublishTrimmed>true</PublishTrimmed>
- </PropertyGroup>
+@@ -91,17 +102,17 @@ A **test app** that roots the library is the standard way to validate a library:
  <ItemGroup>
    <ProjectReference Include="..\MyLibrary\MyLibrary.csproj" />
    <TrimmerRootAssembly Include="MyLibrary" />
  </ItemGroup>
  ```
+ 
+ This fixture analyzes every path of the library. A `ProjectReference` does not import the library's packaged `buildTransitive` targets, so to test feature-switch defaults and verify that guarded code is removed, reference the packed package instead (see [feature-switch-guards-reference.md](feature-switch-guards-reference.md#verifying-that-guarded-code-is-removed)).
  
 -See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full property table, feature switches, and the warning-approval baseline pattern.
 +See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full property table and feature switches.
@@ -95,22 +95,30 @@ index f096afe..3439276 100644
  - `[RequiresUnreferencedCode(message)]` — marks code that needs members the linker cannot see. Suppresses warnings *inside*; emits `IL2026` at every call site.
  - `[RequiresDynamicCode(message)]` — marks code that needs a JIT (emitting, dynamic). Emits `IL3050` at call sites.
  - `[DynamicallyAccessedMembers(memberTypes)]` — declares which members of a `Type`/`string` must be preserved. Flows *backward* from the reflection site to the `Type` source. Scope it (and the other attributes) to a single accessor by placing the attribute directly on the accessor, or with the `[method:]`, `[field:]`, or `[return:]` targets.
-@@ -128,31 +139,34 @@ The goal is never "remove all reflection"; it is *make the reflection statically
+@@ -129,37 +140,41 @@ First decide whether the code must be trimming/AOT safe at all. A plain JIT app
+ The goal is never "remove all reflection"; it is *make the reflection statically visible* so the linker keeps what it needs. Choose per call site:
+ 
  - **Keep the reflection and annotate it** — the common case. Put `[DynamicallyAccessedMembers(...)]` on the `Type`/`string` source and propagate it through the chain; mark entry points `[RequiresUnreferencedCode]`/`[RequiresDynamicCode]`. The attributes exist precisely to let reflection work under trimming. See [trimming-attributes-reference.md](trimming-attributes-reference.md).
  
  - **Replace the reflection with a compile-time alternative** — when you want a reflective surface gone (for example, a public registration API you do not want to ship with `[RequiresUnreferencedCode]`). A **source generator** emits direct type references (marker attribute → generated registration); `[UnsafeAccessor]` replaces `FieldInfo`/`MethodInfo`/`ConstructorInfo`. See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md#source-generators-and-compile-time-registration) and [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md#unsafe-accessors-for-non-public-members).
  
- - **Isolate a whole dynamic path** — when a path is inherently dynamic (emitting proxies, loading plugins by name), move it behind a boundary and provide a trimming-safe alternative selected by `RuntimeFeature.IsDynamicCodeSupported`. See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md#trimming-safe-islands).
+ - **Isolate a whole dynamic path** — when a path is inherently dynamic (emitting proxies, loading plugins by name), move it behind a boundary and provide a trimming-safe alternative. Select it with `RuntimeFeature.IsDynamicCodeSupported` for dynamic code, and with a library feature switch carrying `[FeatureGuard]` for trimming — `IsDynamicCodeSupported` is `true` in a trimmed JIT app. See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md#trimming-safe-islands) and [feature-switch-guards-reference.md](feature-switch-guards-reference.md).
  
- - **Suppress only as a last resort** — a single `[UnconditionalSuppressMessage(...)]` at an invariant-proven leaf, with a `Justification`. Never `#pragma` (not persisted in IL).
+-- **Gate reflection-based library features with one switch** — when a library scans assemblies, loads types by name, or generates code on its own, declare a positive switch with `[FeatureSwitchDefinition]` and `[FeatureGuard(typeof(RequiresUnreferencedCodeAttribute))]`, have the package's build targets set it to `false` for trimmed and AOT executables, and call the `[RequiresUnreferencedCode]` members only inside `if (Switch)`. The linker removes them, and no call-site `IL2026` suppressions remain. See [feature-switch-guards-reference.md](feature-switch-guards-reference.md).
++- **Gate reflection-based library features with one switch** — when a library scans assemblies, loads types by name, or generates code on its own, declare a positive switch with `[FeatureSwitchDefinition]` and `[FeatureGuard(typeof(RequiresUnreferencedCodeAttribute))]`, have the package's build targets set it to `false` for trimmed and AOT executables, and call the `[RequiresUnreferencedCode]` members only inside `if (Switch)`. The linker removes them, and no call-site `IL2026` suppressions remain. The switch adds a public setting, and a call can fail when it is off, so propose it and add it only when the user agrees. See [feature-switch-guards-reference.md](feature-switch-guards-reference.md).
  
--See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full playbook, including object-overload → generic-overload redirects, generated-interception suppressors, intentional scanning boundaries, migration analyzers, strict-mode precedence, and temporary warning-approval baselines.
-+Inside the `/dotnet-upgrade:dotnet-aot-compat` ceremony, its no-suppression rule governs. Outside it, a
-+justified leaf `[UnconditionalSuppressMessage]` with a proven invariant and a `Justification` is allowed.
+ - **Suppress only as a last resort** — a single `[UnconditionalSuppressMessage(...)]` at an invariant-proven leaf, with a `Justification`. Never `#pragma` for `IL2xxx`/`IL3xxx` warnings the linker evaluates (not persisted in IL); the analyzer-only `IL4000` on a feature guard is the exception.
+ 
+-See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full playbook, including object-overload → generic-overload redirects, generated-interception suppressors, intentional scanning boundaries, migration analyzers, feature-guard switches and the guard shapes the linker removes, removal verification, and temporary warning-approval baselines.
++Inside the `/dotnet-upgrade:dotnet-aot-compat` ceremony, its no-suppression rule governs and covers
++`IL4000` too, so do not introduce a feature guard there. Outside it, a justified leaf
++`[UnconditionalSuppressMessage]` with a proven invariant and a `Justification` is allowed.
 +
-+See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full playbook, including object-overload → generic-overload redirects, generated-interception suppressors, intentional scanning boundaries, migration analyzers, and strict-mode precedence.
++See [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md) for the full playbook, including object-overload → generic-overload redirects, generated-interception suppressors, intentional scanning boundaries, and migration analyzers.
  
  ## Reference Files
+ 
+ - [feature-switch-guards-reference.md](feature-switch-guards-reference.md): Feature switches as trimming guards — `[FeatureSwitchDefinition]` + `[FeatureGuard]`, `IL4000`, build-targets defaults, the guard shapes the linker removes, design rules, older target frameworks, and verifying that guarded code is removed from published output.
  
  - [trimming-attributes-reference.md](trimming-attributes-reference.md): The complete attribute catalog — `RequiresUnreferencedCode`, `RequiresDynamicCode`, `DynamicallyAccessedMembers` (full `DynamicallyAccessedMemberTypes` list), `UnconditionalSuppressMessage`, `DynamicDependency` — each with intent, exact signature, and rules, plus the `IL2xxx`/`IL3xxx` warning-code table.
 -- [aot-trimming-playbook-reference.md](aot-trimming-playbook-reference.md): The full pattern playbook — source generators vs reflection, trimming-safe islands and capability guards, separating safe/unsafe code, System.Text.Json source generation, object-overload → generic-overload redirects with `[OverloadResolutionPriority]` and opt-in analyzers, migration analyzers, warning-approval baselines, known gotchas, and the full generation checklist.
@@ -122,10 +130,11 @@ index f096afe..3439276 100644
 +1. **Project** — trim/AOT analysis is already in effect for the code in scope, or you are creating a new library that declares `IsTrimmable`/`IsAotCompatible`, or turning on `PublishTrimmed`/`PublishAot` in an app; otherwise route the user to the manual ceremony. Zero warnings on publish.
  2. **Make reflection visible (or replace it)** — annotate the reflection you keep (`DynamicallyAccessedMembers`/`RequiresUnreferencedCode`/`RequiresDynamicCode`); replace it with source generators, generic (`typeof(T)`) APIs, or `[UnsafeAccessor]` only where you want the reflective surface gone.
  3. **Annotate** — narrowest `DynamicallyAccessedMembers` on every `Type`/`string` source; propagate through the chain; `[RequiresUnreferencedCode]`/`[RequiresDynamicCode]` on unsafe entry points.
- 4. **Isolate** — keep unsafe reflective/emit code behind a boundary; gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`, and separate *trimming* paths with `#if` or annotations.
- 5. **Suppress** — only with `[UnconditionalSuppressMessage]` + justification at invariant-proven leaves; never `#pragma`/`SuppressMessage`.
--6. **Verify** — publish trimmed and AOT, run analyzers, and lock the warning surface with an approval baseline.
-+6. **Verify** — publish trimmed and AOT, run analyzers, and confirm zero warnings.
+-4. **Isolate** — keep unsafe reflective/emit code behind a boundary; gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`, and *trimming* paths with a `[FeatureGuard]` feature switch that the build turns off for trimmed apps.
++4. **Isolate** — keep unsafe reflective/emit code behind a boundary; gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`, and separate *trimming* paths with annotations or, where a library reflects on its own, a `[FeatureGuard]` feature switch that the build turns off for trimmed apps.
+ 5. **Suppress** — only with `[UnconditionalSuppressMessage]` + justification at invariant-proven leaves; never `#pragma`/`SuppressMessage` for `IL2xxx`/`IL3xxx` warnings (the analyzer-only `IL4000` on a feature guard is the exception).
+-6. **Verify** — a clean build is not a clean publish: publish trimmed and AOT with the defaults and fail on any `IL` warning; in an unrooted trimmed publish, assert guarded members are absent from the managed output; in an opt-in publish, expect them kept with `IL2026` at the guarded call sites; use an approval baseline only while migrating.
++6. **Verify** — a clean build is not a clean publish: publish trimmed and AOT with the defaults and confirm zero `IL` warnings. Only when you added a feature switch: in an unrooted trimmed publish, confirm guarded members are absent from the managed output; in an opt-in publish, expect them kept with `IL2026` at the guarded call sites.
  
  ## References
  
@@ -135,7 +144,7 @@ index f096afe..3439276 100644
  - [Native AOT deployment](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
  - [ILLink error codes](https://github.com/dotnet/runtime/blob/main/docs/tools/illink/error-codes.md)
 diff --git a/aot-trimming-playbook-reference.md b/aot-trimming-playbook-reference.md
-index 1d1ed9d..f4d4e77 100644
+index 9e87e6b..89d4719 100644
 --- a/aot-trimming-playbook-reference.md
 +++ b/aot-trimming-playbook-reference.md
 @@ -10,20 +10,19 @@ Patterns for making reflection-heavy .NET code trimming-safe and AOT-compatible,
@@ -146,7 +155,7 @@ index 1d1ed9d..f4d4e77 100644
  8. [System.Text.Json source generation](#systemtextjson-source-generation)
  9. [Migration analyzers](#migration-analyzers)
  10. [Object overloads to generic overloads](#object-overloads-to-generic-overloads)
- 11. [Strict-mode feature flag (AppContext switch)](#strict-mode-feature-flag-appcontext-switch)
+ 11. [Feature switch as a trimming guard](#feature-switch-as-a-trimming-guard)
 -12. [Warning-approval baseline](#warning-approval-baseline)
 -13. [MSBuild property reference](#msbuild-property-reference)
 -14. [Known gotchas](#known-gotchas)
@@ -162,12 +171,31 @@ index 1d1ed9d..f4d4e77 100644
  **General rule:** reflection is fine in JIT scenarios, and you can often keep it and annotate it instead (see the DAM section). Use this technique when you *want the reflective surface gone* — for example, a public registration API you do not want to ship with `[RequiresUnreferencedCode]`. The only way to *eliminate* a warning class is to remove the reflection: replace runtime discovery — `Assembly.GetTypes()`, `AppDomain` scanning, `Activator.CreateInstance(Type)`, `type.GetMethod("name")` — with a source generator that emits direct type references at compile time.
  
  **Shape of the pattern:**
-@@ -470,39 +469,16 @@ AppContext.SetSwitch("MyLibrary.StrictMode", true);
- - Make failures **actionable** — point at the generated registration, the generic overload, or the explicit `Register<T>()` API that closes the gap.
- - It complements the compile-time analyzer: the analyzer catches what it can see, strict mode catches what it cannot (runtime-discovered types).
- - It only fits when the library already has a registration / compile-time-manifest concept. With nothing to be "strict" about, the pattern does not apply.
- - `[FeatureSwitchDefinition]` is available from .NET 9. On older TFMs, declare the same static `bool` property and read `AppContext.TryGetSwitch` directly — you lose only the trim-time substitution.
- - Feature switches complicate unit testing and code sharing (different app configurations can disagree on the value). Prefer structuring APIs so trimming happens naturally; reserve switches for when API changes are not feasible.
+@@ -302,17 +301,17 @@ public static class TypeMapperFactory
+     }
+ }
+ ```
+ 
+ **Rules:**
+ - The safe island must be genuinely reflection-free. If the safe path still calls `Activator.CreateInstance(Type)` or enumerates members, it is not an island — fix it or annotate it.
+ - Put the right attribute on the unsafe island's public surface — `[RequiresDynamicCode]` for emit, `[RequiresUnreferencedCode]` for reflection-by-name — so any direct use is warned.
+ - `RuntimeFeature.IsDynamicCodeSupported` only justifies suppressing the *dynamic-code* warning (`IL3050`); it does **not** cover trimming (a trimmed JIT app returns `true`). If the unsafe island also reflects by name/type, annotate that path (`[RequiresUnreferencedCode]`/DAM) and select it behind a [trimming guard](feature-switch-guards-reference.md) as well, with the two checks as nested `if` statements: the linker does not reliably remove branches guarded by `&&`. Keep the selection at the factory, not scattered across the codebase.
+-- Audit existing suppressions whose justification is `IsDynamicCodeSupported` but whose warning is `IL2026`. Each one is code that runs unchecked in trimmed JIT apps.
++- A suppression whose justification is `IsDynamicCodeSupported` but whose warning is `IL2026` is not valid: its code runs unchecked in trimmed JIT apps.
+ - The safe island must keep the behavior callers rely on. A safe object factory that uses `RuntimeHelpers.GetUninitializedObject` skips constructors and property initializers; if the unsafe one ran them, invoke the public parameterless constructor through an annotated `Type` (`PublicParameterlessConstructor`), and fall back to uninitialized objects only without one.
+ - The safe island can also *throw* for unsupported shapes (for example, mapping an interface/abstract type) rather than silently doing the wrong thing — fail fast with actionable guidance.
+ 
+ ---
+ 
+ ## Separating trimming-unsafe from trimming-safe code
+ 
+ **General rule:** do not sprinkle suppressions across a class. Pull the unsafe reflection into its own type or its own guarded region, so the rest of the code stays clean and the boundary is obvious.
+@@ -424,39 +423,16 @@ public void Process(object value, Type valueType) { /* known logical type, no em
+ ## Feature switch as a trimming guard
+ 
+ **General rule:** gate reflection-based features the library performs on its own (scanning, loading types by name, runtime code generation) with one positive feature switch carrying `[FeatureSwitchDefinition]` and `[FeatureGuard(typeof(RequiresUnreferencedCodeAttribute))]`. The package's build targets set it to `false` for trimmed and Native AOT executables, the linker removes the guarded `[RequiresUnreferencedCode]` members, and no call-site suppressions remain.
+ 
+ See [feature-switch-guards-reference.md](feature-switch-guards-reference.md) for the declaration (including `IL4000`), build targets, the guard shapes the linker removes, design rules, older target frameworks, testing, and how to verify removal in published output.
  
  ---
  
@@ -202,7 +230,21 @@ index 1d1ed9d..f4d4e77 100644
  | --- | --- |
  | `IsTrimmable` | Declares the assembly trim-compatible; enables trim warnings during its build. |
  | `IsAotCompatible` | Declares AOT compatibility; implies `IsTrimmable`, `EnableTrimAnalyzer`, `EnableSingleFileAnalyzer`, `EnableAotAnalyzer`. |
-@@ -539,21 +515,22 @@ This is the same idea as snapshot testing: the baseline documents known debt and
+@@ -483,55 +459,56 @@ This is the same idea as snapshot testing: the baseline documents known debt and
+ ---
+ 
+ ## Known gotchas
+ 
+ - **`#pragma warning disable` / `[SuppressMessage]` do not work** for trim/AOT warnings — they are not persisted in IL and the linker ignores them. Only `[UnconditionalSuppressMessage]` works.
+ - **DAM on a method means `this`**, not the return value. Use `[return: DynamicallyAccessedMembers(...)]` for returns.
+ - **DAM on a property** propagates to the backing field; annotate the property, not the getter/setter.
+ - **Boxing drops the flow.** Storing a `Type` in `object`/`object[]`/untyped collections loses the DAM annotation. Pass the `Type` through its own annotated parameter, or wrap it in a `readonly record struct` whose `Type` property carries the annotation and store the wrapper. A positional record also needs the annotation on its constructor parameter, and its generated `Deconstruct` drops it; prefer `init` properties and read the property.
+-- **A clean build is not a clean publish.** `IsAotCompatible` runs the Roslyn analyzers, which cover only part of what ILLink checks. Warnings such as `IL2057` on a `Type.GetType` fed by a dictionary value, or `IL2110` on an `[UnsafeAccessor]` to an annotated field, can surface only at publish. Publish in CI.
++- **A clean build is not a clean publish.** `IsAotCompatible` runs the Roslyn analyzers, which cover only part of what ILLink checks. Warnings such as `IL2057` on a `Type.GetType` fed by a dictionary value, or `IL2110` on an `[UnsafeAccessor]` to an annotated field, can surface only at publish.
+ - **`IsDynamicCodeSupported` is not a trimming guard.** A trimmed JIT app has dynamic code, so an `IL2026` suppression justified by it runs the reflection unchecked under trimming. Use a [feature guard](feature-switch-guards-reference.md).
+ - **Third-party annotations can be incomplete.** A library may mark an API `[RequiresUnreferencedCode]` but not `[RequiresDynamicCode]` even though it emits IL (in FastExpressionCompiler 6.0.0, `CompileFast` uses `DynamicMethod` and carries only the trimming attribute). Check both concerns yourself and guard with `RuntimeFeature.IsDynamicCodeSupported` as well.
+ - **Overrides/interface implementations must match.** `[RequiresUnreferencedCode]` (`IL2046`), `[RequiresDynamicCode]` (`IL3051`), and DAM annotations must be identical across base/override/interface — a primary reason to avoid annotating `virtual`/interface members.
+ - **`DynamicallyAccessedMemberTypes.All` is expensive** and can cascade into new warnings when preserved members themselves carry `[RequiresUnreferencedCode]`.
  - **Reflection in a static constructor** propagates warnings to every member of the class; annotate the type instead.
  - **A suppression is invalid** if the reflected member is reachable only by a normal (non-reflective) call — it may be inlined/renamed/moved. The member must be a genuine reflection target elsewhere.
  - **Generic APIs are your friend.** A `typeof(T)` in a generic method is statically visible; a `Type` instance passed at runtime is not. Prefer generic overloads over `Type` parameters wherever the type is known at compile time.
@@ -228,19 +270,27 @@ index 1d1ed9d..f4d4e77 100644
     - Add `AddType<T>()`/`Register<T>()` explicit-registration overloads for types the generator cannot see.
  
  3. **Annotate what remains**
-@@ -565,14 +542,14 @@ When introducing trimming/AOT support or resolving warnings:
-    - Gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`; separate *trimming* paths with `#if` or annotations (there is no runtime trimming flag).
+    - Narrowest `DynamicallyAccessedMembers` on every `Type`/`string` source; re-declare through the chain.
+    - `[RequiresUnreferencedCode]` on reflection-by-name paths; `[RequiresDynamicCode]` on emit/dynamic paths; propagate to public entry points.
+ 
+ 4. **Isolate the unsafe**
+    - Move reflection/emit behind an interface with a safe alternative.
+-   - Gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`; gate *trimming* paths with a positive feature switch carrying `[FeatureSwitchDefinition]` and `[FeatureGuard(typeof(RequiresUnreferencedCodeAttribute))]`, turned off by the package's build targets for trimmed and AOT executables.
++   - Gate *dynamic-code* paths with `RuntimeFeature.IsDynamicCodeSupported`; separate *trimming* paths with annotations or, where a library reflects on its own and the user agrees, with a positive feature switch carrying `[FeatureSwitchDefinition]` and `[FeatureGuard(typeof(RequiresUnreferencedCodeAttribute))]`, turned off by the package's build targets for trimmed and AOT executables.
+    - Use guard shapes the linker removes: an `if` with the call inside, or an inline `throw`/`return`; not `&&`/`||` with another condition, not a `[DoesNotReturn]` helper alone, and not inside `async` methods or iterators.
     - Keep the safe path genuinely reflection-free; fail fast on unsupported shapes.
  
  5. **Suppress minimally**
     - Only `[UnconditionalSuppressMessage]` with a mandatory, invariant-stating justification, at a leaf.
     - For generated interception, use a narrowly matched `DiagnosticSuppressor` and test intercepted and non-intercepted calls separately.
-    - Never `#pragma`/`[SuppressMessage]`.
+    - Never `#pragma`/`[SuppressMessage]` for `IL2xxx`/`IL3xxx` warnings; the analyzer-only `IL4000` on a feature guard is the exception.
  
 -6. **Verify and lock**
 +6. **Verify and enforce**
-    - Publish trimmed and AOT test apps that root the library (`TrimmerRootAssembly`).
+    - Publish trimmed and AOT test apps that root the library (`TrimmerRootAssembly`), and fail on any `IL\d{4}` warning.
+-   - Assert that guarded members are absent from a default trimmed publish and present in an opt-in publish, using the packed package so its build targets apply and a separate project directory per switch value.
 -   - Use an approval baseline only while migrating; once warnings are resolved, enforce a zero-warning project build and remove the baseline.
++   - Only when you added a feature switch: confirm that guarded members are absent from a default trimmed publish and present in an opt-in publish, using the packed package so its build targets apply and a separate project directory per switch value.
 +   - Enforce a zero-warning project build through the project analyzers and publish validation.
     - Add a migration analyzer + code fix when retiring reflective public APIs.
  

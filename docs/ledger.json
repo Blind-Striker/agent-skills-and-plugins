@@ -1655,6 +1655,7 @@
   "deniz-dotnet-general/skill/blazing-fast-dotnet": {
     "source": "blazing-fast-dotnet",
     "invocation": "both",
+    "body": "patch",
     "description": "Make a measured .NET 10/11 workload faster when the cost is in the runtime, GC, threading or configuration: profile with dotnet-counters, dotnet-trace or perf, read JIT disassembly, and tune GC, ThreadPool, lock contention, ASP.NET Core and NativeAOT settings. Not for scanning code for anti-patterns (analyzing-dotnet-performance), BenchmarkDotNet (microbenchmarking) or SIMD (vectorization).",
     "claude": {
       "artifacts": [

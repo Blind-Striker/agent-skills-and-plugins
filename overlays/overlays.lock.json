@@ -108,8 +108,8 @@
   "deniz-dotnet-general/aot-trimming": {
     "source": "dotnet-skills/skills/aot-trimming",
     "files": {
-      "SKILL.md": "f096afeb5730f216de77d6daca3154d60199d414",
-      "aot-trimming-playbook-reference.md": "1d1ed9d4d4235fff4ef1d0df3ad053e91e8ca327"
+      "SKILL.md": "01f17a1f3155fbaa6b005934fb7c6ab29c6e4df5",
+      "aot-trimming-playbook-reference.md": "9e87e6bd8003b22f72e2c4bd9c680ebeee7f110d"
     }
   },
   "deniz-dotnet-general/api-design": {
@@ -121,9 +121,8 @@
   "deniz-dotnet-general/blazing-fast-dotnet": {
     "source": "blazing-fast-dotnet",
     "files": {
-      "SKILL.md": "65829c5c257b82e555cd66a5667fada60649a6f0"
-    },
-    "frontmatter": true
+      "SKILL.md": "4cbdb2da14f8cb1e2be1b6ae72cb59846360ca4d"
+    }
   },
   "deniz-dotnet-general/check-bin-obj-clash": {
     "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/check-bin-obj-clash",
@@ -197,7 +196,7 @@
     },
     "mergeSources": {
       "dotnet-skills/skills/aot-trimming": {
-        "aot-trimming-playbook-reference.md": "1d1ed9d4d4235fff4ef1d0df3ad053e91e8ca327"
+        "aot-trimming-playbook-reference.md": "9e87e6bd8003b22f72e2c4bd9c680ebeee7f110d"
       }
     }
   },
@@ -229,7 +228,7 @@
   "deniz-dotnet-general/dotnet-slopwatch": {
     "source": "dotnet-skills/skills/slopwatch",
     "files": {
-      "SKILL.md": "0738989e9dbd1cbf8ab69b46590335c00a91788b"
+      "SKILL.md": "e13004a16f12d458c46099be06c66e1bee6e7eec"
     }
   },
   "deniz-dotnet-general/dotnet-trace-collect": {
@@ -356,7 +355,7 @@
   "deniz-dotnet-general/opentelemetry-net-instrumentation": {
     "source": "dotnet-skills/skills/opentelementry-dotnet-instrumentation",
     "files": {
-      "SKILL.md": "78153206a0dc3baabd154a2250f3bb36af173981"
+      "SKILL.md": "0af960d4e548f7149b005cfc455d5bcaea0346aa"
     }
   },
   "deniz-dotnet-general/package-management": {

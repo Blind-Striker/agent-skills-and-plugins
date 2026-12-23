@@ -26,11 +26,20 @@ This skill focuses on optimizing .NET applications for maximum performance, prov
 - [Best practices for high-performance C# code](#best-practices-for-high-performance-c-code)
   - [Quick tips](#quick-tips)
   - [Strings and globalization](#strings-and-globalization)
-  - [Contention on shared state](#contention-on-shared-state)
-    - [False sharing](#false-sharing)
-  - [Safe vectorization (SIMD or SWAR)](#safe-vectorization-simd-or-swar)
+  - [Thread pool starvation](SKILL-CONTINUATION.md#thread-pool-starvation)
+  - [Async and runtime-async](SKILL-CONTINUATION.md#async-and-runtime-async)
+  - [Contention on shared state](SKILL-CONTINUATION.md#contention-on-shared-state)
+    - [False sharing](SKILL-CONTINUATION.md#false-sharing)
+  - [Helping the JIT optimize](SKILL-CONTINUATION.md#helping-the-jit-optimize)
+  - [Safe vectorization (SIMD or SWAR)](SKILL-CONTINUATION.md#safe-vectorization-simd-or-swar)
+    - [Span.Slice and range syntax](SKILL-CONTINUATION.md#spanslice-and-range-syntax)
   - [Generic specialization via static abstract members](SKILL-CONTINUATION.md#generic-specialization-via-static-abstract-members)
 - [ASP.NET Core](SKILL-CONTINUATION.md#aspnet-core)
+  - [Hosting and logging](SKILL-CONTINUATION.md#hosting-and-logging)
+  - [JSON and response writing](SKILL-CONTINUATION.md#json-and-response-writing)
+  - [Routing and middleware](SKILL-CONTINUATION.md#routing-and-middleware)
+  - [Kestrel socket transport](SKILL-CONTINUATION.md#kestrel-socket-transport)
+  - [Beyond benchmarks](SKILL-CONTINUATION.md#beyond-benchmarks)
 - [Magic knobs to Tune .NET Performance](SKILL-CONTINUATION.md#magic-knobs-to-tune-net-performance)
 - [NativeAOT-specific tuning](SKILL-CONTINUATION.md#nativeaot-specific-tuning)
 - [General notes](SKILL-CONTINUATION.md#general-notes)
@@ -43,6 +52,7 @@ Install the tools with:
 ```sh
 dotnet tool install -g dotnet-counters
 dotnet tool install -g dotnet-trace
+dotnet tool install -g dotnet-stack
 dotnet tool install -g dotnet-symbol
 ```
 
@@ -56,7 +66,15 @@ dotnet-counters monitor -p <pid> --counters System.Runtime,Microsoft.AspNetCore.
 dotnet-counters collect -p <pid> --format csv -o counters.csv      # save for post-processing
 ```
 
-See the `System.Runtime` [built-in metrics](https://learn.microsoft.com/dotnet/core/diagnostics/built-in-metrics-runtime) (.NET 9+) for what each counter means.
+See the `System.Runtime` [built-in metrics](https://learn.microsoft.com/dotnet/core/diagnostics/built-in-metrics-runtime) (.NET 9+) for what each counter means. Typical readings:
+
+| Symptom | Counters | Next step |
+| --- | --- | --- |
+| Low CPU, rising latency | `dotnet.thread_pool.queue.length` grows, `dotnet.thread_pool.thread.count` keeps creeping up | [Thread pool starvation](SKILL-CONTINUATION.md#thread-pool-starvation) |
+| Throughput doesn't scale with cores | `dotnet.monitor.lock_contentions` rate | `dotnet-trace --clrevents contention`, [Contention on shared state](SKILL-CONTINUATION.md#contention-on-shared-state) |
+| High CPU, much of it in GC | `dotnet.gc.pause.time`, `dotnet.gc.collections` (gen2 share), `dotnet.gc.heap.total_allocated` rate | `gc-verbose` under [dotnet-trace](#dotnet-trace), then the GC rows in [Magic knobs](SKILL-CONTINUATION.md#magic-knobs-to-tune-net-performance) |
+| Unexplained slow requests | `dotnet.exceptions` rate | `dotnet-trace --clrevents exception` |
+| Numbers still drifting | `dotnet.jit.compiled_methods` still growing | Not at steady state yet: warm up longer |
 
 ## dotnet-trace
 
@@ -66,6 +84,7 @@ See the `System.Runtime` [built-in metrics](https://learn.microsoft.com/dotnet/c
 dotnet-trace collect -p <pid> --duration 00:00:00:10    # default profiles: dotnet-common + dotnet-sampled-thread-time
 dotnet-trace collect -p <pid> --profile gc-verbose      # GCs + sampled allocations: which types/stacks allocate
 dotnet-trace collect -p <pid> --clrevents contention    # lock contention events with stacks
+dotnet-trace collect -p <pid> --providers Microsoft-Windows-DotNETRuntime:0x80000000000:4  # .NET 10+: randomized allocation sampling, cheaper than gc-verbose
 dotnet-trace collect -- ./MyApp arg1                    # trace from startup
 dotnet-trace list-profiles
 
@@ -73,6 +92,8 @@ dotnet-trace report trace.nettrace topN -n 20           # top methods (exclusive
 dotnet-trace report trace.nettrace topN -n 20 --inclusive
 dotnet-trace convert trace.nettrace --format Speedscope # open in https://www.speedscope.app
 ```
+
+On Linux with kernel 6.4+ and root, `dotnet-trace collect-linux` (.NET 10+) records native, kernel and managed frames in one trace without the `perf` setup below.
 
 For more tips on using `dotnet-trace`, refer to the [dotnet-trace collection skill](https://raw.githubusercontent.com/dotnet/skills/refs/heads/main/plugins/dotnet-diag/skills/dotnet-trace-collect/SKILL.md).
 
@@ -88,6 +109,8 @@ DOTNET_PerfMapStubGranularity=3
 DOTNET_JitFramed=1
 DOTNET_EnableWriteXorExecute=0
 ```
+
+`DOTNET_PerfMapEnabled` has an overhead of its own: set it for the profiling run only, not for the runs you take throughput numbers from.
 
 What to profile depends on the scenario. Typically it's steady-state performance, so wait until the process is properly warmed up (e.g. 1 minute), then attach and collect traces:
 
@@ -127,9 +150,12 @@ For simple functions, create a self-contained console application that calls the
 
 ## Popular low-level problems
 
-- Cache contention and false sharing in multi-threaded code. Fix with per-thread data and padding (see [False sharing](#false-sharing)).
+- Cache contention and false sharing in multi-threaded code. Fix with per-thread data and padding (see [False sharing](SKILL-CONTINUATION.md#false-sharing)).
 - Bounds checks not being elided by the JIT.
+- Redundant computations that the JIT doesn't hoist out of loops or remove through common subexpression elimination (CSE).
 - Store-to-load forwarding stalls, e.g. writing a struct field by field and reading it back with a wider load.
+- Huge methods (giant `switch`, generated code, heavy inlining) running out of JIT-tracked locals (1024 by default, including JIT temps). Locals over the limit are untracked: they stay on the stack and miss most optimizations. Near the limit, the JIT also stops inlining (`too many locals` in inlining-failure events). Disasm shows lots of stack spills. Split the method, or try `DOTNET_JitMaxLocalsToTrack=0x10000` (see the knobs table).
+- Register spills across calls in hot loops: even a rarely taken `[NoInlining]` call inside a loop caps live loop variables to x64's callee-saved registers (5 on Unix, 7 on Windows), spilling the rest to the stack every iteration.
 - Bad data locality causing cache misses.
 - Code alignment noise. Loop or branch placement, Intel JCC erratum - not something we can control, just to keep in mind when analyzing performance variations.
 - GC's alignment is 8 bytes (64-bit), which might not be suitable for SIMD optimizations (e.g. AVX512 might penalize every load/store if misaligned since the cache line is 64 bytes).
@@ -150,14 +176,17 @@ DOTNET_JitDisasmOnlyOptimized=1    # show only Tier-1/FullOpts code
 > [!TIP]
 > Set them only for the app process, not for `dotnet run`, which would also dump the SDK's own methods.
 
-- A method is compiled several times as it tiers up. Judge the last version: header `; Tier1 code` (or `; Tier1-OSR code` / `; FullOpts code`), ideally with `; optimized using Dynamic PGO`. `; Tier0 code` and `; Instrumented Tier0 code` are unoptimized.
+- A method is compiled several times as it tiers up. Judge the last version: header `; Tier1 code` (or `; Tier1-OSR code` / `; FullOpts code`), ideally with `; optimized using Dynamic PGO`. `; Tier0 code` and `; Instrumented Tier0 code` are unoptimized. Methods with `stackalloc` stay at `Tier0-FullOpts` (`Synthesized PGO`), hitting a long loop on call #1 triggers `Tier1-OSR` before Dynamic PGO data is collected (warm up with 30+ short calls first), and newly JITted methods reset the 100 ms tiering timer.
 - BCL methods precompiled with ReadyToRun show up only once they get hot and are re-jitted at Tier1.
 - NativeAOT: pass the same options to ILC, e.g. `<IlcArg Include="--codegenopt:JitDisasm=Test" />` and `<IlcArg Include="--codegenopt:JitStdOutFile=jit.txt" />`.
+- Inlining decisions: `DOTNET_JitPrintInlinedMethods` needs a Checked JIT. On the Release runtime, collect the `MethodJitInliningSucceeded`/`MethodJitInliningFailed` events (with the reason) via `dotnet-trace collect --providers Microsoft-Windows-DotNETRuntime:0x1000:5`.
 
 # Best practices for high-performance C# code
 
 > [!IMPORTANT]
 > Only safe C# code is considered in these best practices. Unsafe code is highly discouraged and not covered here.
+
+Apply these tips only to code that the task covers and that a measurement shows to be hot, one change at a time.
 
 ## Quick tips
 
@@ -165,7 +194,7 @@ DOTNET_JitDisasmOnlyOptimized=1    # show only Tier-1/FullOpts code
 - Use [`[LoggerMessage]`](https://learn.microsoft.com/dotnet/core/extensions/logging/source-generation) source-generated logging to avoid template parsing, boxing, and temporary allocations. Still guard expensive argument computation with `IsEnabled`.
 - Use [`[GeneratedRegex]`](https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-source-generators) for compile-time-known patterns instead of runtime pattern compilation. Preserve options, culture, and match timeouts.
 - Prefer optimized bulk APIs over handwritten loops: `Span.CopyTo`, `Clear`, `Fill`, `SequenceEqual`, and `IndexOf` already have specialized implementations, including SIMD where appropriate.
-- Use RVA-backed spans `static ReadOnlySpan<long> RVA => [1, 2, 3];` for immutable data (only primitives, e.g., `long`, `byte`, `char`) - the data will be embedded into metadata, and the JIT will be able to perform constant folding on it.
+- Use RVA-backed spans `static ReadOnlySpan<long> RVA => [1, 2, 3];` for immutable data (only primitives, e.g., `long`, `byte`, `char`) - the data will be embedded into metadata, the JIT can constant-fold it without static-base checks, and indexing a 256-entry RVA span by `byte` eliminates the bounds check too.
 - Prefer static lambdas and state-passing overloads in hot paths to avoid capturing closures.
 - Parse and format UTF-8 directly: numeric `TryParse(ReadOnlySpan<byte>, ...)` and `TryFormat(Span<byte>, ...)` avoid intermediate strings and UTF-8/UTF-16 transcoding. Preserve culture and formatting semantics.
 - Cache `SearchValues<char>` / `SearchValues<byte>` for repeated searches against fixed sets; use `SearchValues<string>` for multi-substring searches. Construction has a cost, so do not create these per call.
@@ -175,164 +204,37 @@ DOTNET_JitDisasmOnlyOptimized=1    # show only Tier-1/FullOpts code
 - Try [`TensorPrimitives`](https://learn.microsoft.com/dotnet/api/system.numerics.tensors.tensorprimitives) before hand-vectorizing numeric operations. Its span-based implementations handle SIMD and tails; prefer it over manual SIMD loops or LINQ for things like finding min/max, sums, etc.
 - Prefer [`[LibraryImport]`](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation) over `[DllImport]` for supported signatures to generate marshalling at build time; both `DllImport` and `LibraryImport` require `AllowUnsafeBlocks=true` under unsafe-v2, but if interop is not avoidable, `LibraryImport` is generally preferred.
 - Use `static readonly` flags for genuinely immutable process-wide configuration. Optimized JIT code can fold their values and eliminate disabled branches.
-- Cache fields in locals in hot loops (`var items = _items;`). The JIT often can't do it for you: calls and stores through references may modify the field, and the memory model restricts hoisting reads. Locals also enable bounds check elimination for arrays/spans.
+- Cache fields in locals in synchronous hot loops (`var items = _items;`). The JIT often can't do it for you: calls and stores through references may modify the field, and the memory model restricts hoisting reads. Locals also enable bounds check elimination for arrays/spans. **Exception:** do *not* copy fields into locals that stay live across an `await`, as `this` is already captured and extra live locals bloat the async state machine or runtime-async continuation.
 - Consider `Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping` for UTF-8 JSON-only responses ([documentation](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/character-encoding#serialize-all-characters)). Never embed its raw output in HTML or `<script>`; any custom encoder disables STJ's generated serialization fast path, so benchmark rather than assuming the gains add up.
 - Create `JsonSerializerOptions` once and reuse it (CA1869). A new instance with the same settings still pays a global cache lookup; one that also creates converter instances (`Converters = { new JsonStringEnumConverter() }`) misses that cache, since converters compare by reference, and rebuilds metadata for every type it touches on each call.
-- For most bit/byte manipulations, prefer the built-in `BitOperations`, `BinaryPrimitives`, `BitConverter` or static numeric helpers such as `uint.Log2`, `uint.PopCount`, `uint.TrailingZeroCount`, etc.
-- Span/ReadOnlySpan have a lot of useful extension methods via `MemoryExtensions` such as `SequenceEqual`, `IndexOf`, `IndexOfAnyExcept`, `LastIndexOf`, `StartsWith`, `CommonPrefixLength`, and a lot more - prefer these APIs over manual loops or vectorization.
+- For most bit/byte and hex manipulations, prefer `BitOperations`, `BinaryPrimitives`, `BitConverter`, SIMD-vectorized `Convert.FromHexString` / `Convert.ToHexStringLower` (up to ~9x faster than scalar hex loops on non-repeating inputs), or static numeric helpers such as `uint.Log2`, `uint.Log10` (.NET 11+, exact and division-free; the digit count is `uint.Log10(x) + 1`), `uint.PopCount`, and `uint.TrailingZeroCount`.
+- Span/ReadOnlySpan have many optimized extension methods via `MemoryExtensions` (`SequenceEqual`, `IndexOf`, `IndexOfAnyExcept`, `IndexOfAnyWhiteSpace` / `IndexOfAnyExceptWhiteSpace` in .NET 11+, `LastIndexOf`, `StartsWith`, `CommonPrefixLength`) - prefer these over manual loops. Prefer `span.Contains(x)` over `span.IndexOf(x) >= 0` when the index is not needed, as it skips trailing-zero lane extraction after a SIMD match.
 - Don't pin benchmarks to a single core - doing so might significantly affect internal VM heuristics (e.g. tiered compilation timing).
 - For BenchmarkDotNet methodology, see the [dotnet/runtime microbenchmark skill](https://github.com/dotnet/runtime/blob/main/.github/skills/microbenchmark/SKILL.md).
 - `AggressiveOptimization` is usually a deoptimization.
 - Overusing `AggressiveInlining` may hurt performance (e.g. by exhausting the inliner's time budget or increasing the number of tracked local variables).
-- Moving rarely taken paths (grow/resize, slow fallback) into a separate method marked with  `[MethodImpl(MethodImplOptions.NoInlining)]` may improve performance (as `List<T>.Add` does with `AddWithResize`), but it may also hinder escape analysis.
+- Moving rarely taken paths (grow/resize, slow fallback) into a separate method marked with `[MethodImpl(MethodImplOptions.NoInlining)]` may improve performance (as `List<T>.Add` does with `AddWithResize`), but it may also hinder escape analysis. Avoid passing hot loop locals by `ref` into that helper (including `Array.Resize(ref arr, ...)`): doing so address-takes them for the whole method, causing stack spills and breaking BCE; return updated `(arr, cursor)` by value instead.
 - Don't put too much data into TLS (Thread-Local Storage) - excessive use can lead to increased memory usage and cache pressure, reducing overall performance (there can be a lot of threads, each with its own copy).
 - Consider `CollectionsMarshal.AsSpan(list)` for `List<T>` (there is no `List<T>.AsSpan()`), or `.AsSpan()` on collections that support it, to avoid unnecessary overhead from bound and covariance checks, and to enable span-based algorithms directly on the collection's underlying memory. Don't add or remove list items while the span is in use.
+- Avoid multidimensional arrays (`T[,]`, `T[,,]`): they are poorly optimized by the JIT (e.g. no bounds check elimination). Prefer a flat `T[]` (`data[row * width + col]`) or jagged `T[][]`.
 - Prefer XXH3 via Microsoft's `System.IO.Hashing.XxHash3` for fast fingerprinting of large blobs. Use `XxHash128` when 128-bit fingerprints are needed. For exact deduplication, verify matches byte for byte. Use cryptographic hashes when security requires them. NOTE: Be careful with data that may contain garbage or uninitialized bytes (e.g. arrays of structs with padding).
+- Split without allocating: `foreach (Range r in span.Split(','))` (.NET 9+) or `span.Split(destinationRanges, ',')`, instead of `string.Split` plus `Substring`.
+- Use `System.Threading.Lock` (.NET 9+) rather than `object` for new `lock` targets.
+- For tiny loop bodies, `Parallel.For` pays a delegate call per element. Iterate ranges instead: `Parallel.ForEach(Partitioner.Create(0, n), range => { for (int i = range.Item1; i < range.Item2; i++) ... })`.
+- `Console.Out` flushes after every write. For heavy output, write through one buffered `Stream`/`StreamWriter` over `Console.OpenStandardOutput()` and flush once at the end. Before .NET 12, `StreamWriter.Write(int/long/double)` allocated a `string` per call, so format into a stack span via `TryFormat` + `writer.Write(span[..written])` (or use `Utf8.TryWrite` into a buffered UTF-8 stream).
+- To read a large file from several threads, use `File.OpenHandle` + `RandomAccess.Read(handle, buffer, fileOffset)`: offset-based, thread-safe, no shared position and no `FileStream` buffering layer.
+- When an API requires a `Stream` (.NET 11+), wrap in-memory data with `ReadOnlyMemoryStream`, `WritableMemoryStream`, `ReadOnlySequenceStream`, or `StringStream(text, Encoding.UTF8)` (encodes on the fly into the caller's read buffer) instead of copying with `.ToArray()` or `Encoding.UTF8.GetBytes`.
+- For in-memory compression (.NET 11+), prefer `ZstandardEncoder`/`ZstandardDecoder` (often 2-15x faster than Brotli/Deflate at comparable ratios) or span-based `GZipEncoder`/`ZLibEncoder`/`DeflateEncoder` over stream wrappers, **but avoid their static `TryCompress`/`TryDecompress` methods in hot loops**: each static call allocates and destroys a full native compression context (`ZSTD_CCtx` / `z_stream`). Reuse an instance per thread and call `.Reset()`.
+- On `HttpClient` (`HttpHeaders`), accessing typed collection properties like `request.Headers.AcceptEncoding` or `response.Content.Headers.ContentEncoding` eagerly allocates wrapper collections even just to check `.Count`. Read via `headers.NonValidated.TryGetValues(...)` and write known-valid headers with `TryAddWithoutValidation`.
 
 ## Strings and globalization
 
 - Prefer ordinal operations. Culture-sensitive comparisons go through ICU, are many times slower than ordinal ones, and are often a correctness bug anyway.
 - Culture-sensitive by default: `string.Compare`, `CompareTo`, `StartsWith(string)`, `EndsWith(string)`, `IndexOf(string)`, `LastIndexOf(string)`, `ToUpper()`, `ToLower()`, and default string sorting (`Array.Sort`, `List<T>.Sort`, `OrderBy`, `SortedDictionary`/`SortedSet` with the default comparer). Pass `StringComparison.Ordinal`/`OrdinalIgnoreCase` or `StringComparer.Ordinal`; analyzers CA1307, CA1309 and CA1310 find these calls.
 - Already ordinal: `==`, `Equals`, `Contains(string)`, `Replace(string, string)`, `IndexOf(char)`, `Split`, `GetHashCode`, and the default `Dictionary`/`HashSet` comparer.
-- Case-insensitive equality: `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` instead of `a.ToLower() == b.ToLower()` (two allocations plus culture rules). For ASCII data, `System.Text.Ascii` has vectorized `EqualsIgnoreCase`, `ToUpper`/`ToLower` (span to span) and `IsValid`.
+- Case-insensitive equality: `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` instead of `a.ToLower() == b.ToLower()` (two allocations plus culture rules). When normalized casing is needed (.NET 11+), `str.ToUpperOrdinal()` / `ToLowerOrdinal()` (and span overloads) match `OrdinalIgnoreCase` 1:1 and return the original `string` without allocating when an ASCII string is already in the target case. For pure ASCII data, `System.Text.Ascii` has vectorized `EqualsIgnoreCase`, `ToUpper`/`ToLower` (span to span) and `IsValid`.
 - `Dictionary<string, T>` / `HashSet<string>` use fast non-randomized hashing only with the default comparer, `StringComparer.Ordinal` or `StringComparer.OrdinalIgnoreCase` (falling back to randomized hashing only on heavy collisions). Any other comparer loses it.
 - Stay in UTF-8 when input and output are UTF-8: search, parse and format `ReadOnlySpan<byte>` directly (`u8` literals, `SearchValues<byte>`, `TryParse`/`TryFormat` on bytes, `Utf8.TryWrite`) and convert to `string` only when needed.
 - If the app needs no culture data, `<InvariantGlobalization>true</InvariantGlobalization>` removes the ICU dependency (faster startup, less memory) and makes culture-sensitive string operations ordinal. This changes behavior, so verify the output.
-
-## Contention on shared state
-
-Writes to one shared location from many threads (`Interlocked.Increment` on a global counter, a shared "total" field, etc.) serialize all of them on a single cache line, so throughput can get *worse* as cores are added. Split the state, update only the local part, and combine on read. Two options:
-
-**1. Per-core stripes** - index an array by `Thread.GetCurrentProcessorId()` (cheap: cached and periodically refreshed). The id is only a hint: threads migrate, and ids can exceed `ProcessorCount` (hence the modulo), so keep `Interlocked` on the stripe - it's almost always uncontended. Fixed memory and allocation-free reads; works with any number of threads (thread pool, request handlers). Stripes must be padded, see [False sharing](#false-sharing).
-
-```cs
-sealed class StripedCounter
-{
-    private readonly PaddedLong[] _stripes = new PaddedLong[Environment.ProcessorCount];
-
-    public void Increment()
-    {
-        PaddedLong[] stripes = _stripes;
-        Interlocked.Increment(ref stripes[(uint)Thread.GetCurrentProcessorId() % (uint)stripes.Length].Value);
-    }
-
-    // Not an atomic snapshot, which is fine for statistics.
-    public long Sum()
-    {
-        PaddedLong[] stripes = _stripes;
-        long sum = 0;
-        for (int i = 0; i < stripes.Length; i++)
-            sum += Volatile.Read(ref stripes[i].Value);
-        return sum;
-    }
-}
-```
-
-**2. `ThreadLocal<T>` with `trackAllValues: true`** - each thread updates its own slot with no atomics at all; sum `Values` on read. `Values` allocates a list and includes values of threads that have already exited, and every thread that ever touched it keeps a slot, so this suits a bounded set of long-lived threads (e.g. `Parallel` workers) where writes vastly outnumber reads. Dispose the `ThreadLocal<T>` when done.
-
-```cs
-private readonly ThreadLocal<long> _count = new(trackAllValues: true);
-
-void OnItem() => _count.Value++;
-long Total() => _count.Values.Sum();
-```
-
-If the work structure allows it, aggregating into plain locals and combining once per task/partition (`Parallel.For` with `localInit`/`localFinally`) is cheaper than both.
-
-### False sharing
-
-Threads writing *different* variables still contend if those variables share a cache line (64 bytes on most x64/arm64 CPUs, 128 bytes on Apple M-series): every write invalidates the line in the other cores' caches. The naive striped counter is the classic case:
-
-```cs
-// 8 longs per 64-byte line: the per-core slots look independent, but cores keep stealing the line from each other.
-long[] stripes = new long[Environment.ProcessorCount];
-Interlocked.Increment(ref stripes[(uint)Thread.GetCurrentProcessorId() % (uint)stripes.Length]);
-```
-
-Fix it by padding each slot so no two hot values can land on the same line:
-
-```cs
-struct PaddedLong
-{
-    public long Value;
-#pragma warning disable CS0169 // padding only
-    private InlineArray8<long> _padding; // 64 bytes: adjacent Values are 72 bytes apart
-#pragma warning restore CS0169
-}
-```
-
-- Most server hardware (all x64 CPUs and Neoverse-based arm64 CPUs such as Cobalt and Graviton) has 64-byte cache lines, so 64 bytes of padding is usually sufficient. Apple M-series CPUs have 128-byte cache lines, so consider padding to 128 bytes there.
-- The same applies to fields of one object written by different threads (e.g. a ring buffer's head and tail indices): put a padding field between them.
-
-## Safe vectorization (SIMD or SWAR)
-
-In .NET 11.0 the JIT got improvements in bounds check elimination and now recognizes the following shape for safely loading and processing multiple elements from an array/span:
-
-```cs
-while (data.Length >= CNS)
-{
-    // JIT knows that the slice has at least CNS elements, so bounds checks can be elided.
-    // e.g.:
-    //  VectorX.Create(data);
-    //  BitConverter.ToInt32(data);
-    //  BinaryPrimitives.ReadInt32LittleEndian(data);
-    //  etc.
-    data = data.Slice(CNS);
-}
-```
-
-For example, the following C# snippet has no bounds checks in .NET 11.0:
-
-```cs
-int Sum(Span<int> data)
-{
-    Vector128<int> sum = default;
-    while (data.Length >= Vector128<int>.Count)
-    {
-        sum += Vector128.Create(data);
-        data = data.Slice(Vector128<int>.Count);
-    }
-    int result = Vector128.Sum(sum);
-    foreach (var t in data)
-        result += t;
-    return result;
-}
-```
-
-.NET 12.0 (Preview 1 or main) extends it to more complex loop shapes (e.g. multiple spans):
-
-```cs
-static bool Equal(ReadOnlySpan<ushort> a, ReadOnlySpan<ushort> b)
-{
-    if (a.Length != b.Length)
-        return false;
-
-    int i = 0;
-    if (Vector128.IsHardwareAccelerated)
-    {
-        for (; i <= a.Length - Vector128<ushort>.Count; i += Vector128<ushort>.Count)
-        {
-            var va = Vector128.Create(a.Slice(i));
-            var vb = Vector128.Create(b.Slice(i));
-            if (va != vb)
-                return false;
-        }
-    }
-
-    for (; i < a.Length; i++)
-    {
-        if (a[i] != b[i])
-            return false;
-    }
-
-    return true;
-}
-```
-^ has no bounds checks for the main loop in .NET 12.0 (Preview 1).
-
-> [!TIP]
-> This only illustrates the loop shape. For this exact task, just call `a.SequenceEqual(b)`.
-
-More info about vectorization and SIMD in .NET can be found in the [official documentation](https://learn.microsoft.com/en-us/dotnet/standard/simd). Also consider using [TensorPrimitives](https://learn.microsoft.com/dotnet/api/system.numerics.tensors.tensorprimitives).
 
 Read [the remaining instructions](SKILL-CONTINUATION.md) to continue.

@@ -116,3 +116,11 @@ test("Antigravity continuation links resolve across the split", () => {
   assert.match(split.body, /\[Details\]\(SKILL-CONTINUATION\.md#details\)/);
   assert.match(split.continuation, /\[Start\]\(SKILL\.md#start\)/);
 });
+
+test("Antigravity splits at an earlier section when the retargeted links make the latest one too large", () => {
+  const links = "[Late](#late)\n".repeat(20);
+  const document = `# Start\n\n${links}\n## Early\n\n${"x".repeat(23_500)}\n\n## Late\n\n${"y".repeat(4000)}`;
+  const split = splitAntigravitySkillBody(document);
+  assert.ok(split);
+  assert.match(split.continuation, /^## Early/);
+});

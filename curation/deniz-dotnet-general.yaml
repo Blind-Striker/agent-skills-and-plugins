@@ -38,7 +38,7 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.19.4
+  version: 0.20.0
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written; code-testing loads it through a
@@ -93,7 +93,10 @@ items:
     # pointer to the manual ceremony, lets only a new library declare the library properties, states
     # that the ceremony's no-suppression rule governs inside it and a justified leaf suppression is
     # allowed outside it, and removes the warning-approval baseline, which moved into
-    # dotnet-aot-compat. The description stays short so that a skill-listing budget keeps its
+    # dotnet-aot-compat. It also extends the ceremony's rule to IL4000, which upstream lets a feature
+    # guard silence, makes a new feature switch and its removal checks wait for the user's agreement,
+    # and drops upstream's orders to audit old suppressions and to publish in CI. The description stays
+    # short so that a skill-listing budget keeps its
     # boundaries: it opens with the app publish switch, states the ceremony's exclusion within its
     # first 130 characters, and keeps the existing-library and in-code-warning qualifiers, which is
     # why it runs a little over the roadmap's 190. It drops upstream's attribute and pattern list,
@@ -605,7 +608,9 @@ items:
     # the tool manifest, because each of those changes the repository or the machine, and an unasked
     # `--update-baseline` would let the model approve its own slop. The commit names its objects, so
     # an executor that commits every task does not read it as a question before each of its commits.
-    # The same guard covers `[SlopwatchSuppress]` and config suppressions. The patch also carries
+    # The same guard covers every suppression form (comment, attribute, config): upstream teaches them
+    # all and lets a blocked LLM decide alone, so that sentence now says to ask. A missing tool or
+    # baseline is reported once and does not stop the task. The patch also carries
     # slopwatch 0.5.0, which upstream's body predates: run the repository's pinned tool
     # (`dotnet tool run slopwatch`) when its tool manifest lists slopwatch, because a plain call runs
     # the global tool and a version gap stops on the baseline; the version-2 baseline and its
@@ -634,13 +639,19 @@ items:
     # the boundary, curator's call: the code scan, BenchmarkDotNet, and SIMD stay with those three
     # neighbours, and this item owns profiling, JIT codegen, runtime and GC knobs, ThreadPool and
     # contention, and ASP.NET and NativeAOT settings. Its body overlaps them in places (quick tips, a
-    # SIMD loop-shape section) and flows as shipped; only the trigger is drawn. Its dotnet-trace link
+    # SIMD loop-shape section) and mostly flows as shipped. Its dotnet-trace link
     # is an external URL to upstream's dotnet-trace-collect, which stays the manual collection
     # ceremony here
     omit:
       - README.md # the usage prose and contribution rules are not a runtime asset; the description
       # carries its on-demand note
       - dummy.cs # an empty class that only marks the repository as C# on GitHub
+      - logo.png # used only by README.md
+    body: patch # one scope sentence limits the tips to code that the task covers and a measurement
+    # shows to be hot; the author's omitted README also asks for a measurement and one change at a time.
+    # One dead link is retargeted and four tips are corrected: the JSON fast path also needs
+    # `Encoder = null`; a stored task may have waiters; MapStaticAssets serves only build-time files; and
+    # uint.Log10 is not a digit count. Drop each one when upstream corrects it
   - source: dotnet-agent-skills/plugins/dotnet-diag/skills/dotnet-trace-collect
     invocation: manual # production artifact-collection ceremony — the curator decides when
     body: patch # user invokes the dump-collection ceremony separately where applicable. The PerfView
@@ -711,6 +722,12 @@ items:
   # --- subsumed / duplicate ---
   - source: dotnet-skills/skills/csharp-type-design-performance
     exclude: true # subset of modern-csharp-coding-standards' own material; two same-job autos would trigger-compete
+  - source: dotnet-skills/skills/csharp-unsafe-code
+    exclude: true # a sound audit and migration guide, but nothing here shows a use for it:
+    # csharp-15 carries the preview memory-safety rules, dotnet-pinvoke native calls, vectorization
+    # SIMD. Its method has no stop for a small edit (inventories, test matrices, benchmarks), and half
+    # of its 94 KB follows a preview. Look again when those rules leave preview, or when a project with
+    # unsafe code starts
   - source: dotnet-skills/skills/verify-email-snapshots
     exclude: true # email-specific subset of snapshot-testing, and misstates Verify's received/verified lifecycle upstream
   - source: dotnet-skills/skills/crap-analysis

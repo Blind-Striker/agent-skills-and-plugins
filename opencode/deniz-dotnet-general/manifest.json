@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.19.4",
-  "digest": "sha256:7036e16688261e32818f311d579670184a6c995c77e40cc7b70f6bc07231ba4d",
+  "version": "0.20.0",
+  "digest": "sha256:8ffc57723e9d3dc7a68b3049e78aed5a0f2fcff5cd72430cb7c0b19cc418ce76",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -17,7 +17,7 @@
       "mode": "100644"
     },
     "agents/deniz-dotnet-general.roslyn-incremental-generator-specialist.md": {
-      "sha256": "sha256:0d1e8f0ad9d05403fae8b2bfa1a08c1ac85ca37927e481d9e6ac5d6295460e5f",
+      "sha256": "sha256:d948bf1f05beaddad61f5f25865c9eb767c07e188808c152ce09c8df7b3603e4",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.analyzing-dotnet-performance/SKILL.md": {
@@ -53,15 +53,19 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.aot-trimming/SKILL.md": {
-      "sha256": "sha256:039f5df15a33a5912e26c37d49693449ba5ccece7e9023318f9e78151fac82c5",
+      "sha256": "sha256:84190058e8bc6220aa683ec658b93ba070f7ef549339d1f36b75b5a5599e247b",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.aot-trimming/aot-trimming-playbook-reference.md": {
-      "sha256": "sha256:65d3e3c6699d7cbc178ff9d0f85ad20a21ef1a9bea9c55a4eeca007a93a9c472",
+      "sha256": "sha256:5fa5288fb9c9f79a1ac32fd790a3d3a9fecd10a41dce85e40221cf5c3dcbf676",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.aot-trimming/feature-switch-guards-reference.md": {
+      "sha256": "sha256:5a5918f872f3e3950db4bf37dc2b959a7bd7ca461ecc7a85b29bec5d475dea33",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.aot-trimming/trimming-attributes-reference.md": {
-      "sha256": "sha256:80d57a9a4efc7c83605f2c8af8408dde3e2d57e67a75af299e655cb76370925f",
+      "sha256": "sha256:aca8e0fa4fc8d012cbd0612f68e442704320a7e7e80b9d476d0767f949c5673e",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.api-design/SKILL.md": {
@@ -73,7 +77,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.blazing-fast-dotnet/SKILL.md": {
-      "sha256": "sha256:d053ed815f9b2db6ca580b8d2eba6ce43a500ace96fb71cacf70045b8706c308",
+      "sha256": "sha256:d9ff9cbd929bb2ebcfbc0496848a55d0f109beec1a75cc746daeb25e9631d5b1",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.build-parallelism/SKILL.md": {
@@ -293,7 +297,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-slopwatch/SKILL.md": {
-      "sha256": "sha256:6b2e969c154f68bbc2d3473a4fab36ca1d2b43c463e39825b8bf51d3a7e81bbc",
+      "sha256": "sha256:8873d5fa44c2ee84000f4feba88ca7117b351fa52f1f0fe31a23f437783b2a85",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-trace-collect/SKILL.md": {
@@ -549,7 +553,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.opentelemetry-net-instrumentation/SKILL.md": {
-      "sha256": "sha256:9e1dce231bb9d06d788799cc569d96bc0d149625f400c3bb19e3c69cce37f043",
+      "sha256": "sha256:568bd0d9eb698dd33157451be1f5984efe9411666a9d656b88b342e8d1757027",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.opentelemetry-net-instrumentation/metrics-and-instruments-reference.md": {
@@ -557,7 +561,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.opentelemetry-net-instrumentation/sdk-resources-and-logs-reference.md": {
-      "sha256": "sha256:81859cc6b1c6468c5754ef486a2c0bc8e0683db30989d0992e5bd2f474a40efa",
+      "sha256": "sha256:39f373508dd2da50a0203fa6bbbc5af569b58447b301a36d9a102e083d20cc83",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.opentelemetry-net-instrumentation/traces-and-propagation-reference.md": {
