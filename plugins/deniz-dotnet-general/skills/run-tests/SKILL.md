@@ -42,9 +42,14 @@ A bare path and a `--` before the test options are valid here too. `--project` a
 | MTP 2.x on SDK 10 or later (current TUnit, xUnit v3 4.x, MSTest 4.x) | `dotnet test` fails with "Testing with VSTest target is no longer supported", whatever `TestingPlatformDotnetTestSupport` says. Use `dotnet run --project <path> -- [test options]`, and name the `global.json` setting above as the lasting fix. |
 | Classic, not SDK-style (`packages.config`) | The repository's script, or `nuget restore`, `MSBuild.exe`, then `vstest.console.exe <dll> /TestCaseFilter:"..." /Logger:trx` in a Developer Command Prompt. Not `dotnet test`. |
 
-A project is MTP if it uses TUnit (always) or xUnit v3, or if MSTest or NUnit sets
+A project is MTP if it uses TUnit (always), or if MSTest or NUnit sets
 `EnableMSTestRunner` or `EnableNUnitRunner`. `MSTest.Sdk` is MTP unless
 `UseVSTest=true`. `Microsoft.NET.Test.Sdk` decides nothing.
+
+xUnit v3 can run on both. In MTP mode it is MTP. In VSTest mode the
+`xunit.runner.visualstudio` adapter runs it as VSTest, unless
+`TestingPlatformDotnetTestSupport=true`; version 4 on SDK 10 or later is the third row.
+`UseMicrosoftTestingPlatformRunner` changes only what `dotnet run` accepts.
 
 If the question is only "VSTest or MTP?", answer it and run nothing. Give the mode,
 the platform that executes the tests, and the framework as separate facts, each

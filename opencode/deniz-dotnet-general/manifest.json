@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
   "version": "0.21.0",
-  "digest": "sha256:40171b101f5c2c1b49dda580ef69e646c492347db04e87957b0b15c0c7c057e3",
+  "digest": "sha256:f4a7d359796b2ee95ee71158364b75ce155f4d86b55ac76b69afc262fa43cc76",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -637,7 +637,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.run-tests/SKILL.md": {
-      "sha256": "sha256:284d3ab1018d969e19c696e3b86bd7f31a65ce0b3a615cbac9362b278702f155",
+      "sha256": "sha256:a809c7ea78875654a8ddc673e67ff3d95cc684b95d73bc2f9d08eda6eac6311d",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.sdk-container-publishing/SKILL.md": {
