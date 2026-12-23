@@ -35,6 +35,8 @@ For a job with several large areas, give each area a lead. A lead may start work
 > **Base:** the commit you start from.
 >
 > This is the whole bar. Add no test, check, option or document above it.
+> Commit on your own branch only. Do not push, merge, publish or delete.
+> Do not make a check pass by silencing it: no skipped or weakened test, no suppressed warning.
 > Stop and tell me when the card contradicts itself or the code, when you would clearly pass the size, or when an existing test would need a different expected result. Small choices are yours: make them and name them.
 > Report in ten lines: what changed, what you ran and what came out, what you left open.
 

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "module": "deniz-coordination",
   "version": "0.4.0",
-  "digest": "sha256:0195d43e822d960af514a44cbef9f96e8dca440a82bea575b3f777ab7707f5a5",
+  "digest": "sha256:dc60f28cdb9ebbd998099ba9c74f1cc6dab40a2b304f796af66a5e3b7697ec05",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -14,7 +14,7 @@
       "mode": "100644"
     },
     "skills/deniz-coordination.coordinator/SKILL.md": {
-      "sha256": "sha256:9585affeed0f4fde709567325e53b88d48af2048369df2acdf042b54d1cb005e",
+      "sha256": "sha256:319e4d986ea041c44a11df842ecdd598c8fe7ad64252c5bc1ba43a8f2ec3e0c1",
       "mode": "100644"
     }
   }
