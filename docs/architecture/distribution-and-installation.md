@@ -1,6 +1,6 @@
 # Distribution and installation
 
-Date: 2026-12-22
+Date: 2026-12-23
 
 ## Responsibility
 
@@ -40,7 +40,7 @@ Bundle `requiredModules` selection check. The npm-format OpenCode Package does n
 Plugins.
 
 On `agy` 1.5.31 and 1.6.2 all five Modules fit in Antigravity's 20,000-token customization budget:
-all 100 model-visible skills keep their full descriptions, about 8,000 characters stay free, and the
+all 100 model-visible skills of Package 0.23.0 keep their full descriptions, about 8,000 characters stay free, and the
 manual-only skills are hidden. Other global skills use the same free space. When the budget
 overflows, `agy` drops the largest descriptions first, so General and Aspire lose skills before
 Process does. MCP servers that a client passes to `agy acp` no longer use this budget.
@@ -51,7 +51,7 @@ T3 Code starts `agy`, its managed copy or the one in **Binary path**, with a pri
 and 0.1.17 do not link `~/.gemini/config/plugins` into that profile, so no installed Plugin loads there.
 
 **Link the whole folder:** `<profile>/config/plugins` -> `~/.gemini/config/plugins`, a symbolic link on
-Linux and macOS and a junction on Windows. All 100 model-visible skills and both native agents load,
+Linux and macOS and a junction on Windows. All 100 model-visible skills of Package 0.23.0 and both native agents load,
 `agy` reads the skill files without asking, and plain `agy` is not affected. Plugin updates need no
 extra step. Each T3 provider instance has its own profile and needs its own link. From its source, T3
 does not remove the link.
@@ -223,10 +223,9 @@ verified Package metadata and never become Destination Ownership. Any other non-
 is rejected. For each add or replacement, Apply stages the selected source bytes, verifies their hash
 and intended mode, and places them at the same relative path in the Destination. POSIX mode
 participates in matching and is applied; on Windows the intended mode remains recorded while byte
-identity is the enforced filesystem comparison. A skill folder may bundle the source of an
-application, as the `harness` skill does with its .NET file-based app
-([ADR-0009](../adr/0009-coordination-ships-in-its-own-module.md)); the installer places those
-files like any other bundled file and never builds or runs them.
+identity is the enforced filesystem comparison. A skill folder may bundle scripts or
+the source of an application; the installer places those files like any other bundled file and never
+builds or runs them.
 
 Every Native-tree path already carries its Module's OpenCode namespace, because the emitter names
 each artifact `<module>.<name>`: `skills/<module>.<name>/SKILL.md` with its bundled files below that

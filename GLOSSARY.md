@@ -147,13 +147,6 @@ _Avoid_: resume, retry
 ### Coordination
 
 **Delegation mechanism**:
-The means by which an agent starts another agent and gets its work back: the host's own subagents,
-the dispatch harness, or an orchestrator such as T3. The coordinator role and the delegation craft
-name none; each mechanism has its own skill or notes.
+The means by which an agent starts another agent and gets its work back: the host's own subagents, or
+an orchestrator such as T3. The `coordinator` skill leaves this to T3 Code.
 _Avoid_: harness (alone), worker tool, backend
-
-**Model profile**:
-What a coordinator knows about one model it delegates to: the roles it takes, its cost, how to brief
-it, the worker block it gets, and where to look when its work is reviewed. The delegation craft names
-no model; a profile list takes effect only when the user, a brief, or the repository addendum names it.
-_Avoid_: model file, model card

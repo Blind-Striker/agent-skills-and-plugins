@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.12
+  version: 0.15.13
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -104,7 +104,7 @@ items:
     # references/branch-guard.md always branches, so it is omitted with its pointer.
     # That checkout rule sits in references/preflight.md, and Setup opens with a pointer to it.
     # After the four stops, one line puts the repository's own instructions above the skill and the
-    # plan, the worker contract's precedence: a stop they add holds and a question they answer is not
+    # plan: a stop they add holds and a question they answer is not
     # asked; no auto-loaded body stated that order, and using-superpowers, which did, is manual.
     # The When-to-Use graph's inline branch reads "chosen or a better fit". In the selected heavy workflow, fix
     # rounds still run the project's whole suite after the covering tests, as the
@@ -268,7 +268,7 @@ items:
     # in one line, not asked, curator's call: the item fires unprompted, so "ask your human partner"
     # turned every configuration edit into a question.
     # The checklist asks for proof of every behavior, not a kept test for each, curator's call: a test
-    # stays only for a defect nothing else catches, as the worker contract in Coordination says. The
+    # stays only for a defect nothing else catches. The
     # red-green loop itself is unchanged. The scope is a reproducible bug, or tests the user, a ticket
     # or a plan asks for, curator's call: the skill no longer starts for every feature. The Iron Law, its
     # delete-and-start-over rule, and the rows that asked for tests on existing code and every edge
@@ -573,9 +573,7 @@ items:
     # open each skill's SKILL.md, a path this repo forbids into a manual body, and a load would start
     # the skill rather than read it. implement-spec, pr and retro get routes; retro pairs with
     # diagnosing-superpowers, which gathers evidence and gives no advice while retro proposes the
-    # environment changes. The coordination rows that every tree ships (coordinator, the craft) stay
-    # in the body; harness and verified-waves ship to some trees only (ADR-0010), so their rows live in
-    # references/coordination.md, which each harness gets in its own form.
+    # environment changes. The one coordination row stays in the body.
     # The conditional .NET map covers every General item, its nine manual ceremonies explicitly;
     # Aspire routes through its router/migration plus testing/ServiceDefaults specialists, and Akka
     # gets a compact full map. optional_refs checks those facts without requiring .NET Modules just
@@ -591,12 +589,6 @@ items:
     # investigations), so generic delegation does not take the lighter recipe, and wayfinder's
     # hand-off names to-spec as the user pointer it is
     depends_on: [asd-ste100, brainstorming, codebase-design, dispatching-parallel-agents, domain-modeling, grilling, ponytail, receiving-code-review, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
-    harness_files: # coordination rows per tree: each names only what that tree ships (ADR-0010)
-      references/coordination.md:
-        claude: references/coordination-claude.md
-        codex: references/coordination-codex.md
-        opencode: references/coordination-opencode.md
-        antigravity: references/coordination-antigravity.md
     optional_refs:
       - akka-hosting-actor-patterns
       - akka-net-aspire-configuration
@@ -624,7 +616,6 @@ items:
       - csharp-refactoring
       - csharp-scripts
       - database-performance
-      - delegating-to-worker-models
       - dependency-injection-patterns
       - detect-static-dependencies
       - directory-build-organization
@@ -644,7 +635,6 @@ items:
       - filter-syntax
       - find-repeated-work-within-one-build
       - generate-testability-wrappers
-      - harness
       - ilspy-decompile
       - including-generated-files
       - item-management
@@ -653,7 +643,6 @@ items:
       - migrate-dotnet10-to-dotnet11
       - migrate-nullable-references
       - migrate-static-to-wrapper
-      - model-profiles
       - modern-csharp-coding-standards
       - msbuild
       - msbuild-modernization
@@ -670,7 +659,6 @@ items:
       - serialization
       - snapshot-testing
       - system-text-json-net11
-      - t3-delegation
       - target-authoring
       - test-analysis-extensions
       - test-anti-patterns
@@ -680,7 +668,6 @@ items:
       - thread-abort-migration
       - troubleshoot-binlog-mcp
       - vectorization
-      - verified-waves
       - writing-tunit-tests
     omit: ["agents/**"]
   # --- superpowers, the last two (batch 2) ---
@@ -700,8 +687,8 @@ items:
     exclude: true # overlaps the taken handoff, and its name binds it to one harness
   - source: mattpocock-skills/skills/in-progress/ea
     exclude: true # chief-of-staff renamed and rewritten. It takes over the whole session, delegates
-    # every task, and keeps its own wiki, where Coordination's coordinator and the dispatch skills do
-    # the delegating on request; and it starts retro, to-spec, to-tickets, and implement-spec by reading
+    # every task, and keeps its own wiki, where Coordination's coordinator page and Process's
+    # delegation skills cover delegating on request; and it starts retro, to-spec, to-tickets, and implement-spec by reading
     # their SKILL.md, all manual here. Re-raise it if it graduates out of in-progress.
   - source: mattpocock-skills/skills/in-progress/perfect-docs
     exclude: true # a target state for a library's docs site with five CI checks and a hand-written entry

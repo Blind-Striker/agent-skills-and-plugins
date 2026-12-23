@@ -1,1 +1,0 @@
-{"expect":"GET /api/info","repeat":true,"reply":{"version":"2.3.2","pid":"$pid","urls":["$url"],"paths":{"tmp":"$cwd"}}}
