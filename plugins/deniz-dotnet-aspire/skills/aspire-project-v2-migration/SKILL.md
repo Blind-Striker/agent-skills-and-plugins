@@ -16,7 +16,7 @@ description: "**WORKFLOW SKILL** - Safely migrates eligible Aspire 13.6+
 license: MIT
 metadata:
   author: Microsoft
-  version: 0.0.5
+  version: 0.0.6
 disable-model-invocation: true
 ---
 
@@ -57,8 +57,12 @@ for the merged API baseline and publishing boundaries.
 
 ## Project-Local Skill Override
 
-If `.agents/skills/aspire-project-v2-migration/SKILL.md` exists, warn the user and
-defer to that project-local skill while retaining these safety gates.
+If `.agents/skills/aspire-project-v2-migration/SKILL.md` exists, check `aspire --version`.
+On Aspire 13.6 and earlier, warn the user and defer to that project-local skill while
+retaining these safety gates. On Aspire 17.0 and later, Aspire no longer updates it, so treat
+the copy as stale unless the user says they maintain it. Use this skill, tell the user the copy
+is stale, and suggest deleting it
+unless it has edits they want to keep.
 
 ## Workflow
 

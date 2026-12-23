@@ -1,8 +1,31 @@
 diff --git a/SKILL.md b/SKILL.md
-index 81d5e2f..2ed7f53 100644
+index 8b400d9..0a81a41 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -155,19 +155,19 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
+@@ -39,20 +39,20 @@ Use the installation method owned by the user's environment. npm, Nix, Homebrew,
+ mise, and the install scripts are supported alongside the NativeAOT .NET global tool.
+ 
+ ## Detection
+ 
+ Activate when ANY signal is present:
+ 
+ | Signal | How to Detect | Confidence |
+ |--------|---------------|------------|
+-| C# AppHost | `.csproj` containing `Aspire.AppHost.Sdk` | ✅ Definitive |
++| C# AppHost | `.csproj` that references `Aspire.Hosting.AppHost` (17.0 and later) or `Aspire.AppHost.Sdk` (earlier) | ✅ Definitive |
+ | File-based C# AppHost | `apphost.cs` or `.cs` file with `#:sdk Aspire.AppHost.Sdk` | ✅ Definitive |
+ | TypeScript AppHost | Current `apphost.mts` or legacy `apphost.ts` file in project | ✅ Definitive |
+-| Go AppHost | `apphost.go` next to an `aspire.config.json` whose `appHost.language` is `go` | ✅ Definitive |
++| Go AppHost | `apphost.go` with an `aspire.config.json` beside it or in the parent directory whose `appHost.language` is `go` | ✅ Definitive |
+ | Aspire config | `aspire.config.json` in project root | High |
+ | Aspire settings | `.aspire/` directory present | High |
+ | Generated TS or Go modules | `.aspire/modules/` directory present | High |
+ | Service defaults | `<IsAspireSharedProject>true` or a `*.ServiceDefaults.csproj` project reference | Medium |
+ 
+ See [detection.md](references/detection.md) for detailed fingerprinting. Go AppHosts require
+ Aspire 17.0 or later. A Go service wired into a C# or TypeScript AppHost does not make it a
+ Go AppHost.
+@@ -158,19 +158,19 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
  | Start app (human) | `aspire run` (foreground, dashboard) |
  | Stop app | `aspire_apphost_stop` (exact selected `appHostPath`); result-matrix fallback: `aspire stop --non-interactive --apphost <filesystem-path>` |
  | Wait for resource | `aspire wait <resource>` |
@@ -12,10 +35,11 @@ index 81d5e2f..2ed7f53 100644
  | Resource operation | `aspire resource <resource-name> <command>` such as `stop`, `start`, or `rebuild` when exposed |
  | Discover resource commands | `aspire resource <resource-name> --help` |
 -| Terminal discovery, attach or tape playback | Invoke `aspire-terminals`; lifecycle/readiness remain here |
-+| Terminal discovery, attach or tape playback | Invoke `aspire:aspire-terminals`; lifecycle/readiness remain here |
- | Create new project | `aspire new aspire-starter` |
+-| Create new project | `aspire new aspire-starter` |
 -| Add Aspire to existing | `aspire init` (then hand off to `aspireify` skill for wiring) |
-+| Add Aspire to existing | `aspire init` (then hand off to `aspire:aspireify` skill for wiring) |
++| Terminal discovery, attach or tape playback | Invoke `aspire:aspire-terminals`; lifecycle/readiness remain here |
++| Create new project | `aspire new aspire-starter --suppress-agent-init` |
++| Add Aspire to existing | `aspire init --suppress-agent-init` (then hand off to `aspire:aspireify` skill for wiring) |
  | Add integration | `aspire add <package>` |
  | Discover integrations | `aspire integration list --format Json` / `aspire integration search <query> --format Json` |
  | Upgrade the CLI itself | `aspire update --self` (managed installs may print the npm/.NET/Nix update command) |
@@ -24,7 +48,7 @@ index 81d5e2f..2ed7f53 100644
  | Restore generated files | `aspire restore` |
  | Environment maintenance | `aspire cache clear`, `aspire certs trust`, `aspire certs clean` |
  | Diagnose environment | `aspire doctor` |
-@@ -225,58 +225,58 @@ aspire start --non-interactive --isolated --apphost <filesystem-path>
+@@ -228,85 +228,87 @@ aspire start --non-interactive --isolated --apphost <filesystem-path>
  
  The same rule applies to any "file in use", "cannot access the file", or
  "another process is using" error during a build of an Aspire-managed resource.
@@ -78,6 +102,18 @@ index 81d5e2f..2ed7f53 100644
  | Never edit `.aspire/modules/` directly | Generated; use `aspire add <package>` to regenerate and `aspire restore` to recover missing files |
  | Use `aspire docs api search <query> --language typescript` for API lookup | TS surface differs from C# |
  
+ ## Go AppHost Note
+ 
+-Go AppHost authoring is delegated to `aspireify`. Never edit `.aspire/modules/` (the
++Go AppHost authoring is delegated to `aspire:aspireify`. Never edit `.aspire/modules/` (the
+ generated Go SDK); use `aspire add <package>` to add integrations and `aspire restore` to
+ recover missing files, such as after a fresh clone.
+ On Aspire 17.0+, use `aspire doctor --format Json` for the selected Go AppHost's toolchain
+ checks. Missing Go fails; Go 1.26+ passes; older Go may warn about toolchain switching or
+-fail when it cannot satisfy the requirement. See `go-authoring.md` in `aspireify` for details.
++fail when it cannot satisfy the requirement. See [go-authoring.md](../aspireify/references/go-authoring.md) in
++`aspire:aspireify` for details.
+ 
  ## Skill Routing — In-Plugin Sibling Skills
  
  After `aspire init` drops a skeleton AppHost + `aspire.config.json`, route AppHost wiring
@@ -92,30 +128,244 @@ index 81d5e2f..2ed7f53 100644
  
  ## Project-Local Skill Precedence
  
- If `.agents/skills/aspire/SKILL.md` exists (from `aspire agent init`), defer to it for:
- C# AppHost editing, TS AppHost editing, Playwright handoff, investigation workflows.
+ If project-local Aspire skills exist, check `aspire --version`.
+ 
+ **Aspire 13.6 and earlier:** If `.agents/skills/aspire/SKILL.md` exists (from
+ `aspire agent init`), defer to it for: C# AppHost editing, TS AppHost editing, Playwright
+ handoff, investigation workflows.
+ 
+ If `.agents/skills/aspireify/SKILL.md` exists project-locally (installed by `aspire init`),
+ **warn the user** that a project-local aspireify skill is present and **defer to it** for
+ AppHost wiring instead of the in-plugin sibling. Same precedence rule as the project-local
+ `aspire` skill above: project-local wins, plugin guardrails still apply.
+ 
+-**Aspire 17.0 and later:** Aspire registers this plugin instead, so treat copies as stale
++**Aspire 17.0 and later:** Aspire no longer updates them, so treat copies as stale
+ unless the user says they maintain them. Use the plugin's skills, tell the user the copies
+-are stale, and suggest `aspire doctor`, which lists each copy and explains how to remove it.
++are stale, and suggest deleting them
++unless they have edits they want to keep.
+ 
  Safety guardrails from this plugin ALWAYS apply.
  
+ ## References
+ 
+ - [safety-guardrails.md](references/safety-guardrails.md) — Detailed rules and recovery patterns
+ - [detection.md](references/detection.md) — Project fingerprinting
+ - [app-commands.md](references/app-commands.md) — App lifecycle and bootstrap commands
 diff --git a/references/app-commands.md b/references/app-commands.md
-index 64c19e1..fe8789f 100644
+index 478ece9..5bd3bba 100644
 --- a/references/app-commands.md
 +++ b/references/app-commands.md
-@@ -48,17 +48,17 @@ aspire init --language typescript
+@@ -34,43 +34,44 @@ aspire stop
+ 
+ New 13.5 C# AppHosts enable `AspireUseCliBundle=true`, so `dotnet run` can delegate to
+ `aspire run`. Existing projects remain opt-in. Agents still use `aspire start` because it
+ supports detached, noninteractive, exact-target, and worktree-isolated execution.
+ 
+ ## Create A New Aspire App Or Add Aspire To An Existing App
+ 
+ ```bash
+-aspire new
+-aspire init
+-aspire init --language typescript
+-aspire init --language go     # Aspire 17.0 or later
++aspire new --suppress-agent-init
++aspire init --suppress-agent-init
++aspire init --language typescript --suppress-agent-init
++aspire init --language go --suppress-agent-init     # Aspire 17.0 or later
+ ```
+ 
+ - Use `aspire new` when creating a brand-new Aspire app from scratch.
  - Use `aspire init` when adding Aspire to an existing application.
+ - Go AppHosts require Aspire 17.0 or later and a Go toolchain on `PATH`: the CLI runs the
+   AppHost with `go run .` (start it with `aspire start`, never `go run .` directly), and the
+   scaffold's `go.mod` declares `go 1.26`. Scaffold one with `aspire init --language go`, or
+   with `aspire new` and the `aspire-go-empty` or `aspire-go-starter` template.
  
  ## After `aspire init` — Hand Off to `aspireify`
  
  `aspire init` drops a minimal AppHost skeleton + AppHost configuration into the
- repo and installs the **`aspireify`** agent skill alongside it. `aspire init` itself does not
- wire resources, projects, or integrations. Hand off the wiring step to:
+-repo and sets up the **`aspireify`** agent skill alongside it. Aspire 13.6 and earlier install
+-the skill. Aspire 17.0 and later register the aspire-skills plugin, which includes it.
++repo. Without `--suppress-agent-init` it also sets up an **`aspireify`** agent skill: Aspire 13.6
++and earlier install a copy, and 17.0 and later register Microsoft's aspire-skills plugin, a second
++copy of these skills.
+ `aspire init` itself does not wire resources, projects, or integrations. Hand off the wiring
+ step to:
  
 -1. The in-plugin sibling skill: [`../../aspireify/SKILL.md`](../../aspireify/SKILL.md), or
 +1. The in-plugin sibling skill: [`aspire:aspireify`](../../aspireify/SKILL.md), or
- 2. The project-local `.agents/skills/aspireify/SKILL.md` if `aspire init` installed it
-    (project-local wins — defer to it and warn the user).
+ 2. The project-local `.agents/skills/aspireify/SKILL.md` if Aspire 13.6 or earlier
+    installed it (project-local wins, so defer to it and warn the user). On 17.0 and later,
+    treat the copy as stale unless the user says they maintain it. Use the in-plugin skill,
+-   tell the user the copy is stale, and suggest `aspire doctor`, which lists each copy and
+-   explains how to remove it.
++   tell the user the copy is stale, and suggest deleting it
++   unless it has edits they want to keep.
  
  The aspireify workflow:
  
  1. **Scan** the repository — discover .NET projects, Node.js apps, Python/Go services, docker-compose files
  2. **Present findings** — confirm with user which services to include
- 3. **Wire the AppHost** — add resources using 3-tier API preference:
+ 3. **Wire the AppHost** — add resources using 2-tier API preference:
+    - Tier 1: First-party `Aspire.Hosting.*` (e.g., `AddPostgres`, `AddRedis`, `AddViteApp`, `AddNextJsApp`; for a Go application, `AddGoApp` from `Aspire.Hosting.Go` via `aspire add go`: preview from 13.4, stable from 17.0; require approval and an explicit compatible preview version on 13.x)
+    - Tier 2: Raw fallbacks (`AddExecutable`, `AddDockerfile`, `AddContainer`)
+@@ -84,19 +85,19 @@ The aspireify workflow:
+ - **Never change existing project target frameworks** (older TFMs work with newer AppHost)
+ - **Always use `aspire docs search` before writing AppHost code** — don't guess APIs
+ - **Never hardcode URLs** — use endpoint references (`WithReference`, `WithEnvironment` with expressions)
+ - **Never overwrite existing files** — augment and merge
+ - **Adapt the AppHost to the app**, not the other way around
+ 
+ ### Init Config: `aspire.config.json`
+ 
+-Read the selected AppHost's `aspire.config.json` for init context. For a Go AppHost
+-initialized in a subdirectory, use the adjacent configuration there, not the repository
+-root, and resolve `appHost.path` relative to that file:
++Read the selected AppHost's `aspire.config.json` for init context. For a Go AppHost, use
++the configuration beside it or, for a nested `aspire-apphost/`, the one in the parent directory,
++and resolve `appHost.path` relative to that file:
+ 
+ | Field | Values | Meaning |
+ |-------|--------|---------|
+ | `appHost.language` | `"typescript/nodejs"`, `"csharp"`, or `"go"` (Aspire 17.0 or later) | AppHost syntax to use |
+ | `appHost.path` | Path to AppHost file/dir | Where to edit |
+ 
+ C# has two sub-modes:
+ - **Single-file**: `appHost.path` → `apphost.cs` (uses `#:sdk` directive)
+diff --git a/references/detection.md b/references/detection.md
+index af59091..6741741 100644
+--- a/references/detection.md
++++ b/references/detection.md
+@@ -1,35 +1,35 @@
+ # Detection — Recognizing Aspire Projects
+ 
+ > **Purpose**: How to identify that a project uses Aspire, and which project is the AppHost.
+ 
+ ## Detection Signals
+ 
+ ### 1. C# AppHost (Definitive — Strongest Signal)
+ 
+-Look for `.csproj` files containing the Aspire AppHost SDK reference, regardless of
+-its version:
++Look for `.csproj` files that reference `Aspire.Hosting.AppHost` (Aspire 17.0 and later) or
++`Aspire.AppHost.Sdk` (earlier, shown here):
+ 
+ ```xml
+ <Project Sdk="Microsoft.NET.Sdk">
+   <Sdk Name="Aspire.AppHost.Sdk" Version="13.5.3" />
+   <PropertyGroup>
+     <AspireUseCliBundle>true</AspireUseCliBundle>
+   </PropertyGroup>
+ </Project>
+ ```
+ 
+-**Detection method**: Search for `Aspire.AppHost.Sdk` in `.csproj` files:
++**Detection method**: Search `.csproj` files for either reference:
+ 
+ ```bash
+-grep -rl "Aspire.AppHost.Sdk" --include="*.csproj" .
++grep -rlE 'Aspire\.AppHost\.Sdk|"Aspire\.Hosting\.AppHost"' --include="*.csproj" .
+ ```
+ 
+-This is the **definitive signal** — if a `.csproj` contains this SDK reference, it is an Aspire AppHost project. All Aspire CLI commands should target this project's directory.
++This is the **definitive signal** — if a `.csproj` contains either reference, it is an Aspire AppHost project. All Aspire CLI commands should target this project's directory.
+ 
+ ### 1b. File-Based C# AppHost (Definitive)
+ 
+ Single-file C# AppHosts use `apphost.cs` (or similar `.cs` files) with SDK directives instead of a `.csproj`:
+ 
+ ```cs
+ #:sdk Aspire.AppHost.Sdk
+ #:property IsAspireHost=true
+@@ -58,26 +58,28 @@ find . \( -name "apphost.mts" -o -name "apphost.ts" \) -not -path "*/node_module
+ A current TypeScript AppHost imports `createBuilder` from
+ `./.aspire/modules/aspire.mjs`. Treat `apphost.ts` as a migration-compatible legacy
+ layout. Explain that `aspire update --migrate` updates Aspire packages and migration
+ artifacts together, then run `aspire update --migrate --yes --non-interactive` only after
+ the user approves both mutation scopes.
+ 
+ ### 2b. Go AppHost (Definitive)
+ 
+-Go AppHosts require Aspire 17.0 or later. Look for `apphost.go` next to an
+-`aspire.config.json` whose `appHost.language` is `go`:
++Go AppHosts require Aspire 17.0 or later. Look for `apphost.go` with an
++`aspire.config.json` whose `appHost.language` is `go`, beside it or, for a nested `aspire-apphost/`,
++in the parent directory:
+ 
+-Check the configuration beside **each** discovered entry point, including AppHosts in
+-subdirectories; do not assume the repository-root configuration applies. This Bash example
++Check the configuration of **each** discovered entry point, including AppHosts in
++subdirectories. This Bash example
+ uses `jq` to check the nested language property and prints matching Go AppHost paths:
+ 
+ ```bash
+ while IFS= read -r -d '' APPHOST_FILE; do
+   CONFIG_FILE="$(dirname "$APPHOST_FILE")/aspire.config.json"
++  [ -f "$CONFIG_FILE" ] || CONFIG_FILE="$(dirname "$APPHOST_FILE")/../aspire.config.json"
+   if [ -f "$CONFIG_FILE" ] && jq -e '.appHost.language == "go"' "$CONFIG_FILE" > /dev/null; then
+     printf '%s\n' "$APPHOST_FILE"
+   fi
+ done < <(find . -type f -name "apphost.go" -not -path "*/vendor/*" -print0)
+ ```
+ 
+ The AppHost is its own Go module: a `go.mod` at the AppHost directory root (`module apphost`) whose `replace` points
+ `apphost/modules/aspire` at the generated `.aspire/modules` SDK, which `apphost.go` imports to
+@@ -125,31 +127,31 @@ This indicates the project is **part of** an Aspire solution, but these are the
+ ---
+ 
+ ## Detection Priority
+ 
+ When scanning a repository, check signals in this order:
+ 
+ | Priority | Signal | What It Means |
+ |----------|--------|---------------|
+-| 1 | `Aspire.AppHost.Sdk` in `.csproj` | This IS the AppHost — target for `aspire start` |
++| 1 | `Aspire.Hosting.AppHost` or `Aspire.AppHost.Sdk` in `.csproj` | This IS the AppHost — target for `aspire start` |
+ | 1b | `apphost.cs` or `#:sdk Aspire.AppHost.Sdk` in `.cs` | File-based C# AppHost — target for `aspire start` |
+ | 2 | `apphost.mts` or legacy `apphost.ts` file | TypeScript AppHost — target for `aspire start` |
+-| 2b | `apphost.go` next to `aspire.config.json` with `appHost.language` `go` | Go AppHost (Aspire 17.0 or later), target for `aspire start` |
++| 2b | `apphost.go` with `aspire.config.json` beside it or in the parent directory, with `appHost.language` `go` | Go AppHost (Aspire 17.0 or later), target for `aspire start` |
+ | 3 | `.aspire/modules/` directory | Aspire project — look for the AppHost |
+ | 4 | `aspire.config.json` or `.aspire/` | Aspire project — look for the AppHost |
+ | 5 | `<IsAspireSharedProject>true` or `*.ServiceDefaults.csproj` references | Part of Aspire solution — AppHost is elsewhere |
+ 
+ ## Finding the AppHost Directory
+ 
+ The Aspire CLI commands must be run from the correct context. After detecting an Aspire project:
+ 
+ ```bash
+ # Find the AppHost project directory
+-APPHOST_DIR=$(dirname $(grep -rl "Aspire.AppHost.Sdk" --include="*.csproj" .))
++APPHOST_DIR=$(dirname $(grep -rlE 'Aspire\.AppHost\.Sdk|"Aspire\.Hosting\.AppHost"' --include="*.csproj" .))
+ 
+ # Or for file-based C# AppHost
+ APPHOST_FILE=$(find . -name "apphost.cs" -not -path "*/node_modules/*" | head -1)
+ 
+ # Or for TypeScript
+ APPHOST_DIR=$(dirname $(find . \( -name "apphost.mts" -o -name "apphost.ts" \) -not -path "*/node_modules/*" | head -1))
+ 
+ # Or for Go (Aspire 17.0 or later), choose a validated path from the detection above
+diff --git a/references/safety-guardrails.md b/references/safety-guardrails.md
+index 07dc61c..818eabf 100644
+--- a/references/safety-guardrails.md
++++ b/references/safety-guardrails.md
+@@ -349,17 +349,16 @@ If a user reports "I can't see my proxy / migration / helper container," reach f
+ ### Why It Matters
+ 
+ AI agents run in non-interactive terminals. Some Aspire CLI commands may prompt for confirmation or input. Always pass `--non-interactive` to prevent hangs:
+ 
+ ```bash
+ # ✅ Agent-safe commands
+ aspire start --non-interactive --apphost <filesystem-path>
+ aspire deploy --non-interactive
+-aspire agent init --non-interactive
+ ```
+ 
+ > ⚠️ **Known issue**: `aspire agent init --non-interactive` is broken in some versions ([#16264](https://github.com/microsoft/aspire/issues/16264), [#15071](https://github.com/microsoft/aspire/issues/15071)). If it fails, instruct the user to run it from a standard terminal.
+ 
+ ---
+ 
+ ## Recovery Patterns Summary
+ 

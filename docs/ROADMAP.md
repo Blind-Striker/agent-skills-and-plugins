@@ -13,7 +13,7 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
 - The five current curation manifests pass through one common assembly and emit matching Claude
   Code Plugins, OpenCode Module Bundles, native Codex Plugins, and native Antigravity Plugins, plus
   both repository marketplaces. Checkout Module versions are Process 0.15.13, General 0.19.4, Akka
-  0.5.0, Aspire 0.7.3, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
+  0.5.0, Aspire 0.8.0, and Coordination 0.4.0. Coordination holds one skill, the `coordinator` page
   ([ADR-0009](adr/0009-coordination-ships-in-its-own-module.md)). It replaced the earlier delegation
   skills and the .NET dispatcher, which Releases from `installer-v0.13.0` to `installer-v0.23.0` carry. Their
   item posture, source pins, transformations, exclusions, and reasons live in
@@ -127,19 +127,18 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   [Aaronontheweb/dotnet-skills#98](https://github.com/Aaronontheweb/dotnet-skills/issues/98), currently
   open with no comments. The next sync checks whether the patch can shrink; retiring it remains the
   curator's decision.
-- `aspire-skills` is reviewed through `1117fac`, its v0.0.5 release; waves W3 and W-A are done.
-  Its source metadata is 0.0.5 and its guidance covers the Aspire 13.5 and 13.6 release family,
-  including the 13.6 agent-setup and MCP opt-in guidance that `aspire-init` and the router need.
-  Following merged main ahead of release tags is the reviewed choice, not a claim about upstream
-  Releases. The seven official workflow patches still own only package-local routing, and those
-  items state `both`, which keeps their passthrough posture. Aspire takes
+- `aspire-skills` is reviewed through `e529b60`, its v0.0.6 release. Its guidance adds Go AppHosts and
+  the Aspire 17.0 agent setup, but parts of it still describe 13.6. The official workflow patches
+  therefore own package-local routing and a few corrections for 17.0, each recorded beside its item in
+  [`curation/deniz-dotnet-aspire.yaml`](../curation/deniz-dotnet-aspire.yaml); the next sync drops
+  those that upstream carries. Following merged main ahead of release tags is the reviewed choice, not
+  a claim about upstream Releases. The seven main workflow items
+  state `both`, which keeps their passthrough posture. Aspire takes
   `aspire-project-v2-migration` as `manual`, reached by a user-pointer in the router, and
   `aspire-init` declares its edge to the router. Aspire takes `aspire-terminals` as `both`:
   upstream split terminal authoring and automation out of `aspireify` and `aspire-orchestration`,
-  and the router, those two, and `aspire-monitoring` now hand terminal work to it. Description
-  length is checked in every harness tree, so `aspireify`, `aspire-orchestration`, and
-  `aspire-monitoring` shorten their rendered descriptions instead of Codex truncating them; at
-  v0.0.5 each drops upstream's trailing "FOR SINGLE OPERATIONS" sentence to fit 1,024 characters.
+  and the router, those two, and `aspire-monitoring` now hand terminal work to it. The nine
+  model-visible Aspire descriptions total 2,802 characters, down from 3,866.
 - `superpowers` is reviewed through v7.1.0 (`522986d`) and `asd-ste100` through `d0840dc`. `asd-ste100`'s later linter fixes flow
   unpatched, and its own Claude plugin packaging (`.claude-plugin/`) is omitted. v7 rebuilt
   `brainstorming`, which flows with two small edits (design docs stay outside the repository) under a
@@ -423,7 +422,7 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   `external/aspire-skills/skills/aspireify/SKILL.md` advertises integration/authoring and toolchain
   work while its Detection section still requires an unwired AppHost and its header says one-time.
   The reviewed update preserves this inherited runtime scope rather than widening it through a
-  routing-only curation patch.
+  curation patch.
 - **Module version bumps are policy-only:** emitted bytes can move under an unchanged curator version;
   the Bundle digest detects it, but validation does not enforce the human-facing version rule.
 - **Inventory descriptions truncate silently:** long descriptions stop at 140 characters without an

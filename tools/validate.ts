@@ -131,6 +131,10 @@ const NON_SYMBOL_REF_ADDRESSES = new Set([
   "align-items:center",
   "app:app",
   "app:main",
+  "aspire:build",
+  "aspire:dev",
+  "aspire:lint",
+  "aspire:start",
   "azurite:latest",
   "bl:build",
   "bl:cold-build",
@@ -783,12 +787,15 @@ export function validateRepo(root: string): Finding[] {
     }
     const rel = relative(root, file).replaceAll("\\", "/");
     for (const ref of extractRefs(readFileSync(file, "utf8"))) {
+      if (NON_SYMBOL_REF_ADDRESSES.has(ref.address)) {
+        continue;
+      }
       if (upstreamNs.has(ref.ns)) {
         findings.push({
           level: "warn",
           message: `${rel}: unrewritten upstream reference ${ref.address} — include it in a manifest or eject and edit the reference out`,
         });
-      } else if (!ownNs.has(ref.ns) && !NON_SYMBOL_REF_ADDRESSES.has(ref.address)) {
+      } else if (!ownNs.has(ref.ns)) {
         const unknown = unknownRefs.get(ref.ns) ?? { count: 0, files: new Set<string>() };
         unknown.count += 1;
         unknown.files.add(rel);
@@ -2083,6 +2090,9 @@ export function validateRepo(root: string): Finding[] {
       }
     }
     for (const ref of scanRefs(content)) {
+      if (NON_SYMBOL_REF_ADDRESSES.has(ref.address)) {
+        continue;
+      }
       if ((ownNs.has(ref.ns) || upstreamNs.has(ref.ns)) && content[ref.index - 1] !== "$") {
         findings.push({ level: "error", message: `${rel}: unrendered Codex reference ${ref.address}` });
       }
@@ -2391,7 +2401,7 @@ function collectAntigravityIntegrityFindings(
     for (const ref of scanRefs(text)) {
       if (plugins.has(ref.ns) && (text[ref.index - 1] === "$" || !qualifiedArtifacts.has(ref.address))) {
         error(`${rel}: invalid or dangling Antigravity reference ${ref.address}`);
-      } else if (upstreamNamespaces.has(ref.ns)) {
+      } else if (upstreamNamespaces.has(ref.ns) && !NON_SYMBOL_REF_ADDRESSES.has(ref.address)) {
         error(`${rel}: unrendered Antigravity reference ${ref.address}`);
       }
     }

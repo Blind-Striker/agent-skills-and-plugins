@@ -1,8 +1,8 @@
 ---
 name: aspire-integration-testing
-description: Write integration tests using .NET Aspire's testing facilities with
-  xUnit. Covers test fixtures, distributed application setup, endpoint
-  discovery, and patterns for testing ASP.NET Core apps with real dependencies.
+description: "Write integration tests for an Aspire app with
+  Aspire.Hosting.Testing and xUnit: fixtures, distributed application setup,
+  endpoint discovery and real dependencies."
 user-invocable: false
 ---
 

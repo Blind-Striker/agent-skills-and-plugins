@@ -22,9 +22,28 @@ index db6000b..5a96f89 100644
  </ItemGroup>
  ```
 diff --git a/ci-and-tooling.md b/ci-and-tooling.md
-index 8cd3cb2..da1229d 100644
+index 8cd3cb2..7b9d9b4 100644
 --- a/ci-and-tooling.md
 +++ b/ci-and-tooling.md
+@@ -26,17 +26,17 @@ jobs:
+     runs-on: ubuntu-latest
+ 
+     steps:
+     - uses: actions/checkout@v3
+ 
+     - name: Setup .NET
+       uses: actions/setup-dotnet@v3
+       with:
+-        dotnet-version: 9.0.x
++        dotnet-version: 10.0.x
+ 
+     - name: Restore dependencies
+       run: dotnet restore
+ 
+     - name: Build
+       run: dotnet build --no-restore -c Release
+ 
+     - name: Run integration tests
 @@ -143,41 +143,25 @@ Aspire 13.1+ includes MCP (Model Context Protocol) integration for AI coding ass
  ```bash
  # Install the Aspire CLI globally

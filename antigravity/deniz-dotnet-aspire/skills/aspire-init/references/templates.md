@@ -11,8 +11,10 @@ https://aspire.dev/reference/cli/commands/aspire-new/
 | `aspire-ts-cs-starter` | Starter App (ASP.NET Core / React) | C# |
 | `aspire-py-starter` | Starter App (FastAPI / React) | **TypeScript** (drives Python) |
 | `aspire-ts-starter` | Starter App (Express / React) | TypeScript |
+| `aspire-go-starter` | Starter App (Go API + Redis) | Go (Aspire 17.0 or later) |
 | `aspire-empty` | Minimal scaffold, no resources pre-wired | C# |
 | `aspire-ts-empty` | Minimal scaffold, no resources pre-wired | TypeScript |
+| `aspire-go-empty` | Minimal scaffold, no resources pre-wired | Go (Aspire 17.0 or later) |
 
 > **Important — Python starter changed in 13.3.** `dotnet new aspire-py-starter` was removed.
 > The current path is `aspire new aspire-py-starter`, and the AppHost is **TypeScript**, not
@@ -21,6 +23,10 @@ https://aspire.dev/reference/cli/commands/aspire-new/
 > Aspire 13.5 templates use `apphost.mts` for TypeScript AppHosts. New C# AppHost templates
 > enable `AspireUseCliBundle=true` and can target .NET 11 preview in addition to the current
 > .NET 10 LTS.
+
+> **Go templates require Aspire 17.0 or later.** `aspire-go-starter` creates a Go AppHost, Redis,
+> and a Go `api` service; `aspire-go-empty` creates only the Go AppHost. Both need a Go toolchain
+> (the scaffolded `go.mod` declares `go 1.26`; install from https://go.dev/dl/).
 
 ## Common Options
 
@@ -33,7 +39,11 @@ https://aspire.dev/reference/cli/commands/aspire-new/
 | `--channel` | Template channel: `stable` (default), `staging`, `daily` |
 | `--non-interactive` | **Required for agent execution.** Disables prompts and spinners |
 | `--nologo` | Suppress startup banner / telemetry notice |
-| `--suppress-agent-init` | Skip the post-create prompt to configure AI agent environments |
+| `--suppress-agent-init` | Skip the agent setup that otherwise runs after creation, also with `--non-interactive` |
+| `--skills` | Comma-separated skills, `all`, or `none` |
+| `--skill-locations` | Aspire 13.6 and earlier. Comma-separated agent skill locations, `all`, or `none` |
+| `--agents` | Aspire 17.0 and later. Comma-separated agent clients to configure |
+| `--scope` | Aspire 17.0 and later. `project` (default) or `global` |
 | `-l, --log-level` | `Critical`, `Debug`, `Error`, `Information`, `None`, `Trace`, `Warning` |
 
 ## Template-Specific Options
@@ -45,7 +55,7 @@ https://aspire.dev/reference/cli/commands/aspire-new/
 | `--use-redis-cache` | `true` / `false` | Prompts interactively |
 
 ```bash
-aspire new aspire-py-starter --use-redis-cache true --non-interactive
+aspire new aspire-py-starter --use-redis-cache true --non-interactive --suppress-agent-init
 ```
 
 ## Interactive Prompts (avoid by passing flags)
@@ -78,13 +88,16 @@ aspire certs trust
 aspire new aspire-starter
 
 # Non-interactive C# empty scaffold pinned to a specific version
-aspire new aspire-empty --version <version> --name aspireapp --output ./dev --non-interactive
+aspire new aspire-empty --version <version> --name aspireapp --output ./dev --non-interactive --suppress-agent-init
 
 # Pre-release templates from the daily channel
 aspire new aspire-starter --channel daily
 
 # TypeScript-AppHost-driven Python starter with Redis cache
-aspire new aspire-py-starter --use-redis-cache true --name py-shop --output ./py-shop --non-interactive
+aspire new aspire-py-starter --use-redis-cache true --name py-shop --output ./py-shop --non-interactive --suppress-agent-init
+
+# Go AppHost with a Go API and Redis (Aspire 17.0 or later)
+aspire new aspire-go-starter --use-redis-cache true --name go-shop --output ./go-shop --non-interactive --suppress-agent-init
 ```
 
 ## When `aspire new` Is Wrong

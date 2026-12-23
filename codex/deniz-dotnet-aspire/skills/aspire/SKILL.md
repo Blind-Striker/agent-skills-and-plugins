@@ -1,17 +1,15 @@
 ---
 name: aspire
 description: Load first for Aspire work, then the narrower Aspire skill it
-  names. Detects the AppHost, applies the safety rules and routes the task. Use
-  for an Aspire AppHost, the Aspire CLI, distributed .NET apps, "something is
-  wrong with my Aspire app", and better AI agent support (aspire agent init).
-  Not for projects without Aspire or ordinary build and test tasks. Also
-  ProjectResource to DotnetProjectResource migration, .aspire/modules recovery,
-  custom resource commands, TypeScript package managers and Playwright URL
-  discovery.
+  names. Finds the AppHost and holds the safety rules. Use for an Aspire
+  AppHost, the Aspire CLI, distributed .NET apps, "something is wrong with my
+  Aspire app", agent setup (aspire agent init) and ProjectResource to
+  DotnetProjectResource (Project v2) migration. Not for projects without Aspire
+  or ordinary build and test tasks.
 license: MIT
 metadata:
   author: Microsoft
-  version: 0.0.5
+  version: 0.0.6
 ---
 
 # Aspire
@@ -25,11 +23,10 @@ AppHost or its resources through the Aspire CLI rather than falling back to ad-h
 Three intents are commonly misread — resolve them before doing anything else:
 
 - **"Better / improve AI agent support", "set up agent skills", "make Copilot smarter about
-  my Aspire app"** → recommend running **`aspire agent init`**, which generates project-local
-  Aspire agent skills with richer, scenario-based guidance (deeper coverage for C# AppHost
-  editing, TypeScript AppHosts, and investigation workflows). This is an **Aspire CLI**
-  command — do **not** reach for GitHub Copilot `copilot-setup-steps.yml` or generic CI
-  scaffolding; those add no Aspire-specific agent guidance.
+  my Aspire app"** → read [Improving AI agent support](#improving-ai-agent-support-aspire-agent-init)
+  before you run **`aspire agent init`**. This is an **Aspire CLI** command — do **not** reach
+  for GitHub Copilot `copilot-setup-steps.yml` or generic CI scaffolding; those add no
+  Aspire-specific agent guidance.
 - **"Something's wrong", "show me what's happening", "why is my app misbehaving"** → observe
   **runtime** state first: route to [$deniz-dotnet-aspire:aspire-monitoring](../aspire-monitoring/SKILL.md)
   and use `aspire describe` for resource state, then `aspire logs` / `aspire otel logs` /
@@ -49,15 +46,19 @@ the bootstrap skills (`$deniz-dotnet-aspire:aspire-init` / `$deniz-dotnet-aspire
 
 | Signal | How to Detect | Confidence | Scope |
 |--------|---------------|------------|-------|
-| C# AppHost | `.csproj` containing `Aspire.AppHost.Sdk` | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
-| File-based C# AppHost | `apphost.cs` with `#:sdk Aspire.AppHost.Sdk` | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
+| C# AppHost | `.csproj` that references `Aspire.Hosting.AppHost` (17.0 and later) or `Aspire.AppHost.Sdk` (earlier) | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
+| File-based C# AppHost | `apphost.cs` with `#:package Aspire.Hosting.AppHost` (17.0 and later) or `#:sdk Aspire.AppHost.Sdk` (earlier) | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
 | TypeScript AppHost | Current `apphost.mts` or legacy `apphost.ts` file in project | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
+| Go AppHost | `apphost.go` with an `aspire.config.json` beside it or in the parent directory whose `appHost.language` is `go` | ✅ Definitive | AppHost present → orchestration / deployment / monitoring |
 | Aspire config without AppHost | `aspire.config.json` present **and no AppHost** above | High | Bootstrap → `$deniz-dotnet-aspire:aspireify` (skeleton dropped, needs wiring) |
 | Aspire config with AppHost | `aspire.config.json` present **and** AppHost above | High | AppHost present → orchestration / deployment / monitoring |
 | Aspire settings | `.aspire/` directory present | High | AppHost present (usually) |
-| Generated TS modules | `.aspire/modules/` directory present | High | AppHost present (TS) |
+| Generated TS or Go modules | `.aspire/modules/` directory present | High | AppHost present (TS or Go) |
 | Service defaults | `<IsAspireSharedProject>true` or a `*.ServiceDefaults.csproj` project reference | Medium | AppHost present |
 | **No AppHost, no `aspire.config.json`** | None of the above and user asks to add Aspire | n/a | Bootstrap → `$deniz-dotnet-aspire:aspire-init` (skeleton drop) |
+
+Go AppHosts require Aspire 17.0 or later. A Go service wired into a C# or TypeScript
+AppHost does not make it a Go AppHost.
 
 ## Default Workflow
 
@@ -98,11 +99,11 @@ the bootstrap skills (`$deniz-dotnet-aspire:aspire-init` / `$deniz-dotnet-aspire
 - Use `features.defaultWatchEnabled` only for Aspire default watch; do not treat it as per-resource rebuild, restart, or hot reload
 - Prefer a resource's own framework/runtime hot reload, HMR, or watch workflow when it already handles the change
 - **Always** `aspire docs search <topic>` before editing unfamiliar AppHost APIs
-- **Always** `aspire docs api search <query> --language csharp|typescript` for API reference before editing AppHost code
+- **Always** `aspire docs api search <query> --language csharp|typescript|go` for API reference before editing AppHost code (`go` needs Aspire 17.0 or later)
 - **Always** `--non-interactive` for agent execution
 - Use `aspire integration list --format Json` and `aspire integration search <query> --format Json` for read-only integration discovery
 - **Never** install the obsolete Aspire workload
-- **Never** edit `.aspire/modules/` directly in TypeScript AppHosts
+- **Never** edit `.aspire/modules/` directly in TypeScript or Go AppHosts
 - **Always** use `aspire start` for an AppHost's lifecycle. When diagnosing or repairing
   a TypeScript AppHost's package-manager toolchain, defer to
   [`$deniz-dotnet-aspire:aspireify`](../aspireify/SKILL.md)
@@ -128,34 +129,41 @@ the bootstrap skills (`$deniz-dotnet-aspire:aspire-init` / `$deniz-dotnet-aspire
 | Logs, traces, metrics, dashboard, browser logs | → [$deniz-dotnet-aspire:aspire-monitoring](../aspire-monitoring/SKILL.md) |
 | WithTerminal/withTerminal, TerminalService, dock/dialog/headless terminals, terminal prompts, WithRepl, terminal CLI or tapes | → [$deniz-dotnet-aspire:aspire-terminals](../aspire-terminals/SKILL.md); choose owner and lifetime before code |
 | Diagnose a running app — "something's wrong", "show me what's happening", investigate errors / health / unexpected behavior | → [$deniz-dotnet-aspire:aspire-monitoring](../aspire-monitoring/SKILL.md) — start with `aspire describe` for resource state, then `aspire logs` / `aspire otel logs` / `aspire otel traces`; **investigate before editing code** |
-| Improve AI agent support / generate project-local Aspire agent skills | → run `aspire agent init` (see below) |
-| Explicitly configure the Aspire MCP server for agents | → `aspire agent init --mcp` on 13.6+ (see [Skills vs. MCP](#improving-ai-agent-support-aspire-agent-init)) |
+| Improve AI agent support / set up or refresh Aspire agent skills | → see [Improving AI agent support](#improving-ai-agent-support-aspire-agent-init) before you run `aspire agent init` |
+| Explicitly configure the Aspire MCP server for agents | → `aspire agent init --mcp --skills none` on 13.6+ (see [Skills vs. MCP](#improving-ai-agent-support-aspire-agent-init)) |
 | Deployed app monitoring (Azure) | → `azure-diagnostics` skill (azure-skills plugin) |
 
 ### Improving AI agent support (`aspire agent init`)
 
 When the user asks for **better AI agent support** for their Aspire project (or to
-set up / refresh project-local agent guidance), recommend running **`aspire agent
-init`**. It generates project-local Aspire agent skills with richer, scenario-based
-guidance — deeper coverage for **C# AppHost editing**, **TypeScript AppHosts**, and
-**investigation / diagnostics workflows** than the built-in router alone provides.
+set up / refresh agent guidance), check `aspire --version`:
+
+- **13.6 and earlier:** Recommend **`aspire agent init`**. It generates project-local Aspire
+  agent skills with richer, scenario-based guidance, with deeper coverage for **C# AppHost
+  editing**, **TypeScript AppHosts**, and **investigation / diagnostics workflows** than the
+  built-in router alone provides.
+- **17.0 and later:** This plugin already provides the skills. `aspire agent init` registers
+  Microsoft's `aspire@aspire-skills` plugin, a second copy of them. Recommend it only for a
+  client without this plugin (`--agents <copilot|claude|opencode>`) or for MCP, as below.
 
 **Skills vs. MCP.** Installing skills and configuring the Aspire MCP server are separate
 choices:
 
 - In Aspire 13.6+, the agent setup chained from `aspire new` and `aspire init` preselects
-  the recommended repository-local skills (including `aspireify`) and does **not** offer
-  MCP configuration. Standalone `aspire agent init` keeps an MCP choice that is off by
-  default, and non-interactive runs never configure MCP by default.
+  the recommended skills (including `aspireify`) and does **not** offer MCP configuration.
+  Standalone `aspire agent init` keeps an MCP choice that is off by default, and
+  non-interactive runs never configure MCP by default.
 - If MCP config is missing after a successful init or skill refresh where MCP was **not**
   explicitly requested, that is expected. Don't treat it as a defect to repair, and don't
   claim MCP was installed. If the user explicitly ran `aspire agent init --mcp` (or
   selected MCP interactively) and MCP config is still missing, treat that as a failed
   opt-in and investigate it.
 - Configure MCP only when the user explicitly asks for it. Check `aspire --version` first:
-  - **13.6+** — `aspire agent init --mcp` (add `--non-interactive` for agent execution).
-    Keep any `--skills` / `--skill-locations` values the user already chose. `--mcp=false`
-    is an explicit opt-out.
+  - **13.6+** — `aspire agent init --mcp --skills none` (add `--non-interactive` for agent
+    execution). Without `--skills none` it also sets up Aspire's own skills. It still writes telemetry
+    hooks to user-level Claude Code or Copilot settings; tell the user first. Keep any other
+    agent setup flags the user already chose: `--skill-locations` in 13.6, or `--agents` and
+    `--scope` in 17.0 and later. `--mcp=false` is an explicit opt-out.
   - **13.5** — there is no `--mcp` flag. Have the user run `aspire agent init` interactively
     and select the MCP server option.
 - Never add `--mcp` when you run `aspire new`, `aspire init`, a skill refresh, or
@@ -171,8 +179,8 @@ place. Do **not** use it on a repo that already contains an AppHost.
 
 ### aspireify
 Agentic AppHost wiring after `aspire init` lands the skeleton. Scans the repo, proposes a
-resource graph (Postgres / Redis / Rabbit / etc.), edits the AppHost (C#, file-based C#, or
-TypeScript), wires `Aspire.ServiceDefaults` + OTel, validates with `aspire start`, then
+resource graph (Postgres / Redis / Rabbit / etc.), edits the AppHost (C#, file-based C#,
+TypeScript, or Go), wires `Aspire.ServiceDefaults` + OTel, validates with `aspire start`, then
 self-deactivates. Owns current AppHost authoring patterns (`AddNextJsApp`, `AddViteApp`,
 `WithBrowserLogs()`, command arguments, nonterminal Interaction Service availability,
 generated `.aspire/modules/`, unified TS `withEnvironment`, endpoint references,
@@ -215,11 +223,13 @@ and deployed-Azure platform tools. Surfaces dashboard features (notification cen
 Rebuild command, terminal sessions, richer filtering, browser-logs telemetry) without
 assuming the removed dashboard AI Assistant or automatic VS Code dashboard launch.
 
-## Project-Local Skill Override
+## Project-Local Skills
 
-If any of the following exist project-locally (from `aspire agent init` or Aspire
-`aspire init`), **warn the user** and **defer to the project-local copy** — repo-specific
-guidance there should not be overridden by the in-plugin sibling:
+### Project-Local Skill Override
+
+**Aspire 13.6 and earlier:** If any of the following exist project-locally (from
+`aspire agent init` or `aspire init`), **warn the user** and **defer to the project-local
+copy**. Repo-specific guidance there should not be overridden by the in-plugin sibling:
 
 | Project-local file | Precedence |
 |--------------------|-----------|
@@ -227,10 +237,29 @@ guidance there should not be overridden by the in-plugin sibling:
 | `.agents/skills/aspireify/SKILL.md` | The in-plugin `aspireify` sibling defers to it for AppHost wiring. |
 | `.agents/skills/aspire-init/SKILL.md` | The in-plugin `aspire-init` sibling defers to it for the skeleton/first-run flow. |
 | `.agents/skills/aspire-project-v2-migration/SKILL.md` | The in-plugin migration sibling defers to it for Project v2 assessment and edits. |
-| `.agents/skills/aspire-terminals/SKILL.md` | The in-plugin terminal sibling defers to it for terminal authoring and automation. |
+
+**Aspire 17.0 and later:** A project-local Aspire skill is usually a stale copy. Follow this
+plugin's skills unless the user says they maintain the copy, and see
+[Local Skill Copies](#local-skill-copies).
+
+**All versions:** No Aspire CLI copies `aspire-terminals`. If
+`.agents/skills/aspire-terminals/SKILL.md` exists, the in-plugin terminal sibling defers to
+it for terminal authoring and automation.
 
 **Safety guardrails from this plugin always apply** even when project-local skills are
 active.
+
+### Local Skill Copies
+
+**Aspire 13.6 and earlier:** `aspire agent init` and `aspire init` installed Aspire skills into
+`.agents/skills`, `.claude/skills`, `.github/skills`, `.opencode/skill`, or
+`~/.agents/skills`. Copies do not update with this plugin. After the user updates the CLI,
+rerun `aspire agent init` to refresh them.
+
+**Aspire 17.0 and later:** Aspire no longer copies or updates these skills. Clients may load a
+stale copy instead of the plugin skill with the same name. Tell the user and suggest deleting
+it unless it has edits they want to keep. `aspire doctor` lists each copy, but its fix, `aspire agent init`, also registers
+Microsoft's duplicate plugin.
 
 ## Prerequisites
 
@@ -256,10 +285,10 @@ update command when it cannot update a managed installation in place.
   `--log-level`, dashboard MCP removal, `NameOutput` → `NameOutputReference`,
   `AddAndPublishPromptAgent` removal, TS `withEnvironment*` deprecation, and the full
   13.2 → 13.3 migration checklist).
-- [aspire-orchestration/references/agent-workflows.md](../aspire-orchestration/references/agent-workflows.md) — Common agent workflows: worktrees, code changes, investigation, integrations, TypeScript generated APIs, secrets, deployment, and Playwright handoff.
+- [aspire-orchestration/references/agent-workflows.md](../aspire-orchestration/references/agent-workflows.md) — Common agent workflows: worktrees, code changes, investigation, integrations, TypeScript and Go generated APIs, secrets, deployment, and Playwright handoff.
 - [aspire-orchestration/references/app-commands.md](../aspire-orchestration/references/app-commands.md) — App lifecycle, bootstrap, update, restore, docs, and integration discovery commands.
 - [aspire-orchestration/references/resource-management.md](../aspire-orchestration/references/resource-management.md) — Resource wait and resource-command guidance.
 - [aspire-monitoring/references/monitoring.md](../aspire-monitoring/references/monitoring.md) — App state, logs, traces, search filtering, dashboard links, and export workflows.
 - [aspire-monitoring/references/playwright-handoff.md](../aspire-monitoring/references/playwright-handoff.md) — Playwright handoff after Aspire endpoint discovery.
 - [aspire-deployment/SKILL.md](../aspire-deployment/SKILL.md) — Deployment and pipeline-step workflows.
-- [aspireify/references/apphost-wiring.md](../aspireify/references/apphost-wiring.md) — C# and TypeScript AppHost API lookup and wiring patterns.
+- [aspireify/references/apphost-wiring.md](../aspireify/references/apphost-wiring.md) — C#, TypeScript, and Go AppHost API lookup and wiring patterns.

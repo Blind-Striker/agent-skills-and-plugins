@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 5ee5225..692f7cd 100644
+index a11f0b9..0d16207 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -31,25 +31,25 @@ metadata:
@@ -30,7 +30,7 @@ index 5ee5225..692f7cd 100644
  See [diagnostics-bridge.md](references/diagnostics-bridge.md) for detailed routing.
  
  ## Investigation Workflow
-@@ -125,17 +125,17 @@ mitigation, even temporarily or in an isolated test.
+@@ -127,17 +127,17 @@ mitigation, even temporarily or in an isolated test.
  
  ```bash
  aspire dashboard run
@@ -49,7 +49,7 @@ index 5ee5225..692f7cd 100644
  ```bash
  # Stream structured logs from a standalone dashboard (login URL form)
  aspire otel logs --dashboard-url "http://localhost:18888/login?t=TOKEN" --follow
-@@ -177,51 +177,51 @@ are sent to that child resource's console log stream, not to the frontend's Open
+@@ -179,62 +179,62 @@ are sent to that child resource's console log stream, not to the frontend's Open
  Do **not** use `aspire otel logs <frontend>` for browser output; it does not return that child
  resource's browser diagnostics.
  
@@ -74,8 +74,9 @@ index 5ee5225..692f7cd 100644
 -  interactive sessions in the dashboard. Invoke `aspire-terminals` for terminal
 +  interactive sessions in the dashboard. Invoke `aspire:aspire-terminals` for terminal
    authoring, input, dock/dialog lifetimes and tapes; logs/traces remain here.
- - **No dashboard AI Assistant** — it was removed in 13.5. Use `aspire agent init` and the
-   AppHost/CLI agent integration instead.
+-- **No dashboard AI Assistant** — it was removed in 13.5. Use `aspire agent init` and the
+-  AppHost/CLI agent integration instead.
++- **No dashboard AI Assistant** — it was removed in 13.5. Use the Aspire CLI instead.
  - **VS Code launch is opt-in** — the Aspire extension no longer opens the dashboard
    automatically. Use its in-editor dashboard or configure `dashboardBrowser` /
    `launch.json`.
@@ -105,10 +106,25 @@ index 5ee5225..692f7cd 100644
  
  ## Project-Local Skill Routing
  
- If `.agents/skills/aspire/SKILL.md` exists (from `aspire agent init`), see its
- `references/monitoring.md` for deeper telemetry workflow guidance.
+ If `.agents/skills/aspire/SKILL.md` exists, check `aspire --version`.
+ 
+ - **Aspire 13.6 and earlier:** `aspire agent init` installed it. See its
+   `references/monitoring.md` for deeper telemetry workflow guidance.
+-- **Aspire 17.0 and later:** Aspire registers this plugin instead, so treat the copy as
+-  stale unless the user says they maintain it. Use this skill, tell the user the copy is
+-  stale, and suggest `aspire doctor`, which lists each copy and explains how to remove it.
++- **Aspire 17.0 and later:** Aspire no longer updates it, so treat the copy as stale
++  unless the user says they maintain it. Use this skill, tell the user the copy is
++  stale, and suggest deleting it
++  unless it has edits they want to keep.
+ 
+ ## References
+ 
+ - [diagnostics-bridge.md](references/diagnostics-bridge.md) — Local vs deployed routing detail
+ - [monitoring.md](references/monitoring.md) — Telemetry inspection and export patterns
+ - [playwright-handoff.md](references/playwright-handoff.md) — Find the correct Aspire frontend URL before browser testing
 diff --git a/references/diagnostics-bridge.md b/references/diagnostics-bridge.md
-index 115d77e..2a4f723 100644
+index b35b417..3b549fc 100644
 --- a/references/diagnostics-bridge.md
 +++ b/references/diagnostics-bridge.md
 @@ -2,17 +2,17 @@
@@ -130,7 +146,7 @@ index 115d77e..2a4f723 100644
      │   ├── Structured logs    → aspire otel logs
      │   ├── Traces             → aspire otel traces
      │   ├── Spans              → aspire otel spans
-@@ -132,17 +132,17 @@ are written to this child's console log stream.
+@@ -134,17 +134,17 @@ are written to this child's console log stream.
  
  | Need | Action |
  |------|--------|
@@ -150,7 +166,7 @@ index 115d77e..2a4f723 100644
  
  ---
 diff --git a/references/monitoring.md b/references/monitoring.md
-index 9194c70..543fbd5 100644
+index 9194c70..fab259d 100644
 --- a/references/monitoring.md
 +++ b/references/monitoring.md
 @@ -69,17 +69,17 @@ Keep these points in mind:
@@ -172,7 +188,7 @@ index 9194c70..543fbd5 100644
  - Multiple words are AND'd — all fragments must match.
  - Use `"quoted phrases"` for multi-word fragments: `--search "\"connection timeout\""`.
  - Qualifiers support quoted values: `--search "message:\"connection failed\""`.
-@@ -218,17 +218,17 @@ aspire otel logs --dashboard-url https://my-dashboard.example.com --api-key "$DA
+@@ -218,19 +218,19 @@ aspire otel logs --dashboard-url https://my-dashboard.example.com --api-key "$DA
  ```
  
  ## Aspire 13.5 Dashboard Changes
@@ -184,13 +200,16 @@ index 9194c70..543fbd5 100644
 -  Route terminal authoring/input, dock/dialog sessions and tapes to `aspire-terminals`;
 +  Route terminal authoring/input, dock/dialog sessions and tapes to `aspire:aspire-terminals`;
    console logs and telemetry diagnostics remain in monitoring.
- - The dashboard AI Assistant was removed. Configure agents with `aspire agent init`.
+-- The dashboard AI Assistant was removed. Configure agents with `aspire agent init`.
++- The dashboard AI Assistant was removed; use the Aspire CLI instead.
  - The VS Code Aspire extension no longer auto-opens the dashboard; use its in-editor view
    or opt in through `dashboardBrowser` / `launch.json`.
  - Aspire 13.5.3 fixed the historical multi-path icon Graph crash affecting
    13.5.0-13.5.2 dashboards, including Azure Blob resources. On 13.5.3 or later, keep the selected
    version and capture the browser console stack trace and dashboard logs; this old
    fix is not evidence that a downgrade would help.
+ 
+ ## Browser Logs
 @@ -240,15 +240,15 @@ console stream contains browser console logs, errors, exceptions, and network di
  `aspire resource <frontend>-browser-logs open-tracked-browser` to start a tracked browser session,
  then inspect `aspire logs <frontend>-browser-logs`.

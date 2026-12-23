@@ -518,7 +518,7 @@
       "aspire-terminals",
       "aspireify"
     ],
-    "description": "Load first for Aspire work, then the narrower Aspire skill it names. Detects the AppHost, applies the safety rules and routes the task. Use for an Aspire AppHost, the Aspire CLI, distributed .NET apps, \"something is wrong with my Aspire app\", and better AI agent support (aspire agent init). Not for projects without Aspire or ordinary build and test tasks. Also ProjectResource to DotnetProjectResource migration, .aspire/modules recovery, custom resource commands, TypeScript package managers and Playwright URL discovery.",
+    "description": "Load first for Aspire work, then the narrower Aspire skill it names. Finds the AppHost and holds the safety rules. Use for an Aspire AppHost, the Aspire CLI, distributed .NET apps, \"something is wrong with my Aspire app\", agent setup (aspire agent init) and ProjectResource to DotnetProjectResource (Project v2) migration. Not for projects without Aspire or ordinary build and test tasks.",
     "claude": {
       "artifacts": [
         "skill"
@@ -621,7 +621,7 @@
       "aspire-orchestration",
       "aspireify"
     ],
-    "description": "Deploy, publish or tear down an Aspire app from its AppHost: Docker Compose, Kubernetes, Azure (Container Apps, App Service, AKS), AWS or preview Radius. Use for \"deploy my Aspire app\", for Compose or Kubernetes artifacts, and for aspire deploy/publish/destroy. Without an Aspire AppHost, use the generic cloud tools instead.",
+    "description": "Deploy or tear down an Aspire app, or publish its artifacts, from the AppHost: Docker Compose, Kubernetes, Azure (Container Apps, App Service, AKS), AWS or Radius. Use for aspire deploy/publish/destroy. Without an Aspire AppHost, use the generic cloud tools.",
     "claude": {
       "artifacts": [
         "skill"
@@ -706,7 +706,7 @@
       "aspire-orchestration",
       "aspireify"
     ],
-    "description": "Add Aspire to a repo that has no AppHost: picks aspire new (new project) or aspire init (existing repo) and creates the AppHost skeleton. Use for \"add Aspire\", scaffolding and the aspire-*-starter templates. Not if an AppHost exists: then use aspireify for wiring, aspire-orchestration for start/stop, aspire-deployment for deploy and aspire-monitoring for logs. Also apphost.mts, generated .aspire/modules and installing aspireify.",
+    "description": "Add Aspire to a repo that has no AppHost: picks aspire new (new project) or aspire init (existing repo) and creates the AppHost skeleton. Use for \"add Aspire\" and the aspire-*-starter templates. If an AppHost exists, use aspireify for wiring.",
     "claude": {
       "artifacts": [
         "skill"
@@ -792,7 +792,7 @@
     "source": "dotnet-skills/skills/aspire-integration-testing",
     "invocation": "auto",
     "body": "patch",
-    "description": "Write integration tests using .NET Aspire's testing facilities with xUnit. Covers test fixtures, distributed application setup, endpoint discovery, and patterns for testing ASP.NET Core apps with real dependencies.",
+    "description": "Write integration tests for an Aspire app with Aspire.Hosting.Testing and xUnit: fixtures, distributed application setup, endpoint discovery and real dependencies.",
     "claude": {
       "artifacts": [
         "skill"
@@ -865,7 +865,7 @@
       "aspire-terminals",
       "aspireify"
     ],
-    "description": "Observe an Aspire app, local or deployed: logs, traces, spans, metrics, resource state, telemetry export, browser logs, the dashboard, App Insights, AKS and container app logs. Use for aspire logs/otel/describe/ps/export/dashboard. Not for start/stop (aspire-orchestration), deploy (aspire-deployment), AppHost edits such as WithBrowserLogs() (aspireify) or terminals (aspire-terminals). Also DevTunnel URLs and describe --include-hidden. Not for Azure provisioning.",
+    "description": "Observe an Aspire app, local or deployed: resource state and URLs, logs, traces, metrics, browser logs, the dashboard, App Insights, AKS and container app logs. Use for aspire logs/otel/describe/ps/export/dashboard. Not for start/stop (aspire-orchestration), deploy (aspire-deployment), AppHost code (aspireify) or terminals (aspire-terminals).",
     "claude": {
       "artifacts": [
         "skill"
@@ -954,7 +954,7 @@
       "aspire-terminals",
       "aspireify"
     ],
-    "description": "Start, stop, wait for, restart or inspect an Aspire app in VS Code or the CLI. Use for aspire start/stop/wait/update, MSB3491 or CS2012 file locks, port conflicts, --isolated worktrees, hot reload, and aspire_apphost_start/stop (notEditorOwned, ambiguousSession). Not for deploy (aspire-deployment), logs (aspire-monitoring), terminals (aspire-terminals) or AppHost code (aspireify). Also integration discovery, aspire update --self or --migrate, aspire describe --include-hidden, and aspire stop --force with or without --volumes.",
+    "description": "Start, stop or restart an Aspire app (VS Code or CLI). Use for aspire start/stop/wait/restore/update (--self, --migrate for apphost.ts), MSB3491/CS2012 file locks, port conflicts, worktrees, hot reload, and aspire_apphost_start/stop (notEditorOwned, ambiguousSession). Not for deploy (aspire-deployment), state or logs (aspire-monitoring), terminals (aspire-terminals) or AppHost code (aspireify).",
     "claude": {
       "artifacts": [
         "skill"
@@ -1141,7 +1141,7 @@
     "dependsOn": [
       "aspireify"
     ],
-    "description": "Customize the shared ServiceDefaults project of an Aspire application, which centralizes OpenTelemetry, health checks, resilience, and service discovery configuration across all services. A missing project comes from aspireify or the aspire-servicedefaults template, not a hand-written one.",
+    "description": "Customize an Aspire app's shared ServiceDefaults project: OpenTelemetry, health checks, resilience and service discovery for all services. If it is missing, use aspireify or the aspire-servicedefaults template, not a hand-written one.",
     "claude": {
       "artifacts": [
         "skill"
@@ -1222,7 +1222,7 @@
       "aspire-orchestration",
       "aspireify"
     ],
-    "description": "Author and automate terminals in an Aspire app: WithTerminal, TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for plain shell commands, AppHost wiring or nonterminal prompts (aspireify), start/stop (aspire-orchestration), logs (aspire-monitoring) or deploy (aspire-deployment). Also TerminalLaunchOptions, TerminalPlacement and AspireTerminalKey.",
+    "description": "Author and automate terminals in an Aspire app: WithTerminal, TerminalService, docked terminals, PromptTerminalAsync, WithRepl, aspire terminal ps/attach/tape play, VHS tapes, screen and input automation. Not for plain shell commands, or for other AppHost code and nonterminal prompts (aspireify).",
     "claude": {
       "artifacts": [
         "skill"
@@ -1311,7 +1311,7 @@
       "aspire-orchestration",
       "aspire-terminals"
     ],
-    "description": "Wire services into an Aspire AppHost (C#, file-based C#, TypeScript) after aspire init, or repair a TypeScript AppHost toolchain. Use to add Postgres, Redis, RabbitMQ or Mongo, connect a frontend to an API, or set config and secrets. Not for the skeleton (aspire-init), start/stop (aspire-orchestration), deploy (aspire-deployment), logs (aspire-monitoring) or terminals (aspire-terminals). Also ServiceDefaults, AddNextJsApp, AddViteApp, WithBrowserLogs, withEnvironment, Interaction Service, command arguments, .aspire/modules refusal, and pnpm, yarn, Yarn Classic or bun restore. aspire update --migrate belongs to aspire-orchestration.",
+    "description": "Wire services into an Aspire AppHost after aspire init, or repair a TypeScript AppHost toolchain (pnpm, yarn, bun). Use to add an integration such as Postgres or Redis, connect a frontend to an API, or set config and secrets. Not for the skeleton (aspire-init), start/stop (aspire-orchestration), deploy (aspire-deployment), reading logs (aspire-monitoring) or terminals (aspire-terminals). Also ServiceDefaults, WithBrowserLogs, custom resource commands and Interaction Service.",
     "claude": {
       "artifacts": [
         "skill"

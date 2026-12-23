@@ -225,7 +225,7 @@ aspire otel logs --dashboard-url https://my-dashboard.example.com --api-key "$DA
 - `WithTerminal()` resources use the experimental interactive terminal view.
   Route terminal authoring/input, dock/dialog sessions and tapes to `deniz-dotnet-aspire:aspire-terminals`;
   console logs and telemetry diagnostics remain in monitoring.
-- The dashboard AI Assistant was removed. Configure agents with `aspire agent init`.
+- The dashboard AI Assistant was removed; use the Aspire CLI instead.
 - The VS Code Aspire extension no longer auto-opens the dashboard; use its in-editor view
   or opt in through `dashboardBrowser` / `launch.json`.
 - Aspire 13.5.3 fixed the historical multi-path icon Graph crash affecting

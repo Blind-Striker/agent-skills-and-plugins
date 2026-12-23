@@ -1,17 +1,15 @@
 ---
 name: aspire-orchestration
-description: Start, stop, wait for, restart or inspect an Aspire app in VS Code
-  or the CLI. Use for aspire start/stop/wait/update, MSB3491 or CS2012 file
-  locks, port conflicts, --isolated worktrees, hot reload, and
+description: Start, stop or restart an Aspire app (VS Code or CLI). Use for
+  aspire start/stop/wait/restore/update (--self, --migrate for apphost.ts),
+  MSB3491/CS2012 file locks, port conflicts, worktrees, hot reload, and
   aspire_apphost_start/stop (notEditorOwned, ambiguousSession). Not for deploy
-  (aspire-deployment), logs (aspire-monitoring), terminals (aspire-terminals) or
-  AppHost code (aspireify). Also integration discovery, aspire update --self or
-  --migrate, aspire describe --include-hidden, and aspire stop --force with or
-  without --volumes.
+  (aspire-deployment), state or logs (aspire-monitoring), terminals
+  (aspire-terminals) or AppHost code (aspireify).
 license: MIT
 metadata:
   author: Microsoft
-  version: 0.0.5
+  version: 0.0.6
 ---
 
 # Aspire Orchestration
@@ -37,15 +35,18 @@ Activate when ANY signal is present:
 
 | Signal | How to Detect | Confidence |
 |--------|---------------|------------|
-| C# AppHost | `.csproj` containing `Aspire.AppHost.Sdk` | ✅ Definitive |
+| C# AppHost | `.csproj` that references `Aspire.Hosting.AppHost` (17.0 and later) or `Aspire.AppHost.Sdk` (earlier) | ✅ Definitive |
 | File-based C# AppHost | `apphost.cs` or `.cs` file with `#:sdk Aspire.AppHost.Sdk` | ✅ Definitive |
 | TypeScript AppHost | Current `apphost.mts` or legacy `apphost.ts` file in project | ✅ Definitive |
+| Go AppHost | `apphost.go` with an `aspire.config.json` beside it or in the parent directory whose `appHost.language` is `go` | ✅ Definitive |
 | Aspire config | `aspire.config.json` in project root | High |
 | Aspire settings | `.aspire/` directory present | High |
-| Generated TS modules | `.aspire/modules/` directory present | High |
+| Generated TS or Go modules | `.aspire/modules/` directory present | High |
 | Service defaults | `<IsAspireSharedProject>true` or a `*.ServiceDefaults.csproj` project reference | Medium |
 
-See [detection.md](references/detection.md) for detailed fingerprinting.
+See [detection.md](references/detection.md) for detailed fingerprinting. Go AppHosts require
+Aspire 17.0 or later. A Go service wired into a C# or TypeScript AppHost does not make it a
+Go AppHost.
 
 ## VS Code AppHost Lifecycle
 
@@ -154,8 +155,8 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
 | Resource operation | `aspire resource <resource-name> <command>` such as `stop`, `start`, or `rebuild` when exposed |
 | Discover resource commands | `aspire resource <resource-name> --help` |
 | Terminal discovery, attach or tape playback | Invoke `deniz-dotnet-aspire:aspire-terminals`; lifecycle/readiness remain here |
-| Create new project | `aspire new aspire-starter` |
-| Add Aspire to existing | `aspire init` (then hand off to `deniz-dotnet-aspire:aspireify` skill for wiring) |
+| Create new project | `aspire new aspire-starter --suppress-agent-init` |
+| Add Aspire to existing | `aspire init --suppress-agent-init` (then hand off to `deniz-dotnet-aspire:aspireify` skill for wiring) |
 | Add integration | `aspire add <package>` |
 | Discover integrations | `aspire integration list --format Json` / `aspire integration search <query> --format Json` |
 | Upgrade the CLI itself | `aspire update --self` (managed installs may print the npm/.NET/Nix update command) |
@@ -165,7 +166,7 @@ See [safety-guardrails.md](references/safety-guardrails.md) for detailed rules a
 | Environment maintenance | `aspire cache clear`, `aspire certs trust`, `aspire certs clean` |
 | Diagnose environment | `aspire doctor` |
 | Machine-readable output | `--format Json` (supported: `ps`, `describe`, `start`) |
-| Look up API reference | `aspire docs api search <query> --language csharp\|typescript` |
+| Look up API reference | `aspire docs api search <query> --language csharp\|typescript\|go` (`go` needs Aspire 17.0 or later) |
 | Browse API entries | `aspire docs api list <scope>` |
 | Get API detail | `aspire docs api get <id>` |
 
@@ -258,6 +259,16 @@ Current rules to apply when handing off:
 | Never edit `.aspire/modules/` directly | Generated; use `aspire add <package>` to regenerate and `aspire restore` to recover missing files |
 | Use `aspire docs api search <query> --language typescript` for API lookup | TS surface differs from C# |
 
+## Go AppHost Note
+
+Go AppHost authoring is delegated to `deniz-dotnet-aspire:aspireify`. Never edit `.aspire/modules/` (the
+generated Go SDK); use `aspire add <package>` to add integrations and `aspire restore` to
+recover missing files, such as after a fresh clone.
+On Aspire 17.0+, use `aspire doctor --format Json` for the selected Go AppHost's toolchain
+checks. Missing Go fails; Go 1.26+ passes; older Go may warn about toolchain switching or
+fail when it cannot satisfy the requirement. See [go-authoring.md](../aspireify/references/go-authoring.md) in
+`deniz-dotnet-aspire:aspireify` for details.
+
 ## Skill Routing — In-Plugin Sibling Skills
 
 After `aspire init` drops a skeleton AppHost + `aspire.config.json`, route AppHost wiring
@@ -269,14 +280,23 @@ on lifecycle (start/stop/wait/restart) and never edits AppHost code itself.
 
 ## Project-Local Skill Precedence
 
-If `.agents/skills/aspire/SKILL.md` exists (from `aspire agent init`), defer to it for:
-C# AppHost editing, TS AppHost editing, Playwright handoff, investigation workflows.
-Safety guardrails from this plugin ALWAYS apply.
+If project-local Aspire skills exist, check `aspire --version`.
 
-If `.agents/skills/aspireify/SKILL.md` exists project-locally (installed by `aspire init` in
-current Aspire), **warn the user** that a project-local aspireify skill is present and **defer to it**
-for AppHost wiring instead of the in-plugin sibling. Same precedence rule as the project-local
+**Aspire 13.6 and earlier:** If `.agents/skills/aspire/SKILL.md` exists (from
+`aspire agent init`), defer to it for: C# AppHost editing, TS AppHost editing, Playwright
+handoff, investigation workflows.
+
+If `.agents/skills/aspireify/SKILL.md` exists project-locally (installed by `aspire init`),
+**warn the user** that a project-local aspireify skill is present and **defer to it** for
+AppHost wiring instead of the in-plugin sibling. Same precedence rule as the project-local
 `aspire` skill above: project-local wins, plugin guardrails still apply.
+
+**Aspire 17.0 and later:** Aspire no longer updates them, so treat copies as stale
+unless the user says they maintain them. Use the plugin's skills, tell the user the copies
+are stale, and suggest deleting them
+unless they have edits they want to keep.
+
+Safety guardrails from this plugin ALWAYS apply.
 
 ## References
 
@@ -284,4 +304,4 @@ for AppHost wiring instead of the in-plugin sibling. Same precedence rule as the
 - [detection.md](references/detection.md) — Project fingerprinting
 - [app-commands.md](references/app-commands.md) — App lifecycle and bootstrap commands
 - [resource-management.md](references/resource-management.md) — Resource wait, restart, and operations
-- [agent-workflows.md](references/agent-workflows.md) — Common agent investigation, integration, TypeScript, and handoff workflows
+- [agent-workflows.md](references/agent-workflows.md) — Common agent investigation, integration, TypeScript, Go, and handoff workflows
