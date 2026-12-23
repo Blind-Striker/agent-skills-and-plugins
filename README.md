@@ -322,6 +322,11 @@ retrying.
 
 ### OpenCode from a Release Package
 
+Package 0.26.0 is being prepared: Process 0.17.0, General 0.21.0, Akka 0.5.0, Aspire 0.8.0, and
+Coordination 0.4.0. The recipe below stays on the last published Release until the new asset passes
+its checks. After publication, use the
+[repository README](https://github.com/Blind-Striker/agent-skills-and-plugins#opencode-from-a-release-package).
+
 The current Package is attached to GitHub Release `installer-v0.25.0`, targeting commit `9de2cd0`.
 It carries OpenCode 2 Bundles: Process 0.16.0, General 0.20.0, Akka 0.5.0, Aspire 0.8.0, and
 Coordination 0.4.0. The Bundles
