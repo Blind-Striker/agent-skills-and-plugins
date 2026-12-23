@@ -22,6 +22,7 @@ Most of the time no skill name is needed: say what you want. A small, clear job 
 | Several agents are needed | "coordinate it" | [coordinator](#coordination) |
 | Look at the finished work | "review it" | `deniz-process:requesting-code-review` |
 | I did not understand the last message | "explain it again" | `deniz-process:wait-what` |
+| Where are we, and what do you need from me? | "status", "what is left?" | `deniz-process:ketchup` |
 
 Brainstorming and grilling are not rivals. Grilling sharpens what you think; brainstorming decides
 what to do about it and makes you say yes. On small work you will often only want one of them.
@@ -39,7 +40,8 @@ most .NET, Aspire and Akka skills.
 | Hand this work to a new session | **`/deniz-process:handoff`** |
 | Why did this job go badly? | **`/deniz-process:retro`** |
 | Is there anything unneeded in this change? | **`/deniz-process:ponytail-review`** |
-| What can be deleted in this repository? | **`/deniz-process:ponytail-audit`** |
+| What piled up and can be deleted? | **`/deniz-process:gardener`** |
+| What is wrong in this repository: bugs, risks, dead weight? | **`/deniz-process:ponytail-audit`** |
 | Write the decisions into the glossary and ADRs too | **`/deniz-process:grill-with-docs`** |
 | Write the PR text | **`/deniz-process:pr`** |
 | I work with tickets | **`/deniz-process:to-spec`**, then **`/deniz-process:to-tickets`**, then **`/deniz-process:implement`** |

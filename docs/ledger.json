@@ -5890,6 +5890,7 @@
       "executing-plans",
       "finishing-a-development-branch",
       "grilling",
+      "ketchup",
       "ponytail",
       "prototype",
       "receiving-code-review",
@@ -6059,6 +6060,7 @@
           "deniz-process:executing-plans",
           "deniz-process:finishing-a-development-branch",
           "deniz-process:grilling",
+          "deniz-process:ketchup",
           "deniz-process:ponytail",
           "deniz-process:prototype",
           "deniz-process:receiving-code-review",
@@ -6085,6 +6087,7 @@
           "deniz-dotnet-general:migrate-nullable-references",
           "deniz-dotnet-general:thread-abort-migration",
           "deniz-dotnet-general:troubleshoot-binlog-mcp",
+          "deniz-process:gardener",
           "deniz-process:grill-me",
           "deniz-process:grill-with-docs",
           "deniz-process:handoff",
@@ -6189,6 +6192,7 @@
           "deniz-process.executing-plans",
           "deniz-process.finishing-a-development-branch",
           "deniz-process.grilling",
+          "deniz-process.ketchup",
           "deniz-process.ponytail",
           "deniz-process.prototype",
           "deniz-process.receiving-code-review",
@@ -6215,6 +6219,7 @@
           "@deniz-dotnet-general.migrate-nullable-references",
           "@deniz-dotnet-general.thread-abort-migration",
           "@deniz-dotnet-general.troubleshoot-binlog-mcp",
+          "@deniz-process.gardener",
           "@deniz-process.grill-me",
           "@deniz-process.grill-with-docs",
           "@deniz-process.handoff",
@@ -6325,6 +6330,7 @@
           "$deniz-process:executing-plans",
           "$deniz-process:finishing-a-development-branch",
           "$deniz-process:grilling",
+          "$deniz-process:ketchup",
           "$deniz-process:ponytail",
           "$deniz-process:prototype",
           "$deniz-process:receiving-code-review",
@@ -6351,6 +6357,7 @@
           "$deniz-dotnet-general:migrate-nullable-references",
           "$deniz-dotnet-general:thread-abort-migration",
           "$deniz-dotnet-general:troubleshoot-binlog-mcp",
+          "$deniz-process:gardener",
           "$deniz-process:grill-me",
           "$deniz-process:grill-with-docs",
           "$deniz-process:handoff",
@@ -6457,6 +6464,7 @@
           "deniz-process:executing-plans",
           "deniz-process:finishing-a-development-branch",
           "deniz-process:grilling",
+          "deniz-process:ketchup",
           "deniz-process:ponytail",
           "deniz-process:prototype",
           "deniz-process:receiving-code-review",
@@ -6483,6 +6491,7 @@
           "/deniz-dotnet-general:migrate-nullable-references",
           "/deniz-dotnet-general:thread-abort-migration",
           "/deniz-dotnet-general:troubleshoot-binlog-mcp",
+          "/deniz-process:gardener",
           "/deniz-process:grill-me",
           "/deniz-process:grill-with-docs",
           "/deniz-process:handoff",
@@ -6974,6 +6983,77 @@
       "edges": {
         "model": [],
         "pointer": []
+      },
+      "droppedKeys": [],
+      "transformations": []
+    }
+  },
+  "deniz-process/skill/gardener": {
+    "source": "skills/deniz-process/gardener",
+    "original": true,
+    "invocation": "manual",
+    "description": "Find what a repository no longer needs: tests, code, comments, documents and agent rules that can go, and what keeps bringing them back. Lists first, deletes only what the user picks.",
+    "claude": {
+      "artifacts": [
+        "skill"
+      ],
+      "edges": {
+        "model": [],
+        "pointer": [
+          "deniz-process:ponytail-audit"
+        ]
+      },
+      "flags": {
+        "disable-model-invocation": true
+      }
+    },
+    "opencode": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process.gardener",
+      "advertised": false,
+      "edges": {
+        "model": [],
+        "pointer": [
+          "@deniz-process.ponytail-audit"
+        ]
+      },
+      "dropped": []
+    },
+    "codex": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:gardener",
+      "sourceKind": "skill",
+      "resolvedKind": "skill",
+      "emittedKind": "skill",
+      "implicit": "disabled",
+      "explicit": "available",
+      "policyFiles": [
+        "agents/openai.yaml"
+      ],
+      "edges": {
+        "model": [],
+        "pointer": [
+          "$deniz-process:ponytail-audit"
+        ]
+      },
+      "dropped": [],
+      "bodyTransformations": []
+    },
+    "antigravity": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:gardener",
+      "advertised": false,
+      "edges": {
+        "model": [],
+        "pointer": [
+          "/deniz-process:ponytail-audit"
+        ]
       },
       "droppedKeys": [],
       "transformations": []
@@ -7526,6 +7606,64 @@
           "deniz-process:domain-modeling",
           "deniz-process:grilling"
         ],
+        "pointer": []
+      },
+      "droppedKeys": [],
+      "transformations": []
+    }
+  },
+  "deniz-process/skill/ketchup": {
+    "source": "skills/deniz-process/ketchup",
+    "original": true,
+    "invocation": "both",
+    "description": "Tell the user where things stand: what happened since their last message, what is still open, and which decisions wait on them. Use for \"status\", \"sitrep\", \"what is left\", \"did we do everything\" or \"are you waiting for me?\".",
+    "claude": {
+      "artifacts": [
+        "skill"
+      ],
+      "edges": {
+        "model": [],
+        "pointer": []
+      }
+    },
+    "opencode": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process.ketchup",
+      "advertised": true,
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "dropped": []
+    },
+    "codex": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:ketchup",
+      "sourceKind": "skill",
+      "resolvedKind": "skill",
+      "emittedKind": "skill",
+      "implicit": "enabled",
+      "explicit": "available",
+      "policyFiles": [],
+      "edges": {
+        "model": [],
+        "pointer": []
+      },
+      "dropped": [],
+      "bodyTransformations": []
+    },
+    "antigravity": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:ketchup",
+      "advertised": true,
+      "edges": {
+        "model": [],
         "pointer": []
       },
       "droppedKeys": [],
