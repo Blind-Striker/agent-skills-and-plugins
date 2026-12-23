@@ -28,11 +28,8 @@ A **case** is one pair or cluster of items whose triggers compete. The standing 
 
 - `subagent-driven-development` against `executing-plans`;
 - `aot-trimming` against `dotnet-aot-compat`;
-- the consolidated `msbuild` skill against the eight MSBuild specialists;
+- the consolidated `msbuild` skill against the ten MSBuild specialists;
 - `directory-build-organization` against `convert-to-cpm`.
-
-`code-testing` against `systematic-debugging` is not a case: `code-testing` is `manual` in all
-four harnesses, so no model chooses between them.
 
 A **sweep** reviews trigger competition across the model-reachable items of one or more Modules and
 leaves out every pair a case covers. The first run, at `c7e9f90`, reviewed the four standing cases

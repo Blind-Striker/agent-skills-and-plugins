@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.16.0",
-  "digest": "sha256:877b4af71f313818d77e46ce4bb130529d3a3a56f22fec9ab9025cc17e2f61d0",
+  "version": "0.17.0",
+  "digest": "sha256:72c27aad9848c1a52350e2929ecb76068984c3ec5fdc21f68b7f5df3ffb37f75",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -42,7 +42,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
-      "sha256": "sha256:0d10b79130404b20ce27955a967cd2fbef6622c5aff9f66b3052ffe05c01a9a0",
+      "sha256": "sha256:8b024de2b36b5a98ab3bfc2f235c4188baa8ce2b262267cb92f0cf194c7b0d31",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/SKILL.md": {
@@ -442,7 +442,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/SKILL.md": {
-      "sha256": "sha256:ff5e32b664765ba75049730a43b4a79739c8c06b6983fae91f21adc86021cb6c",
+      "sha256": "sha256:6ba368b472313f89fc8b4dbf1d3146c66014216fcd5f826ff212edf50d09cc3f",
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/writing-good-tests.md": {
@@ -486,7 +486,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.verification-before-completion/SKILL.md": {
-      "sha256": "sha256:d99dcf925749f6c3c4837306ba61301188d53a0c062b89b494daaee08d2c7781",
+      "sha256": "sha256:90ab48a0eafd0193e615a4da9428bdaaa56a1859c2b125fd8515d311ee4bc1c9",
       "mode": "100644"
     },
     "skills/deniz-process.wait-what/SKILL.md": {

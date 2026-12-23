@@ -1848,102 +1848,6 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/code-testing": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/code-testing",
-    "invocation": "manual",
-    "body": "patch",
-    "dependsOn": [
-      "run-tests",
-      "systematic-debugging",
-      "test-anti-patterns",
-      "test-gap-analysis",
-      "writing-tunit-tests"
-    ],
-    "description": "Write or strengthen unit tests for existing code. Covers one function, class, or missing regression case up to a project-wide suite, in TUnit, xUnit, MSTest, NUnit, pytest, Vitest/Jest, Go, or another framework, including coverage-driven additions and strengthening tests an audit found weak. Focused work stays proportional; broad work runs a Research, Plan, Implement pipeline inline. DO NOT USE for repairing failing or flaky tests (systematic debugging owns that), only running tests, analysis-only audits, framework or platform migrations, or a behavior test blocked on a production seam that has not been selected.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:run-tests",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
-          "deniz-dotnet-general:writing-tunit-tests",
-          "deniz-process:systematic-debugging"
-        ],
-        "pointer": []
-      },
-      "flags": {
-        "disable-model-invocation": true
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.code-testing",
-      "advertised": false,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general.run-tests",
-          "deniz-dotnet-general.test-anti-patterns",
-          "deniz-dotnet-general.test-gap-analysis",
-          "deniz-dotnet-general.writing-tunit-tests",
-          "deniz-process.systematic-debugging"
-        ],
-        "pointer": []
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:code-testing",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "disabled",
-      "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
-      "edges": {
-        "model": [
-          "$deniz-dotnet-general:run-tests",
-          "$deniz-dotnet-general:test-anti-patterns",
-          "$deniz-dotnet-general:test-gap-analysis",
-          "$deniz-dotnet-general:writing-tunit-tests",
-          "$deniz-process:systematic-debugging"
-        ],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:code-testing",
-      "advertised": false,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:run-tests",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
-          "deniz-dotnet-general:writing-tunit-tests",
-          "deniz-process:systematic-debugging"
-        ],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
   "deniz-dotnet-general/skill/convert-to-cpm": {
     "source": "dotnet-agent-skills/plugins/dotnet-nuget/skills/convert-to-cpm",
     "invocation": "manual",
@@ -2009,13 +1913,16 @@
     }
   },
   "deniz-dotnet-general/skill/coverage-analysis": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/coverage-analysis",
+    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-test-runner",
     "invocation": "auto",
-    "body": "patch",
+    "body": "overlay",
+    "mergedFrom": [
+      "dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-test-runner"
+    ],
     "dependsOn": [
       "run-tests"
     ],
-    "description": "Explain .NET coverage evidence: gaps, plateaus, target arithmetic, and CRAP or refactoring-risk hotspots for a project, class, file or method. Use only when the user supplies .NET coverage data, asks to collect coverage for analysis, or asks for CRAP. Not for whether tests would catch a change (test-gap-analysis), test audits (test-anti-patterns), writing tests, or running them (run-tests).",
+    "description": "Explain .NET coverage evidence: gaps, plateaus, target arithmetic, and CRAP or refactoring-risk hotspots for a project, class, file or method. Use only when the user supplies .NET coverage data, asks to collect coverage for analysis, or asks for CRAP. Not for running tests or a plain coverage run (run-tests), judging tests or missed bugs (test-review), or writing tests.",
     "claude": {
       "artifacts": [
         "skill"
@@ -2696,10 +2603,10 @@
     }
   },
   "deniz-dotnet-general/skill/detect-static-dependencies": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/detect-static-dependencies",
+    "source": "skills/deniz-dotnet-general/detect-static-dependencies",
+    "original": true,
     "invocation": "auto",
-    "body": "patch",
-    "description": "Report hard-to-test static calls in C#: DateTime.Now/UtcNow, File, Directory, Environment, HttpClient, Console, Process; or check that they are abstracted. Only if the request or target is clearly C#/.NET. Report only; not for general review. The user starts generate-testability-wrappers for wrappers and migrate-static-to-wrapper for migration.",
+    "description": "Report hard-to-test calls in C#: DateTime.Now/UtcNow, File, Directory, Environment, HttpClient, Console, Process, Guid, Random; or check that they are abstracted. Only if the request or target is clearly C#/.NET. Report only: no edits, no wrappers. Not for general review or writing tests. To add or adopt a seam, the user starts dotnet-testability.",
     "claude": {
       "artifacts": [
         "skill"
@@ -2707,8 +2614,7 @@
       "edges": {
         "model": [],
         "pointer": [
-          "deniz-dotnet-general:generate-testability-wrappers",
-          "deniz-dotnet-general:migrate-static-to-wrapper"
+          "deniz-dotnet-general:dotnet-testability"
         ]
       },
       "flags": {
@@ -2724,13 +2630,10 @@
       "edges": {
         "model": [],
         "pointer": [
-          "@deniz-dotnet-general.generate-testability-wrappers",
-          "@deniz-dotnet-general.migrate-static-to-wrapper"
+          "@deniz-dotnet-general.dotnet-testability"
         ]
       },
-      "dropped": [
-        "license"
-      ]
+      "dropped": []
     },
     "codex": {
       "artifacts": [
@@ -2746,8 +2649,7 @@
       "edges": {
         "model": [],
         "pointer": [
-          "$deniz-dotnet-general:generate-testability-wrappers",
-          "$deniz-dotnet-general:migrate-static-to-wrapper"
+          "$deniz-dotnet-general:dotnet-testability"
         ]
       },
       "dropped": [],
@@ -2762,8 +2664,7 @@
       "edges": {
         "model": [],
         "pointer": [
-          "/deniz-dotnet-general:generate-testability-wrappers",
-          "/deniz-dotnet-general:migrate-static-to-wrapper"
+          "/deniz-dotnet-general:dotnet-testability"
         ]
       },
       "droppedKeys": [],
@@ -3319,6 +3220,82 @@
       "transformations": []
     }
   },
+  "deniz-dotnet-general/skill/dotnet-testability": {
+    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/dotnet-testability",
+    "invocation": "manual",
+    "body": "patch",
+    "dependsOn": [
+      "run-tests"
+    ],
+    "description": "Make named C#/.NET calls testable: add or adopt a seam (TimeProvider, IFileSystem, IHttpClientFactory, a minimal wrapper, an AsyncLocal override for a static API), or replace static calls with a seam the project already has. Edits production code; the user starts it. Not for calls that already use an injected dependency, or for a list of such calls (detect-static-dependencies).",
+    "claude": {
+      "artifacts": [
+        "skill"
+      ],
+      "edges": {
+        "model": [
+          "deniz-dotnet-general:run-tests"
+        ],
+        "pointer": []
+      },
+      "flags": {
+        "disable-model-invocation": true
+      }
+    },
+    "opencode": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general.dotnet-testability",
+      "advertised": false,
+      "edges": {
+        "model": [
+          "deniz-dotnet-general.run-tests"
+        ],
+        "pointer": []
+      },
+      "dropped": [
+        "license"
+      ]
+    },
+    "codex": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general:dotnet-testability",
+      "sourceKind": "skill",
+      "resolvedKind": "skill",
+      "emittedKind": "skill",
+      "implicit": "disabled",
+      "explicit": "available",
+      "policyFiles": [
+        "agents/openai.yaml"
+      ],
+      "edges": {
+        "model": [
+          "$deniz-dotnet-general:run-tests"
+        ],
+        "pointer": []
+      },
+      "dropped": [],
+      "bodyTransformations": []
+    },
+    "antigravity": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-dotnet-general:dotnet-testability",
+      "advertised": false,
+      "edges": {
+        "model": [
+          "deniz-dotnet-general:run-tests"
+        ],
+        "pointer": []
+      },
+      "droppedKeys": [],
+      "transformations": []
+    }
+  },
   "deniz-dotnet-general/skill/dotnet-trace-collect": {
     "source": "dotnet-agent-skills/plugins/dotnet-diag/skills/dotnet-trace-collect",
     "invocation": "manual",
@@ -3718,76 +3695,6 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/filter-syntax": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/filter-syntax",
-    "invocation": "auto",
-    "description": "Reference-only filter syntax for VSTest and MTP with MSTest, NUnit, xUnit v3, and TUnit. Load only after the platform/framework is known and a consumer needs to create or translate a filter. Do not load for unfiltered runs or platform detection. Used by run-tests and mtp-hot-reload; never invoke directly.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "flags": {
-        "user-invocable": false
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.filter-syntax",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [
-        "disable-model-invocation",
-        "license",
-        "user-invocable"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:filter-syntax",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [
-        "disable-model-invocation",
-        "user-invocable"
-      ],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:filter-syntax",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "droppedKeys": [
-        "disable-model-invocation",
-        "user-invocable"
-      ],
-      "transformations": []
-    }
-  },
   "deniz-dotnet-general/skill/find-repeated-work-within-one-build": {
     "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build",
     "invocation": "auto",
@@ -3857,82 +3764,6 @@
           "deniz-dotnet-general:msbuild"
         ],
         "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
-  "deniz-dotnet-general/skill/generate-testability-wrappers": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/generate-testability-wrappers",
-    "invocation": "manual",
-    "body": "patch",
-    "mergedFrom": [
-      "dotnet-agent-skills/plugins/dotnet-test/skills/testability-obstacle"
-    ],
-    "description": "Generate C# testability wrappers and their DI registration. Use only when C# source calls an ambient/static dependency and no injectable seam exists: first-time TimeProvider, IHttpClientFactory, or System.IO.Abstractions adoption; minimal Environment/Console/Process wrappers; IProcessRunner; DI registration; or an ambient seam that preserves a static API. DO NOT USE when the target already consumes an injected interface or built-in abstraction such as IFileSystem or TimeProvider, even if the request says \"generate a wrapper\"; no new wrapper is needed. Exclude static detection (detect-static-dependencies), migration to an existing/registered abstraction (after wrapper creation, the user invokes /deniz-dotnet-general:migrate-static-to-wrapper separately), behavior-test requests whose seam is still open, and general interface design.\n",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": [
-          "deniz-dotnet-general:migrate-static-to-wrapper"
-        ]
-      },
-      "flags": {
-        "disable-model-invocation": true
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.generate-testability-wrappers",
-      "advertised": false,
-      "edges": {
-        "model": [],
-        "pointer": [
-          "@deniz-dotnet-general.migrate-static-to-wrapper"
-        ]
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:generate-testability-wrappers",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "disabled",
-      "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": [
-          "$deniz-dotnet-general:migrate-static-to-wrapper"
-        ]
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:generate-testability-wrappers",
-      "advertised": false,
-      "edges": {
-        "model": [],
-        "pointer": [
-          "/deniz-dotnet-general:migrate-static-to-wrapper"
-        ]
       },
       "droppedKeys": [],
       "transformations": []
@@ -4258,7 +4089,7 @@
     "source": "dotnet-agent-skills/plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11",
     "invocation": "manual",
     "body": "patch",
-    "description": "Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. This is a MIGRATION skill — use it when upgrading from .NET 10 to .NET 11, NOT for writing new programs. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors after updating the .NET 11 SDK, resolving source-breaking and behavioral changes in .NET 11 runtime, C# 15 compiler, and EF Core 11, adapting to updated minimum hardware requirements (x86-64-v2, Arm64 LSE), and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier, greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade. NOTE: covers breaking changes documented through .NET 11 Preview 3; check the official .NET 11 breaking-changes list for later ones.\n",
+    "description": "Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors and new warnings after updating to the .NET 11 SDK (EditContext.Validate obsolete, BL0011-BL0016, NU1510, SYSLIB0063-SYSLIB0066, NETSDK1242), resolving source and behavioral changes in .NET 11 / C# 15 / ASP.NET Core 11 / EF Core 11, such as double-to-decimal conversion and Math.Round results, automatic CSRF protection on form posts, Cosmos sync calls that throw, and the x86-64-v2 minimum hardware requirement, and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier (use migrate-dotnet9-to-dotnet10 first), greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade.\n",
     "claude": {
       "artifacts": [
         "skill"
@@ -4386,79 +4217,6 @@
       ]
     }
   },
-  "deniz-dotnet-general/skill/migrate-static-to-wrapper": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/migrate-static-to-wrapper",
-    "invocation": "manual",
-    "body": "patch",
-    "description": "Migrate C# static calls to a named wrapper or abstraction. Works within a named or inferred file/project scope, including affected fake-based test updates and the minimal constructor, caller, and DI-registration changes that keep that scope runnable. USE FOR explicit DateTime.UtcNow/Now to TimeProvider, File.* to IFileSystem, existing IEnvironmentReader/ITextFileStore, scoped migrations, constructor injection, or a static API seam that keeps callers compiling and DateTimeKind unchanged. DO NOT USE for detecting statics (detect-static-dependencies), designing a new wrapper (the user invokes /deniz-dotnet-general:generate-testability-wrappers separately first), behavior-test requests whose seam is still open, or test-framework migration.\n",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": [
-          "deniz-dotnet-general:generate-testability-wrappers"
-        ]
-      },
-      "flags": {
-        "disable-model-invocation": true
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.migrate-static-to-wrapper",
-      "advertised": false,
-      "edges": {
-        "model": [],
-        "pointer": [
-          "@deniz-dotnet-general.generate-testability-wrappers"
-        ]
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:migrate-static-to-wrapper",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "disabled",
-      "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": [
-          "$deniz-dotnet-general:generate-testability-wrappers"
-        ]
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:migrate-static-to-wrapper",
-      "advertised": false,
-      "edges": {
-        "model": [],
-        "pointer": [
-          "/deniz-dotnet-general:generate-testability-wrappers"
-        ]
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
   "deniz-dotnet-general/skill/modern-csharp-coding-standards": {
     "source": "dotnet-skills/skills/csharp-coding-standards",
     "invocation": "auto",
@@ -4553,7 +4311,7 @@
       "property-patterns",
       "target-authoring"
     ],
-    "description": "Investigate MSBuild failures and slow builds, capture or replay .binlog files, and review build XML, imports and hooks, even without a checkout. Use for failing dotnet build/restore/pack/publish, slow or no-change builds, and targets that rerun, skip or leave stale outputs. Not for legacy-project conversion, framework upgrades, SDK installation, C# refactoring or runtime profiling. Also not for assertions after a successful build, or for other build systems.",
+    "description": "Investigate MSBuild failures and slow builds, capture or replay .binlog files, and review build XML, imports and hooks, even without a checkout. Use for failing dotnet build/restore/pack/publish, slow or no-change builds, and targets that rerun, skip or leave stale outputs. Not for a build that only verifies a change, failing tests, SDK-style conversion, framework upgrades or runtime profiling.",
     "claude": {
       "artifacts": [
         "skill"
@@ -4735,82 +4493,6 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/mtp-hot-reload": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/mtp-hot-reload",
-    "invocation": "both",
-    "body": "patch",
-    "dependsOn": [
-      "filter-syntax",
-      "platform-detection"
-    ],
-    "description": "Set up or fix Microsoft Testing Platform hot reload: a console test host that keeps running and reruns tests after each edit. Use for \"enable hot reload\", \"dotnet run to rerun on edit\", and unsupported or rude edits. Not for one-time runs, commands, filter errors or a failing test (run-tests), Test Explorer or IDE reruns, CI, or writing and debugging tests.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:filter-syntax",
-          "deniz-dotnet-general:platform-detection"
-        ],
-        "pointer": []
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.mtp-hot-reload",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general.filter-syntax",
-          "deniz-dotnet-general.platform-detection"
-        ],
-        "pointer": []
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:mtp-hot-reload",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [
-          "$deniz-dotnet-general:filter-syntax",
-          "$deniz-dotnet-general:platform-detection"
-        ],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:mtp-hot-reload",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:filter-syntax",
-          "deniz-dotnet-general:platform-detection"
-        ],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
   "deniz-dotnet-general/skill/opentelemetry-net-instrumentation": {
     "source": "dotnet-skills/skills/opentelementry-dotnet-instrumentation",
     "invocation": "auto",
@@ -4958,69 +4640,6 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/platform-detection": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/platform-detection",
-    "invocation": "auto",
-    "body": "patch",
-    "description": "Identify the test platform (VSTest or MTP), framework (MSTest, xUnit, NUnit, TUnit), command mode and project style of a .NET project. Use only for questions such as \"VSTest or MTP?\", including bridge settings, UseVSTest and conflicting configuration. Not for running or filtering tests, commands, flags, TRX, dumps or command errors (run-tests), hot reload (mtp-hot-reload) or migration.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "flags": {
-        "user-invocable": false
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.platform-detection",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:platform-detection",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:platform-detection",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "droppedKeys": [],
-      "transformations": []
-    }
-  },
   "deniz-dotnet-general/skill/playwright-blazor-testing": {
     "source": "dotnet-skills/skills/playwright-blazor",
     "invocation": "auto",
@@ -5091,7 +4710,8 @@
   "deniz-dotnet-general/skill/process-api-net11": {
     "source": "dotnet-agent-skills/plugins/dotnet11/skills/process-api-net11",
     "invocation": "auto",
-    "description": "Use the System.Diagnostics.Process APIs added in .NET 11: Run, RunAndCaptureText, StartAndForget, ReadAllText/Bytes/Lines, KillOnParentExit, InheritedHandles and StartDetached. For apps that target net11.0 or later and start external processes or capture their output. Not for .NET 10 or earlier, or a basic Process.Start call.",
+    "body": "patch",
+    "description": "Start, capture, time out or stop child processes with the System.Diagnostics.Process APIs of .NET 11: Run, RunAndCaptureText, ReadAllLines, status waits, InheritedHandles, KillOnParentExit, SafeProcessHandle. Use for net11.0 or later, to write such code or fix its deadlocks, hangs and timeouts. Not for .NET 10 or earlier, or opening a URL or document.",
     "claude": {
       "artifacts": [
         "skill"
@@ -5279,23 +4899,16 @@
     }
   },
   "deniz-dotnet-general/skill/run-tests": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/run-tests",
+    "source": "skills/deniz-dotnet-general/run-tests",
+    "original": true,
     "invocation": "auto",
-    "body": "patch",
-    "dependsOn": [
-      "filter-syntax",
-      "platform-detection"
-    ],
-    "description": "Use before running .NET tests or giving a test command or flag: one test, class or trait, filters, --no-build, TRX, coverage collection, dumps, diagnostic logs, filter or option errors. Picks the right VSTest, MTP or classic syntax. Not for platform questions alone (platform-detection), writing or debugging tests, reading a coverage report (coverage-analysis), CI, migration or hot reload.",
+    "description": "Find the right .NET test command when a plain `dotnet test` is not enough or fails: filters (above all in TUnit and xUnit v3), TRX, dumps, collecting coverage, zero tests run, a rejected option, VSTest or Microsoft.Testing.Platform, or rerunning tests on each edit. Not for a plain test run, writing or debugging tests, or reading a coverage report (coverage-analysis).",
     "claude": {
       "artifacts": [
         "skill"
       ],
       "edges": {
-        "model": [
-          "deniz-dotnet-general:filter-syntax",
-          "deniz-dotnet-general:platform-detection"
-        ],
+        "model": [],
         "pointer": []
       },
       "flags": {
@@ -5309,10 +4922,7 @@
       "identity": "deniz-dotnet-general.run-tests",
       "advertised": true,
       "edges": {
-        "model": [
-          "deniz-dotnet-general.filter-syntax",
-          "deniz-dotnet-general.platform-detection"
-        ],
+        "model": [],
         "pointer": []
       },
       "dropped": [
@@ -5331,10 +4941,7 @@
       "explicit": "available",
       "policyFiles": [],
       "edges": {
-        "model": [
-          "$deniz-dotnet-general:filter-syntax",
-          "$deniz-dotnet-general:platform-detection"
-        ],
+        "model": [],
         "pointer": []
       },
       "dropped": [],
@@ -5347,15 +4954,10 @@
       "identity": "deniz-dotnet-general:run-tests",
       "advertised": true,
       "edges": {
-        "model": [
-          "deniz-dotnet-general:filter-syntax",
-          "deniz-dotnet-general:platform-detection"
-        ],
+        "model": [],
         "pointer": []
       },
-      "droppedKeys": [
-        "metadata"
-      ],
+      "droppedKeys": [],
       "transformations": []
     }
   },
@@ -5712,176 +5314,24 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/test-analysis-extensions": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-analysis-extensions",
+  "deniz-dotnet-general/skill/test-evidence": {
+    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-evidence",
     "invocation": "auto",
-    "body": "patch",
-    "description": "Provides file paths to language-specific reference files for the curated pragmatic test-analysis pair: test-anti-patterns and test-gap-analysis. Do not use directly — those skills load the matching extension when they need framework-specific test markers, assertion APIs, skip annotations, sleep patterns, mystery-guest indicators, integration markers, and setup/teardown conventions.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "flags": {
-        "user-invocable": false
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.test-analysis-extensions",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [
-        "disable-model-invocation",
-        "license",
-        "user-invocable"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:test-analysis-extensions",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "dropped": [
-        "disable-model-invocation",
-        "user-invocable"
-      ],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:test-analysis-extensions",
-      "advertised": true,
-      "edges": {
-        "model": [],
-        "pointer": []
-      },
-      "droppedKeys": [
-        "disable-model-invocation",
-        "user-invocable"
-      ],
-      "transformations": []
-    }
-  },
-  "deniz-dotnet-general/skill/test-anti-patterns": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-anti-patterns",
-    "invocation": "auto",
-    "body": "patch",
-    "dependsOn": [
-      "test-analysis-extensions"
+    "body": "overlay",
+    "mergedFrom": [
+      "dotnet-agent-skills/plugins/dotnet-test/skills/test-evidence"
     ],
-    "description": "Audit existing tests in any language and rank the problems: false-confidence assertions, flakiness, order dependence, duplication, magic values, or assertions that check only one facet. Use when asked to review tests. Report only. Not for writing, running or fixing tests, coverage (coverage-analysis), behavior that tests would miss (test-gap-analysis), or academic smell and diversity metrics.",
-    "claude": {
-      "artifacts": [
-        "skill"
-      ],
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:test-analysis-extensions"
-        ],
-        "pointer": [
-          "deniz-dotnet-general:code-testing"
-        ]
-      },
-      "flags": {
-        "user-invocable": false
-      }
-    },
-    "opencode": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general.test-anti-patterns",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general.test-analysis-extensions"
-        ],
-        "pointer": [
-          "@deniz-dotnet-general.code-testing"
-        ]
-      },
-      "dropped": [
-        "license"
-      ]
-    },
-    "codex": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:test-anti-patterns",
-      "sourceKind": "skill",
-      "resolvedKind": "skill",
-      "emittedKind": "skill",
-      "implicit": "enabled",
-      "explicit": "available",
-      "policyFiles": [],
-      "edges": {
-        "model": [
-          "$deniz-dotnet-general:test-analysis-extensions"
-        ],
-        "pointer": [
-          "$deniz-dotnet-general:code-testing"
-        ]
-      },
-      "dropped": [],
-      "bodyTransformations": []
-    },
-    "antigravity": {
-      "artifacts": [
-        "skill"
-      ],
-      "identity": "deniz-dotnet-general:test-anti-patterns",
-      "advertised": true,
-      "edges": {
-        "model": [
-          "deniz-dotnet-general:test-analysis-extensions"
-        ],
-        "pointer": [
-          "/deniz-dotnet-general:code-testing"
-        ]
-      },
-      "droppedKeys": [],
-      "transformations": [
-        "skill body overflow -> SKILL-CONTINUATION.md"
-      ]
-    }
-  },
-  "deniz-dotnet-general/skill/test-gap-analysis": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-gap-analysis",
-    "invocation": "auto",
-    "body": "patch",
     "dependsOn": [
-      "test-analysis-extensions"
+      "run-tests"
     ],
-    "description": "Find changes to production behavior that the existing tests would not catch, by reasoning about mutations. Any language, report only. Use for \"could this bug survive?\". Not for writing tests, proof that tests catch a known fix or feature (test-value-evidence), test quality (test-anti-patterns), coverage (coverage-analysis), suite organization or running a mutation tool.",
+    "description": "Prove by running whether tests catch wrong behavior: red-green for an identified fix, feature, commit or PR, or a temporary mutation for a named suspected gap. Use when the user, a brief or a review asks for that proof. Any language. Works in its own copy and writes no tests. Not for finding gaps by reading (test-review), writing tests, coverage (coverage-analysis) or running tests (run-tests).",
     "claude": {
       "artifacts": [
         "skill"
       ],
       "edges": {
         "model": [
-          "deniz-dotnet-general:test-analysis-extensions"
+          "deniz-dotnet-general:run-tests"
         ],
         "pointer": []
       },
@@ -5893,11 +5343,11 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general.test-gap-analysis",
+      "identity": "deniz-dotnet-general.test-evidence",
       "advertised": true,
       "edges": {
         "model": [
-          "deniz-dotnet-general.test-analysis-extensions"
+          "deniz-dotnet-general.run-tests"
         ],
         "pointer": []
       },
@@ -5909,7 +5359,7 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general:test-gap-analysis",
+      "identity": "deniz-dotnet-general:test-evidence",
       "sourceKind": "skill",
       "resolvedKind": "skill",
       "emittedKind": "skill",
@@ -5918,7 +5368,7 @@
       "policyFiles": [],
       "edges": {
         "model": [
-          "$deniz-dotnet-general:test-analysis-extensions"
+          "$deniz-dotnet-general:run-tests"
         ],
         "pointer": []
       },
@@ -5929,11 +5379,11 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general:test-gap-analysis",
+      "identity": "deniz-dotnet-general:test-evidence",
       "advertised": true,
       "edges": {
         "model": [
-          "deniz-dotnet-general:test-analysis-extensions"
+          "deniz-dotnet-general:run-tests"
         ],
         "pointer": []
       },
@@ -5941,10 +5391,11 @@
       "transformations": []
     }
   },
-  "deniz-dotnet-general/skill/test-value-evidence": {
-    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-value-evidence",
+  "deniz-dotnet-general/skill/test-review": {
+    "source": "dotnet-agent-skills/plugins/dotnet-test/skills/test-review",
     "invocation": "auto",
-    "description": "Judge whether tests catch an identified change: a fix, feature, PR or commit. Use to review its regression tests, or to prove red-green against the earlier revision. Any language. Not without an identified change: general blind spots belong to test-gap-analysis. Not for per-test grades, coverage (coverage-analysis), new suites or mutation engines.",
+    "body": "patch",
+    "description": "Review existing tests in any language, read-only: assertions that prove nothing, flakiness, order dependence, duplication, tests that can go, or bugs the tests would miss. Use when asked to review or audit tests, or \"would our tests catch this?\". Not for writing, fixing or running tests, coverage, proof for a known fix or feature (test-evidence), or a whole change (requesting-code-review).",
     "claude": {
       "artifacts": [
         "skill"
@@ -5961,7 +5412,7 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general.test-value-evidence",
+      "identity": "deniz-dotnet-general.test-review",
       "advertised": true,
       "edges": {
         "model": [],
@@ -5975,7 +5426,7 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general:test-value-evidence",
+      "identity": "deniz-dotnet-general:test-review",
       "sourceKind": "skill",
       "resolvedKind": "skill",
       "emittedKind": "skill",
@@ -5993,7 +5444,7 @@
       "artifacts": [
         "skill"
       ],
-      "identity": "deniz-dotnet-general:test-value-evidence",
+      "identity": "deniz-dotnet-general:test-review",
       "advertised": true,
       "edges": {
         "model": [],
@@ -6277,27 +5728,23 @@
     "original": true,
     "invocation": "auto",
     "dependsOn": [
-      "filter-syntax",
       "run-tests",
-      "test-anti-patterns",
       "test-driven-development",
-      "test-gap-analysis"
+      "test-review"
     ],
-    "description": "Write tests in TUnit — the attributes, the async assertion model, data-driven cases, lifecycle hooks, and the parallelism rules. USE FOR writing or fixing a test in a TUnit project, translating a test idea into TUnit syntax, or reviewing TUnit test code for API mistakes. DO NOT USE FOR deciding what to test, judging whether a test is any good, or running tests.",
+    "description": "Write tests in TUnit: attributes, async assertions, data-driven cases, lifecycle hooks and parallelism. Use to write or fix a test in a TUnit project, or in a C# repository that has no test project yet, to turn a test idea into TUnit syntax, or to review TUnit code for API mistakes. Not for deciding what to test, judging whether a test is any good, or running tests.",
     "claude": {
       "artifacts": [
         "skill"
       ],
       "edges": {
         "model": [
-          "deniz-dotnet-general:filter-syntax",
           "deniz-dotnet-general:run-tests",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
+          "deniz-dotnet-general:test-review",
           "deniz-process:test-driven-development"
         ],
         "pointer": [
-          "deniz-dotnet-general:generate-testability-wrappers"
+          "deniz-dotnet-general:dotnet-testability"
         ]
       },
       "flags": {
@@ -6312,14 +5759,12 @@
       "advertised": true,
       "edges": {
         "model": [
-          "deniz-dotnet-general.filter-syntax",
           "deniz-dotnet-general.run-tests",
-          "deniz-dotnet-general.test-anti-patterns",
-          "deniz-dotnet-general.test-gap-analysis",
+          "deniz-dotnet-general.test-review",
           "deniz-process.test-driven-development"
         ],
         "pointer": [
-          "@deniz-dotnet-general.generate-testability-wrappers"
+          "@deniz-dotnet-general.dotnet-testability"
         ]
       },
       "dropped": []
@@ -6337,14 +5782,12 @@
       "policyFiles": [],
       "edges": {
         "model": [
-          "$deniz-dotnet-general:filter-syntax",
           "$deniz-dotnet-general:run-tests",
-          "$deniz-dotnet-general:test-anti-patterns",
-          "$deniz-dotnet-general:test-gap-analysis",
+          "$deniz-dotnet-general:test-review",
           "$deniz-process:test-driven-development"
         ],
         "pointer": [
-          "$deniz-dotnet-general:generate-testability-wrappers"
+          "$deniz-dotnet-general:dotnet-testability"
         ]
       },
       "dropped": [],
@@ -6358,14 +5801,12 @@
       "advertised": true,
       "edges": {
         "model": [
-          "deniz-dotnet-general:filter-syntax",
           "deniz-dotnet-general:run-tests",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
+          "deniz-dotnet-general:test-review",
           "deniz-process:test-driven-development"
         ],
         "pointer": [
-          "/deniz-dotnet-general:generate-testability-wrappers"
+          "/deniz-dotnet-general:dotnet-testability"
         ]
       },
       "droppedKeys": [],
@@ -6480,7 +5921,6 @@
       "blazing-fast-dotnet",
       "build-parallelism",
       "check-bin-obj-clash",
-      "code-testing",
       "convert-to-cpm",
       "coordinator",
       "coverage-analysis",
@@ -6502,15 +5942,14 @@
       "dotnet-pinvoke",
       "dotnet-project-structure",
       "dotnet-slopwatch",
+      "dotnet-testability",
       "dotnet-trace-collect",
       "dotnet-walls",
       "dotnet-webapi",
       "dump-collect",
       "efcore-patterns",
       "eliminate-redundant-restores",
-      "filter-syntax",
       "find-repeated-work-within-one-build",
-      "generate-testability-wrappers",
       "ilspy-decompile",
       "including-generated-files",
       "item-management",
@@ -6518,14 +5957,11 @@
       "microsoft-extensions-configuration",
       "migrate-dotnet10-to-dotnet11",
       "migrate-nullable-references",
-      "migrate-static-to-wrapper",
       "modern-csharp-coding-standards",
       "msbuild",
       "msbuild-modernization",
-      "mtp-hot-reload",
       "opentelemetry-net-instrumentation",
       "package-management",
-      "platform-detection",
       "playwright-blazor-testing",
       "process-api-net11",
       "property-patterns",
@@ -6536,10 +5972,8 @@
       "snapshot-testing",
       "system-text-json-net11",
       "target-authoring",
-      "test-analysis-extensions",
-      "test-anti-patterns",
-      "test-gap-analysis",
-      "test-value-evidence",
+      "test-evidence",
+      "test-review",
       "testcontainers-integration-tests",
       "thread-abort-migration",
       "troubleshoot-binlog-mcp",
@@ -6590,7 +6024,6 @@
           "deniz-dotnet-general:dotnet-webapi",
           "deniz-dotnet-general:efcore-patterns",
           "deniz-dotnet-general:eliminate-redundant-restores",
-          "deniz-dotnet-general:filter-syntax",
           "deniz-dotnet-general:find-repeated-work-within-one-build",
           "deniz-dotnet-general:ilspy-decompile",
           "deniz-dotnet-general:including-generated-files",
@@ -6600,10 +6033,8 @@
           "deniz-dotnet-general:modern-csharp-coding-standards",
           "deniz-dotnet-general:msbuild",
           "deniz-dotnet-general:msbuild-modernization",
-          "deniz-dotnet-general:mtp-hot-reload",
           "deniz-dotnet-general:opentelemetry-net-instrumentation",
           "deniz-dotnet-general:package-management",
-          "deniz-dotnet-general:platform-detection",
           "deniz-dotnet-general:playwright-blazor-testing",
           "deniz-dotnet-general:process-api-net11",
           "deniz-dotnet-general:property-patterns",
@@ -6614,10 +6045,8 @@
           "deniz-dotnet-general:snapshot-testing",
           "deniz-dotnet-general:system-text-json-net11",
           "deniz-dotnet-general:target-authoring",
-          "deniz-dotnet-general:test-analysis-extensions",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
-          "deniz-dotnet-general:test-value-evidence",
+          "deniz-dotnet-general:test-evidence",
+          "deniz-dotnet-general:test-review",
           "deniz-dotnet-general:testcontainers-integration-tests",
           "deniz-dotnet-general:vectorization",
           "deniz-dotnet-general:writing-tunit-tests",
@@ -6647,15 +6076,13 @@
         ],
         "pointer": [
           "deniz-dotnet-aspire:aspire-project-v2-migration",
-          "deniz-dotnet-general:code-testing",
           "deniz-dotnet-general:convert-to-cpm",
           "deniz-dotnet-general:dotnet-aot-compat",
+          "deniz-dotnet-general:dotnet-testability",
           "deniz-dotnet-general:dotnet-trace-collect",
           "deniz-dotnet-general:dump-collect",
-          "deniz-dotnet-general:generate-testability-wrappers",
           "deniz-dotnet-general:migrate-dotnet10-to-dotnet11",
           "deniz-dotnet-general:migrate-nullable-references",
-          "deniz-dotnet-general:migrate-static-to-wrapper",
           "deniz-dotnet-general:thread-abort-migration",
           "deniz-dotnet-general:troubleshoot-binlog-mcp",
           "deniz-process:grill-me",
@@ -6727,7 +6154,6 @@
           "deniz-dotnet-general.dotnet-webapi",
           "deniz-dotnet-general.efcore-patterns",
           "deniz-dotnet-general.eliminate-redundant-restores",
-          "deniz-dotnet-general.filter-syntax",
           "deniz-dotnet-general.find-repeated-work-within-one-build",
           "deniz-dotnet-general.ilspy-decompile",
           "deniz-dotnet-general.including-generated-files",
@@ -6737,10 +6163,8 @@
           "deniz-dotnet-general.modern-csharp-coding-standards",
           "deniz-dotnet-general.msbuild",
           "deniz-dotnet-general.msbuild-modernization",
-          "deniz-dotnet-general.mtp-hot-reload",
           "deniz-dotnet-general.opentelemetry-net-instrumentation",
           "deniz-dotnet-general.package-management",
-          "deniz-dotnet-general.platform-detection",
           "deniz-dotnet-general.playwright-blazor-testing",
           "deniz-dotnet-general.process-api-net11",
           "deniz-dotnet-general.property-patterns",
@@ -6751,10 +6175,8 @@
           "deniz-dotnet-general.snapshot-testing",
           "deniz-dotnet-general.system-text-json-net11",
           "deniz-dotnet-general.target-authoring",
-          "deniz-dotnet-general.test-analysis-extensions",
-          "deniz-dotnet-general.test-anti-patterns",
-          "deniz-dotnet-general.test-gap-analysis",
-          "deniz-dotnet-general.test-value-evidence",
+          "deniz-dotnet-general.test-evidence",
+          "deniz-dotnet-general.test-review",
           "deniz-dotnet-general.testcontainers-integration-tests",
           "deniz-dotnet-general.vectorization",
           "deniz-dotnet-general.writing-tunit-tests",
@@ -6784,15 +6206,13 @@
         ],
         "pointer": [
           "@deniz-dotnet-aspire.aspire-project-v2-migration",
-          "@deniz-dotnet-general.code-testing",
           "@deniz-dotnet-general.convert-to-cpm",
           "@deniz-dotnet-general.dotnet-aot-compat",
+          "@deniz-dotnet-general.dotnet-testability",
           "@deniz-dotnet-general.dotnet-trace-collect",
           "@deniz-dotnet-general.dump-collect",
-          "@deniz-dotnet-general.generate-testability-wrappers",
           "@deniz-dotnet-general.migrate-dotnet10-to-dotnet11",
           "@deniz-dotnet-general.migrate-nullable-references",
-          "@deniz-dotnet-general.migrate-static-to-wrapper",
           "@deniz-dotnet-general.thread-abort-migration",
           "@deniz-dotnet-general.troubleshoot-binlog-mcp",
           "@deniz-process.grill-me",
@@ -6870,7 +6290,6 @@
           "$deniz-dotnet-general:dotnet-webapi",
           "$deniz-dotnet-general:efcore-patterns",
           "$deniz-dotnet-general:eliminate-redundant-restores",
-          "$deniz-dotnet-general:filter-syntax",
           "$deniz-dotnet-general:find-repeated-work-within-one-build",
           "$deniz-dotnet-general:ilspy-decompile",
           "$deniz-dotnet-general:including-generated-files",
@@ -6880,10 +6299,8 @@
           "$deniz-dotnet-general:modern-csharp-coding-standards",
           "$deniz-dotnet-general:msbuild",
           "$deniz-dotnet-general:msbuild-modernization",
-          "$deniz-dotnet-general:mtp-hot-reload",
           "$deniz-dotnet-general:opentelemetry-net-instrumentation",
           "$deniz-dotnet-general:package-management",
-          "$deniz-dotnet-general:platform-detection",
           "$deniz-dotnet-general:playwright-blazor-testing",
           "$deniz-dotnet-general:process-api-net11",
           "$deniz-dotnet-general:property-patterns",
@@ -6894,10 +6311,8 @@
           "$deniz-dotnet-general:snapshot-testing",
           "$deniz-dotnet-general:system-text-json-net11",
           "$deniz-dotnet-general:target-authoring",
-          "$deniz-dotnet-general:test-analysis-extensions",
-          "$deniz-dotnet-general:test-anti-patterns",
-          "$deniz-dotnet-general:test-gap-analysis",
-          "$deniz-dotnet-general:test-value-evidence",
+          "$deniz-dotnet-general:test-evidence",
+          "$deniz-dotnet-general:test-review",
           "$deniz-dotnet-general:testcontainers-integration-tests",
           "$deniz-dotnet-general:vectorization",
           "$deniz-dotnet-general:writing-tunit-tests",
@@ -6927,15 +6342,13 @@
         ],
         "pointer": [
           "$deniz-dotnet-aspire:aspire-project-v2-migration",
-          "$deniz-dotnet-general:code-testing",
           "$deniz-dotnet-general:convert-to-cpm",
           "$deniz-dotnet-general:dotnet-aot-compat",
+          "$deniz-dotnet-general:dotnet-testability",
           "$deniz-dotnet-general:dotnet-trace-collect",
           "$deniz-dotnet-general:dump-collect",
-          "$deniz-dotnet-general:generate-testability-wrappers",
           "$deniz-dotnet-general:migrate-dotnet10-to-dotnet11",
           "$deniz-dotnet-general:migrate-nullable-references",
-          "$deniz-dotnet-general:migrate-static-to-wrapper",
           "$deniz-dotnet-general:thread-abort-migration",
           "$deniz-dotnet-general:troubleshoot-binlog-mcp",
           "$deniz-process:grill-me",
@@ -7009,7 +6422,6 @@
           "deniz-dotnet-general:dotnet-webapi",
           "deniz-dotnet-general:efcore-patterns",
           "deniz-dotnet-general:eliminate-redundant-restores",
-          "deniz-dotnet-general:filter-syntax",
           "deniz-dotnet-general:find-repeated-work-within-one-build",
           "deniz-dotnet-general:ilspy-decompile",
           "deniz-dotnet-general:including-generated-files",
@@ -7019,10 +6431,8 @@
           "deniz-dotnet-general:modern-csharp-coding-standards",
           "deniz-dotnet-general:msbuild",
           "deniz-dotnet-general:msbuild-modernization",
-          "deniz-dotnet-general:mtp-hot-reload",
           "deniz-dotnet-general:opentelemetry-net-instrumentation",
           "deniz-dotnet-general:package-management",
-          "deniz-dotnet-general:platform-detection",
           "deniz-dotnet-general:playwright-blazor-testing",
           "deniz-dotnet-general:process-api-net11",
           "deniz-dotnet-general:property-patterns",
@@ -7033,10 +6443,8 @@
           "deniz-dotnet-general:snapshot-testing",
           "deniz-dotnet-general:system-text-json-net11",
           "deniz-dotnet-general:target-authoring",
-          "deniz-dotnet-general:test-analysis-extensions",
-          "deniz-dotnet-general:test-anti-patterns",
-          "deniz-dotnet-general:test-gap-analysis",
-          "deniz-dotnet-general:test-value-evidence",
+          "deniz-dotnet-general:test-evidence",
+          "deniz-dotnet-general:test-review",
           "deniz-dotnet-general:testcontainers-integration-tests",
           "deniz-dotnet-general:vectorization",
           "deniz-dotnet-general:writing-tunit-tests",
@@ -7066,15 +6474,13 @@
         ],
         "pointer": [
           "/deniz-dotnet-aspire:aspire-project-v2-migration",
-          "/deniz-dotnet-general:code-testing",
           "/deniz-dotnet-general:convert-to-cpm",
           "/deniz-dotnet-general:dotnet-aot-compat",
+          "/deniz-dotnet-general:dotnet-testability",
           "/deniz-dotnet-general:dotnet-trace-collect",
           "/deniz-dotnet-general:dump-collect",
-          "/deniz-dotnet-general:generate-testability-wrappers",
           "/deniz-dotnet-general:migrate-dotnet10-to-dotnet11",
           "/deniz-dotnet-general:migrate-nullable-references",
-          "/deniz-dotnet-general:migrate-static-to-wrapper",
           "/deniz-dotnet-general:thread-abort-migration",
           "/deniz-dotnet-general:troubleshoot-binlog-mcp",
           "/deniz-process:grill-me",
@@ -9707,6 +9113,7 @@
   "deniz-process/skill/verification-before-completion": {
     "source": "superpowers/skills/verification-before-completion",
     "invocation": "auto",
+    "body": "patch",
     "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
     "claude": {
       "artifacts": [

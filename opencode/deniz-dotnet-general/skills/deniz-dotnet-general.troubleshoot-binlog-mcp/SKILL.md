@@ -27,6 +27,10 @@ directly into "package missing."
 
 - If the binlog server is connected and its tools are discoverable, stop startup troubleshooting.
   Continue the original binlog analysis; do not change a working setup.
+- A connected but idle server that uses a full core or keeps gaining handles is a known bug (seen in
+  3.0.4 and 3.0.5): after a folder rename it loops through linked `node_modules` folders
+  (dotnet/skills#1466). Tell the user to set `DOTNET_hostBuilder__reloadConfigOnChange=false` in the
+  server's registered environment and restart it.
 - If the host registers a binlog server that did not connect, continue below.
 - If the host registers no binlog server, there is no launch to diagnose: say so and stop.
   Registering a server is the user's machine setup. Do not diagnose NuGet package resolution

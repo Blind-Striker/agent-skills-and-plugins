@@ -15,13 +15,10 @@ an existing `.binlog`, including when the original checkout is unavailable.
 
 ## Replay a binary log
 
-When a `binlog` MCP server (Microsoft.AITools.BinlogMcp) is connected, query the log through its
-tools first: overview and failure diagnosis, deduplicated errors with the task output of an `Exec`
-or custom-task failure, and what replay cannot give (where a property got its value, why a target
-ran or was skipped, double writes, and the embedded project and import files when no checkout
-exists). Work from the server's own tool list. Otherwise, or when a server call fails, replay the
-log as below; replay is also the cross-check when a server answer and local source disagree. If a
-registered binlog server fails to start or connect, tell the user they can run
+Query a connected `binlog` MCP server first; it also shows what replay cannot: where a property got
+its value, why a target ran or was skipped, and embedded project files. Replay the log when no
+server is connected, when a call fails, or to check an answer that disagrees with local source. If a
+registered server fails to start or connect, tell the user they can run
 `$deniz-dotnet-general:troubleshoot-binlog-mcp`, and continue with replay.
 
 Choose unused text-log filenames, substitute the supplied binary-log path, and replay it:

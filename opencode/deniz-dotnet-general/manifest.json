@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.20.0",
-  "digest": "sha256:c8c13739f3eb0e737e57abab4f1434a6e0d1c0b668033881e9af38116f929304",
+  "version": "0.21.0",
+  "digest": "sha256:eb0c32508cdb30291486775d77eef7a9572709c665a75f354e7cdbf36531136c",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -85,15 +85,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.check-bin-obj-clash/SKILL.md": {
-      "sha256": "sha256:b1ffcd62588a4502a9c5c3c831690fd22a7b995927452052cea0d9464161bd34",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.code-testing/SKILL.md": {
-      "sha256": "sha256:4ac1989095a7c705f30d240263c9705f2286ed46e2f564c16d25b8f8eb2fd194",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.code-testing/unit-test-generation.prompt.md": {
-      "sha256": "sha256:0b41fad806d0a6c3e13d022a615b526987ee7249203edf48abfa96f482a57dca",
+      "sha256": "sha256:26dad7c2f53301758b794e7c72b651eb87d7e3e92a9f2601aefb399ebee03a59",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.convert-to-cpm/SKILL.md": {
@@ -125,23 +117,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.coverage-analysis/SKILL.md": {
-      "sha256": "sha256:63b66122497fee3fbccc7f2061ab2149ec8f36f2c7412cf6d95118ebcda95814",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.coverage-analysis/references/guidelines.md": {
-      "sha256": "sha256:54c964f30d137538d15d63a96b4410c99b5e80d1c651dcf73928deb1c4862c3a",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.coverage-analysis/references/output-format.md": {
-      "sha256": "sha256:6731a634c278988f9b9c0c83defb3dfe8574176b9ad34a74ce9207069db8ce75",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.coverage-analysis/references/report-generation.md": {
-      "sha256": "sha256:f2583a688de77f950bc18446913531f603ca528839b35c3c394a77981eafd7bb",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.coverage-analysis/references/setup-discovery.md": {
-      "sha256": "sha256:ee22353f21890701c25cc0631629ebe5dbf03ccd9da394b5a2a16fa8e12e6917",
+      "sha256": "sha256:ab649f9ea2805f658f6182f653bc28f9365d2029e9fc63ae8501d896a107d4e2",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.coverage-analysis/scripts/Compute-CrapScores.ps1": {
@@ -209,7 +185,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-scripts/SKILL.md": {
-      "sha256": "sha256:2d5dc9f36465a11c262c0ec729800c4f2ff027be716b73b25dadcb98c768fd05",
+      "sha256": "sha256:d57cda2f6ba46e91b776438bbba08bc00809d25b8654aa06d95b6439c56404d1",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-unsafe-code/SKILL.md": {
@@ -237,11 +213,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.detect-static-dependencies/SKILL.md": {
-      "sha256": "sha256:4361670339139e93e087c8ee2ca8cda9b3c5ae50b01a9ff5ce6b98a9384d60dd",
+      "sha256": "sha256:874e01554a86dd9de8d1291bfb0ad2e4cca01f5be5b98f5e07fc7ea31a2fc6ff",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.directory-build-organization/SKILL.md": {
-      "sha256": "sha256:024794910dc17b894036d3794887d6205def17da540be540e084ae6845a546cb",
+      "sha256": "sha256:6154388dc401fc6e0f236ccfd67c0fe52e4d0f3495f3d5d1b7e233dab65e2c04",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.directory-build-organization/references/common-patterns.md": {
@@ -253,11 +229,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.directory-build-organization/references/targetframework-props-pitfall.md": {
-      "sha256": "sha256:a5f0b84a3138e5fdf1fdf103268493006756a1c86312952926f3a10c3e5dd738",
+      "sha256": "sha256:467cf00867258b3a26c0cd5e521293d15e2dc401db1e92c94aa9904c99c75cd7",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-aot-compat/SKILL.md": {
-      "sha256": "sha256:6ae05bd2c8f668e1a9bc9966ef2f1e8364893d377f4b737fae581118c62ccd2b",
+      "sha256": "sha256:aca286c5c50c7c1ea1f040cfa5bcd320c9de283a8386a92577bedd1b4bf69b2b",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-aot-compat/references/polyfills.md": {
@@ -297,7 +273,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-pinvoke/references/diagnostics.md": {
-      "sha256": "sha256:5c3596bc66f89a20dc1216d133fda6cdcf3af951e8ce41bc35c4fc90861528a7",
+      "sha256": "sha256:b3565f6e1663a1cf2e3387acd64ba496054f16bb0fcb1d0be77bd1e2fe0613bf",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-pinvoke/references/type-mapping.md": {
@@ -310,6 +286,18 @@
     },
     "skills/deniz-dotnet-general.dotnet-slopwatch/SKILL.md": {
       "sha256": "sha256:8873d5fa44c2ee84000f4feba88ca7117b351fa52f1f0fe31a23f437783b2a85",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.dotnet-testability/SKILL.md": {
+      "sha256": "sha256:a45c1972351b2de0d6ab37ab6a182353cc277d4141147e78f6cc23d6dd0a7855",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.dotnet-testability/references/generate-testability-wrappers.md": {
+      "sha256": "sha256:c5b444e35c62b9e9c68c8f0b3024c093576d547f56e0ba1a3fd264559781f093",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.dotnet-testability/references/migrate-static-to-wrapper.md": {
+      "sha256": "sha256:bce45b7d3d95dcf632470dd55602b0a07faa1e7d234a195b646059fb391206a7",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-trace-collect/SKILL.md": {
@@ -341,7 +329,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-webapi/SKILL.md": {
-      "sha256": "sha256:e6b2091869b193cb51b19df35cac8d1b91494b2595b158823e284d046b0a5d32",
+      "sha256": "sha256:2cfacc7977d7227869e06a7205ec41af001ed87df0296502b23d0e991e5bc723",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dump-collect/SKILL.md": {
@@ -368,16 +356,8 @@
       "sha256": "sha256:f1e5c02c5348449237d37d44f8781f9ab16896f78c5d1e740a9b72ab0d648271",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.filter-syntax/SKILL.md": {
-      "sha256": "sha256:b7ebe94c6b0226d439bf5c115b93b527e0d35f6625cf20b835574ef0e3b9634b",
-      "mode": "100644"
-    },
     "skills/deniz-dotnet-general.find-repeated-work-within-one-build/SKILL.md": {
       "sha256": "sha256:66f445ba11ae815e091c26ef5480404c26fa648b00fa25298abc8c14738f980f",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.generate-testability-wrappers/SKILL.md": {
-      "sha256": "sha256:5b805fc29ca20a19deaf972cd58f1f3bb086b5adb558690a86443ae01d9eb432",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.ilspy-decompile/SKILL.md": {
@@ -425,35 +405,39 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/SKILL.md": {
-      "sha256": "sha256:19aaf9ca08c170c554c3877e41876b5317b1d53df4436fc0104b5865b4202920",
+      "sha256": "sha256:41f80605fccba9ff3d6a96a6089cf705e91545dffb03c4c08b30f94172436238",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/aspnetcore-dotnet10to11.md": {
-      "sha256": "sha256:e43394f9448cabd6d018b4093927c78b579612e05f02d422d946b62126b12c44",
+      "sha256": "sha256:8f8a83b652327f691bd1e59f7063f775ce824f6191940757051eec85810bb027",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/core-libraries-dotnet10to11.md": {
-      "sha256": "sha256:e7e8f4b99bd59ae94f0d1f4bed7c1abb4688c04772819d973b705780d56416c7",
+      "sha256": "sha256:74b4fee19ebc9bdab4c8bd73e308b2f6ee0bc1a0970fe259aa17efdce98a2d62",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/cryptography-dotnet10to11.md": {
-      "sha256": "sha256:7a6af040307933f5d3020de4e0d6e0ce7fdcdf123c751ffbb7b13f408ce377a3",
+      "sha256": "sha256:39652036e8e44464d9b88c157ff5d0d4261d47696153e6ac9ea71b1f8b1471e0",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/csharp-compiler-dotnet10to11.md": {
-      "sha256": "sha256:828978d7a92468f6cd2f2c60aac10581e1ba04ed70ac710e0f7c8608a718005b",
+      "sha256": "sha256:154f3da96095ec1880800fec9e0641115834da799e1afb8e7bb3b5b8e73fc974",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/efcore-dotnet10to11.md": {
-      "sha256": "sha256:85c21fd686535248421f72cea714f2fb04bcef6c5c2316da0343e71baf12476c",
+      "sha256": "sha256:0e139a4185954e86189b0a3c2440922bf86099413fbd3a1142d758c026f69b34",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/mobile-dotnet10to11.md": {
+      "sha256": "sha256:3da5662a44961374b7ed2d5adb34c6bd4abae308978a7577563c01423641c5a9",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/runtime-jit-dotnet10to11.md": {
-      "sha256": "sha256:895e1426a55f9ea1e0bd6d3043c90c3e805bfb14ed7184ba1ab0468b38734411",
+      "sha256": "sha256:04405eb2f263e8c0ffc113eaa09320781e6755b49870fb98e989b0e16dfa4dda",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-dotnet10-to-dotnet11/references/sdk-msbuild-dotnet10to11.md": {
-      "sha256": "sha256:54c989ed5e74305dd8c3583214ae7fb2ba105714ddb3fb6e9fb0ebe9adc55bcd",
+      "sha256": "sha256:fd4bb6a87c7f3c22b2af30387b76807dc8641bb7334d90309e40fe1252624a22",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.migrate-nullable-references/SKILL.md": {
@@ -480,10 +464,6 @@
       "sha256": "sha256:61a5540f17c00b3da4d97dbbe82df85c2ccc1c580795586afe6af002d21493e6",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.migrate-static-to-wrapper/SKILL.md": {
-      "sha256": "sha256:08b7f5fea37a3008c7bbf474ca542a95a321ee9c92f7e78594b10d87bad9739d",
-      "mode": "100644"
-    },
     "skills/deniz-dotnet-general.modern-csharp-coding-standards/SKILL.md": {
       "sha256": "sha256:51727d58788f1c51513c110c77e28d57d6b3018b4503cd8556b747a00ef4f60d",
       "mode": "100644"
@@ -505,11 +485,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild-modernization/SKILL.md": {
-      "sha256": "sha256:b2f0f631eb3810fb20d9be7f3ffdf71d86adfd5e0626c73e2144ca3120f9d6fb",
+      "sha256": "sha256:20d6f0dce6c3aa2c92585ef41399aa74933703f87986eeab46d69ce120ec915c",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild/SKILL.md": {
-      "sha256": "sha256:faac2a68d195a47933c02231bf2a7f1e23d0cc1fad20570f654d4e8e2359911f",
+      "sha256": "sha256:79b844c5861e356815fa2e9ad845a7d8637ac77a2993dbe14be41e42c10cf089",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild/references/antipatterns/additional-antipatterns.md": {
@@ -524,8 +504,12 @@
       "sha256": "sha256:76ff2c88d729494b21fe3f12078b10e10ffcbc41857161defeb79487b97d829c",
       "mode": "100644"
     },
+    "skills/deniz-dotnet-general.msbuild/references/authoring-review.md": {
+      "sha256": "sha256:3b4186bf599b72eb1cf450e224df65ca6a3d94c4e80868fc9c82ad791572f4ff",
+      "mode": "100644"
+    },
     "skills/deniz-dotnet-general.msbuild/references/binlog-failure-analysis.md": {
-      "sha256": "sha256:b669e0c8c67ea189e5840ca769b27ce59c2fd710cb422de3a0394114db8f1b59",
+      "sha256": "sha256:cd208a1641d1ab304aa844d9864fca93f53ebc6ef649b0fcbab17af7840b1af9",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild/references/binlog-generation.md": {
@@ -540,6 +524,10 @@
       "sha256": "sha256:ac4524878b6868499ba8da4703682d77d24a2bafc82679c514023d428d39b81d",
       "mode": "100644"
     },
+    "skills/deniz-dotnet-general.msbuild/references/build-performance.md": {
+      "sha256": "sha256:2dd08d907255f9de6d6f845307141f357f0cc10557bd2c4ffbdba820035fd8ca",
+      "mode": "100644"
+    },
     "skills/deniz-dotnet-general.msbuild/references/copy-to-output-directory.md": {
       "sha256": "sha256:01409f41fd8df30189d544d82dd20556690e5b2c0f16993625f1492d7bff09b2",
       "mode": "100644"
@@ -549,19 +537,23 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild/references/extension-points.md": {
-      "sha256": "sha256:d7f6f7068366f893eecaf43a02f6d7a4fe8e2dd4933140f789560d81c58b40a5",
+      "sha256": "sha256:0ef66b35392a5c1fe84f41e63b6f74c52b8bbbe35dc0c66b311186c7a2c2fcc0",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.msbuild/references/incremental-build.md": {
       "sha256": "sha256:d5a177edfd5010837c799ec15d98930b43d28dd41b5095337a447bdef8236818",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.msbuild/references/msbuild-antipatterns.md": {
-      "sha256": "sha256:2fc7f02366a88e5eed9e5e0fbaba028c0ed3628363c107e1099f72a1a190f357",
+    "skills/deniz-dotnet-general.msbuild/references/incremental-repair.md": {
+      "sha256": "sha256:c5daa9541e38c5925959f405307b48b52a889e3fb2fe7e68803fcb63770e0b96",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.mtp-hot-reload/SKILL.md": {
-      "sha256": "sha256:7d93c53da42fa39ec8fb0ab1ff3bebf77ee04cf6aa6c15943d47fb0163cf6e51",
+    "skills/deniz-dotnet-general.msbuild/references/msbuild-antipatterns.md": {
+      "sha256": "sha256:773099ab7ceade4ff5f85bed95d3017c21ab535961cacf0eef75e16cc5e05536",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.msbuild/references/scratch-copy-verification.md": {
+      "sha256": "sha256:4bb237817db29f84ec294dad3676b7593567e542f07d90878b00c92d71c074c4",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.opentelemetry-net-instrumentation/SKILL.md": {
@@ -584,20 +576,44 @@
       "sha256": "sha256:8098f4f36ce0bea861b8d5606b34476cc9fbfd598057b47e047dd7a2eebfe88f",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.platform-detection/SKILL.md": {
-      "sha256": "sha256:9dcb370ef43e597318eb68854e9d4d4341e2d2f19c8d6bec43c9736dbaf2704c",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.platform-detection/references/command-mode.md": {
-      "sha256": "sha256:bd24ac817e87c0f9007d028ed495d887624c939cc6ef672e25b88b22a6062d39",
-      "mode": "100644"
-    },
     "skills/deniz-dotnet-general.playwright-blazor-testing/SKILL.md": {
       "sha256": "sha256:c22eb2d79639467ef30cff8e1d7662039681fce04807692f111de4879c4bd2d4",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.process-api-net11/SKILL.md": {
-      "sha256": "sha256:377e928d0654c963e6126d11bac54970d6954c8e3174d3be5aa5399b8f0eef51",
+      "sha256": "sha256:c2b1ceb27203bea3a75fd05b2fcd981286403f8d1ecf3cb926831ee18d9135d8",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/anti-patterns.md": {
+      "sha256": "sha256:e3f2f98bae8086727223ade00e13ce4ab3266e710df4c1949f9b2c4da39bd25d",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/handle-inheritance.md": {
+      "sha256": "sha256:59f2febd09d84cc264194f009047993736ce378454a9155b0b46aa5d69880872",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/lifetime-and-detachment.md": {
+      "sha256": "sha256:6c11e53f3753a3ede5dbc54fb1c77f47835e5e77bfba82b98cfd6e452e61d48e",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/output-capture.md": {
+      "sha256": "sha256:d37eb3b535896fbda1b3c60813a541cd7fd279fee54852e70c6a7eefe0822648",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/redirecting-standard-handles.md": {
+      "sha256": "sha256:f49ff0f067c2503084f916c6b6a08df1787dfdd9e5dd91f7b9fea8291a9ce657",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/running-without-capture.md": {
+      "sha256": "sha256:69963d82e6fe32339c167e5c079622ced8318db0b95400097c2ac2fcb0bd93db",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/safe-process-handle.md": {
+      "sha256": "sha256:31e71f3a6c03f3b78a5851582c3b7941e8f6d957a3fceb8bb5fdbd173c14c9b2",
+      "mode": "100644"
+    },
+    "skills/deniz-dotnet-general.process-api-net11/references/waiting-and-termination.md": {
+      "sha256": "sha256:333c627c75ad67116107acd2fa99f279a5f13dd6f467bd29300d9f28ab49c4e5",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.property-patterns/SKILL.md": {
@@ -621,7 +637,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.run-tests/SKILL.md": {
-      "sha256": "sha256:e2a61b017dab46384ce5fa6befc139321d4ad9ef5aeba0791002168d05d72d8b",
+      "sha256": "sha256:184348405caa2a10b07ba0c79c9e60d709c94edab4f806a0ffc927461ee207f0",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.sdk-container-publishing/SKILL.md": {
@@ -664,68 +680,28 @@
       "sha256": "sha256:1a30e9851cc23cfc8e0cd0b5ad24bce008afd76f66a654b783a17be3eea7d21c",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/SKILL.md": {
-      "sha256": "sha256:57c72d242bb66300fc63de1003dfec41c4bbe449f75dd8fb2e41ab3495d9c47d",
+    "skills/deniz-dotnet-general.test-evidence/SKILL.md": {
+      "sha256": "sha256:9f75cb60ac65e182141a0dea14e657cde883d4a262e70a6f88c38404db1c76ad",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/cpp.md": {
-      "sha256": "sha256:26ec8a3dad12036c526da70f5bd8a2887f228afd2e199b0a10eb83cc57f21332",
+    "skills/deniz-dotnet-general.test-review/SKILL.md": {
+      "sha256": "sha256:44894c70056f02c9cb46f40d8023dd468626cfd9a0b7bba5bbcaa1cc2c274f79",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/dotnet.md": {
-      "sha256": "sha256:5fa814b5ad9645df4740a09fa29b41f118d5b9dd6eb62dc5783e14c5d07e1c60",
+    "skills/deniz-dotnet-general.test-review/references/lang-dotnet.md": {
+      "sha256": "sha256:76e1b248adaebd80a6855de5f1d406a5414a6596aeabfbcb5f9f67cb1ed9c8ef",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/go.md": {
-      "sha256": "sha256:2f76311d7740b38ae7ab42e63ee9c4ad0235438d31892faea0bdcba21b960a51",
+    "skills/deniz-dotnet-general.test-review/references/mutation-catalog.md": {
+      "sha256": "sha256:ec0abfe977492fe814c8aa741d8c0965e262077c8c22438cd62e05389daa3f78",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/java.md": {
-      "sha256": "sha256:466e973cd61f80e538e1789c20cf6fda4210eb541af45c454dae462c43cf8f0e",
+    "skills/deniz-dotnet-general.test-review/references/test-anti-patterns.md": {
+      "sha256": "sha256:73c63393050e28cc04eaea3b4b58f3683d67de6150c529dd54f8e59352323f90",
       "mode": "100644"
     },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/kotlin.md": {
-      "sha256": "sha256:943f54329dd4284571fb673a8747a8862a5e943819a97c249c10a734ec52ebc2",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/powershell.md": {
-      "sha256": "sha256:a0b3608aead3cc5ff7b3b0122ce1dfd8bba674b565b7c3a0c6bb78c9fee1e6b1",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/python.md": {
-      "sha256": "sha256:0df25cbaabe3379ea7abf22b630114f3851dc5a8c2e5b21950a4e9cee734a40a",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/ruby.md": {
-      "sha256": "sha256:1acb07e2e2de94578de6aa0e22f93f65f20a44d83d202a5d5cf7ca03888c29bb",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/rust.md": {
-      "sha256": "sha256:dc5c9e304502903dd7b9e313581bf5545852adb9ba5b253217650131d88645c6",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/swift.md": {
-      "sha256": "sha256:4344d2c6469dcec8aa26eaf72a9936605dd97162268a0dffeec6fd077fb35a8a",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-analysis-extensions/extensions/typescript.md": {
-      "sha256": "sha256:4bbaa6555050fc94197dbbd3ce30e69935d6a1db821dce664d1df9dc379f2bc9",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-anti-patterns/SKILL.md": {
-      "sha256": "sha256:0d07861df5a6f6c416e302bb9b706c16030e7ebe95ef9dcff1d3126b74d2267f",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-gap-analysis/SKILL.md": {
-      "sha256": "sha256:12dc3dfd22613ebde00293cfbaa594a5b4d00ded636ccf7c15ed972b95a76e7f",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-gap-analysis/references/mutation-catalog.md": {
-      "sha256": "sha256:8f5238db8c9821bcc08dd0ced6128981128405b9e8eec07f2c448b74ebcfb506",
-      "mode": "100644"
-    },
-    "skills/deniz-dotnet-general.test-value-evidence/SKILL.md": {
-      "sha256": "sha256:027e3003c6434c48cbdf81473afc44581899bf1e62f88a24759dee961e05bc2a",
+    "skills/deniz-dotnet-general.test-review/references/test-gap-static.md": {
+      "sha256": "sha256:794a7a00edbb09bb166ddcba6fff239cf7ccc286e546e4e59faa51e273eff3c0",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.testcontainers-integration-tests/SKILL.md": {
@@ -745,7 +721,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.troubleshoot-binlog-mcp/SKILL.md": {
-      "sha256": "sha256:8f4f44ad014f85d1980ef528f2a3986eb11a790f0ef5384e81c0e3a10663ea2f",
+      "sha256": "sha256:3ef089a4a92fb09b30cf2aa989cfa9e5e290e5ce7650931945725b3fc4c79da5",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.vectorization/SKILL.md": {
@@ -753,7 +729,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.writing-tunit-tests/SKILL.md": {
-      "sha256": "sha256:fb0efd03a0ed5182291d4637a5ad9d12c4ede668b64bd0972710a4b717cae082",
+      "sha256": "sha256:7eeb02cb64044f555c744c60c4ce7fd69ca6ab15eb45e8b60f230a382565c7ed",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.writing-tunit-tests/references/oracle-rules.md": {

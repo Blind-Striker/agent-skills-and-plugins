@@ -88,6 +88,9 @@ Skip any step = lying, not verifying
 ✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
 ❌ "I've written a regression test" (without red-green verification)
 ```
+If the fix is not committed yet, revert it in a copy, or save the file first and write the saved text
+back. `git checkout` and `git restore` delete an uncommitted fix; `git stash` puts it on a stack that
+all worktrees share.
 
 **Build:**
 ```

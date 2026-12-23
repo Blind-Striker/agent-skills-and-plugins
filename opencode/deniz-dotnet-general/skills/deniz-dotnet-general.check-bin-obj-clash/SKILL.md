@@ -320,4 +320,4 @@ When multiple evaluations share an output path, compare these global properties 
 
 ## Testing Fixes
 
-After making changes to fix path clashes, verify in a disposable copy, or clean only the outputs the user approved; the confirming build of the original deletes nothing. The disposable-copy rule under "Troubleshoot build issues" in the `deniz-dotnet-general.msbuild` skill gives the procedure. Preserve existing binlog files during any approved cleanup, as the binlog-generation reference of the `deniz-dotnet-general.msbuild` skill describes.
+After making changes to fix path clashes, verify in a disposable copy, or clean only the outputs the user approved; the confirming build of the original deletes nothing. The scratch-copy-verification reference of the `deniz-dotnet-general.msbuild` skill gives the procedure. Preserve existing binlog files during any approved cleanup, as the binlog-generation reference of the `deniz-dotnet-general.msbuild` skill describes.

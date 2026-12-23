@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index bcfeca1..f4a260e 100644
+index f9309aa..e72a37f 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -2,17 +2,17 @@
@@ -109,9 +109,9 @@ index bcfeca1..f4a260e 100644
 @@ -255,15 +272,17 @@ Do **not** add the external type to your `JsonSerializerContext` — it won't so
  ## References
  
- [Limitations](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet8#limitations-of-native-aot-deployment)
- [Conceptual: Understanding trimming](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trimming-concepts)
- [How-to: trim compat](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/fixing-warnings)
+ [Limitations](https://learn.microsoft.com/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet8#limitations-of-native-aot-deployment)
+ [Conceptual: Understanding trimming](https://learn.microsoft.com/dotnet/core/deploying/trimming/trimming-concepts)
+ [How-to: trim compat](https://learn.microsoft.com/dotnet/core/deploying/trimming/fixing-warnings)
  
  ## Checklist
  

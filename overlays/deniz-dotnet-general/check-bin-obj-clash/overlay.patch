@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 4d287d0..151e34d 100644
+index 4d287d0..885f152 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -26,19 +26,21 @@ Clashes can occur between:
@@ -119,4 +119,4 @@ index 4d287d0..151e34d 100644
  ## Testing Fixes
  
 -After making changes to fix path clashes, clean and rebuild to verify. See the `binlog-generation` skill's "Cleaning the Repository" section on how to clean the repository while preserving binlog files.
-+After making changes to fix path clashes, verify in a disposable copy, or clean only the outputs the user approved; the confirming build of the original deletes nothing. The disposable-copy rule under "Troubleshoot build issues" in the `dotnet:msbuild` skill gives the procedure. Preserve existing binlog files during any approved cleanup, as the binlog-generation reference of the `dotnet:msbuild` skill describes.
++After making changes to fix path clashes, verify in a disposable copy, or clean only the outputs the user approved; the confirming build of the original deletes nothing. The scratch-copy-verification reference of the `dotnet:msbuild` skill gives the procedure. Preserve existing binlog files during any approved cleanup, as the binlog-generation reference of the `dotnet:msbuild` skill describes.

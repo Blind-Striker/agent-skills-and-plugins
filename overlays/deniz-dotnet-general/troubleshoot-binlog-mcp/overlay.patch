@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index fb490c3..a2d1280 100644
+index fb490c3..0d04190 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,60 +1,65 @@
+@@ -1,60 +1,69 @@
  ---
  name: troubleshoot-binlog-mcp
 -description: "Diagnose dotnet-msbuild binlog MCP startup failures. USE FOR: CONNECTION_CLOSED, binlog server won't connect, missing binlog tools, Microsoft.AITools.BinlogMcp not found, dnx launch errors. Checks workspace SDK, feeds, and source mapping without bypassing policy. DO NOT USE FOR: errors inside a binlog (use binlog-failure-analysis), capturing binlogs (use binlog-generation), unrelated MCP servers."
@@ -31,6 +31,10 @@ index fb490c3..a2d1280 100644
 -- If the plugin's skills loaded but its binlog server did not, continue below.
 -- If the plugin itself is not installed/enabled or no server is registered, address that host
 -  configuration first. Do not diagnose NuGet package resolution without a launch attempt.
++- A connected but idle server that uses a full core or keeps gaining handles is a known bug (seen in
++  3.0.4 and 3.0.5): after a folder rename it loops through linked `node_modules` folders
++  (dotnet/skills#1466). Tell the user to set `DOTNET_hostBuilder__reloadConfigOnChange=false` in the
++  server's registered environment and restart it.
 +- If the host registers a binlog server that did not connect, continue below.
 +- If the host registers no binlog server, there is no launch to diagnose: say so and stop.
 +  Registering a server is the user's machine setup. Do not diagnose NuGet package resolution
@@ -80,7 +84,7 @@ index fb490c3..a2d1280 100644
  
  Prefer an existing startup log from the failing host. Otherwise reproduce its **unchanged**
  launch command once, from the affected workspace, capturing both stdout and stderr plus the
-@@ -95,25 +100,26 @@ Do not repeat expensive probes once the evidence establishes the next action.
+@@ -95,25 +104,26 @@ Do not repeat expensive probes once the evidence establishes the next action.
  Recommend the smallest change supported by the observed failure:
  
  - Have the feed owner mirror `Microsoft.AITools.BinlogMcp` and its required versions/dependencies

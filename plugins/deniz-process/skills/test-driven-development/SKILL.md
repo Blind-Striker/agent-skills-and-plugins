@@ -19,7 +19,8 @@ Two things decide whether the loop produces tests worth keeping, and neither is 
 ## When to Use
 
 Use when you fix a bug you can reproduce, or when the user, a ticket or a plan asks for tests.
-Refactoring keeps its existing tests.
+Refactoring keeps its existing tests. For tests on code that already works, follow
+[that section](#tests-for-code-that-already-exists).
 
 **Exceptions (state the one that applies in one line; do not ask):**
 - Throwaway prototypes the user asked for
@@ -138,7 +139,8 @@ Confirm:
 - Failure message is expected
 - Fails because feature missing (not typos)
 
-**Test passes?** You're testing existing behavior. Fix test.
+**Test passes?** You're testing existing behavior. Fix the test, unless existing code is what you
+were asked to test.
 
 **Test errors?** Fix error, re-run until it fails correctly.
 
@@ -225,6 +227,27 @@ deniz-process:requesting-code-review skill.
 ### Repeat
 
 Next seam, next failing test, next slice.
+
+## Tests for Code That Already Exists
+
+Use this when the user asks for tests, not for a change. The code works today, so nothing starts red.
+
+1. **List defects, not methods.** Write down what could go wrong here that a caller would notice.
+   Drop what the compiler, an analyzer or an existing test already catches. If a review or a gap
+   report names the gaps, that is your list.
+2. **For more than one class, show the list first:** the tests per class, the total, and the ones
+   you would write. Write the ones the user picks.
+3. **Write as few tests as catch the whole list.** Cases that differ only in their values are rows of
+   one test, and a row that no defect needs goes.
+4. **See each test fail once.** It passes at first, and that proves nothing. Break the code the way
+   the defect would, see the test fail, then undo that edit by hand. Do not undo it with git: the
+   file may hold other uncommitted work.
+5. **The code can be the wrong one.** Take the expected value from the requirement or the
+   documentation, not from what the code returns. If they disagree, keep the expected value, leave
+   the production code alone, and report the bug with the failing test.
+6. **Report** each test with the defect it catches, the command, its counts, and what you left out.
+   The count must have grown by the tests you added. A new test project must be in the solution that
+   CI runs.
 
 ## Good Tests
 

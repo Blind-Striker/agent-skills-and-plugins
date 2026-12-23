@@ -1,0 +1,40 @@
+diff --git a/SKILL.md b/SKILL.md
+index 33ac6a9..b163ebb 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -72,17 +72,17 @@ Inspect the project's actual `TargetFramework` or `TargetFrameworks` before intr
+ 
+ | Task | Steps |
+ |------|-------|
+ | Writing new process code, such as running a tool and capturing its output | 1, 2, 4, 5 |
+ | Modifying, modernizing, or reviewing existing process code, including searching it for bugs | 1-5 |
+ 
+ 1. Inspect the target frameworks and the existing synchronous or asynchronous calling model, as described in [Target Framework](#target-framework) and [Choosing Synchronous or Asynchronous APIs](#choosing-synchronous-or-asynchronous-apis).
+ 2. Identify the behavioral contract: where output goes, what completion means, what happens on timeout or cancellation, and who owns the child's lifetime.
+-3. For existing code only: read [anti-patterns](references/anti-patterns.md), then search all process-management code for every listed pattern, not only the call sites you already found. Search for `Process.Start`, `new Process`, `ProcessStartInfo`, `RedirectStandard`, `WaitForExit`, `ReadToEnd`, `BeginOutputReadLine`, `DataReceived`, `Exited`, `HasExited`, `ExitCode`, `Kill(`, and `Environment.SetEnvironmentVariable`.
++3. For existing code only: read [anti-patterns](references/anti-patterns.md) and check the process code that the task covers. Fix only what the task needs, and name any other occurrence in one line. Search the rest of the repository only when the user asks to review or modernize its process code: look for `Process.Start`, `new Process`, `ProcessStartInfo`, `RedirectStandard`, `WaitForExit`, `ReadToEnd`, `BeginOutputReadLine`, `DataReceived`, `Exited`, `HasExited`, `ExitCode`, `Kill(`, and `Environment.SetEnvironmentVariable`.
+ 4. Choose the API from [Choosing an API](#choosing-an-api) and read the matching references from the [Reference Guide](#reference-guide).
+ 5. Make the smallest change that preserves existing output, logging, environment, cleanup, and error behavior, then validate every affected target framework.
+ 
+ ## Choosing Synchronous or Asynchronous APIs
+ 
+ When modernizing existing code, preserve its synchronous or asynchronous calling model unless a concrete requirement justifies changing it. Do not propagate `async` through callers merely to use a new Process API. For synchronous CLI operations, prefer synchronous overloads, including their timeout parameters. Use asynchronous overloads when responsiveness, scalability, or caller-provided cancellation requires avoiding a blocked calling thread; preserve asynchronous callers and await these overloads directly.
+ 
+ **Concurrent pipe draining does not require asynchronous orchestration.** Synchronous `ReadAllLines`, `ReadAllText`, `ReadAllBytes`, and `RunAndCaptureText` service stdout and stderr together internally and support timeouts. Streaming output, enforcing a timeout, or managing multiple processes is not by itself a reason to introduce asynchronous reader tasks or change method signatures.
+diff --git a/references/anti-patterns.md b/references/anti-patterns.md
+index 17db7f3..30ceadb 100644
+--- a/references/anti-patterns.md
++++ b/references/anti-patterns.md
+@@ -1,11 +1,11 @@
+ # Process API Anti-Patterns
+ 
+-Do not write these patterns in new code, and fix every occurrence in existing code. Each entry shows the bad shape, what goes wrong, and the fix.
++Do not write these patterns in new code. In existing code, fix only the occurrences the task covers. Each entry shows the bad shape, what goes wrong, and the fix.
+ 
+ ## Output and Pipes
+ 
+ - `WaitForExit()` before reading redirected stdout or stderr: the child blocks on a full pipe and both processes deadlock. Use `RunAndCaptureText[Async]`, or `ReadAllText[Async]`/`ReadAllLines[Async]` followed by a status wait.
+ - `StandardOutput.ReadToEnd()` followed by `StandardError.ReadToEnd()`, or sequentially awaited `ReadToEndAsync` calls: deadlocks when the child fills the other pipe. Read both streams concurrently with the APIs above.
+ - Writing all of stdin before draining redirected stdout and stderr: deadlocks once an output pipe fills. Drain output concurrently, or supply the input from a file through `StandardInputHandle = File.OpenHandle(...)`.
+ - `RedirectStandard*` set only to suppress output, stdin redirected only to be closed, or redirected stdin never closed: unread pipes deadlock, and the child can wait forever for input. Use `silent: true` or `File.OpenNullHandle()`.
+ - Reading output to the end only to discard it: wasted work and buffering. Use `silent: true` or null handles.
