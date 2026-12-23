@@ -6701,9 +6701,7 @@
         "model": [],
         "pointer": []
       },
-      "dropped": [
-        "version"
-      ]
+      "dropped": []
     },
     "codex": {
       "artifacts": [
@@ -6720,9 +6718,7 @@
         "model": [],
         "pointer": []
       },
-      "dropped": [
-        "version"
-      ],
+      "dropped": [],
       "bodyTransformations": []
     },
     "antigravity": {
@@ -6736,7 +6732,7 @@
         "pointer": []
       },
       "droppedKeys": [
-        "version"
+        "metadata"
       ],
       "transformations": []
     }
@@ -7677,6 +7673,7 @@
   "deniz-process/skill/domain-modeling": {
     "source": "mattpocock-skills/skills/engineering/domain-modeling",
     "invocation": "auto",
+    "body": "patch",
     "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
     "claude": {
       "artifacts": [
@@ -8890,7 +8887,7 @@
     "dependsOn": [
       "receiving-code-review"
     ],
-    "description": "Use after each task in subagent-driven development, after completing a major feature, before merging to main, or when asked to review changes since a commit, branch or tag — pins the range, then reports Standards and Spec separately",
+    "description": "Use after completing a major feature, before merging to main, or when asked to review a branch, changes since a commit or tag, or uncommitted work — pins the range, then reports Standards and Spec separately",
     "claude": {
       "artifacts": [
         "skill"

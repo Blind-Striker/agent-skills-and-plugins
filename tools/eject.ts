@@ -65,9 +65,11 @@ const manifest = loadManifest(join(root, "curation", `${plugin}.yaml`));
 const components = readdirSync(join(root, "external"))
   .filter((s) => statSync(join(root, "external", s)).isDirectory())
   .flatMap((s) => scanSubmodule(join(root, "external"), s));
-const found = manifest.items.find(
+// An excluded copy can share the output name of the taken item (ponytail packages each skill twice).
+const named = manifest.items.filter(
   (i) => (i.name ?? components.find((c) => c.sourcePath === i.source)?.name ?? basename(i.source, ".md")) === name,
 );
+const found = named.find((i) => !i.exclude) ?? named[0];
 if (!found) {
   console.error(`No item with output name '${name}' in curation/${plugin}.yaml`);
   process.exit(1);

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.10",
-  "digest": "sha256:5959faf3257b8d42c220c524013cb531281e8356544fde9fb040a14a2d99f89e",
+  "version": "0.15.11",
+  "digest": "sha256:508e2a34fa504975683ddff44ca2828635ab7faa22cac842bfa94ce77935fb9f",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -18,11 +18,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/SKILL.md": {
-      "sha256": "sha256:52a808a168c8ddefc3a97ab53b6f8dd8d7b229bee616f49216661f9197e986cf",
+      "sha256": "sha256:18cc1256d2f744cf629f9aab9a2267b856b22690df1eea578518b18e7fbcdf2c",
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/examples/before-after.md": {
-      "sha256": "sha256:78cb9afd26000c6f76bda5669e331d6539db499d102a3afabdfb1d21cd903128",
+      "sha256": "sha256:54ed6e53c2674d1d068fc2b7c870667abea2faa1d5a5743c100b987e5b57361a",
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/references/writing-rules.md": {
@@ -30,7 +30,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.asd-ste100/scripts/ste-lint.py": {
-      "sha256": "sha256:9e0e866202a066a538b9e4f55baaf3771163bb20c4b3e270a24dcffc82f30668",
+      "sha256": "sha256:20d39c45742c87ed5c0b3acae2102ead0169cf771bbba453c07488fcf86fe2d3",
       "mode": "100755"
     },
     "skills/deniz-process.ask-deniz/PHASE-BOUNDARIES.md": {
@@ -38,7 +38,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:8eee3e70ef802e5848dcb3fb3b54e4b456d19e76f788975ee6f84ab07e1f7fa5",
+      "sha256": "sha256:4b765b49ee60fb8bd17cbd1ea5641470cdc2cc99deeb14a2a0ba8078627c1268",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/coordination.md": {
@@ -50,7 +50,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/SKILL.md": {
-      "sha256": "sha256:58d47784ac5145869d7ac24665a7762d694da5b1548ac5b24f115fb00bb5c677",
+      "sha256": "sha256:2cc6640e69f52138594e74b7e2ea561f68ca9e2c201fef8b12bcb41081190171",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/builder-check-prompt.md": {
@@ -58,11 +58,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/scripts/frame-template.html": {
-      "sha256": "sha256:6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+      "sha256": "sha256:82b828d8cb1551238550355eff264e065482272961457e226598b25f9fb9cf0a",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/scripts/helper.js": {
-      "sha256": "sha256:43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+      "sha256": "sha256:e295414bfd3e8c96fa8b805bdff987d07df32499506bc371b91b67b89b89d7c3",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/scripts/server.cjs": {
@@ -70,7 +70,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/scripts/start-server.sh": {
-      "sha256": "sha256:314dd68dc00e8dd94c7491aca8a5f004c7fddffc161e2b07482f29f48d13659a",
+      "sha256": "sha256:e017fb924d456497e1ebc903dd59e8f06dfaef922b436e5bd02f9c128b7a5048",
       "mode": "100755"
     },
     "skills/deniz-process.brainstorming/scripts/stop-server.sh": {
@@ -78,7 +78,7 @@
       "mode": "100755"
     },
     "skills/deniz-process.brainstorming/visual-companion.md": {
-      "sha256": "sha256:6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2",
+      "sha256": "sha256:508018aaf70a317f74b3c74e6c8f8f32aecf8f05765826fd909a26a1b3cd3cc9",
       "mode": "100644"
     },
     "skills/deniz-process.codebase-design/DEEPENING.md": {
@@ -94,11 +94,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/SKILL.md": {
-      "sha256": "sha256:5f0ddc024e9ef1fcf4dc5d2a765a4c8de9e96f4eb788e85b4fcbbf1cfa43f9d9",
+      "sha256": "sha256:0807cb157862db3e877b608ddf7256f63c40c2636a94ca906948a8cc7f5eb49a",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/analyst-common.md": {
-      "sha256": "sha256:88801c36070be2a54a8a9a29632b01ab21db053e2e76ee49b5252a9b74ca4090",
+      "sha256": "sha256:ea5f9019161fc53b4aa13678e708d871d67371f0cd0dedc0410cadf7501c981f",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/cost-and-time.md": {
@@ -122,15 +122,15 @@
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/scrub-audit.md": {
-      "sha256": "sha256:5cc48f05a7f81f5f7e05e0c7ceafc0fb8774bcaf75fe88dcb5c7e408026c70ad",
+      "sha256": "sha256:ad8a8d26d3b3140a97147bc5533a057679dcefd0f430a699bdcf1bd80da553e4",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/scrub.md": {
-      "sha256": "sha256:854cb3320cc5377b493cea2f72519d67983464882db68a0f408a7d0a0f040b8c",
+      "sha256": "sha256:8d5d10ca00740d4694dfd525a674c087620bbabc305f932ab470b50f9ebaef94",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/similar-session.md": {
-      "sha256": "sha256:b190f713b463df2bb5ec3914647e204074d1bd50643a53159db6d13cace916c1",
+      "sha256": "sha256:96b144a84af96bb154c052133aa40c8827450aef182a3f8420a826f11308d205",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/prompts/skill-timeline.md": {
@@ -142,15 +142,15 @@
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/references/context-safety.md": {
-      "sha256": "sha256:e6be2bd3495f454d4bedee9484d728d245d1fa656e11fc4ceec5693c16e4730a",
+      "sha256": "sha256:10e18ebff744536d5f1eef5b98a4fe142560a47e2402d944b7786c5378e3b8b8",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/references/github-issues.md": {
-      "sha256": "sha256:d26ef9197b4a6ae5159ae6d11abd162bcc624d95fc7ccf508e07b68f916a1b19",
+      "sha256": "sha256:63b2b837ab29d54259cde4da4abbb9923d18154db2088809c288930355062946",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/references/redaction-policy.md": {
-      "sha256": "sha256:96b16f47074838fe2d7e609577d6f8b0ad460f8378b281a3f96ee23cb5a08bde",
+      "sha256": "sha256:2a5f1b52b8eba457a840daf979fbd6bc6793e2b27544f7e3799d26760ee77e21",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/references/session-discovery.md": {
@@ -166,7 +166,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/templates/issue.md": {
-      "sha256": "sha256:afd21779e5de5bc5adfe2f5a50a04e44ab8d50d9ad0f829243de248d6f023eed",
+      "sha256": "sha256:594b1076a739d174027f8ac59cc85f06164f717d356543f965ffc14564f8e539",
       "mode": "100644"
     },
     "skills/deniz-process.diagnosing-superpowers/templates/report.md": {
@@ -182,31 +182,35 @@
       "mode": "100644"
     },
     "skills/deniz-process.domain-modeling/GLOSSARY-FORMAT.md": {
-      "sha256": "sha256:21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+      "sha256": "sha256:479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
       "mode": "100644"
     },
     "skills/deniz-process.domain-modeling/SKILL.md": {
-      "sha256": "sha256:d04fbadb11c9a80e6d559bd3048b6b690665e6017683e770e1daa7b1a15afaee",
+      "sha256": "sha256:f19d234ce71e3a1972c78484649ee62b335eb2414fba086713146305669661b7",
       "mode": "100644"
     },
     "skills/deniz-process.executing-plans/SKILL.md": {
-      "sha256": "sha256:6b8bc956eb0553927b6f3caaeafe4884822aeedda381419b42fedc028a24b75b",
+      "sha256": "sha256:3194ed5200859f625d09b89a42e8f5a89572d1cb37780dcf6a5f03c4010a7ebb",
       "mode": "100644"
     },
     "skills/deniz-process.executing-plans/references/checkout.md": {
       "sha256": "sha256:59b7793e0f0ccdf21c513c8a92b76188c41385d58b3f2b8ac519fb61cdc95868",
       "mode": "100644"
     },
+    "skills/deniz-process.executing-plans/references/final-review.md": {
+      "sha256": "sha256:1ec10e5d3b58bc3833ce3facbb959d19e29d18b513285b64d5c3122b9ec55704",
+      "mode": "100644"
+    },
     "skills/deniz-process.executing-plans/scripts/task-done": {
-      "sha256": "sha256:e796b53cc2ae1c58e22aacc699204c6d6b11f467504276409d74aee86c4ac1a2",
+      "sha256": "sha256:93b724d1f80fb6bc3dfeefd36f1b9b40b10ada4d61454dbe9539aee61b4b5e03",
       "mode": "100755"
     },
     "skills/deniz-process.executing-plans/scripts/task-start": {
-      "sha256": "sha256:9e3c5cc049f00c81157a0d92ed7ecc0b2dcfa3f670ac51ac2859bf804366877e",
+      "sha256": "sha256:678777bcb59cd39fd074b36e0a6d27178ee87a5015c11e9e6752f4217877dbb4",
       "mode": "100755"
     },
     "skills/deniz-process.finishing-a-development-branch/SKILL.md": {
-      "sha256": "sha256:c7a4a2b47a1f112033961ef78ab545febba724108e599f534dc3b36cec04bf0c",
+      "sha256": "sha256:d7d154116359eef3338f0669365ba3a41d9310dceb9c7a962fff5cbaaf0cec41",
       "mode": "100644"
     },
     "skills/deniz-process.grill-me/SKILL.md": {
@@ -218,27 +222,27 @@
       "mode": "100644"
     },
     "skills/deniz-process.grilling/SKILL.md": {
-      "sha256": "sha256:a25cf98ddc7ed391729a7bf4414dab4f5c68b5f3c5f0a95b9eb320b69e66e79a",
+      "sha256": "sha256:35f0fc4a7b9ee8ef25c4eb01e1725e5896397a82b32d5e6163544a7337a40f67",
       "mode": "100644"
     },
     "skills/deniz-process.handoff/SKILL.md": {
-      "sha256": "sha256:d8d6095fb093a1565990b4e67db170cfcef6eaf3379c94f252effa0a1854b419",
+      "sha256": "sha256:5560f3da6daf2c08e80f5c5f91835925624140c456c93414d17026583afc8b17",
       "mode": "100644"
     },
     "skills/deniz-process.implement-spec/SKILL.md": {
-      "sha256": "sha256:e7cfcfce6e3c436d371ef710dfebdbb0bf55445696ddb84a791404ac19ae892b",
+      "sha256": "sha256:c39e4602ecb94bbef8f5571e63980801d51f5f6911112e5c0675f5fc8c6e99fc",
       "mode": "100644"
     },
     "skills/deniz-process.implement/SKILL.md": {
-      "sha256": "sha256:a5b7f9eff338b02d19d442a4bb79097355dbb56544a5e1148c18e32c09741105",
+      "sha256": "sha256:ff37e3103ecbb461ab814f5720560a7f9a97bea6ec70149e70e2ff17f9992a7e",
       "mode": "100644"
     },
     "skills/deniz-process.improve-codebase-architecture/HTML-REPORT.md": {
-      "sha256": "sha256:88d8b4a65c6f31495763c8698b9abcef2a8e7bbff9ddf196f1a9c379dac3d0b8",
+      "sha256": "sha256:deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
       "mode": "100644"
     },
     "skills/deniz-process.improve-codebase-architecture/SKILL.md": {
-      "sha256": "sha256:d81bcf1aa136e914aac39b2f789395dad75435969845cccf6bcbdb2702e2bdd7",
+      "sha256": "sha256:dab6a110c40e926ac34dbe0c71918f907ae69e2f17ad84108634eb4fba2a038f",
       "mode": "100644"
     },
     "skills/deniz-process.ponytail-audit/SKILL.md": {
@@ -250,7 +254,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ponytail-review/SKILL.md": {
-      "sha256": "sha256:f98bbe442a5a972309002f12fc54a166d1cc7d8c2f47aa6c45922f09d802adeb",
+      "sha256": "sha256:28a442b0ee443c393e76902b34f14fee7460e9533e62c0bd3ee75114201c116d",
       "mode": "100644"
     },
     "skills/deniz-process.ponytail/SKILL.md": {
@@ -270,7 +274,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.prototype/SKILL.md": {
-      "sha256": "sha256:57bc7506e435fd3dfd3867d8f9c8ff3ae6a51e54ad4a1efe7c7a2010e99289ec",
+      "sha256": "sha256:bf5200d84b81e53bba69f2b4e860dc23147822f3033fcac6b1e6f2b02930630c",
       "mode": "100644"
     },
     "skills/deniz-process.prototype/UI.md": {
@@ -282,7 +286,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.requesting-code-review/SKILL.md": {
-      "sha256": "sha256:eb2982d23fba745df948cc17cb0ff8699820392ccdd457afb8d8d18d5efb0483",
+      "sha256": "sha256:14ec68c5cb76aee017d964115b9f979f97f69236f992017f5a604497453b004d",
       "mode": "100644"
     },
     "skills/deniz-process.requesting-code-review/code-reviewer.md": {
@@ -294,11 +298,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.retro/SKILL.md": {
-      "sha256": "sha256:8ca1f7b4ee6dfc6eff9ab271e4b3bc5f8a3a5ac3dd3c416dad88047dbf809925",
+      "sha256": "sha256:88a736333de22511d3e36b34a745e8e8cc97de80b62365ce68d87890f260087c",
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/SKILL.md": {
-      "sha256": "sha256:f69e40e2169f75a49d75eb478a2a7d45fe8a6fad4613158d24df08b87ca9b3fc",
+      "sha256": "sha256:5aa1b63a00628208793cbe6d4da2844112ff452e0368fd57346d34bcdb18b17e",
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/domain.md": {
@@ -306,15 +310,15 @@
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/issue-tracker-github.md": {
-      "sha256": "sha256:18ac74262179298af4717e93fc3cfd32dd3d95076cc64eae4ddee9c8c7f4ee3b",
+      "sha256": "sha256:f312b72b77d394f5ea39c296deab4ed532485c9fb09125a105aa8124e0ac7869",
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/issue-tracker-gitlab.md": {
-      "sha256": "sha256:bac6ca2880fc95b6747b3dcdc0d9367bcf2e30f6bca2bd4685dcf1af902765bf",
+      "sha256": "sha256:47298347541fe118de5e86f789785fbdb91d6d8d04e74aff989a2fac35adbfd3",
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/issue-tracker-local.md": {
-      "sha256": "sha256:e2206a12d7ea54e7b94cf6e7d64faa989de29ae34bcb8711e641f71360a28d7a",
+      "sha256": "sha256:0afe1ad835a3804ec30c63fee105bc42f0cdf416cba9e26cd87380f8a87681e2",
       "mode": "100644"
     },
     "skills/deniz-process.setup-matt-pocock-skills/triage-labels.md": {
@@ -322,7 +326,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.software-factory/EXAMPLE-TASKS.md": {
-      "sha256": "sha256:34bfb01ced8fbbff8185d347df423533d157c29e8d58bf044f8450602f162875",
+      "sha256": "sha256:31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
       "mode": "100644"
     },
     "skills/deniz-process.software-factory/GIT-HOSTS.md": {
@@ -338,7 +342,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.software-factory/SKILL.md": {
-      "sha256": "sha256:d8091e539a6c73c4fa743db924533c347cfca4e4bd3ad6462197a7b49d6451f6",
+      "sha256": "sha256:d2dea657a4a69e4c679aa4558b7163659622f6d13be4d6c9ebd44dee73785a27",
       "mode": "100644"
     },
     "skills/deniz-process.software-factory/TICKET-TRACKERS.md": {
@@ -346,11 +350,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/SKILL.md": {
-      "sha256": "sha256:65ad1b5f8f722ab7376fa743366476f137ba72e69fe4241c1a6a21dcc6a05613",
+      "sha256": "sha256:565bbbf983b7c8ef567677ed944ed5c143b132aea0fd5570fd5600f996636bbb",
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/implementer-prompt.md": {
-      "sha256": "sha256:a7c6b9db8a0448296a80981665c28ec8e1717fae6d23f2c4d8825b4257e064cb",
+      "sha256": "sha256:823d062000ae041215c0e2fdcb35249ed21c03d1d624daab8d71904ac128a912",
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/re-review-prompt.md": {
@@ -366,7 +370,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/references/final-review.md": {
-      "sha256": "sha256:1dbaac9f826ab91f07fd9242e7e940fa333f30a7b38988306865bef78d297415",
+      "sha256": "sha256:2735d47607ac9b2960a2cb46382c2d64a6994d93d92a5d315d7446aeaeb924d9",
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/references/fix-loop.md": {
@@ -386,7 +390,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/scripts/review-package": {
-      "sha256": "sha256:aed7c6e09fc660417d28898ed975e84651cb9f18f4675141cd475edfb7037f3d",
+      "sha256": "sha256:de0843ce7daa96ef261240557771a86c39a9356d42f1548939c50c6fbc29cbae",
       "mode": "100755"
     },
     "skills/deniz-process.subagent-driven-development/scripts/sdd-repo": {
@@ -394,11 +398,11 @@
       "mode": "100755"
     },
     "skills/deniz-process.subagent-driven-development/scripts/sdd-workspace": {
-      "sha256": "sha256:de3af5252fa595fc2000ba05cf69e06187d5c8aae9d283cced4c167ad1813061",
+      "sha256": "sha256:2489af7e99522ce40b29079eae8538a4be136f2d529a1f26792abccc58f826b0",
       "mode": "100755"
     },
     "skills/deniz-process.subagent-driven-development/scripts/task-brief": {
-      "sha256": "sha256:0f244a12e146393c552ba62069d3eedcc85cb3f76de67b01f4e11219e5ebbcd8",
+      "sha256": "sha256:bb37c1394cbe6509b0cdcacc775fe1cb7e854405892f36c4be1b17025094961b",
       "mode": "100755"
     },
     "skills/deniz-process.subagent-driven-development/task-reviewer-prompt.md": {
@@ -414,7 +418,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.systematic-debugging/condition-based-waiting.md": {
-      "sha256": "sha256:e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+      "sha256": "sha256:e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd",
       "mode": "100644"
     },
     "skills/deniz-process.systematic-debugging/find-polluter.sh": {
@@ -425,12 +429,8 @@
       "sha256": "sha256:231d75e2a13e55bbf713495f4c0347dd054e3212ec7dca860461fce68b4c2c16",
       "mode": "100644"
     },
-    "skills/deniz-process.teach/GLOSSARY-FORMAT.md": {
-      "sha256": "sha256:9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210",
-      "mode": "100644"
-    },
     "skills/deniz-process.teach/LEARNING-RECORD-FORMAT.md": {
-      "sha256": "sha256:701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052",
+      "sha256": "sha256:30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf",
       "mode": "100644"
     },
     "skills/deniz-process.teach/MISSION-FORMAT.md": {
@@ -442,7 +442,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.teach/SKILL.md": {
-      "sha256": "sha256:45479fc7331f325e5543a86a29af9ddb562e540a0a1131607beec34f6e9510d7",
+      "sha256": "sha256:879e86100ac02eb22bbc9bb6da9458340e7e29ac7382c8980d20d625711fa30b",
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/SKILL.md": {
@@ -450,7 +450,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/writing-good-tests.md": {
-      "sha256": "sha256:c5c29486d4bd84d66e84c79de4c87cbe08f06897d2322eae3aace51aca727342",
+      "sha256": "sha256:4d6deed1bd6b981cef199c9529fc96f22021464b9842401b5656d38a50712838",
       "mode": "100644"
     },
     "skills/deniz-process.to-questionnaire/SKILL.md": {
@@ -462,7 +462,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.to-tickets/SKILL.md": {
-      "sha256": "sha256:44c95afbf5cba49ee3fed3686b7567ea90193666110c96f3ab4c817cae98e425",
+      "sha256": "sha256:bc2af3b8eb06b6696129fbf4313f1e6e13ed3925022cd0df136e6d2d895ebb4f",
       "mode": "100644"
     },
     "skills/deniz-process.triage/AGENT-BRIEF.md": {
@@ -478,7 +478,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.using-git-worktrees/SKILL.md": {
-      "sha256": "sha256:4e369b3be1478e6c414b2b7ea81779185977a5bfd94b568f43565cebe3d9a5f8",
+      "sha256": "sha256:025dda1f395a55cfb1a1afc7e08811b9bc47a7e47875ce7ed5789051eb6b850a",
       "mode": "100644"
     },
     "skills/deniz-process.using-superpowers/SKILL.md": {
@@ -486,7 +486,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.using-superpowers/references/harness-tools.md": {
-      "sha256": "sha256:2998d7440bcd8e158cc91de4925952846246faff7c03391032056f6f69c79aaf",
+      "sha256": "sha256:d4e7e29681723821c9ef5f35c41243d20c3861be150d4a2a68b4b529f60246c1",
       "mode": "100644"
     },
     "skills/deniz-process.verification-before-completion/SKILL.md": {
@@ -498,7 +498,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.wayfinder/SKILL.md": {
-      "sha256": "sha256:d3b2f8d3ce0436c410c5600372e193952b0abaea8817c0b49b16158af9424eaa",
+      "sha256": "sha256:1b0362b4e432a765fc9417cb6d2b1ae5718779260db1ee9f9a642beb20ead142",
       "mode": "100644"
     },
     "skills/deniz-process.wizard/SKILL.md": {
@@ -506,7 +506,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.wizard/template.sh": {
-      "sha256": "sha256:6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed",
+      "sha256": "sha256:50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64",
       "mode": "100644"
     },
     "skills/deniz-process.writing-for-agents/SKILL-MECHANICS.md": {
@@ -518,11 +518,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.writing-plans/SKILL.md": {
-      "sha256": "sha256:9f8fc6cc48f5f94340b479159093cd189a0ff88d08196cdcd3c9004a9e30cc27",
+      "sha256": "sha256:7038f27e2cb7f86dd6a3f85e9faae518f22e560b77b308a65a789865b2d5a904",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/SKILL.md": {
-      "sha256": "sha256:79f83e06f5742afbab5f2f351e3b746700520b4ec376b88e14fe9fafa9e209b6",
+      "sha256": "sha256:552e3b2b622c59f8ebeab1287e8c7027f101b7c4674ab6f4cb55ba92f257d388",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/references/CLAUDE_MD_TESTING.md": {
@@ -534,11 +534,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/references/bulletproofing.md": {
-      "sha256": "sha256:0903fb479c06d265ea8327353603dede2179b539c21604189963d8072785c59f",
+      "sha256": "sha256:e8280e0ab5c16d1ef1cf4cd873376e4f82c7346e1821fa918b7ac67d45f05282",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/references/discovery.md": {
-      "sha256": "sha256:831f4fe6cdd9fe9ebc47c128e20ba50aad020470c1216bb80ffab2ba329319a6",
+      "sha256": "sha256:5d71d270778437b20f506546a581c0d544f2d2102bcb7705b6eb58a20e6580e4",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/references/flowcharts.md": {
@@ -554,11 +554,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/references/testing-skills-with-subagents.md": {
-      "sha256": "sha256:fd07086693c3b960182696d18218b77353ee70b9608e537bda4a271762df827b",
+      "sha256": "sha256:e3dc83a5621a020870678df219730c343a910f2f77ffa766c0eded193e2cf6e1",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/render-graphs.js": {
-      "sha256": "sha256:c7f412cc629461c4d10287e668731874c0497707023e3e3f74a5355eb2cee196",
+      "sha256": "sha256:7e5592ceb3182a8b79b751d719550a8a6f0216270e9cc3ca0a80426e52d94454",
       "mode": "100755"
     },
     "third_party/asd-ste100/LICENSE": {

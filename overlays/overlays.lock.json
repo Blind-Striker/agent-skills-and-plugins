@@ -473,27 +473,27 @@
   "deniz-process/asd-ste100": {
     "source": "asd-ste100",
     "files": {
-      "SKILL.md": "f100b709038129b83d85b3d9f5f9707965956894"
+      "SKILL.md": "ce5c1768b7fcefeb465d009f245f598e0e51be2f"
     }
   },
   "deniz-process/ask-deniz": {
     "source": "mattpocock-skills/skills/engineering/ask-matt",
     "files": {
       "PHASE-BOUNDARIES.md": "fb58ef9febcfd558cdb4517e370f19034869ba26",
-      "SKILL.md": "4bfeeb61dae548b8b7754c4fba7bd40ab3926099"
+      "SKILL.md": "91909d289505502c7a1ab9d0738be651a9897f54"
     }
   },
   "deniz-process/brainstorming": {
     "source": "superpowers/skills/brainstorming",
     "files": {
-      "SKILL.md": "9eb0edc7fedf26e1d3e2f3f223e5bcc5058aed6a"
+      "SKILL.md": "742286abdee17f63de7dde95b3e665ab0ebea124"
     },
     "frontmatter": true
   },
   "deniz-process/diagnosing-superpowers": {
     "source": "superpowers/skills/diagnosing-superpowers",
     "files": {
-      "SKILL.md": "dda2692d528574c410b118a6de545d6afc7eb047"
+      "SKILL.md": "4fc8bcc051b20add71312a7f6e9303551853d449"
     },
     "frontmatter": true
   },
@@ -504,18 +504,22 @@
     },
     "frontmatter": true
   },
+  "deniz-process/domain-modeling": {
+    "source": "mattpocock-skills/skills/engineering/domain-modeling",
+    "files": {
+      "ADR-FORMAT.md": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6"
+    }
+  },
   "deniz-process/executing-plans": {
     "source": "superpowers/skills/executing-plans",
     "files": {
-      "SKILL.md": "ea23196d745043eefb0287387112825d2ca99f05",
-      "scripts/task-done": "d6400b40f4404586ab7557747ae64be83cd02998",
-      "scripts/task-start": "04f1c6588be8d4fca7e9f83b20d01d0b0a165d97"
+      "SKILL.md": "b6c166c6fa75ae20ee19e37708ea0119089d21db"
     }
   },
   "deniz-process/finishing-a-development-branch": {
     "source": "superpowers/skills/finishing-a-development-branch",
     "files": {
-      "SKILL.md": "fa8aecaf8813f1b19d19996f7957d1b0121f2d9c"
+      "SKILL.md": "88794d2723179b2eb546c9145b981df462dfab9e"
     }
   },
   "deniz-process/grill-me": {
@@ -533,20 +537,19 @@
   "deniz-process/implement": {
     "source": "mattpocock-skills/skills/engineering/implement",
     "files": {
-      "SKILL.md": "bd49e472984c7b99aac40286fdae749bb955a842"
+      "SKILL.md": "b67dbe22d62b6cf90d74315d176c4d42db2cc099"
     }
   },
   "deniz-process/implement-spec": {
     "source": "mattpocock-skills/skills/engineering/implement-spec",
     "files": {
-      "SKILL.md": "73d36c23958bd04423ba3ded1c90ff0d0b858b72"
+      "SKILL.md": "df8aaa393c2e704f10fddff348fb4699d3d31887"
     }
   },
   "deniz-process/improve-codebase-architecture": {
     "source": "mattpocock-skills/skills/engineering/improve-codebase-architecture",
     "files": {
-      "HTML-REPORT.md": "e39e8255b8797cf8257d014fb6658fb533f3a399",
-      "SKILL.md": "f1eabb568464f03ae79a3346fc1918fdde6d8285"
+      "SKILL.md": "a639f12dd5978f3323f81161df96e80c209dc0fd"
     }
   },
   "deniz-process/ponytail": {
@@ -571,7 +574,7 @@
   "deniz-process/ponytail-review": {
     "source": "ponytail/skills/ponytail-review",
     "files": {
-      "SKILL.md": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa"
+      "SKILL.md": "5e48062dbf559a65a71d1fdcb98b58fac5d3e35d"
     },
     "frontmatter": true
   },
@@ -596,12 +599,12 @@
   "deniz-process/requesting-code-review": {
     "source": "superpowers/skills/requesting-code-review",
     "files": {
-      "SKILL.md": "68d338a58ecdd8b77bfbb519b781ef223dbbb842",
+      "SKILL.md": "be75605981baf26ef0b1d450129894c8fbb92c52",
       "code-reviewer.md": "6d358b5d7d450c83cacbe450b7dbd4e673b694ad"
     },
     "mergeSources": {
       "mattpocock-skills/skills/engineering/code-review": {
-        "SKILL.md": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+        "SKILL.md": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
         "code-reviewer.md": null
       }
     }
@@ -615,36 +618,37 @@
   "deniz-process/retro": {
     "source": "mattpocock-skills/skills/engineering/retro",
     "files": {
-      "SKILL.md": "12149acf2dd23b4514dec57b04a6293eaa1352fa"
+      "SKILL.md": "9b22ff709f52cb435371bf75dfafca6fd4d1220d"
     }
   },
   "deniz-process/setup-matt-pocock-skills": {
     "source": "mattpocock-skills/skills/engineering/setup-matt-pocock-skills",
     "files": {
-      "SKILL.md": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+      "SKILL.md": "13895e3e466d750c350a666ed24097c7ffd74bdd",
       "domain.md": "4032de016c1e91119d33d477633e2b8f265f4195",
-      "issue-tracker-github.md": "dc806f5655ae34c1701170f98208e5fb5dba7045",
-      "issue-tracker-gitlab.md": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
-      "issue-tracker-local.md": "0209a19af92c9c485cf3acc3d9e253171517ea17"
+      "issue-tracker-github.md": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
+      "issue-tracker-gitlab.md": "123519a61fd9ad278f899e8837aeb34618364ec1",
+      "issue-tracker-local.md": "8b26afbb7579a0cb7c63a84b21747b55e240a09b"
     }
   },
   "deniz-process/subagent-driven-development": {
     "source": "superpowers/skills/subagent-driven-development",
     "files": {
-      "SKILL.md": "45195787cb3f5d141af203e2fdc12f158be14522",
-      "implementer-prompt.md": "5c8ecd61fba036263bf88d0af24d47125780efa0",
+      "SKILL.md": "a58a66434953139af6c04fde9afd69028f96eb80",
+      "implementer-prompt.md": "a14d5b64a84ada9c4baea59d0cf7b3b6353df016",
       "re-review-prompt.md": "eb520dfe7fc1b3d027feef4d4bf5e4abc4c1624e",
-      "references/final-review.md": "cf035464bd8b585532b2c01b5a78226ac3ba39dd",
+      "references/final-review.md": "e33205af0e316de14fd6b09be1c13d3144f2d39f",
       "references/fix-loop.md": "34e4a48fe16b69171e09a436857bdd57260fff58",
       "references/preflight.md": "170164883949e00aace6297b600b2c5a72bc6d5a",
       "references/resuming.md": "409b826eb8c875c51dd3799add37fcaab43b69b3",
+      "scripts/sdd-workspace": "a3e0d205895a865ff008a5c03788b712e8ad1083",
       "task-reviewer-prompt.md": "4cf7860a45d386800fc3eaa6f346210146f3c397"
     }
   },
   "deniz-process/systematic-debugging": {
     "source": "superpowers/skills/systematic-debugging",
     "files": {
-      "SKILL.md": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+      "SKILL.md": "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
       "root-cause-tracing.md": "0e72e8f9566b7ef85e814633d1feacad9d0c5868"
     },
     "mergeSources": {
@@ -657,7 +661,7 @@
   "deniz-process/teach": {
     "source": "mattpocock-skills/skills/productivity/teach",
     "files": {
-      "SKILL.md": "493fa3bae0dada971c4dfb965790e56920b1dced"
+      "SKILL.md": "f99a4833485b8d9137aa0c85123e65b4aa1c583a"
     }
   },
   "deniz-process/test-driven-development": {
@@ -668,7 +672,7 @@
     },
     "mergeSources": {
       "mattpocock-skills/skills/engineering/tdd": {
-        "SKILL.md": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+        "SKILL.md": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
         "mocking.md": "71cbfee674d93244ce81d1830b930ca9a69200bd"
       }
     }
@@ -682,7 +686,7 @@
   "deniz-process/to-tickets": {
     "source": "mattpocock-skills/skills/engineering/to-tickets",
     "files": {
-      "SKILL.md": "9b77a01db9460c99c22d03c910c349f890f12c0e"
+      "SKILL.md": "a31c1a46a74faf3c423578f8d5edd529f6be36d6"
     }
   },
   "deniz-process/triage": {
@@ -695,14 +699,15 @@
   "deniz-process/using-git-worktrees": {
     "source": "superpowers/skills/using-git-worktrees",
     "files": {
-      "SKILL.md": "1381dacb3516b94382dd6ec736ede21ee8ede2b3"
+      "SKILL.md": "6c582179f7859f267ff34de225828f69dd208430"
     }
   },
   "deniz-process/using-superpowers": {
     "source": "superpowers/skills/using-superpowers",
     "files": {
       "SKILL.md": "069d578445805a28b8dacbf70cdf045e1673def0",
-      "references/claude-code-tools.md": "550b8e456db58b549bfc2bfc6388dcf01b020a14"
+      "references/claude-code-tools.md": "0ee4b5f3165bbaeb5d4095dc0d7e245e534c861e",
+      "references/codex-tools.md": "b12cae7b43e13220af807720c164569e7c59f383"
     }
   },
   "deniz-process/wait-what": {
@@ -714,7 +719,7 @@
   "deniz-process/wayfinder": {
     "source": "mattpocock-skills/skills/engineering/wayfinder",
     "files": {
-      "SKILL.md": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31"
+      "SKILL.md": "86c3ccac5f012d064e195a169c8d4995c8d8adaf"
     }
   },
   "deniz-process/writing-for-agents": {
@@ -727,14 +732,13 @@
   "deniz-process/writing-plans": {
     "source": "superpowers/skills/writing-plans",
     "files": {
-      "SKILL.md": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00"
+      "SKILL.md": "28c09bbf30026af83b23a6f51749f6cbbe65b7df"
     }
   },
   "deniz-process/writing-skills": {
     "source": "superpowers/skills/writing-skills",
     "files": {
-      "SKILL.md": "09d76b79dd4080fe4dcc9bfb3c54d05dbff8a563",
-      "references/testing-skills-with-subagents.md": "e5bf682cb4099b220d3a2fa65d170f3b9e62af21"
+      "SKILL.md": "fc60efbf2fef0eef1a2380a003eaa690ae4d246e"
     }
   }
 }

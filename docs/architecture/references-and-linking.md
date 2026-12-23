@@ -234,9 +234,9 @@ no agent type; `using-superpowers`' Codex tool notes name the tools.
 Antigravity has neither a skill tool nor a todo tool; its observed native subagent tools and the
 version-bounded evidence are in the [Antigravity research](../research/antigravity-native-plugin-and-skill-surfaces.md).
 
-OpenCode 2 has no todo tool: its pull request `anomalyco/opencode#35989` removed OpenCode 1's
-`todowrite` with no replacement, and its built-in Plan agent is a read-only mode, not a tracker.
-Upstream superpowers' own OpenCode plugin tracks the plan in a Markdown file instead. OpenCode and Antigravity
+OpenCode 2 has no todo tool by default: pull request `anomalyco/opencode#35989` removed OpenCode 1's
+`todowrite`, and OpenCode 2 now has it only behind `experimental.todo`, which is off in every build
+(read at v2.5.1). Its built-in Plan agent is a read-only mode, not a tracker. OpenCode and Antigravity
 therefore render each todo phrase as Markdown-checklist wording, from a closed table matched
 exactly, outside inline code spans; Claude Code and Codex keep upstream's words. A skill that keeps
 a ledger, `executing-plans` and `subagent-driven-development`, keeps the checklist there. Setup runs
@@ -312,7 +312,7 @@ trees. The four word sets are:
   emphasis stars or underscores allowed between, `` `Agent` ``, `Agent tool`, `Task tool`,
   `subagent_type`, `TodoWrite`, Claude Code's todo tool, in that letter case, `Workflow tool`, and
   `resumeFromRunId`, the Workflow tool's resume input. The rendered OpenCode ``the `skill` tool``
-  does not match, because a backtick separates the words, and neither does OpenCode 1's lowercase
+  does not match, because a backtick separates the words, and neither does OpenCode's lowercase
   `todowrite`, which the todo check below rejects in prose.
 - **OpenCode.** `` `subagent` tool ``, `` `subagent` call ``, and `` `subagent` calls ``, with the
   backticks, and `subagent_depth`, its depth setting. The Codex rendering's unbackticked
@@ -337,10 +337,9 @@ is to move the sentence into the item's [`harness_files`](../../curation/SCHEMA.
 notes for that harness, which only that harness's tree ships.
 
 Every Markdown file under `opencode/` and `antigravity/` is also checked for a todo word: `todo` or `todos`, written
-joined or with any hyphen or dash between `to` and `do` (`to-do`, `to‑do`, `to–do`), and the names of
-OpenCode 1's removed todo tools, `todowrite` and `todoread`, in any letter case and not inside a
-longer word (`openCodeTodoWords`). OpenCode 2 has neither tool, so a body that names one in prose
-fails, `TodoWrite` included, which the check above also rejects; `todo_list` holds a todo word too.
+joined or with any hyphen or dash between `to` and `do` (`to-do`, `to‑do`, `to–do`), and the tool names
+`todowrite` and `todoread`, in any letter case and not inside a longer word (`openCodeTodoWords`).
+OpenCode 2 has `todowrite` only behind an opt-in flag, so a body that names one in prose fails, `TodoWrite` included, which the check above also rejects; `todo_list` holds a todo word too.
 The two words "to do", as in "things to do", are ordinary English and are not one.
 
 The check skips code, which is literal, and URLs, which are addresses. It reads code as CommonMark

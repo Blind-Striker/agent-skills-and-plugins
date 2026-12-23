@@ -106,7 +106,7 @@ owns the code, in that task's own step style. "None" is a valid answer.]
 
 **Files:**
 - Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
+- Modify: `exact/path/to/existing.py`
 - Test: `tests/exact/path/to/test.py`
 
 **Interfaces:**
@@ -143,7 +143,7 @@ Expected: PASS
 
 ```bash
 git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
+git commit -m "add specific feature"
 ```
 ````
 
@@ -189,9 +189,11 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 ## Execution Handoff
 
 After saving and self-reviewing the plan, give the user its path and a short summary. What comes
-next depends on what the user asked for at the start, not on the design approval:
+next depends on what the user asked for, not on the design approval alone:
 
-- A request to build, add, fix, or change something ("let's add X") is a request to execute.
+- A request to build, add, fix, or change something ("let's add X") is a request to execute, and so
+  is a yes to your offer to build it ("say so and I'll run with it"), unless they asked only for a
+  plan or a design.
   Continue into execution after the summary; do not wait for a plan review.
 - A plan-only request ("write a plan", "design X") ends with that delivery and authorizes no
   implementation.

@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 4519578..c12ee57 100644
+index a58a664..131d8ff 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,15 +1,33 @@
@@ -77,7 +77,7 @@ index 4519578..c12ee57 100644
  - Review after each task (spec compliance + code quality) instead of only at the end
  - Costs a fresh context per task and per review; inline costs one context plus one final reviewer
  - Both run in this session, share the same plan workspace and ledger, and never pause between tasks
-@@ -95,37 +115,36 @@ digraph process {
+@@ -95,40 +115,36 @@ digraph process {
      "More tasks remain?" -> "Final review and finish: read references/final-review.md" [label="no"];
      "Final review and finish: read references/final-review.md" -> "Final review clean: delete this plan's workspace";
      "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
@@ -90,6 +90,9 @@ index 4519578..c12ee57 100644
 -superpowers:using-git-worktrees to create one or verify the existing one.
 -Never start implementation on a main/master branch without your human
 -partner's explicit consent.
+-
+-Before you dispatch Task 1, read
+-[references/branch-guard.md](references/branch-guard.md) and follow it.
 +Settle the checkout first, as [references/preflight.md](references/preflight.md) says.
  
  Conversation memory does not survive compaction. In real sessions,
@@ -116,11 +119,11 @@ index 4519578..c12ee57 100644
    when your context no longer remembers creating them. After compaction,
    trust the ledger and `git log` over your own recollection.
  - `git clean -fdx` will destroy the workspace (it's git-ignored scratch); if
-   that happens, recover from `git log`.
+   that happens, recover the completed tasks from `git log`. Rulings and
+   deferred minors are not in git: they are lost.
  
  Read the plan once, note its context and Global Constraints, and create a
- todo per task. If the plan names a Spec, read that too: the spec is the
-@@ -171,16 +190,20 @@ that implementer. Single-file mechanical fixes also take the cheapest tier.
+@@ -175,16 +191,20 @@ that implementer. Single-file mechanical fixes also take the cheapest tier.
  
  **Task complexity signals (implementation tasks):**
  - Touches 1-2 files with a complete spec → cheap model
@@ -142,10 +145,10 @@ index 4519578..c12ee57 100644
  and is re-read on every later turn. Hand artifacts over as files.
  
 diff --git a/implementer-prompt.md b/implementer-prompt.md
-index 5c8ecd6..c46aafa 100644
+index a14d5b6..8fdd188 100644
 --- a/implementer-prompt.md
 +++ b/implementer-prompt.md
-@@ -114,21 +114,22 @@ Subagent (general-purpose):
+@@ -116,21 +116,22 @@ Subagent (general-purpose):
      - Are tests comprehensive?
      - Is the test output pristine (no stray warnings or noise)?
  
@@ -225,10 +228,20 @@ index eb520df..1cc5a08 100644
  **Placeholders:**
  - `[MODEL]` — REQUIRED: reviewer model per SKILL.md Model Selection; scoped
 diff --git a/references/final-review.md b/references/final-review.md
-index cf03546..b60e410 100644
+index e33205a..4238337 100644
 --- a/references/final-review.md
 +++ b/references/final-review.md
-@@ -10,18 +10,24 @@ branch started from, e.g. `git merge-base main HEAD`) and include the
+@@ -10,27 +10,33 @@ to the end of the plan was in any task brief. Read those sections in the plan
+ and run every check they name, comparing each `Expected:` line (dispatching a
+ fix subagent if a check fails) before starting the final review. Notes the
+ author wrote about writing or handing off the plan (self-review, execution
+ handoff) are not steps.
+ 
+ The final whole-branch review gets a package too: run
+ `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` by its absolute path,
+ from the working tree you're executing in (MERGE_BASE = the commit the
+-branch started from, e.g. `git merge-base main HEAD`) and include the
++branch started from, e.g. `git merge-base main HEAD`; for work done on main itself, the BASE of Task 1 from its ledger line) and include the
  printed path in the final review dispatch, so the final reviewer reads
  one file instead of re-deriving the branch diff with git commands. Dispatch
  on the most capable available model (see SKILL.md's Model Selection), using
@@ -254,6 +267,22 @@ index cf03546..b60e410 100644
  [re-review-prompt.md](../re-review-prompt.md)).
  Adjudicate any residual findings as in the fix loop's breaker
  (references/fix-loop.md): park with rulings, or rule on the load-bearing
+@@ -46,14 +52,14 @@ preflight rulings, parked findings, breaker adjudications, all of them — into
+ your final message under "Rulings I made", in the order you made them, each
+ with what it costs if wrong, and every `minor (deferred)` line under
+ "Deferred minors". Both lists are exhaustive: if the ledger holds a
+ ruling, the list holds it. That list is the only place the decisions you
+ took on your human partner's behalf reach them — they read it and rework
+ whatever you got wrong. A ruling that dies with the workspace was a decision
+ made in secret.
+ 
+-When the final whole-branch review is clean and its fixes are merged,
++When the final whole-branch review is clean and its fixes are committed,
+ delete this plan's workspace (`rm -rf <workspace>`) — the git history is
+ the record now. Sibling directories belong to other plans; leave them
+ alone.
+ 
+ Use superpowers:finishing-a-development-branch.
 diff --git a/references/fix-loop.md b/references/fix-loop.md
 index 34e4a48..8764fe4 100644
 --- a/references/fix-loop.md
@@ -351,6 +380,29 @@ index 409b826..225ba63 100644
 +`Executor:` line keeps the executor that loaded it; add the line. When
 +your human partner switches executor, rewrite the line to the one now
 +running. A resumed plan is never re-sized: SKILL.md's size gate does not apply to it.
+diff --git a/scripts/sdd-workspace b/scripts/sdd-workspace
+index a3e0d20..1ba4edb 100644
+--- a/scripts/sdd-workspace
++++ b/scripts/sdd-workspace
+@@ -48,16 +48,18 @@ if [ "${1:-}" = "-C" ]; then
+ fi
+ 
+ if [ $# -ne 1 ]; then
+   echo "usage: sdd-workspace [-C DIR] PLAN_FILE" >&2
+   exit 2
+ fi
+ 
+ plan=$1
++# Git Bash accepts backslash plan paths; the normalizer below splits on / only.
++if command -v cygpath >/dev/null 2>&1; then plan=${plan//\\//}; fi
+ [ ! -e "$plan" ] || [ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+ 
+ slug=$(basename "$plan" .md)
+ [ -n "$slug" ] && [ "$slug" != "." ] && [ "$slug" != ".." ] \
+   || { echo "cannot derive a workspace name from: $plan" >&2; exit 2; }
+ 
+ # Physical path, spelled the way pwd -P spells the plan path below: on Git
+ # Bash, rev-parse prints C:/Users/... while pwd prints /c/Users/..., and the
 diff --git a/task-reviewer-prompt.md b/task-reviewer-prompt.md
 index 4cf7860..40066e2 100644
 --- a/task-reviewer-prompt.md
