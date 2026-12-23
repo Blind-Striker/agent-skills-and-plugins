@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.15.11",
-  "digest": "sha256:508e2a34fa504975683ddff44ca2828635ab7faa22cac842bfa94ce77935fb9f",
+  "version": "0.15.12",
+  "digest": "sha256:5757f5c9c0888b2bf6742103da915c490ad67d835b0492bc3dc37db61f09bac7",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -38,7 +38,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:4b765b49ee60fb8bd17cbd1ea5641470cdc2cc99deeb14a2a0ba8078627c1268",
+      "sha256": "sha256:705bd0a6b97d1c6cc55ee44d5d5531a67351640e9a4d311fc6e2d571246d7a02",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/coordination.md": {
@@ -50,7 +50,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/SKILL.md": {
-      "sha256": "sha256:2cc6640e69f52138594e74b7e2ea561f68ca9e2c201fef8b12bcb41081190171",
+      "sha256": "sha256:688b98570d09f71fe1917b1d0d332efe6239aed0100166f76f25834d0316c2f0",
       "mode": "100644"
     },
     "skills/deniz-process.brainstorming/builder-check-prompt.md": {
@@ -178,7 +178,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.domain-modeling/ADR-FORMAT.md": {
-      "sha256": "sha256:944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+      "sha256": "sha256:12b8fb2a33e7bb85f4fb2080ad6680f3749e5c80b247dcf61bb7b1cd8d830c9c",
       "mode": "100644"
     },
     "skills/deniz-process.domain-modeling/GLOSSARY-FORMAT.md": {
@@ -190,11 +190,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.executing-plans/SKILL.md": {
-      "sha256": "sha256:3194ed5200859f625d09b89a42e8f5a89572d1cb37780dcf6a5f03c4010a7ebb",
+      "sha256": "sha256:1ba56459b355ae226f598a415a5cf434d908534cb27983ab1f9ba1a954f77b02",
       "mode": "100644"
     },
     "skills/deniz-process.executing-plans/references/checkout.md": {
-      "sha256": "sha256:59b7793e0f0ccdf21c513c8a92b76188c41385d58b3f2b8ac519fb61cdc95868",
+      "sha256": "sha256:71a359f987c84a6a9b690a6a33302f449af1060064e52e5a62c1a7b27599426e",
       "mode": "100644"
     },
     "skills/deniz-process.executing-plans/references/final-review.md": {
@@ -210,7 +210,7 @@
       "mode": "100755"
     },
     "skills/deniz-process.finishing-a-development-branch/SKILL.md": {
-      "sha256": "sha256:d7d154116359eef3338f0669365ba3a41d9310dceb9c7a962fff5cbaaf0cec41",
+      "sha256": "sha256:16498716f4202921e1bf63602f3f1300c5305a6d4d899f5a412fe4a8714261b7",
       "mode": "100644"
     },
     "skills/deniz-process.grill-me/SKILL.md": {
@@ -230,11 +230,11 @@
       "mode": "100644"
     },
     "skills/deniz-process.implement-spec/SKILL.md": {
-      "sha256": "sha256:c39e4602ecb94bbef8f5571e63980801d51f5f6911112e5c0675f5fc8c6e99fc",
+      "sha256": "sha256:eeb99dc8645556b831803ee8738cc3bd954c6f5151fc71c6392d750109f379f9",
       "mode": "100644"
     },
     "skills/deniz-process.implement/SKILL.md": {
-      "sha256": "sha256:ff37e3103ecbb461ab814f5720560a7f9a97bea6ec70149e70e2ff17f9992a7e",
+      "sha256": "sha256:087aa4c1d2ec9d193e3b1e7ad5b48c97e89496338e67f7eab9ad38c95feba33e",
       "mode": "100644"
     },
     "skills/deniz-process.improve-codebase-architecture/HTML-REPORT.md": {
@@ -350,7 +350,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/SKILL.md": {
-      "sha256": "sha256:565bbbf983b7c8ef567677ed944ed5c143b132aea0fd5570fd5600f996636bbb",
+      "sha256": "sha256:2318449e6fa7e48397643168dddebac7775a6c50352704ec957f9ca17cf40a92",
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/implementer-prompt.md": {
@@ -382,7 +382,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/references/preflight.md": {
-      "sha256": "sha256:7523c10d0e341ac41d08fe8ebee4b98eb37969e871ac639e9557a9c3e0f5e2ba",
+      "sha256": "sha256:fa5089809d1bd802ace1b297399b0b0bc34ae77773a16d252914f1c95c7f849c",
       "mode": "100644"
     },
     "skills/deniz-process.subagent-driven-development/references/resuming.md": {
@@ -446,7 +446,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/SKILL.md": {
-      "sha256": "sha256:75a3a26f5fe1287812e1370b86f18aefbd10638bc3a6308edba5d859b05ab249",
+      "sha256": "sha256:ff5e32b664765ba75049730a43b4a79739c8c06b6983fae91f21adc86021cb6c",
       "mode": "100644"
     },
     "skills/deniz-process.test-driven-development/writing-good-tests.md": {
@@ -518,7 +518,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.writing-plans/SKILL.md": {
-      "sha256": "sha256:7038f27e2cb7f86dd6a3f85e9faae518f22e560b77b308a65a789865b2d5a904",
+      "sha256": "sha256:d736a0f7ef7ecfbb0ecbe8dc1809ae657c09b07bf5597594a8ff9a7c3108a8c1",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/SKILL.md": {

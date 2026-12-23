@@ -28,8 +28,9 @@ Return to the task on the ordinary path; the remaining sections apply only to th
 
 **Context:** If working in an isolated worktree, it should have been created via the `deniz-process:using-git-worktrees` skill at execution time.
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Save plans to:** `~/.superpowers/plans/<project>/YYYY-MM-DD-<feature-name>.md`, outside the repository and uncommitted; `<project>` is the main repository's folder name
+- If the write is refused, ask for access to that folder; do not save into the repository instead
+- (User preferences for plan location override this default; a plan goes into the repository only when the user asks)
 
 ## Scope Check
 
@@ -188,7 +189,7 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-After saving and self-reviewing the plan, give the user its path and a short summary. What comes
+After saving and self-reviewing the plan, give the user its full path and a short summary. What comes
 next depends on what the user asked for, not on the design approval alone:
 
 - A request to build, add, fix, or change something ("let's add X") is a request to execute, and so

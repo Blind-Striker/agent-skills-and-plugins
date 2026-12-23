@@ -70,8 +70,9 @@ with blocking edges → then either **`@deniz-process.implement`** builds one ti
 between them, or **`@deniz-process.implement-spec`** builds the whole spec in one run: it reads the tickets as
 a task graph, runs implementer subagents across the ready frontier in parallel, and lands
 everything on one integration branch. Its input is the ticket graph, which is also what separates
-it from subagent-driven development below, which works a plan. Both drive the test-first loop and
-the review themselves; you do not need to invoke those.
+it from subagent-driven development below, which works a plan. Both drive the review
+themselves, and the test-first loop where a ticket fixes a bug or asks for tests; you do not need to
+invoke those.
 
 **The heavy ladder**, when the work is multi-session or several people's worth:
 
@@ -92,7 +93,7 @@ has a ledger keeps the executor the ledger names.
 ### 4. Build
 
 Inside either ladder, the test-first loop is `deniz-process.test-driven-development` — model-reachable,
-so it arrives when you are writing a behaviour rather than because you typed it. Reach for
+so it arrives when you fix a bug or ask for tests, not for every feature. Reach for
 `deniz-process.using-git-worktrees` when a piece of work wants isolation from what is already in your
 tree.
 

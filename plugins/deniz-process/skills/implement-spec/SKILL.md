@@ -28,7 +28,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Use the harness's own per-subagent worktree where it has one; otherwise create each with `git worktree add <path> -b <ticket-branch> <integration-branch>`. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - calls the Skill tool with "deniz-process:test-driven-development" to build the ticket at the seams the spec or ticket names, and reports back instead of picking a seam when the choice matters and none is named;
+   - when the ticket fixes a bug or asks for tests, calls the Skill tool with "deniz-process:test-driven-development" to build it at the seams the spec or ticket names, and reports back instead of picking a seam when the choice matters and none is named;
    - merges the integration branch tip into its own branch before reporting done
 
    A worktree holds only what git tracks, so run a ticket whose tests need untracked fixtures, local databases, or credentials in the main checkout instead.
@@ -41,4 +41,4 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 8. If a draft PR exists, rewrite its body (keeping the closing references) and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
-9. Clean up all **implementer subagent** worktrees.
+9. Clean up all **implementer subagent** worktrees. Ask first about an ignored file that cannot be produced again, such as `.env`.

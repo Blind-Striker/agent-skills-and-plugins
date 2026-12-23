@@ -8,7 +8,7 @@ Implement the work described by the user in the spec or tickets.
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Call the Skill tool with "deniz-process:test-driven-development" where possible, at pre-agreed seams.
+When the work fixes a bug or the spec or ticket asks for tests, call the Skill tool with "deniz-process:test-driven-development", at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 

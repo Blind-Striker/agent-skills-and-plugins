@@ -19,7 +19,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.15.11
+  version: 0.15.12
 items:
   # --- superpowers spine: brainstorm → plan → execute → finish ---
   - source: superpowers/skills/brainstorming
@@ -31,14 +31,17 @@ items:
     # v7.0.2 (approaches, design doc, approval, writing-plans); the description below still scopes
     # when the skill fires, so `both` stays.
     # v7 rebuilt the body around drawing out intent first and sizing the work after, which fits the
-    # no-heavy-ceremony-for-small-asks taste better than v6 did. Taken pristine since v7.0.2,
-    # curator's call, to stay close to upstream: no patch builds a small change without approval, and
-    # "Do recon" looks into the project, the user's own files and the web without asking. v7.1.0
+    # no-heavy-ceremony-for-small-asks taste better than v6 did. The body is upstream's
+    # except two edits, curator's call: the design doc goes outside the repository, uncommitted, unless
+    # the user asks for it there, and a small change is not built test-first by default. No patch builds
+    # a small change without approval, and "Do recon" looks into the project, the user's own files and
+    # the web without asking. v7.1.0
     # shortens the small path itself: a change shown whole in a message needs one yes and no design
     # doc, and a new one-file tool with obvious defaults is built at once. A small change too large to
     # show that way still gets a short design doc and goes on to writing-plans, whose patch builds it
     # without a plan; upstream has no such size gate. v7 writes superpowers:writing-plans itself, so
     # no handoff namespacing.
+    body: patch
     frontmatter:
       # replaces upstream's coercive trigger prose ("You MUST use this before any creative work");
       # read by a human browsing the / menu and by the model matching triggers — honest, no pressure.
@@ -51,6 +54,8 @@ items:
     depends_on: [writing-plans]
   - source: superpowers/skills/writing-plans
     invocation: both # typed directly ("spec ve plan yazdır"), and brainstorming's exit invokes it — manual would break the chain
+    # Plans are saved outside the repository, uncommitted, unless the user asks for one there, curator's
+    # call, as brainstorming's design docs are.
     body: patch # the description narrows upstream's "a multi-step task" to multi-session
     # work, or several people's worth, as ask-deniz's heavy ladder and brainstorming's sizing put it,
     # so a change that fits one sitting never automatically opens a plan document. The body now
@@ -87,17 +92,16 @@ items:
     body: patch # edits that keep the shared review contract whole; the description stays
     # upstream's. A body gate makes per-task orchestration a selected workflow, not the automatic
     # consequence of a plan: small/coupled work returns to ordinary inline execution with the
-    # repository's completion checks, still test-first for behavior and root-cause debugging for an
+    # repository's completion checks, still test-first for a bug fix and root-cause debugging for an
     # unexplained failure. The weight is the agent's judgment; it asks once only when genuinely torn.
     # A resumed plan is never re-sized: the ledger's second line records the executor, so a later
     # session keeps the chosen workflow instead of downsizing a small remainder; the rule for an
     # existing ledger sits in references/resuming.md, beside upstream's resume text; an executor switch
     # your human partner makes rewrites that line to the one now running. Setup preserves
     # an already approved current checkout, so loading another skill does not reopen that choice; the
-    # default branch counts as approved only by an earlier answer or a standing instruction, else one
-    # question before the first commit there (upstream's main/master consent, kept without the loop).
-    # v7.1.0's references/branch-guard.md branches from main/master without asking, which contradicts
-    # that rule, so it is omitted with its pointer until the curator decides it.
+    # default branch is a fine place to work, curator's call: the agent neither asks nor opens a branch
+    # on its own, and follows a branch rule of the repository or the user. v7.1.0's
+    # references/branch-guard.md always branches, so it is omitted with its pointer.
     # That checkout rule sits in references/preflight.md, and Setup opens with a pointer to it.
     # After the four stops, one line puts the repository's own instructions above the skill and the
     # plan, the worker contract's precedence: a stop they add holds and a question they answer is not
@@ -131,13 +135,14 @@ items:
     # it — accepted, curator's call: a bad ruling surfaces in the closing "Rulings I made" list.
     body: patch
     # A body gate returns one-sitting work without a written plan to direct execution instead of
-    # manufacturing another plan/workspace, still test-first and root-cause debugged; a written plan,
+    # manufacturing another plan/workspace, a bug fix still test-first and root-cause debugged; a
+    # written plan,
     # or one that already has a ledger, always runs the formal path however little is left, and
     # the ledger's second line records the executor so a resume keeps it. Setup respects an approved
-    # current checkout and requests isolation only for a concrete need; the default branch needs an
-    # earlier answer or a standing instruction, else one question before its first commit. That
-    # checkout rule sits in references/checkout.md, which Setup reads first, so v7.1.0's rule to branch
-    # from main/master without asking is left out of SKILL.md until the curator decides it. The plan's
+    # current checkout and requests isolation only for a concrete need; work on the default
+    # branch is fine, as in subagent-driven-development. That checkout rule sits in
+    # references/checkout.md, which Setup reads first, so v7.1.0's rule to branch from main/master is
+    # left out of SKILL.md. The plan's
     # closing checks and the review without a subagent tool sit in references/final-review.md. Both
     # files keep SKILL.md under the 20,000-character cut at which Claude Code re-attaches a skill
     # after compaction. The
@@ -159,8 +164,10 @@ items:
     # base-branch check rides in the same message. Every plan run reaches this skill, so upstream's
     # always-wait menu asked again for an integration the request had named. The discard, refused
     # worktree removal, never-committed-files, and failing-suite stops stay as upstream wrote them.
-    # v7.1.0's copy of deferred minors and parked findings into the PR description is left out until the
-    # curator decides it
+    # v7.1.0 copies deferred minors and parked findings into the PR description; here only a real defect
+    # left unfixed goes there, curator's call. Work done on the base branch itself skips the menu: there
+    # is nothing to merge and no branch to delete. Ignored files that cannot be produced again stop
+    # cleanup as untracked ones do, because git worktree remove deletes them without refusing
   - source: superpowers/skills/using-git-worktrees
     invocation: auto # only ever reached from other skills' bodies or model judgment; asks consent itself before creating anything
     body: patch # an isolation gate respects the user's existing workspace choice and returns to
@@ -262,9 +269,10 @@ items:
     # turned every configuration edit into a question.
     # The checklist asks for proof of every behavior, not a kept test for each, curator's call: a test
     # stays only for a defect nothing else catches, as the worker contract in Coordination says. The
-    # red-green loop itself is unchanged. The scope is a reproducible bug and behavior the request
-    # names, curator's call: the Iron Law, its delete-and-start-over rule, and the rows that asked for
-    # tests on existing code and every edge case contradicted the exceptions and the kept-test rule.
+    # red-green loop itself is unchanged. The scope is a reproducible bug, or tests the user, a ticket
+    # or a plan asks for, curator's call: the skill no longer starts for every feature. The Iron Law, its
+    # delete-and-start-over rule, and the rows that asked for tests on existing code and every edge
+    # case went too: they contradicted the exceptions and the kept-test rule.
     body: overlay
     merged_from:
       - source: mattpocock-skills/skills/engineering/tdd
@@ -273,7 +281,7 @@ items:
     frontmatter:
       # auto item, so the description is the trigger: it now covers the seam and the slice, not
       # just the red-green loop, and an honest trigger line is half of taking the pressure out
-      description: "Use when implementing any feature or bugfix, before writing implementation code — the red-green loop, the seam to test at, and one slice at a time"
+      description: "Use when fixing a bug, or when tests are asked for — the red-green loop, the seam to test at, and one slice at a time"
   - source: superpowers/skills/verification-before-completion
     invocation: auto # fires before any "done" claim; clears the other 2 standing warnings
   - source: superpowers/skills/systematic-debugging
@@ -349,9 +357,8 @@ items:
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/engineering/domain-modeling
     invocation: auto # vocabulary layer grill-with-docs drives; other skills reach it by name
-    body: patch # holds ADR-FORMAT.md at its earlier text: upstream now removes the optional Status
-    # field and tells the agent to delete an ADR once the code moves on. Deleting or superseding is
-    # the curator's open call; until then nothing changes
+    body: patch # an ADR whose decision changes is rewritten in place, curator's call: upstream deletes
+    # the old record and writes a new one
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/productivity/handoff
     invocation: manual # small, dependency-free, immediately useful session bridge. Stays a skill,

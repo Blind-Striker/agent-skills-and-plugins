@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Date: 2026-08-19
+Date: 2026-12-23
 
 This directory records accepted decisions whose context, alternatives, rationale, trade-offs, and
 reversal value need to survive. Current mechanics live in `docs/architecture/`; current working
@@ -59,15 +59,13 @@ Keep one decision per ADR. A record that needs more decisions should be split ra
 with extra sections. Version pins, rates, inventories, validation catalogs, incident diaries, and
 work-queue state belong in their mechanical, evidence, or operational homes, not in an ADR.
 
-## Living revision and supersession
+## Living revision
 
-ADRs are living records. Revise an ADR in place when the same underlying decision gains a clearer
-scope, a corrected guarantee, or better-understood consequences. Preserve useful context and
-alternatives while removing stale current claims. Date handling follows the single
+ADRs are living records that state the decision that holds now. When the decision changes, or gains a
+clearer scope, a corrected guarantee, or better-understood consequences, rewrite the ADR in place and
+keep its number. Preserve useful context and alternatives while removing stale current claims. Date handling follows the single
 [`docs/engineering/documentation.md` Date policy](../engineering/documentation.md#dates-by-document-class).
 
-Create a new ADR when a distinct decision replaces the old one and keeping both records makes the
-change in trade-off easier to understand. Mark the old record `Status: Superseded by ADR-NNNN`, link
-the predecessor from the new record's context, and update current architecture or engineering canon
-in the same change. Git and dated research retain chronology; supersession keeps the decision chain
-readable without turning current canon into a history log.
+Do not delete the old record, mark it superseded, or add a replacement for the same decision. Update
+current architecture or engineering canon in the same change. A separate new decision gets its own ADR
+when it passes the gate above. Git and dated research retain the history.
