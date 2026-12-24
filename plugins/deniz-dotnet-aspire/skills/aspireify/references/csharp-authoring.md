@@ -41,7 +41,7 @@ preview in 13.6). `AddNextJsApp` (`ASPIREJAVASCRIPT001`) and `WithBrowserLogs`
 (`ASPIREBROWSERLOGS001`) are experimental and fail the build unless those diagnostics are
 suppressed — scope the `#pragma` to the calls that need it.
 
-The `Projects.X` strongly-typed reference comes from the SDK — `<Sdk Name="Aspire.AppHost.Sdk" />`
+Before 17.0, the `Projects.X` strongly-typed reference comes from the SDK — `<Sdk Name="Aspire.AppHost.Sdk" />`
 in `.csproj` and `<ProjectReference>` for each project.
 
 New 13.5 AppHosts set `<AspireUseCliBundle>true</AspireUseCliBundle>`. Preserve that
@@ -57,7 +57,7 @@ builder.AddProject("api", "../Api/Api.csproj")
 
 ## File-based AppHost (apphost.cs)
 
-Top of file uses `#:sdk` and `#:package` directives — no `.csproj` required:
+Top of file uses `#:sdk` and `#:package` directives — no `.csproj` required. From 17.0, `#:package` lines for `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet` replace the `#:sdk` and `AspireUseCliBundle` lines:
 
 Replace the version placeholders with the AppHost's selected Aspire release and compatible
 package versions — `#:sdk` needs an explicit version (`Aspire.AppHost.Sdk@13.6.4`) or the

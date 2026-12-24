@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index a58a664..018c804 100644
+index a58a664..ebf7b60 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,15 +1,33 @@
@@ -123,7 +123,20 @@ index a58a664..018c804 100644
    deferred minors are not in git: they are lost.
  
  Read the plan once, note its context and Global Constraints, and create a
-@@ -175,16 +191,20 @@ that implementer. Single-file mechanical fixes also take the cheapest tier.
+@@ -164,27 +180,31 @@ the implementer that got stuck.
+ **Always specify the model explicitly when dispatching a subagent.** An
+ omitted model inherits your session's model — often the most capable and
+ most expensive — which silently defeats this section.
+ 
+ **Turn count beats token price.** Wall-clock and context cost scale with how
+ many turns a subagent takes, and the cheapest models routinely take 2-3× the
+ turns on multi-step work — costing more overall. Use a mid-tier model as the
+ floor for reviewers and for implementers working from prose descriptions.
+-When the task's plan text contains the complete code to write, the
+-implementation is transcription plus testing: use the cheapest tier for
++When the task's plan text also leaves only one obvious body to write, the
++implementation is mechanical: use the cheapest tier for
+ that implementer. Single-file mechanical fixes also take the cheapest tier.
  
  **Task complexity signals (implementation tasks):**
  - Touches 1-2 files with a complete spec → cheap model
@@ -145,11 +158,39 @@ index a58a664..018c804 100644
  and is re-read on every later turn. Hand artifacts over as files.
  
 diff --git a/implementer-prompt.md b/implementer-prompt.md
-index a14d5b6..8fdd188 100644
+index a14d5b6..e4405b4 100644
 --- a/implementer-prompt.md
 +++ b/implementer-prompt.md
-@@ -116,21 +116,22 @@ Subagent (general-purpose):
-     - Are tests comprehensive?
+@@ -30,17 +30,17 @@ Subagent (general-purpose):
+     - Anything unclear in the task description
+ 
+     **Ask them now.** Raise any concerns before starting work.
+ 
+     ## Your Job
+ 
+     Once you're clear on requirements:
+     1. Implement exactly what the task specifies
+-    2. Write tests (following TDD if task says to)
++    2. Write the tests the task names, and one for a bug you fix or where the repository's rules require it; no others (following TDD if task says to)
+     3. Verify implementation works
+     4. Commit your work
+     5. Self-review (see below)
+     6. Report back
+ 
+     Work from: [directory]
+ 
+     **While you work:** If you encounter something unexpected or unclear, **ask questions**.
+@@ -108,29 +108,30 @@ Subagent (general-purpose):
+     **Discipline:**
+     - Did I avoid overbuilding (YAGNI)?
+     - Did I only build what was requested?
+     - Did I follow existing patterns in the codebase?
+ 
+     **Testing:**
+     - Do tests actually verify behavior (not just mock behavior)?
+     - Did I follow TDD if required?
+-    - Are tests comprehensive?
++    - Does each new test catch a defect of its own?
      - Is the test output pristine (no stray warnings or noise)?
  
      If you find issues during self-review, fix them now before reporting.
@@ -405,10 +446,10 @@ index a3e0d20..1ba4edb 100644
  # Physical path, spelled the way pwd -P spells the plan path below: on Git
  # Bash, rev-parse prints C:/Users/... while pwd prints /c/Users/..., and the
 diff --git a/task-reviewer-prompt.md b/task-reviewer-prompt.md
-index 4cf7860..40066e2 100644
+index 4cf7860..f508c15 100644
 --- a/task-reviewer-prompt.md
 +++ b/task-reviewer-prompt.md
-@@ -60,20 +60,18 @@ Subagent (general-purpose):
+@@ -60,25 +60,23 @@ Subagent (general-purpose):
      reviewer you spawn duplicates one of them at full cost, and its
      verdict counts for nothing. If the diff feels too large for one
      pass, review it in passes yourself and say so in your report.
@@ -426,8 +467,34 @@ index 4cf7860..40066e2 100644
  
      ## Tests
  
-     The implementer already ran the tests and reported results with TDD
-     evidence for exactly this code. Do not re-run the suite to confirm their
+-    The implementer already ran the tests and reported results with TDD
+-    evidence for exactly this code. Do not re-run the suite to confirm their
++    The implementer already ran the task's tests or check command and reported
++    the results for exactly this code. Do not re-run the suite to confirm their
      report. Run a test only when reading the code raises a specific doubt
      that no existing run answers — and then a focused test, never a
      package-wide suite, race detector run, or repeated/high-count loop. If
+     heavy validation seems warranted, recommend it in your report instead of
+     running it. If you cannot run commands in this environment, name the
+     test you would run.
+ 
+     Warnings or other noise in the implementer's reported test output are
+@@ -117,17 +115,17 @@ Subagent (general-purpose):
+     **Code quality:**
+     - Clean separation of concerns?
+     - Proper error handling?
+     - DRY without premature abstraction?
+     - Edge cases handled?
+ 
+     **Tests:**
+     - Do the new and changed tests verify real behavior, not mocks?
+-    - Are the task's edge cases covered?
++    - Is a test missing that the task, the repository's rules or a bug fix calls for?
+ 
+     **Structure:**
+     - Does each file have one clear responsibility with a well-defined interface?
+     - Are units decomposed so they can be understood and tested independently?
+     - Is the implementation following the file structure from the plan?
+     - Did this change create new files that are already large, or
+       significantly grow existing files? (Don't flag pre-existing file
+       sizes — focus on what this change contributed.)

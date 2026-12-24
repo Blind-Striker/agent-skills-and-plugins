@@ -36,7 +36,7 @@ most .NET, Aspire and Akka skills.
 | Situation | Skill |
 |---|---|
 | Hand this work to a new session | **`/mattpocock-skills:handoff`** |
-| Why did this job go badly? | **`/mattpocock-skills:retro`** |
+| What should we change, so that the next job goes better? | **`/mattpocock-skills:retro`** |
 | Is there anything unneeded in this change? | **`/ponytail:ponytail-review`** |
 | What piled up and can be deleted? | **`/deniz-process:gardener`** |
 | What is wrong in this repository: bugs, risks, dead weight? | **`/ponytail:ponytail-audit`** |
@@ -50,7 +50,7 @@ The user starts a **bold** name. The model can load the others.
 
 | Situation | Skill |
 |---|---|
-| Find the holes in a plan outside a repository | **`/mattpocock-skills:grill-me`** |
+| Start the grilling by its name instead of by "grill it" | **`/mattpocock-skills:grill-me`** |
 | The answer belongs to somebody else | **`/mattpocock-skills:to-questionnaire`** |
 | The effort is too big and foggy to plan | **`/mattpocock-skills:wayfinder`** |
 | Issues that other people opened pile up | **`/mattpocock-skills:triage`** |

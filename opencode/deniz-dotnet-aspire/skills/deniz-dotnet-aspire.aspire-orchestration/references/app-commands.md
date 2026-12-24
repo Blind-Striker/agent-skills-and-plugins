@@ -100,7 +100,7 @@ and resolve `appHost.path` relative to that file:
 | `appHost.path` | Path to AppHost file/dir | Where to edit |
 
 C# has two sub-modes:
-- **Single-file**: `appHost.path` → `apphost.cs` (uses `#:sdk` directive)
+- **Single-file**: `appHost.path` → `apphost.cs`
 - **Full project**: `appHost.path` → directory with `.csproj` + `Program.cs`
 
 ## Find The Right AppHost Or Refresh AppHost-Wide Support
@@ -139,7 +139,7 @@ aspire restore
 
 - **Never install the obsolete Aspire workload** (`dotnet workload install aspire`). Use `aspire add`, `aspire init`, or `aspire new` instead.
 - **Never edit `.aspire/modules/` directly** in TypeScript or Go AppHosts. Use `aspire add <package>` to regenerate APIs, `aspire restore` if files are missing.
-- For unfamiliar C# AppHost APIs, use `aspire docs search` as primary reference. If the `dotnet-inspect` skill is available, use it to inspect local symbols and overloads — but keep docs as the source of truth.
+- For unfamiliar C# AppHost APIs, use `aspire docs search` as primary reference.
 - For custom dashboard or resource commands (`WithCommand`), always run `aspire docs search "custom resource commands"` before implementing.
 
 ## Look Up API Reference Before Editing AppHost Code

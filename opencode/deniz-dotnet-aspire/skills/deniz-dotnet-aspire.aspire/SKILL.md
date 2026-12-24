@@ -196,7 +196,7 @@ prompt completion itself.
 
 ### aspire-project-v2-migration
 Approval-first migration for eligible Aspire 13.6+ AppHosts that replaces existing
-legacy `ProjectResource` APIs with experimental `DotnetProjectResource` APIs while
+legacy `ProjectResource` APIs with `DotnetProjectResource` APIs while
 preserving supported behavior and removing only proven-obsolete AppHost references.
 
 ### aspire-orchestration

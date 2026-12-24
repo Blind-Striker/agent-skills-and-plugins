@@ -1,7 +1,26 @@
 diff --git a/SKILL.md b/SKILL.md
-index e9d5bdc..fdcf6f9 100644
+index e9d5bdc..746d834 100644
 --- a/SKILL.md
 +++ b/SKILL.md
+@@ -318,17 +318,17 @@ public class MigrationWorker : BackgroundService
+ ### AppHost Configuration
+ 
+ ```csharp
+ var builder = DistributedApplication.CreateBuilder(args);
+ 
+ var postgres = builder.AddPostgres("postgres");
+ var db = postgres.AddDatabase("appdb");
+ 
+-// Migrations run first, then exit
++// Migrations run first, then exit (Aspire 17.0 and later: AddDotnetProject(name, path), not AddProject)
+ var migrations = builder.AddProject<Projects.MyApp_MigrationService>("migrations")
+     .WaitFor(db)
+     .WithReference(db);
+ 
+ // API waits for migrations to complete
+ var api = builder.AddProject<Projects.MyApp_Api>("api")
+     .WaitForCompletion(migrations)  // Key: waits for migrations to finish
+     .WithReference(db);
 @@ -409,16 +409,59 @@ await _db.Orders
          .SetProperty(o => o.UpdatedAt, DateTimeOffset.UtcNow));
  

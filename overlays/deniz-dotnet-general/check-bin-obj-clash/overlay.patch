@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 4d287d0..885f152 100644
+index 4d287d0..52912ee 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -26,19 +26,21 @@ Clashes can occur between:
@@ -44,6 +44,25 @@ index 4d287d0..885f152 100644
  ```
  
  Then extract the clash signals:
+@@ -187,17 +189,17 @@ Or simply use the SDK defaults which place `obj` inside each project's directory
+ |---|---|---|
+ | `PublishReadyToRun` | *(not set)* | `false` |
+ | `OutputPath` | `bin\Release\netstandard2.0\` | `bin\Release\netstandard2.0\` ← **clash** |
+ 
+ This is particularly wasteful for projects where the extra property has no effect (e.g., `PublishReadyToRun` on a `netstandard2.0` class library that doesn't use ReadyToRun compilation).
+ 
+ **Fix:** Options include:
+ 1. **Remove the extra global property** - Investigate which parent target/task is injecting the property and prevent it from being passed to projects that don't need it
+-2. **Use `RemoveGlobalProperties` metadata** - On `ProjectReference` items, use `RemoveGlobalProperties="PublishReadyToRun"` to strip the property before building the referenced project
++2. **Use `GlobalPropertiesToRemove` metadata** - On `ProjectReference` items, use `GlobalPropertiesToRemove="PublishReadyToRun"` to strip the property before building the referenced project
+ 3. **Condition the property** - Only set the property on projects that actually use it (e.g., only for executable projects, not class libraries)
+ 
+ ### Explicit `<MSBuild>` Build/Publish with extra global properties (self or cross-project)
+ 
+ **Problem:** A target uses the `<MSBuild>` task to build or publish a project with an extra global property, most commonly a "publish-on-build" target. The offending call can be in the target project itself **or in another project** that consumes it (e.g. a test or layout project publishing a tool):
+ 
+ ```xml
+ <!-- (a) same project (publish-on-build) -->
 @@ -208,41 +210,41 @@ This is particularly wasteful for projects where the extra property has no effec
  <!-- (b) project A publishes project B that it consumes -->
  <MSBuild Projects="..\tool\tool.csproj" Targets="Publish" Properties="_IsPublishing=true" />
@@ -57,7 +76,7 @@ index 4d287d0..885f152 100644
 +**Fix:** When publish is the requested outcome, prefer an explicit publish operation (`dotnet publish <project>`) over publish-on-build orchestration. Otherwise the fix depends on where the call lives:
  
 -- **Same project (a):** you can't strip the property with `RemoveGlobalProperties` (the project injects it on itself). Set the flag as a **static** (non-global) property and run the target in the **same** instance via `DependsOnTargets`/`CallTarget`, with a guard against a target cycle when publish is the entry point:
-+- **Same project (a):** you can't strip the property with `RemoveGlobalProperties` (the project injects it on itself). If the repository genuinely needs publish-on-build, set the flag as a **static** (non-global) property and run the target in the **same** instance via `DependsOnTargets`/`CallTarget`, with a guard against a target cycle when publish is the entry point. This is not a universal repair: it relies on the private `_IsPublishing` flag, and it can still fail with `MSB4006` through `dotnet msbuild -t:Publish`, so validate the target graph and every supported entry command:
++- **Same project (a):** you can't strip the property with `GlobalPropertiesToRemove` (the project injects it on itself). If the repository genuinely needs publish-on-build, set the flag as a **static** (non-global) property and run the target in the **same** instance via `DependsOnTargets`/`CallTarget`, with a guard against a target cycle when publish is the entry point. This is not a universal repair: it relies on the private `_IsPublishing` flag, and it can still fail with `MSB4006` through `dotnet msbuild -t:Publish`, so validate the target graph and every supported entry command:
  
  ```xml
  <PropertyGroup>

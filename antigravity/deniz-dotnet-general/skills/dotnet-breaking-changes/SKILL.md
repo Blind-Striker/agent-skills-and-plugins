@@ -180,6 +180,6 @@ Load a reference only for a surface the inspect-first step actually found:
 - **[references/multi-targeting.md](references/multi-targeting.md)** — TFMs, `#if` and platform symbols,
   RIDs, and how to inspect and re-gate every target.
 - **[references/source-generation.md](references/source-generation.md)** — partial types, generated output
-  vs checked-in source, editing the generator input. (See also `dotnet-msbuild/including-generated-files`.)
+  vs checked-in source, editing the generator input. (See also `including-generated-files`.)
 - **[references/internals-visible-to.md](references/internals-visible-to.md)** — friend/test assemblies
   and strong-name keys.

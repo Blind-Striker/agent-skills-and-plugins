@@ -199,6 +199,7 @@ if (config.UseVolumes)
 }
 var db = postgres.AddDatabase("appdb");
 
+// Aspire 17.0 and later: AddDotnetProject(name, path), not AddProject
 var migrations = builder.AddProject<Projects.YourApp_Migrations>("migrations")
     .WaitFor(db)
     .WithReference(db);

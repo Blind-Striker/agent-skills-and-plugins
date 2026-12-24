@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index c8267fe..49b77ec 100644
+index c8267fe..fd6e015 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -23,16 +23,18 @@ Use this skill when:
@@ -11,7 +11,7 @@ index c8267fe..49b77ec 100644
  
  ## Required NuGet Packages
  
-+In a TUnit project, add none of the xUnit packages below and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
++In a TUnit project, and in a C# repository that has no test project yet and so gets TUnit, add none of the xUnit packages below, no `Microsoft.Playwright.MSTest` and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
 +
  ```xml
  <ItemGroup>
@@ -21,3 +21,22 @@ index c8267fe..49b77ec 100644
    <PackageReference Include="xunit" Version="*" />
    <PackageReference Include="xunit.runner.visualstudio" Version="*" />
  </ItemGroup>
+@@ -513,17 +515,17 @@ jobs:
+     runs-on: ubuntu-latest
+ 
+     steps:
+     - uses: actions/checkout@v3
+ 
+     - name: Setup .NET
+       uses: actions/setup-dotnet@v3
+       with:
+-        dotnet-version: 9.0.x
++        dotnet-version: 10.0.x
+ 
+     - name: Install Playwright Browsers
+       run: pwsh -Command "playwright install --with-deps"
+ 
+     - name: Build
+       run: dotnet build -c Release
+ 
+     - name: Run Playwright Tests

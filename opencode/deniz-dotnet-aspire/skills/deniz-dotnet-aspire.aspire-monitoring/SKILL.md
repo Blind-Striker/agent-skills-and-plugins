@@ -27,7 +27,7 @@ metadata:
 | Telemetry export | Local dev | Aspire CLI | `aspire export [resource]` |
 | Standalone dashboard | Any (no AppHost) | Aspire CLI | `aspire dashboard run` (foreground/blocking — see below) |
 | Browser console / network / diagnostics | Local dev (frontend) | Aspire CLI + dashboard | Discover `<frontend>-browser-logs`, start its tracked browser, then inspect its console logs |
-| AppHost / deployment definition | Authoring | deniz-dotnet-aspire.aspire-deployment skill | → `deniz-dotnet-aspire.aspire-deployment` skill |
+| Deployment definition | Authoring | deniz-dotnet-aspire.aspire-deployment skill | → `deniz-dotnet-aspire.aspire-deployment` skill |
 | AKS workload (pod logs, pod state) | Deployed AKS | kubectl + Container Insights | `kubectl logs <pod>`, `kubectl describe pod <pod>`, Container Insights in Azure Monitor |
 | Azure resource health (App Insights, Front Door, NSP, private endpoint) | Deployed Azure | azure-diagnostics | → `azure-diagnostics` skill |
 | App Service / Container Apps logs | Deployed Azure | azure-diagnostics | → `azure-diagnostics` skill |
@@ -35,7 +35,7 @@ metadata:
 
 **Decision tree:**
 
-1. Is this about **AppHost code or deployment definition**? → `deniz-dotnet-aspire.aspire-deployment` skill.
+1. Is this about **AppHost code**? → `deniz-dotnet-aspire.aspireify` skill. **Deployment definition**? → `deniz-dotnet-aspire.aspire-deployment` skill.
 2. Is the app **running locally** via `aspire start`? → Aspire CLI.
 3. Is it deployed to **AKS**? → kubectl + Container Insights for workload; `azure-diagnostics` for the cluster's Azure resources.
 4. Is it deployed to **other Azure** (App Service, Container Apps)? → `azure-diagnostics`.

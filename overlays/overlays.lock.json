@@ -20,7 +20,9 @@
   "deniz-dotnet-akka/akka-net-testing-patterns": {
     "source": "dotnet-skills/skills/akka-testing-patterns",
     "files": {
-      "SKILL.md": "486cb5fed5bcfe58e6c3ef867eadd12f13795d9d"
+      "SKILL.md": "486cb5fed5bcfe58e6c3ef867eadd12f13795d9d",
+      "anti-patterns-and-reference.md": "c90cc0b6d38c624f3dad52ee9265b158efcaae13",
+      "examples.md": "c424721c55a93840438663ae5b78f5a32fc8d7b9"
     }
   },
   "deniz-dotnet-aspire/aspire": {
@@ -53,6 +55,7 @@
     "source": "dotnet-skills/skills/aspire-integration-testing",
     "files": {
       "SKILL.md": "db6000bd4acb5b4124f36c429582d350c568b5b4",
+      "advanced-patterns.md": "c1120a20e6e7f077777bc656fb9ae51a2a55468c",
       "ci-and-tooling.md": "8cd3cb260ab98cb09adc4d8480eb4fd70727f816"
     }
   },
@@ -68,6 +71,7 @@
     "source": "aspire-skills/skills/aspire-orchestration",
     "files": {
       "SKILL.md": "8b400d94f120b25c2cd6cbb3643f18bbd22310da",
+      "references/agent-workflows.md": "4eb4ab82a9e09269a22344ea410a941371b650e3",
       "references/app-commands.md": "478ece9973e8043c960bf524f9d5c0e2d1bcf293",
       "references/detection.md": "af5909121491ecef741b2103e6ab21d407d76981",
       "references/safety-guardrails.md": "07dc61c73f4d4714c159e016e1dec0cedebbbcd1"
@@ -76,7 +80,9 @@
   "deniz-dotnet-aspire/aspire-project-v2-migration": {
     "source": "aspire-skills/skills/aspire-project-v2-migration",
     "files": {
-      "SKILL.md": "435a8ad5b629bc34f6e9b9eb2c5a53d489e8a4d3"
+      "SKILL.md": "435a8ad5b629bc34f6e9b9eb2c5a53d489e8a4d3",
+      "references/compatibility-and-validation.md": "c10c40e75c3bfd8b01f1326d11cdba0237ae8a2a",
+      "references/migration-patterns.md": "610659b65270f530d45dd615193abfd60e025481"
     }
   },
   "deniz-dotnet-aspire/aspire-service-defaults": {
@@ -180,6 +186,12 @@
       }
     }
   },
+  "deniz-dotnet-general/dependency-injection-patterns": {
+    "source": "dotnet-skills/skills/microsoft-extensions-dependency-injection",
+    "files": {
+      "advanced-patterns.md": "edf2ed58c54908db1c0a3dd3fe2409e8005f9ddf"
+    }
+  },
   "deniz-dotnet-general/directory-build-organization": {
     "source": "dotnet-agent-skills/plugins/dotnet-msbuild/skills/directory-build-organization",
     "files": {
@@ -201,7 +213,8 @@
   "deniz-dotnet-general/dotnet-breaking-changes": {
     "source": "dotnet-agent-skills/plugins/dotnet/skills/dotnet-breaking-changes",
     "files": {
-      "SKILL.md": "ee31f494c59231fb20f1f16b3eaddae27348c607"
+      "SKILL.md": "ee31f494c59231fb20f1f16b3eaddae27348c607",
+      "references/source-generation.md": "d5b5c45b8f1530035d27db498c6b598aaa659cf0"
     }
   },
   "deniz-dotnet-general/dotnet-devcert-trust": {
@@ -290,9 +303,8 @@
   "deniz-dotnet-general/microbenchmarking": {
     "source": "dotnet-agent-skills/plugins/dotnet-diag/skills/microbenchmarking",
     "files": {
-      "SKILL.md": "9c7817cb035fcb9a270e420ba3bf5ef1ae8f60c7"
-    },
-    "frontmatter": true
+      "references/writing-benchmarks.md": "586638e9dbf93f4697d7498a0c8fedb188febefc"
+    }
   },
   "deniz-dotnet-general/migrate-dotnet10-to-dotnet11": {
     "source": "dotnet-agent-skills/plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11",
@@ -542,6 +554,12 @@
       "humanlayer-skills/plugins/show-me/skills/show-me": {
         "SKILL.md": "f0ccd047c136d7b702b385e0ecad775ccb773eae"
       }
+    }
+  },
+  "deniz-process/prototype": {
+    "source": "mattpocock-skills/skills/engineering/prototype",
+    "files": {
+      "SKILL.md": "ef68f24204c3062ddf76c6450f7fa0713854f77d"
     }
   },
   "deniz-process/receiving-code-review": {

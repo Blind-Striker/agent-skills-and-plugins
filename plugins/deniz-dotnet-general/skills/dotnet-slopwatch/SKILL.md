@@ -32,7 +32,7 @@ Run slopwatch to validate the changes don't introduce "slop."
 | Project-level suppression | `<NoWarn>CS1591</NoWarn>` | Disables warnings project-wide |
 | CPM bypass | `Version="1.0.0"` inline | Undermines central package management |
 
-**Never accept these patterns.** If an LLM introduces slop, reject the change and require a proper fix.
+**Never accept these patterns.** If an LLM introduces slop, reject the change and require a proper fix. One `#pragma` pair around a call, to opt in to an API marked experimental, is not slop.
 
 ---
 
@@ -201,7 +201,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Install Slopwatch
         run: dotnet tool install --global Slopwatch.Cmd

@@ -1,8 +1,25 @@
 diff --git a/SKILL.md b/SKILL.md
-index 6cfb1de..69a637c 100644
+index 6cfb1de..6ff041f 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -130,17 +130,17 @@ Migrate obsolete 13.5 surfaces while editing deployment code:
+@@ -114,33 +114,33 @@ Cloud deploys can create billable resources. If the user asked for a plan, previ
+ If the user explicitly asked to deploy now, continue through preflight and deployment, but still surface any target choice, subscription/resource group ambiguity, or missing parameter decisions before provisioning.
+ 
+ ### Keep Azure deployment Aspire-native
+ 
+ The Azure deployment path in this skill is `aspire add <azure-target>`, AppHost environment configuration, `aspire publish`, and `aspire deploy`. Do not route Azure deployment work through a separate Azure deployment tool or generated infrastructure workflow.
+ 
+ ### Keep Aspire packages on one release family
+ 
+-Before publish or deploy, verify that `Aspire.AppHost.Sdk` and the hosting packages use
++Before publish or deploy, verify that the hosting packages (and `Aspire.AppHost.Sdk` before 17.0) use
+ compatible versions in the project's selected release family. Preview-only integrations
+ need compatible preview builds selected by `aspire add` or integration docs.
+ The CLI version does not make incompatible hosting packages safe; mixed graphs can
+ fail at startup with `MissingMethodException` or `TypeLoadException`.
+ 
+ Migrate obsolete 13.5 surfaces while editing deployment code:
+ 
  - use `.Services` instead of hosting context `.ServiceProvider`;
  - use `AddConnectionString` instead of `PublishAsConnectionString`; and
  - migrate deprecated `Aspire.Hosting.GitHub.Models` resources to Azure AI Foundry.
@@ -12,7 +29,7 @@ index 6cfb1de..69a637c 100644
  1. **Orient to the Aspire workspace.**
     - Start with `aspire ls` to list AppHosts in the current scope, then use `aspire.config.json`, AppHost project files, or `aspire ps` if more context is needed.
 -   - If no AppHost exists, stop deployment work and invoke the `aspireify` skill to initialize/wire the AppHost before continuing.
-+   - If no AppHost exists, stop deployment work and invoke the `aspire:aspireify` skill to initialize/wire the AppHost before continuing.
++   - If no AppHost exists, stop deployment work: `aspire-init` creates it, then invoke the `aspire:aspireify` skill to wire it before continuing.
     - Identify the AppHost language: C#, TypeScript, or Go (`apphost.go`).
     - Prefer Aspire CLI commands for discovery and state inspection.
  2. **Clarify or infer the deployment target.**
@@ -138,7 +155,7 @@ index 258f896..37341d5 100644
  aspire publish -o k8s-artifacts
  ```
 diff --git a/references/preflight.md b/references/preflight.md
-index 41e937f..fd44934 100644
+index 41e937f..29a9cd5 100644
 --- a/references/preflight.md
 +++ b/references/preflight.md
 @@ -3,20 +3,20 @@
@@ -151,7 +168,7 @@ index 41e937f..fd44934 100644
  1. Run `aspire ls` first. It lists all AppHosts in the current scope and is the preferred discovery command.
  2. If `aspire ls` shows exactly one AppHost, use it.
 -3. If `aspire ls` shows no AppHosts, stop deployment work and invoke the `aspireify` skill to initialize/wire the AppHost before continuing.
-+3. If `aspire ls` shows no AppHosts, stop deployment work and invoke the `aspire:aspireify` skill to initialize/wire the AppHost before continuing.
++3. If `aspire ls` shows no AppHosts, stop deployment work: `aspire-init` creates it, then invoke the `aspire:aspireify` skill to wire it before continuing.
  4. If `aspire ls` shows multiple AppHosts or discovery is still ambiguous, inspect `aspire.config.json`, `*.AppHost.csproj`, `apphost.cs`, current `apphost.mts`, legacy `apphost.ts`, or `apphost.go` (Go AppHost, Aspire 17.0 or later).
  5. For C# project AppHosts, confirm the project references Aspire AppHost support.
 -6. For C# single-file AppHosts, look for the Aspire AppHost SDK directive.

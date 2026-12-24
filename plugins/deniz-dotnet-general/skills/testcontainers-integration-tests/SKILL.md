@@ -139,7 +139,7 @@ See [infrastructure-patterns.md](infrastructure-patterns.md) for Redis, RabbitMQ
 
 ## Required NuGet Packages
 
-In a TUnit project, add none of the xUnit packages below and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
+In a TUnit project, and in a C# repository that has no test project yet and so gets TUnit, add none of the xUnit packages below and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
 
 Use the **module packages** — one per provider. They replace the special-casing you'd otherwise write against the core `Testcontainers` package:
 
@@ -255,9 +255,9 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: 9.0.x
+        dotnet-version: 10.0.x
 
-    - name: Run Integration Tests
+    - name: Run Integration Tests # VSTest options; a TUnit project takes other ones, see run-tests
       run: |
         dotnet test tests/YourApp.IntegrationTests \
           --filter Category=Integration \

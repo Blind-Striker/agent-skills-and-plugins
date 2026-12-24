@@ -1,18 +1,18 @@
 ---
 name: aspire-project-v2-migration
 description: "**WORKFLOW SKILL** - Safely migrates eligible Aspire 13.6+
-  AppHosts from legacy ProjectResource APIs to experimental
-  DotnetProjectResource APIs after a per-resource assessment and explicit
-  approval of exact edits. USE FOR: assess or migrate existing AddProject,
-  addProject, AddCSharpApp, addCSharpApp, or AddBlazorGateway resources to
-  Project v2; migrate ProjectResource to DotnetProjectResource; clean up the
-  resulting obsolete AppHost ProjectReference edges. DO NOT USE FOR: upgrading
-  Aspire versions, creating/wiring a new AppHost, Azure Functions migration,
-  generic source modernization, ordinary C# resource wiring or adding a new
-  AddProject resource (use deniz-dotnet-aspire:aspireify), publishing, or build/lifecycle
-  diagnostics. INVOKES: Aspire docs/API lookup, aspire add/restore/start/wait,
-  AppHost and package edits. FOR SINGLE OPERATIONS: Assess first; never edit
-  from a generic migration request alone."
+  AppHosts from legacy ProjectResource APIs to DotnetProjectResource APIs after
+  a per-resource assessment and explicit approval of exact edits. USE FOR:
+  assess or migrate existing AddProject, addProject, AddCSharpApp, addCSharpApp,
+  or AddBlazorGateway resources to Project v2; migrate ProjectResource to
+  DotnetProjectResource; clean up the resulting obsolete AppHost
+  ProjectReference edges. DO NOT USE FOR: upgrading Aspire versions,
+  creating/wiring a new AppHost, Azure Functions migration, generic source
+  modernization, ordinary C# resource wiring or adding a new AddProject resource
+  (use deniz-dotnet-aspire:aspireify), publishing, or build/lifecycle diagnostics. INVOKES:
+  Aspire docs/API lookup, aspire add/restore/start/wait, AppHost and package
+  edits. FOR SINGLE OPERATIONS: Assess first; never edit from a generic
+  migration request alone."
 license: MIT
 metadata:
   author: Microsoft
@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 # Aspire Project v2 migration
 
-Migrate supported legacy .NET project resources to the experimental
+Migrate supported legacy .NET project resources to the
 `DotnetProjectResource` model without silently changing application behavior.
 This skill first applies to AppHosts targeting **Aspire 13.6 or newer**.
 
@@ -108,7 +108,6 @@ Present a table before editing:
 
 Explain:
 
-- `ASPIREDOTNETPROJECT001` is an experimental API diagnostic.
 - Project v2 resources have executable-based identity and coordinated initial builds.
 - Known publishing or validation differences, especially Blazor gateway publishing,
   EF custom build inputs, and cross-OS file-app Native AOT.
@@ -164,13 +163,7 @@ language-specific mappings.
   runtime role.
 - Update only straightforward local `IResourceBuilder<ProjectResource>` annotations
   tied to approved resources. Do not broadly rewrite public/custom contracts.
-- C# migrations **must** handle `ASPIREDOTNETPROJECT001` narrowly so the edited
-  AppHost compiles. Prefer paired `#pragma warning disable
-  ASPIREDOTNETPROJECT001` / `#pragma warning restore
-  ASPIREDOTNETPROJECT001` immediately around the approved Project v2 declarations.
-  Use a project-level `NoWarn` only when repository convention and the approved
-  migration scope make that equally narrow. Never suppress unrelated diagnostics
-  or leave an unbounded disable.
+- Never suppress unrelated diagnostics or leave an unbounded disable.
   The `AddEFMigrations` overload selected for `IDotnetProgramResource` also requires
   a paired `ASPIREPROJECTS001` suppression around that EF declaration; the legacy
   overload did not. Include this compilation-required edit in the approval scope.

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-akka",
-  "version": "0.5.0",
-  "digest": "sha256:b24bce29f66ff24f471eaa69872af49f54208f17b81bcc6187e95668b048473e",
+  "version": "0.5.1",
+  "digest": "sha256:34726ce0b20449b4b9cfbd0edb8bdc2a163541c2a969709600f3dfd71e891615",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-dotnet-general"
@@ -21,11 +21,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-akka.akka-hosting-actor-patterns/SKILL.md": {
-      "sha256": "sha256:6db5f91891cdde1b7a73af93524a77c4a5c3e36862c5426c2fc024168c632b57",
+      "sha256": "sha256:b7de3ed8727e587be892a5e11d07664b156eb2a3935bbdbb47822f552db549c6",
       "mode": "100644"
     },
     "skills/deniz-dotnet-akka.akka-net-aspire-configuration/SKILL.md": {
-      "sha256": "sha256:a3026d4a35140ed57253ff5f343b344cebbe058627f120e23b522a104791a5b2",
+      "sha256": "sha256:88d53f6876c2a3be5630ad45ca668ece138bb270d4ed7ef673494c0a88e9a892",
       "mode": "100644"
     },
     "skills/deniz-dotnet-akka.akka-net-best-practices/SKILL.md": {
@@ -61,11 +61,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-akka.akka-net-testing-patterns/anti-patterns-and-reference.md": {
-      "sha256": "sha256:48cc628aa1aa3eeed9aaa628e5674b11acd296c24c75a4d66634e6f2ded83321",
+      "sha256": "sha256:f188099e2efae4e95c731ef5c50e1b7aaa49bfc44538758618ae923ef0b19620",
       "mode": "100644"
     },
     "skills/deniz-dotnet-akka.akka-net-testing-patterns/examples.md": {
-      "sha256": "sha256:cf655417beba0930f9879497aed2468266d605fe3a3825aeacedaf99f0a0e874",
+      "sha256": "sha256:268893d2372c11f7aaaba892cc9f2e67d47ab36005497b3352f5110854d53b48",
       "mode": "100644"
     },
     "third_party/dotnet-skills/LICENSE": {

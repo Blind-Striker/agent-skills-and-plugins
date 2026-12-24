@@ -19,7 +19,7 @@ Use this skill when:
 
 ## Golden Rule: Never Edit XML Directly
 
-**Always use `dotnet` CLI commands to manage packages.** Never manually edit `.csproj` or `Directory.Packages.props` files.
+**Always use `dotnet` CLI commands to manage packages.** Never manually edit `.csproj` or `Directory.Packages.props` files, except to change a central version or a shared version variable.
 
 ```bash
 # DO: Use CLI commands
@@ -107,7 +107,7 @@ Group related packages with shared version variables:
   <PropertyGroup Label="SharedVersions">
     <AkkaVersion>1.5.59</AkkaVersion>
     <AkkaHostingVersion>1.5.59</AkkaHostingVersion>
-    <AspireVersion>9.0.0</AspireVersion>
+    <AspireVersion>17.0.0</AspireVersion>
     <OpenTelemetryVersion>1.11.0</OpenTelemetryVersion>
     <XunitVersion>2.9.2</XunitVersion>
   </PropertyGroup>
@@ -354,7 +354,7 @@ When you must override CPM for one project (rare):
 <PackageReference Include="Newtonsoft.Json" VersionOverride="12.0.3" />
 ```
 
-**Warning**: This is detected by Slopwatch (see `dotnet/slopwatch` skill) as potential slop.
+**Warning**: This is detected by Slopwatch (see `dotnet-slopwatch` skill) as potential slop.
 
 ---
 

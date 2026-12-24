@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index fc60efb..be5fa1b 100644
+index fc60efb..200d9c5 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -4,17 +4,17 @@ description: Use when creating new skills, editing existing skills, or verifying
@@ -40,3 +40,22 @@ index fc60efb..be5fa1b 100644
  This applies to NEW skills AND EDITS to existing skills.
  
  Write skill before testing? Delete it. Start over.
+@@ -377,17 +377,17 @@ Deploying untested skills = deploying untested code. It's a violation of quality
+ **Quality Checks:**
+ - [ ] Small flowchart only if decision non-obvious
+ - [ ] Quick reference table
+ - [ ] Common mistakes section
+ - [ ] No narrative storytelling
+ - [ ] Supporting files only for tools or heavy reference
+ 
+ **Deployment:**
+-- [ ] Commit skill to git and push to your fork (if configured)
++- [ ] Commit skill to git; push only when your human partner asks
+ - [ ] Consider contributing back via PR (if broadly useful)
+ 
+ ## Discovery Workflow
+ 
+ How future agents find your skill:
+ 
+ 1. **Encounters problem** ("tests are flaky")
+ 2. **Searches skills** (greps descriptions, browses categories)

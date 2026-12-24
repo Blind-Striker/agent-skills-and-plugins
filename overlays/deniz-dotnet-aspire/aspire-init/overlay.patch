@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index c3afe47..adc7998 100644
+index c3afe47..d4df488 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -18,17 +18,17 @@ metadata:
@@ -87,7 +87,8 @@ index c3afe47..adc7998 100644
 +   aspire init --language go --non-interactive --suppress-agent-init
     ```
  3. `aspire init` drops:
-    - The AppHost skeleton (`apphost.cs` with `#:sdk` directives, **or** `apphost.mts` with the
+-   - The AppHost skeleton (`apphost.cs` with `#:sdk` directives, **or** `apphost.mts` with the
++   - The AppHost skeleton (`apphost.cs` with `#:package` directives, `#:sdk` before 17.0, **or** `apphost.mts` with the
       generated `.aspire/modules/` folder, **or** `apphost.go` with a `go.mod` and the generated
       `.aspire/modules/` Go SDK)
     - AppHost configuration describing language + AppHost path
@@ -197,10 +198,10 @@ index c3afe47..adc7998 100644
 +- [aspire-13-5-breaking-changes.md](../aspire/references/aspire-13-5-breaking-changes.md) —
    13.5 migrations, CLI-bundle behavior, and fixes for affected releases
 diff --git a/references/init-workflow.md b/references/init-workflow.md
-index 4c6c1ee..8014ae5 100644
+index 4c6c1ee..2cd15d3 100644
 --- a/references/init-workflow.md
 +++ b/references/init-workflow.md
-@@ -27,16 +27,17 @@ aspire init [options]
+@@ -27,33 +27,34 @@ aspire init [options]
  | Option | Purpose |
  |--------|---------|
  | `--language` | `csharp`, `typescript`, or `go` (Aspire 17.0 or later). Required in `--non-interactive` mode if more than one path is available |
@@ -218,7 +219,26 @@ index 4c6c1ee..8014ae5 100644
  | `-?, -h, --help` | Print help |
  
  `--source` and `--version` are deprecated compatibility options and no longer affect
-@@ -68,39 +69,39 @@ to the solution instead of creating a single-file AppHost.
+ `aspire init`. Do not generate them in new commands.
+ 
+ ## What Gets Dropped
+ 
+ ### C# Path (`--language csharp`)
+ 
+-- **`apphost.cs`** — single-file AppHost using `#:sdk Aspire.AppHost.Sdk` and `#:package`
++- **`apphost.cs`** — single-file AppHost using `#:package`, and before 17.0 `#:sdk Aspire.AppHost.Sdk`,
+   directives. No `.csproj` is created in the file-based mode.
+-- The generated AppHost opts into the 13.5 CLI bundle with
++- Before 17.0, the generated AppHost opts into the 13.5 CLI bundle with
+   `#:property AspireUseCliBundle=true`.
+ - **`aspire.config.json`** at repo root.
+ 
+ When a `.sln` or `.slnx` exists, `aspire init` can create a project-based AppHost and add it
+ to the solution instead of creating a single-file AppHost.
+ 
+ ### TypeScript Path (`--language typescript`)
+ 
+@@ -68,122 +69,112 @@ to the solution instead of creating a single-file AppHost.
    points the generated `apphost/modules/aspire` module at `./.aspire/modules`.
  - **`.aspire/modules/`** generated Go SDK (do not edit by hand; regenerate with `aspire add`
    or `aspire restore`). The scaffolded `.gitignore` ignores `.aspire/`.
@@ -264,9 +284,10 @@ index 4c6c1ee..8014ae5 100644
  | `appHost.language` | `"csharp"`, `"typescript/nodejs"`, or `"go"` | Which AppHost syntax to use |
  | `appHost.path` | Path to AppHost file or directory | Where the AppHost lives |
  
-@@ -108,82 +109,72 @@ C# has two sub-modes the agent may encounter:
+ C# has two sub-modes the agent may encounter:
  
- - **Single-file** — `appHost.path` points at `apphost.cs` (uses `#:sdk` directive).
+-- **Single-file** — `appHost.path` points at `apphost.cs` (uses `#:sdk` directive).
++- **Single-file** — `appHost.path` points at `apphost.cs`.
  - **Full project** — `appHost.path` points at a directory containing a `.csproj` plus
    `Program.cs`. In solution-backed repos, full project mode lets the AppHost participate in IDE and solution workflows.
  
@@ -362,9 +383,28 @@ index 4c6c1ee..8014ae5 100644
 -  place.
 +  skill's job ends when the skeleton and `aspire.config.json` are in place.
 diff --git a/references/templates.md b/references/templates.md
-index 6c5f953..cb8d279 100644
+index 6c5f953..40d251f 100644
 --- a/references/templates.md
 +++ b/references/templates.md
+@@ -16,17 +16,17 @@ https://aspire.dev/reference/cli/commands/aspire-new/
+ | `aspire-ts-empty` | Minimal scaffold, no resources pre-wired | TypeScript |
+ | `aspire-go-empty` | Minimal scaffold, no resources pre-wired | Go (Aspire 17.0 or later) |
+ 
+ > **Important — Python starter changed in 13.3.** `dotnet new aspire-py-starter` was removed.
+ > The current path is `aspire new aspire-py-starter`, and the AppHost is **TypeScript**, not
+ > C#. The TypeScript AppHost orchestrates the FastAPI service plus the React frontend.
+ >
+ > Aspire 13.5 templates use `apphost.mts` for TypeScript AppHosts. New C# AppHost templates
+-> enable `AspireUseCliBundle=true` and can target .NET 11 preview in addition to the current
++> enable `AspireUseCliBundle=true` and can target .NET 11 in addition to the current
+ > .NET 10 LTS.
+ 
+ > **Go templates require Aspire 17.0 or later.** `aspire-go-starter` creates a Go AppHost, Redis,
+ > and a Go `api` service; `aspire-go-empty` creates only the Go AppHost. Both need a Go toolchain
+ > (the scaffolded `go.mod` declares `go 1.26`; install from https://go.dev/dl/).
+ 
+ ## Common Options
+ 
 @@ -34,33 +34,33 @@ https://aspire.dev/reference/cli/commands/aspire-new/
  |--------|---------|
  | `-n, --name` | Name of the project to create |

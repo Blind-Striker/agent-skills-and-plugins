@@ -4,7 +4,7 @@ Complete code samples for each Akka.Hosting.TestKit testing pattern.
 
 ## Contents
 
-- [Pattern 1: Basic Actor Test](#pattern-1-basic-actor-test-with-akkahosting-testkit)
+- [Pattern 1: Basic Actor Test](#pattern-1-basic-actor-test-with-akkahostingtestkit)
 - [Pattern 2: Testing Actor Interactions with TestProbes](#pattern-2-testing-actor-interactions-with-testprobes)
 - [Pattern 3: Auto-Responding TestProbe](#pattern-3-auto-responding-testprobe-avoiding-ask-timeouts)
 - [Pattern 4: Testing Persistent Actors](#pattern-4-testing-persistent-actors-with-event-sourcing)

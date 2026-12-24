@@ -61,7 +61,7 @@ have generated it; otherwise use the `deniz-dotnet-aspire:aspireify` skill, whic
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <IsAspireSharedProject>true</IsAspireSharedProject>
   </PropertyGroup>
 
@@ -353,6 +353,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("postgres");
 var redis = builder.AddRedis("redis");
 
+// Aspire 17.0 and later: AddDotnetProject("api", "../MyApp.Api/MyApp.Api.csproj")
 var api = builder.AddProject<Projects.MyApp_Api>("api")
     .WithReference(postgres)
     .WithReference(redis);

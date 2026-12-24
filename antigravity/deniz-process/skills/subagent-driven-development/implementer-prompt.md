@@ -35,7 +35,7 @@ Subagent:
 
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
-    2. Write tests (following TDD if task says to)
+    2. Write the tests the task names, and one for a bug you fix or where the repository's rules require it; no others (following TDD if task says to)
     3. Verify implementation works
     4. Commit your work
     5. Self-review (see below)
@@ -113,7 +113,7 @@ Subagent:
     **Testing:**
     - Do tests actually verify behavior (not just mock behavior)?
     - Did I follow TDD if required?
-    - Are tests comprehensive?
+    - Does each new test catch a defect of its own?
     - Is the test output pristine (no stray warnings or noise)?
 
     If you find issues during self-review, fix them now before reporting.

@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index ec6ccb1..56e9956 100644
+index ec6ccb1..a9232a3 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -5,17 +5,17 @@ user-invocable: false
+@@ -5,25 +5,25 @@ user-invocable: false
  ---
  
  # NuGet Package Management
@@ -20,7 +20,16 @@ index ec6ccb1..56e9956 100644
  
  ## Golden Rule: Never Edit XML Directly
  
- **Always use `dotnet` CLI commands to manage packages.** Never manually edit `.csproj` or `Directory.Packages.props` files.
+-**Always use `dotnet` CLI commands to manage packages.** Never manually edit `.csproj` or `Directory.Packages.props` files.
++**Always use `dotnet` CLI commands to manage packages.** Never manually edit `.csproj` or `Directory.Packages.props` files, except to change a central version or a shared version variable.
+ 
+ ```bash
+ # DO: Use CLI commands
+ dotnet add package Newtonsoft.Json
+ dotnet remove package Newtonsoft.Json
+ dotnet list package --outdated
+ 
+ # DON'T: Edit XML directly
 @@ -38,19 +38,21 @@ dotnet list package --outdated
  - Works correctly with CPM
  
@@ -45,3 +54,41 @@ index ec6ccb1..56e9956 100644
    </PropertyGroup>
  
    <ItemGroup>
+@@ -99,17 +101,17 @@ Group related packages with shared version variables:
+   <PropertyGroup>
+     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+   </PropertyGroup>
+ 
+   <!-- Shared version variables -->
+   <PropertyGroup Label="SharedVersions">
+     <AkkaVersion>1.5.59</AkkaVersion>
+     <AkkaHostingVersion>1.5.59</AkkaHostingVersion>
+-    <AspireVersion>9.0.0</AspireVersion>
++    <AspireVersion>17.0.0</AspireVersion>
+     <OpenTelemetryVersion>1.11.0</OpenTelemetryVersion>
+     <XunitVersion>2.9.2</XunitVersion>
+   </PropertyGroup>
+ 
+   <!-- Akka.NET packages - all use same version -->
+   <ItemGroup Label="Akka.NET">
+     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
+     <PackageVersion Include="Akka.Cluster" Version="$(AkkaVersion)" />
+@@ -346,17 +348,17 @@ For solution-specific sources, create `NuGet.config`:
+ 
+ When you must override CPM for one project (rare):
+ 
+ ```xml
+ <!-- Project file - use sparingly! -->
+ <PackageReference Include="Newtonsoft.Json" VersionOverride="12.0.3" />
+ ```
+ 
+-**Warning**: This is detected by Slopwatch (see `dotnet/slopwatch` skill) as potential slop.
++**Warning**: This is detected by Slopwatch (see `dotnet-slopwatch` skill) as potential slop.
+ 
+ ---
+ 
+ ## Troubleshooting
+ 
+ ### Version Conflicts
+ 
+ ```bash

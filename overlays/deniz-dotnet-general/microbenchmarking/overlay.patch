@@ -1,0 +1,23 @@
+diff --git a/references/writing-benchmarks.md b/references/writing-benchmarks.md
+index 586638e..05881fe 100644
+--- a/references/writing-benchmarks.md
++++ b/references/writing-benchmarks.md
+@@ -47,17 +47,17 @@ When a class has multiple benchmarks needing different setup, use the `Target` o
+ public void SetupA() { ... }
+ 
+ [GlobalSetup(Targets = new[] { nameof(BenchmarkB), nameof(BenchmarkC) })]
+ public void SetupBC() { ... }
+ ```
+ 
+ `[GlobalCleanup]` runs once after all iterations. Use it to dispose resources (files, connections) created during setup.
+ 
+-**Note**: when `[MemoryRandomization]` is enabled, BDN re-runs `[GlobalCleanup]` and `[GlobalSetup]` after every iteration (overriding the normal once-only behavior). See [references/bdn-internals-and-tuning.md](references/bdn-internals-and-tuning.md) for details.
++**Note**: when `[MemoryRandomization]` is enabled, BDN re-runs `[GlobalCleanup]` and `[GlobalSetup]` after every iteration (overriding the normal once-only behavior). See [references/bdn-internals-and-tuning.md](bdn-internals-and-tuning.md) for details.
+ 
+ ### IterationSetup / IterationCleanup
+ 
+ A method marked `[IterationSetup]` runs before every iteration. Use it only when the benchmark mutates state that must be reset — for example, sorting an array in-place.
+ 
+ **Critical constraint**: when `[IterationSetup]` or `[IterationCleanup]` is used, BDN defaults to `InvocationCount=1` and `UnrollFactor=1` (unless explicitly overridden). This means the entire iteration is a single invocation, so the operation should be long enough (generally hundreds of milliseconds or more) for a single-invocation measurement to be reliable — with only one invocation, OS scheduling jitter and timer resolution become a significant fraction of the measured time.
+ 
+ ```csharp

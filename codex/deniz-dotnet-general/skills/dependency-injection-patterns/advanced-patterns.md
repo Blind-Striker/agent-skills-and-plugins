@@ -151,7 +151,7 @@ public sealed class AccountProvisionActor : ReceiveActor
         var user = await userManager.FindByIdAsync(msg.UserId);
         var order = await orderRepository.CreateAsync(msg.Order);
 
-        // DbContext commits when scope disposes
+        // Disposing the scope does not save DbContext changes; await SaveChangesAsync before it ends
     }
 }
 ```

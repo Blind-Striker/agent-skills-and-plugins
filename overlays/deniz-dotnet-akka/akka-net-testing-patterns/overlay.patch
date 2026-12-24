@@ -21,3 +21,47 @@ index 486cb5f..68cdf14 100644
    <!-- xUnit (or your preferred test framework) -->
    <PackageReference Include="xunit" Version="*" />
    <PackageReference Include="xunit.runner.visualstudio" Version="*" />
+diff --git a/anti-patterns-and-reference.md b/anti-patterns-and-reference.md
+index c90cc0b..ae0baad 100644
+--- a/anti-patterns-and-reference.md
++++ b/anti-patterns-and-reference.md
+@@ -186,17 +186,17 @@ jobs:
+     runs-on: ubuntu-latest
+ 
+     steps:
+     - uses: actions/checkout@v3
+ 
+     - name: Setup .NET
+       uses: actions/setup-dotnet@v3
+       with:
+-        dotnet-version: 9.0.x
++        dotnet-version: 10.0.x
+ 
+     - name: Restore dependencies
+       run: dotnet restore
+ 
+     - name: Build
+       run: dotnet build --no-restore -c Release
+ 
+     - name: Run Akka.NET tests
+diff --git a/examples.md b/examples.md
+index c424721..f4bcf0c 100644
+--- a/examples.md
++++ b/examples.md
+@@ -1,15 +1,15 @@
+ # Testing Pattern Examples
+ 
+ Complete code samples for each Akka.Hosting.TestKit testing pattern.
+ 
+ ## Contents
+ 
+-- [Pattern 1: Basic Actor Test](#pattern-1-basic-actor-test-with-akkahosting-testkit)
++- [Pattern 1: Basic Actor Test](#pattern-1-basic-actor-test-with-akkahostingtestkit)
+ - [Pattern 2: Testing Actor Interactions with TestProbes](#pattern-2-testing-actor-interactions-with-testprobes)
+ - [Pattern 3: Auto-Responding TestProbe](#pattern-3-auto-responding-testprobe-avoiding-ask-timeouts)
+ - [Pattern 4: Testing Persistent Actors](#pattern-4-testing-persistent-actors-with-event-sourcing)
+ - [Pattern 5: Reuse Production Configuration](#pattern-5-reuse-production-configuration-extension-methods)
+ - [Pattern 6: Testing Cluster Sharding Locally](#pattern-6-testing-cluster-sharding-locally)
+ - [Pattern 7: Testing Async Behavior with AwaitAssertAsync](#pattern-7-testing-asynchronous-actor-behavior-with-awaitassertasync)
+ - [Pattern 8: Scenario-Based Integration Tests](#pattern-8-scenario-based-integration-tests)
+ - [Testing with Akka.Reminders](#testing-with-akkareminders)

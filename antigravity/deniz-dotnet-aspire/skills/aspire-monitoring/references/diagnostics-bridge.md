@@ -7,7 +7,7 @@
 ```
 Is the request about AppHost code or deployment definition?
 │
-├── YES → Route to deniz-dotnet-aspire:aspire-deployment skill (and deniz-dotnet-aspire:aspireify for code edits)
+├── YES → AppHost code: deniz-dotnet-aspire:aspireify skill; deployment definition: deniz-dotnet-aspire:aspire-deployment skill
 │
 └── NO → Is the app running locally (via aspire start)?
     │

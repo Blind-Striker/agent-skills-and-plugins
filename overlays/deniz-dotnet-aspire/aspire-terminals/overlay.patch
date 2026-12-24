@@ -1,8 +1,28 @@
 diff --git a/SKILL.md b/SKILL.md
-index 02dae96..e4a49b9 100644
+index 02dae96..479e151 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -105,24 +105,24 @@ Recheck capabilities against the user's actual build.
+@@ -73,18 +73,17 @@ recommend, including headless alternatives:
+ 1. Locate the exact AppHost and inspect its SDK, hosting and integration package
+    versions. Do not upgrade the project just to make an example compile.
+ 2. Use `aspire docs search terminal --non-interactive`, then
+    `aspire docs api search <API> --language csharp|typescript --non-interactive`.
+    If docs lag a preview, inspect that exact package's public API/source. A newer
+    CLI alone does not add hosting APIs to an older AppHost.
+ 3. `WithTerminal`/parameterless TS `withTerminal` exist in Aspire 13.5.
+    `TerminalService`, terminal prompts, headless automation, tape playback and the
+-   six integration REPLs below are in the inspected **13.6 development source**.
+-   Verify the installed build contains them; do not promise all previews do.
++   six integration REPLs below exist from Aspire 13.6.
+ 4. Direct C# terminal APIs are experimental (`ASPIRETERMINAL001`): narrowly pair
+    `#pragma warning disable ASPIRETERMINAL001` with `#pragma warning restore
+    ASPIRETERMINAL001`. The examined integration `WithRepl` methods themselves
+    do not require this suppression.
+ 5. General `TerminalService` and terminal-prompt APIs are **not exported to
+    TypeScript** in this baseline. Do not invent TS equivalents or edit generated
+    `.aspire/modules/`. Supported TS entry points are `withTerminal()` and the
+    applicable integration's `withRepl()`.
+@@ -105,24 +104,24 @@ Recheck capabilities against the user's actual build.
  ## Authoring workflow
  
  1. Identify which process needs the PTY and whether it should remain visible,
@@ -29,7 +49,7 @@ index 02dae96..e4a49b9 100644
  
  - Terminal types are in `Aspire.Hosting.ApplicationModel`, not the old
    `Aspire.Hosting.Terminals` namespace. `TerminalService` is already registered;
-@@ -155,11 +155,11 @@ Recheck capabilities against the user's actual build.
+@@ -155,11 +154,11 @@ Recheck capabilities against the user's actual build.
  
  Read [automation and CLI](references/automation-and-cli.md) for C# screen/key
  operations, owner-aware discovery and interactive attach. Use

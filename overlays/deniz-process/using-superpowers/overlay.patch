@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 069d578..fd0a8e4 100644
+index 069d578..c06fb75 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -2,64 +2,30 @@
@@ -33,7 +33,8 @@ index 069d578..fd0a8e4 100644
  
  When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
  
- - "Let's build X" → superpowers:brainstorming first, then implementation skills.
+-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
++- "Let's build X", with what or why still open → superpowers:brainstorming first, then implementation skills.
  - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
  
 -## Red Flags

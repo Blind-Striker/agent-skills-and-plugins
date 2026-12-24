@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 6a75829..1a95520 100644
+index 6a75829..622a078 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -206,17 +206,17 @@ Delete `Properties\AssemblyInfo.cs` — the SDK auto-generates assembly attribut
@@ -21,7 +21,30 @@ index 6a75829..1a95520 100644
  
  ```xml
  <!-- DELETE: SDK imports (replaced by Sdk attribute) -->
-@@ -422,27 +422,19 @@ After migration, consider enabling modern C# features:
+@@ -275,22 +275,20 @@ Delete all of the following — the SDK provides sensible defaults:
+ 
+ ### Step 7: Enable Modern Features
+ 
+ After migration, consider enabling modern C# features:
+ 
+ ```xml
+ <PropertyGroup>
+   <TargetFramework>net8.0</TargetFramework>
+-  <Nullable>enable</Nullable>
+   <ImplicitUsings>enable</ImplicitUsings>
+ </PropertyGroup>
+ ```
+ 
+-- `<Nullable>enable</Nullable>` — enables nullable reference type analysis
+ - `<ImplicitUsings>enable</ImplicitUsings>` — auto-imports common namespaces (.NET 6+)
+ - **Avoid `<LangVersion>latest`** — the effective language version is determined by the SDK/compiler defaults, not just the TFM, so builds can silently vary across machines with different SDKs installed. Omit `<LangVersion>` unless you need to pin a specific version. For reproducible builds, pin the SDK version repo-wide with `global.json` (which indirectly fixes the default language version), or set an explicit numeric `<LangVersion>` (e.g. `<LangVersion>12</LangVersion>`) per project to directly control the language version.
+ 
+ ## Complete Before/After Example
+ 
+ **BEFORE** (legacy — 65 lines):
+ 
+ ```xml
+@@ -422,27 +420,19 @@ After migration, consider enabling modern C# features:
    </ItemGroup>
  </Project>
  ```
@@ -52,3 +75,15 @@ index 6a75829..1a95520 100644
  **`Directory.Build.props`** (for properties — placed at repo or src root):
  
  ```xml
+@@ -492,10 +482,10 @@ Identify properties repeated across multiple `.csproj` files and move them to sh
+ | Visual Studio | Right-click `packages.config` → *Migrate packages.config to PackageReference* |
+ | Manual migration | Often cleanest for simple projects — follow the checklist above |
+ 
+ **Recommended approach:**
+ 
+ 1. Run `try-convert` for a first pass
+ 2. Review and clean up the output manually
+ 3. Build and fix any issues
+-4. Enable modern features (nullable, implicit usings)
++4. Enable modern features (implicit usings)
+ 5. Consolidate shared settings into `Directory.Build.props`

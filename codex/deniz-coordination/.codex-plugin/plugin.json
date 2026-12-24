@@ -1,6 +1,6 @@
 {
   "name": "deniz-coordination",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Deniz's coordination skill: split a job between agents, brief them, join and review the result",
   "author": {
     "name": "Deniz İrgin",

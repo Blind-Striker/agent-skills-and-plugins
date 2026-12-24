@@ -33,7 +33,7 @@ Activate when ANY signal is present:
 | Signal | How to Detect | Confidence |
 |--------|---------------|------------|
 | C# AppHost | `.csproj` that references `Aspire.Hosting.AppHost` (17.0 and later) or `Aspire.AppHost.Sdk` (earlier) | ✅ Definitive |
-| File-based C# AppHost | `apphost.cs` or `.cs` file with `#:sdk Aspire.AppHost.Sdk` | ✅ Definitive |
+| File-based C# AppHost | `apphost.cs` or `.cs` file with `#:package Aspire.Hosting.AppHost` (17.0 and later) or `#:sdk Aspire.AppHost.Sdk` (earlier) | ✅ Definitive |
 | TypeScript AppHost | Current `apphost.mts` or legacy `apphost.ts` file in project | ✅ Definitive |
 | Go AppHost | `apphost.go` with an `aspire.config.json` beside it or in the parent directory whose `appHost.language` is `go` | ✅ Definitive |
 | Aspire config | `aspire.config.json` in project root | High |
@@ -123,7 +123,6 @@ its filesystem path first.
 | Working in git worktree | `aspire start --non-interactive --isolated --apphost <filesystem-path>` | `aspire_apphost_start` when it cannot request isolation |
 | Running from AI agent | Load available lifecycle tools first; resolve CLI `--apphost` fallbacks to `<filesystem-path>`; add `--non-interactive` | Assuming interactive terminal |
 | Editing unfamiliar API | `aspire docs search <topic>` then `aspire docs api search <query>` for API reference | Guessing API shape |
-| C# AppHost API inspection | Use `dotnet-inspect` skill (if available) for local symbols | Guessing overloads or builder chains |
 | Adding custom dashboard/resource commands | `aspire docs search "custom resource commands"` first | Inventing `WithCommand` patterns without docs |
 | Installing Aspire support | Use `aspire add` or `aspire init` | ~~`dotnet workload install aspire`~~ (obsolete) |
 

@@ -36,7 +36,7 @@ This catches **unintended changes** while allowing **intentional changes** throu
 
 ### Add Verify Package
 
-In a TUnit project, add `Verify.TUnit`, never `Verify.Xunit`, the xUnit packages, or `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents of the xUnit examples below.
+In a TUnit project, and in a C# repository that has no test project yet and so gets TUnit, add `Verify.TUnit`, never `Verify.Xunit`, the xUnit packages, or `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents of the xUnit examples below. If the build stops on Verify's license check, ask the user which license applies; do not switch the check off.
 
 ```bash
 dotnet add package Verify.Xunit

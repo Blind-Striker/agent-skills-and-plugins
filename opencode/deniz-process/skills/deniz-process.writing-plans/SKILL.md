@@ -9,7 +9,7 @@ description: Use when you have a spec or requirements for multi-session work, or
 
 ## Overview
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which check proves each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. Frequent commits.
 
 ## Size before ceremony
 
@@ -50,16 +50,23 @@ This structure informs the task decomposition. Each task should produce self-con
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
+A task is the smallest unit that carries its own check and is worth a
 fresh reviewer's gate. When drawing task boundaries: fold setup,
 configuration, scaffolding, and documentation steps into the task whose
 deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
 independently testable deliverable.
 
+## Which Tasks Get Tests
+
+Plan a test for a bug fix, for a failure mode in Review Focus, and where the user, the spec or the
+repository's rules ask for tests. Every other task drops Steps 1, 2 and 4 and the test paths of the
+template below, and has one step in their place: run a command that shows the behavior, with its
+expected output.
+
 ## Step Granularity
 
-**Each step is one action with a checkable result:**
+**Each step is one action with a checkable result.** For a task that gets tests:
 - "Write the failing test" - step
 - "Run it to make sure it fails" - step
 - "Implement the minimal code to make the test pass" - step
@@ -116,7 +123,7 @@ owns the code, in that task's own step style. "None" is a valid answer.]
   and return types. A task's implementer sees only their own task; this
   block is how they learn the names and types neighboring tasks use.]
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **Step 1: Write the failing test** (Steps 1, 2 and 4: only a task that gets tests)
 
 ```python
 def test_specific_behavior():

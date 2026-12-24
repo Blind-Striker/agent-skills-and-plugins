@@ -134,7 +134,6 @@ dotnet sln add src/MyApp/MyApp.csproj
 
   <!-- C# Language Settings -->
   <PropertyGroup>
-    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -149,9 +148,10 @@ dotnet sln add src/MyApp/MyApp.csproj
 
   <!-- Target Framework Definitions (reusable properties) -->
   <PropertyGroup>
+    <!-- A netstandard2.0 project sets its own numeric LangVersion: its default, C# 7.3, has no nullable -->
     <NetStandardLibVersion>netstandard2.0</NetStandardLibVersion>
-    <NetLibVersion>net8.0</NetLibVersion>
-    <NetTestVersion>net9.0</NetTestVersion>
+    <NetLibVersion>net10.0</NetLibVersion>
+    <NetTestVersion>net11.0</NetTestVersion>
   </PropertyGroup>
 
   <!-- SourceLink Configuration -->
@@ -201,8 +201,8 @@ Define target frameworks once, reference everywhere:
 ```xml
 <!-- In Directory.Build.props -->
 <PropertyGroup>
-  <NetLibVersion>net8.0</NetLibVersion>
-  <NetTestVersion>net9.0</NetTestVersion>
+  <NetLibVersion>net10.0</NetLibVersion>
+  <NetTestVersion>net11.0</NetTestVersion>
 </PropertyGroup>
 
 <!-- In MyApp.csproj -->
@@ -258,7 +258,7 @@ here. An existing `Directory.Packages.props` stays in scope for its placement an
   <!-- Define version variables for related packages -->
   <PropertyGroup>
     <AkkaVersion>1.5.35</AkkaVersion>
-    <AspireVersion>9.1.0</AspireVersion>
+    <AspireVersion>17.0.0</AspireVersion>
   </PropertyGroup>
 
   <!-- Application Dependencies -->
@@ -266,7 +266,7 @@ here. An existing `Directory.Packages.props` stays in scope for its placement an
     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Cluster" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Persistence" Version="$(AkkaVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
   </ItemGroup>
 
   <!-- Build/Tooling Dependencies -->
@@ -319,7 +319,7 @@ Pin the .NET SDK version for consistent builds across all environments.
 ```json
 {
   "sdk": {
-    "version": "9.0.200",
+    "version": "11.0.100",
     "rollForward": "latestFeature"
   }
 }

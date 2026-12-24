@@ -1,7 +1,45 @@
 diff --git a/SKILL.md b/SKILL.md
-index 4491a47..ad328f5 100644
+index 6ea71a8..f7d32ff 100644
 --- a/SKILL.md
 +++ b/SKILL.md
+@@ -243,17 +243,17 @@ public static class SharedAkkaHostingExtensions
+ public class SubscriptionActor : ReceiveActor
+ {
+     private readonly ITimeProvider _timeProvider;
+ 
+     public SubscriptionActor(ITimeProvider timeProvider)
+     {
+         _timeProvider = timeProvider;
+ 
+-        // Use _timeProvider.GetUtcNow() instead of DateTime.UtcNow
++        // Use _timeProvider.Now instead of DateTime.UtcNow
+         // This allows tests to control time
+     }
+ }
+ ```
+ 
+ ## Akka.Reminders Integration
+ 
+ For durable scheduled tasks that survive restarts, use akka-reminders:
+@@ -432,17 +432,17 @@ public sealed class OrderProcessingActor : ReceiveActor
+         var orderRepository = scope.ServiceProvider.GetRequiredService<IOrderRepository>();
+         var paymentService = scope.ServiceProvider.GetRequiredService<IPaymentService>();
+         var emailComposer = scope.ServiceProvider.GetRequiredService<IOrderEmailComposer>();
+ 
+         // Do work with scoped services
+         var order = await orderRepository.GetByIdAsync(msg.OrderId);
+         var payment = await paymentService.ProcessAsync(order);
+ 
+-        // DbContext changes committed when scope disposes
++        // Disposing the scope does not save DbContext changes; await SaveChangesAsync before it ends
+     }
+ }
+ ```
+ 
+ ### Why This Pattern
+ 
+ | Benefit | Explanation |
+ |---------|-------------|
 @@ -500,17 +500,17 @@ public sealed class GoodActor : ReceiveActor
              using var scope = _sp.CreateScope();
              var repo = scope.ServiceProvider.GetRequiredService<IOrderRepository>();

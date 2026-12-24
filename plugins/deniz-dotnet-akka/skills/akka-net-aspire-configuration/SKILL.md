@@ -84,6 +84,7 @@ YourSolution/
 
 ### For AppHost (YourApp.AppHost.csproj)
 ```xml
+<!-- Aspire 17.0 and later: no Sdk line; reference Aspire.Hosting.Dotnet instead -->
 <Sdk Name="Aspire.AppHost.Sdk" Version="$(AspireVersion)" />
 
 <ItemGroup>
@@ -435,6 +436,7 @@ if (config.UseVolumes)
 
 var db = sqlServer.AddDatabase("YourDb");
 
+// Aspire 17.0 and later: AddDotnetProject(name, path), with DotnetProjectResource (using Aspire.Hosting.Dotnet) for ProjectResource below
 var app = builder.AddProject<Projects.YourApp>("yourapp")
     .WithReplicas(config.Replicas)
     .WithReference(db, "DefaultConnection")

@@ -3,14 +3,15 @@
 plugin:
   name: deniz-dotnet-akka
   description: "Deniz's curated Akka.NET skills"
-  version: 0.5.0
+  version: 0.5.1
 items:
   - source: dotnet-skills/skills/akka-best-practices
     invocation: auto # foundational Akka.NET rules; model-reachable for the Aspire configuration cookbook
     # Keep the official local/cluster companion as shipped after reviewing its subscription dictionary.
   - source: dotnet-skills/skills/akka-hosting-actor-patterns
     invocation: auto # distinct Akka.Hosting, sharding, reminders, and DI-scope cookbook
-    body: patch # repair the pre-flattening DI handoff and make it linker-checked
+    body: patch # repair the pre-flattening DI handoff and make it linker-checked. Two facts are corrected:
+    # disposing a scope saves nothing, and Akka's ITimeProvider has Now, not GetUtcNow
     depends_on: [dependency-injection-patterns]
   - source: dotnet-skills/skills/akka-management
     invocation: auto # management, cluster bootstrap, and discovery detail used by the Aspire configuration cookbook

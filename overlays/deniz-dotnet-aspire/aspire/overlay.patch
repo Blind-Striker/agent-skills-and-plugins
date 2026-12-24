@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index 70aaf3b..b7caff5 100644
+index 70aaf3b..1d4cc99 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -25,74 +25,73 @@ Use this skill when the task involves an Aspire distributed application — oper
@@ -228,7 +228,8 @@ index 70aaf3b..b7caff5 100644
  
  ### aspire-project-v2-migration
  Approval-first migration for eligible Aspire 13.6+ AppHosts that replaces existing
- legacy `ProjectResource` APIs with experimental `DotnetProjectResource` APIs while
+-legacy `ProjectResource` APIs with experimental `DotnetProjectResource` APIs while
++legacy `ProjectResource` APIs with `DotnetProjectResource` APIs while
  preserving supported behavior and removing only proven-obsolete AppHost references.
  
  ### aspire-orchestration

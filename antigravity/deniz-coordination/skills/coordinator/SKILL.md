@@ -2,7 +2,8 @@
 name: coordinator
 description: Use when a job is split between several agents, or when you hand a
   piece of work to another agent. Not for a subagent that only searches or
-  reads.
+  reads, several independent failures (dispatching-parallel-agents), or a
+  written plan that one session runs task by task (subagent-driven-development).
 ---
 
 # Coordinator

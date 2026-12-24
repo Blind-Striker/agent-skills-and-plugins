@@ -59,7 +59,7 @@ Use this skill when:
 
 ## Required NuGet Packages
 
-In a TUnit project, add none of the xUnit packages below and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
+In a TUnit project, and in a C# repository that has no test project yet and so gets TUnit, add none of the xUnit packages below and no `Microsoft.NET.Test.Sdk`: xUnit is a second test framework, and the VSTest SDK breaks TUnit's test discovery. Use TUnit's equivalents instead, such as `[Test]` and its lifecycle hooks in place of `IAsyncLifetime`.
 
 ```xml
 <ItemGroup>
@@ -212,9 +212,8 @@ See [ci-and-tooling.md](ci-and-tooling.md) for GitHub Actions setup, custom reso
 
 ## Debugging Tips
 
-1. **Run Aspire Dashboard** - When tests fail, check the dashboard at `http://localhost:15888`
+1. **Run Aspire Dashboard** - When tests fail, check the dashboard
 2. **Use Aspire CLI with MCP** - Let AI assistants query real application state
-3. **Enable detailed logging** - Set `ASPIRE_ALLOW_UNSECURED_TRANSPORT=true` for more verbose output
-4. **Check container logs** - Use `docker logs` to inspect container output
-5. **Use breakpoints in fixtures** - Debug fixture initialization to catch startup issues
-6. **Verify resource names** - Ensure resource names match between AppHost and tests
+3. **Check container logs** - Use `docker logs` to inspect container output
+4. **Use breakpoints in fixtures** - Debug fixture initialization to catch startup issues
+5. **Verify resource names** - Ensure resource names match between AppHost and tests

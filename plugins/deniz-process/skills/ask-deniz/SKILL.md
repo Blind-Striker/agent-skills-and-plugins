@@ -38,7 +38,7 @@ most .NET, Aspire and Akka skills.
 | Situation | Skill |
 |---|---|
 | Hand this work to a new session | **`/deniz-process:handoff`** |
-| Why did this job go badly? | **`/deniz-process:retro`** |
+| What should we change, so that the next job goes better? | **`/deniz-process:retro`** |
 | Is there anything unneeded in this change? | **`/deniz-process:ponytail-review`** |
 | What piled up and can be deleted? | **`/deniz-process:gardener`** |
 | What is wrong in this repository: bugs, risks, dead weight? | **`/deniz-process:ponytail-audit`** |
@@ -52,7 +52,7 @@ The user starts a **bold** name. The model can load the others.
 
 | Situation | Skill |
 |---|---|
-| Find the holes in a plan outside a repository | **`/deniz-process:grill-me`** |
+| Start the grilling by its name instead of by "grill it" | **`/deniz-process:grill-me`** |
 | The answer belongs to somebody else | **`/deniz-process:to-questionnaire`** |
 | The effort is too big and foggy to plan | **`/deniz-process:wayfinder`** |
 | Issues that other people opened pile up | **`/deniz-process:triage`** |

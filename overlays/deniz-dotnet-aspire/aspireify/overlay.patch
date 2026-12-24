@@ -1,5 +1,5 @@
 diff --git a/SKILL.md b/SKILL.md
-index fcbc678..32d1442 100644
+index fcbc678..9454ed7 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -116,19 +116,20 @@ If `.agents/skills/aspireify/SKILL.md` exists, check `aspire --version`.
@@ -37,7 +37,7 @@ index fcbc678..32d1442 100644
  If the AppHost already has wired resources and the user wants to **start/stop**
 -the app → `aspire-orchestration`. If the user wants to **deploy** → `aspire-deployment`.
 +the app → `aspire:aspire-orchestration`. If the user wants to **deploy** → `aspire:aspire-deployment`.
-+For a one-off integration on an already wired AppHost, run `aspire add PACKAGE` directly.
++For a one-off integration on an already wired AppHost, run `aspire add PACKAGE` directly, then wire it under the rules below.
  
  ## Language Support
  
@@ -252,9 +252,45 @@ index 31c3908..ade0b5f 100644
  ## Explicit start (manual start)
  
 diff --git a/references/csharp-authoring.md b/references/csharp-authoring.md
-index 0c82491..3b4ab20 100644
+index 0c82491..de22e40 100644
 --- a/references/csharp-authoring.md
 +++ b/references/csharp-authoring.md
+@@ -36,33 +36,33 @@ builder.AddNextJsApp("web", "../web")
+ builder.Build().Run();
+ ```
+ 
+ `WithBrowserLogs()` comes from the `Aspire.Hosting.Browsers` package (`aspire add browsers`;
+ preview in 13.6). `AddNextJsApp` (`ASPIREJAVASCRIPT001`) and `WithBrowserLogs`
+ (`ASPIREBROWSERLOGS001`) are experimental and fail the build unless those diagnostics are
+ suppressed — scope the `#pragma` to the calls that need it.
+ 
+-The `Projects.X` strongly-typed reference comes from the SDK — `<Sdk Name="Aspire.AppHost.Sdk" />`
++Before 17.0, the `Projects.X` strongly-typed reference comes from the SDK — `<Sdk Name="Aspire.AppHost.Sdk" />`
+ in `.csproj` and `<ProjectReference>` for each project.
+ 
+ New 13.5 AppHosts set `<AspireUseCliBundle>true</AspireUseCliBundle>`. Preserve that
+ property; for existing AppHosts, add it only when the user chooses to opt into CLI-owned
+ DCP/dashboard versions.
+ 
+ For projects not in the SDK references, use the path overload:
+ 
+ ```csharp
+ builder.AddProject("api", "../Api/Api.csproj")
+     .WithReference(pg);
+ ```
+ 
+ ## File-based AppHost (apphost.cs)
+ 
+-Top of file uses `#:sdk` and `#:package` directives — no `.csproj` required:
++Top of file uses `#:sdk` and `#:package` directives — no `.csproj` required. From 17.0, `#:package` lines for `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet` replace the `#:sdk` and `AspireUseCliBundle` lines:
+ 
+ Replace the version placeholders with the AppHost's selected Aspire release and compatible
+ package versions — `#:sdk` needs an explicit version (`Aspire.AppHost.Sdk@13.6.4`) or the
+ build cannot resolve the SDK. `aspire add <integration>` writes a matching `#:package`
+ directive, including preview-only packages such as `Aspire.Hosting.Browsers`.
+ 
+ ```csharp
+ #:sdk Aspire.AppHost.Sdk@<aspire-version>
 @@ -266,13 +266,13 @@ builder.AddProject<Projects.Api>("api")
  ```
  

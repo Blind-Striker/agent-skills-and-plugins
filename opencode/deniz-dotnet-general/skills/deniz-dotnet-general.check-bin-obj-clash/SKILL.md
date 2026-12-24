@@ -200,7 +200,7 @@ This is particularly wasteful for projects where the extra property has no effec
 
 **Fix:** Options include:
 1. **Remove the extra global property** - Investigate which parent target/task is injecting the property and prevent it from being passed to projects that don't need it
-2. **Use `RemoveGlobalProperties` metadata** - On `ProjectReference` items, use `RemoveGlobalProperties="PublishReadyToRun"` to strip the property before building the referenced project
+2. **Use `GlobalPropertiesToRemove` metadata** - On `ProjectReference` items, use `GlobalPropertiesToRemove="PublishReadyToRun"` to strip the property before building the referenced project
 3. **Condition the property** - Only set the property on projects that actually use it (e.g., only for executable projects, not class libraries)
 
 ### Explicit `<MSBuild>` Build/Publish with extra global properties (self or cross-project)
@@ -223,7 +223,7 @@ Either way this forks a distinct instance of the target project (`path` + `{_IsP
 
 **Fix:** When publish is the requested outcome, prefer an explicit publish operation (`dotnet publish <project>`) over publish-on-build orchestration. Otherwise the fix depends on where the call lives:
 
-- **Same project (a):** you can't strip the property with `RemoveGlobalProperties` (the project injects it on itself). If the repository genuinely needs publish-on-build, set the flag as a **static** (non-global) property and run the target in the **same** instance via `DependsOnTargets`/`CallTarget`, with a guard against a target cycle when publish is the entry point. This is not a universal repair: it relies on the private `_IsPublishing` flag, and it can still fail with `MSB4006` through `dotnet msbuild -t:Publish`, so validate the target graph and every supported entry command:
+- **Same project (a):** you can't strip the property with `GlobalPropertiesToRemove` (the project injects it on itself). If the repository genuinely needs publish-on-build, set the flag as a **static** (non-global) property and run the target in the **same** instance via `DependsOnTargets`/`CallTarget`, with a guard against a target cycle when publish is the entry point. This is not a universal repair: it relies on the private `_IsPublishing` flag, and it can still fail with `MSB4006` through `dotnet msbuild -t:Publish`, so validate the target graph and every supported entry command:
 
 ```xml
 <PropertyGroup>

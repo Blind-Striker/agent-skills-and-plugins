@@ -38,11 +38,11 @@ var builder = DistributedApplication.CreateBuilder(args);
 // ...
 ```
 
-**Detection method**: Search for `apphost.cs` or `.cs` files containing `#:sdk Aspire.AppHost.Sdk`:
+**Detection method**: Search for `apphost.cs` or `.cs` files containing `#:package Aspire.Hosting.AppHost` (Aspire 17.0 and later) or `#:sdk Aspire.AppHost.Sdk` (earlier, shown here):
 
 ```bash
 find . -name "apphost.cs" -not -path "*/node_modules/*"
-grep -rl "#:sdk Aspire.AppHost.Sdk" --include="*.cs" .
+grep -rlE '#:(package +Aspire\.Hosting\.AppHost|sdk +Aspire\.AppHost\.Sdk)' --include="*.cs" .
 ```
 
 File-based AppHosts are run the same way: `aspire start` (never `dotnet apphost.cs` directly).
@@ -133,7 +133,7 @@ When scanning a repository, check signals in this order:
 | Priority | Signal | What It Means |
 |----------|--------|---------------|
 | 1 | `Aspire.Hosting.AppHost` or `Aspire.AppHost.Sdk` in `.csproj` | This IS the AppHost — target for `aspire start` |
-| 1b | `apphost.cs` or `#:sdk Aspire.AppHost.Sdk` in `.cs` | File-based C# AppHost — target for `aspire start` |
+| 1b | `apphost.cs`, or either directive from 1b in `.cs` | File-based C# AppHost — target for `aspire start` |
 | 2 | `apphost.mts` or legacy `apphost.ts` file | TypeScript AppHost — target for `aspire start` |
 | 2b | `apphost.go` with `aspire.config.json` beside it or in the parent directory, with `appHost.language` `go` | Go AppHost (Aspire 17.0 or later), target for `aspire start` |
 | 3 | `.aspire/modules/` directory | Aspire project — look for the AppHost |
@@ -168,7 +168,7 @@ commands; do not use the first unvalidated `apphost.go` found in the repository.
 
 ```
 MyApp/
-├── MyApp.AppHost/              ← AppHost (has Aspire.AppHost.Sdk)
+├── MyApp.AppHost/              ← AppHost
 │   ├── MyApp.AppHost.csproj
 │   └── Program.cs
 ├── MyApp.ApiService/           ← Service project
