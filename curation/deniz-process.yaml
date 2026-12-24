@@ -55,7 +55,7 @@ items:
       description: "Use when the user wants to brainstorm or design something, or a build request leaves what or why open; not for a request that already says what to build. Draws out what they want, sizes the work, and agrees it before building."
     depends_on: [writing-plans]
   - source: superpowers/skills/writing-plans
-    invocation: both # typed directly ("spec ve plan yazdır"), and brainstorming's exit invokes it — manual would break the chain
+    invocation: both # typed directly ("write the spec and the plan"), and brainstorming's exit invokes it — manual would break the chain
     # Plans are saved outside the repository, uncommitted, unless the user asks for one there, curator's
     # call, as brainstorming's design docs are.
     body: patch # the description narrows upstream's "a multi-step task" to multi-session
@@ -473,7 +473,7 @@ items:
     depends_on: [codebase-design, domain-modeling, grilling]
     omit: ["agents/**"]
   - source: mattpocock-skills/skills/engineering/research
-    invocation: both # curator's call: "şunu araştır" is as natural typed as model-delegated
+    invocation: both # curator's call: "look into this" is as natural typed as model-delegated
     # First cross-framework stitch, curator's idea: the background-agent dispatch is crafted per
     # superpowers' dispatching-parallel-agents — one-line patch, namespaced so each tree localizes it.
     # The note goes into the repository only where the repository already keeps such notes
