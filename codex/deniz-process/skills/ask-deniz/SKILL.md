@@ -21,6 +21,7 @@ Most of the time no skill name is needed: say what you want. A small, clear job 
 | A job of several days | "write a plan" | `$deniz-process:writing-plans`, then `$deniz-process:executing-plans` |
 | Several agents are needed | "coordinate it" | [coordinator](#coordination) |
 | Look at the finished work | "review it" | `$deniz-process:requesting-code-review` |
+| What piled up and can be deleted? | "clean up this repo" | `$deniz-process:gardener` |
 | I did not understand the last message | "explain it again" | `$deniz-process:wait-what` |
 | Where are we, and what do you need from me? | "status", "what is left?" | `$deniz-process:ketchup` |
 
@@ -40,7 +41,6 @@ most .NET, Aspire and Akka skills.
 | Hand this work to a new session | **`$deniz-process:handoff`** |
 | What should we change, so that the next job goes better? | **`$deniz-process:retro`** |
 | Is there anything unneeded in this change? | **`$deniz-process:ponytail-review`** |
-| What piled up and can be deleted? | **`$deniz-process:gardener`** |
 | What is wrong in this repository: bugs, risks, dead weight? | **`$deniz-process:ponytail-audit`** |
 | Write the decisions into the glossary and ADRs too | **`$deniz-process:grill-with-docs`** |
 | Write the PR text | **`$deniz-process:pr`** |

@@ -19,6 +19,7 @@ Most of the time no skill name is needed: say what you want. A small, clear job 
 | A job of several days | "write a plan" | `superpowers:writing-plans`, then `superpowers:executing-plans` |
 | Several agents are needed | "coordinate it" | [coordinator](#coordination) |
 | Look at the finished work | "review it" | `superpowers:requesting-code-review` |
+| What piled up and can be deleted? | "clean up this repo" | `deniz-process:gardener` |
 | I did not understand the last message | "explain it again" | `mattpocock-skills:wait-what` |
 | Where are we, and what do you need from me? | "status", "what is left?" | `deniz-process:ketchup` |
 
@@ -38,7 +39,6 @@ most .NET, Aspire and Akka skills.
 | Hand this work to a new session | **`/mattpocock-skills:handoff`** |
 | What should we change, so that the next job goes better? | **`/mattpocock-skills:retro`** |
 | Is there anything unneeded in this change? | **`/ponytail:ponytail-review`** |
-| What piled up and can be deleted? | **`/deniz-process:gardener`** |
 | What is wrong in this repository: bugs, risks, dead weight? | **`/ponytail:ponytail-audit`** |
 | Write the decisions into the glossary and ADRs too | **`/mattpocock-skills:grill-with-docs`** |
 | Write the PR text | **`/mattpocock-skills:pr`** |

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.18.1",
-  "digest": "sha256:4821bfa553f6ebde4d586032c8692985b7ed36dc11481ebd238a0f47ace322d7",
+  "version": "0.19.0",
+  "digest": "sha256:cf95c99a35255183af43da95a989edb1b4279c47259033971ded21cd24e2f866",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -38,7 +38,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:ac41565f8f10377907011e97f810a642f9ef038605f4d9064c4c2c6b622fc9dd",
+      "sha256": "sha256:7fdad32856123aaf5845f308f366e70312925b892982d03ef51f22deb8e4ee92",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
@@ -210,7 +210,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.gardener/SKILL.md": {
-      "sha256": "sha256:bd06deda0715433c0d3827be89ba1d2a8d59ffca97cdbf610461b4e97d41a9ef",
+      "sha256": "sha256:b8c1034e85ac8af1064283603308110e12b2ae8c7f4bf31d69504f3186e4c273",
       "mode": "100644"
     },
     "skills/deniz-process.grill-me/SKILL.md": {

@@ -1,9 +1,10 @@
 ---
 name: gardener
-description: "Find what a repository no longer needs: tests, code, comments,
-  documents and agent rules that can go, and what keeps bringing them back.
-  Lists first, deletes only what the user picks."
-disable-model-invocation: true
+description: 'Find what a repository no longer needs: tests, code, comments,
+  docs and agent rules that can go, and what brings them back. Use for "what can
+  we delete?", "clean up this repo" or useless tests. Lists first, deletes only
+  what the user picks. Not for a refactoring, one change under review or a
+  finished branch.'
 ---
 
 # Gardener

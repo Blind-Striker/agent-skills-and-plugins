@@ -11,13 +11,15 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.18.1
+  version: 0.19.0
 original_skills:
   gardener:
-    invocation: manual # it proposes deletions across a repository, so the user starts it, or a scheduled
-    # weekly run that stops at the list. It deletes first and adds a rule last, curator's call: agents add
-    # every day, and nothing here had the job of removing. ponytail-audit stays beside it, because that
-    # one also looks for bugs and security holes; ponytail-debt only lists marked shortcuts
+    invocation: both # curator's call: the user asks what can go in plain words and does not type a name.
+    # It proposes deletions, so it stops at the list and deletes only the picked rows; that stop, not the
+    # start mode, is the protection. The description keeps it out of reviews, refactorings and branch
+    # cleanup. It deletes first and adds a rule last, curator's call: agents add every day, and nothing
+    # here had the job of removing. ponytail-audit stays beside it, because that one also looks for bugs
+    # and security holes; ponytail-debt only lists marked shortcuts
   ketchup:
     invocation: both # curator's call: the user asks for the state in plain words and does not type a name.
     # "Is everything done?" is answered from the agreed plan, because a list of finished work does not
@@ -601,7 +603,7 @@ items:
     # (unsure which skill fits, or asked) rather than only what it covers. Its
     # dispatching-parallel-agents row keeps that skill's narrowed trigger (independent failures or
     # investigations), so generic delegation does not take the lighter recipe
-    depends_on: [asd-ste100, brainstorming, codebase-design, diagnosing-superpowers, dispatching-parallel-agents, domain-modeling, executing-plans, finishing-a-development-branch, grilling, ketchup, ponytail, prototype, receiving-code-review, requesting-code-review, research, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion, wait-what, writing-for-agents, writing-plans, writing-skills] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
+    depends_on: [asd-ste100, brainstorming, codebase-design, diagnosing-superpowers, dispatching-parallel-agents, domain-modeling, executing-plans, finishing-a-development-branch, gardener, grilling, ketchup, ponytail, prototype, receiving-code-review, requesting-code-review, research, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion, wait-what, writing-for-agents, writing-plans, writing-skills] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
     optional_refs:
       - akka-hosting-actor-patterns
       - akka-net-aspire-configuration

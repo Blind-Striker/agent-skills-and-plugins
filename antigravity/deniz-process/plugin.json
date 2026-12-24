@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "deniz-process",
   "displayName": "Deniz Process",
-  "version": "0.18.1",
+  "version": "0.19.0",
   "description": "Deniz's curated process skills (brainstorming, planning, debugging)",
   "author": {
     "name": "Deniz İrgin",
