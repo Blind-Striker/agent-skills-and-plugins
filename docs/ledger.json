@@ -5891,6 +5891,7 @@
       "domain-modeling",
       "executing-plans",
       "finishing-a-development-branch",
+      "gardener",
       "grilling",
       "ketchup",
       "ponytail",
@@ -6061,6 +6062,7 @@
           "deniz-process:domain-modeling",
           "deniz-process:executing-plans",
           "deniz-process:finishing-a-development-branch",
+          "deniz-process:gardener",
           "deniz-process:grilling",
           "deniz-process:ketchup",
           "deniz-process:ponytail",
@@ -6089,7 +6091,6 @@
           "deniz-dotnet-general:migrate-nullable-references",
           "deniz-dotnet-general:thread-abort-migration",
           "deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "deniz-process:gardener",
           "deniz-process:grill-me",
           "deniz-process:grill-with-docs",
           "deniz-process:handoff",
@@ -6193,6 +6194,7 @@
           "deniz-process.domain-modeling",
           "deniz-process.executing-plans",
           "deniz-process.finishing-a-development-branch",
+          "deniz-process.gardener",
           "deniz-process.grilling",
           "deniz-process.ketchup",
           "deniz-process.ponytail",
@@ -6221,7 +6223,6 @@
           "@deniz-dotnet-general.migrate-nullable-references",
           "@deniz-dotnet-general.thread-abort-migration",
           "@deniz-dotnet-general.troubleshoot-binlog-mcp",
-          "@deniz-process.gardener",
           "@deniz-process.grill-me",
           "@deniz-process.grill-with-docs",
           "@deniz-process.handoff",
@@ -6331,6 +6332,7 @@
           "$deniz-process:domain-modeling",
           "$deniz-process:executing-plans",
           "$deniz-process:finishing-a-development-branch",
+          "$deniz-process:gardener",
           "$deniz-process:grilling",
           "$deniz-process:ketchup",
           "$deniz-process:ponytail",
@@ -6359,7 +6361,6 @@
           "$deniz-dotnet-general:migrate-nullable-references",
           "$deniz-dotnet-general:thread-abort-migration",
           "$deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "$deniz-process:gardener",
           "$deniz-process:grill-me",
           "$deniz-process:grill-with-docs",
           "$deniz-process:handoff",
@@ -6465,6 +6466,7 @@
           "deniz-process:domain-modeling",
           "deniz-process:executing-plans",
           "deniz-process:finishing-a-development-branch",
+          "deniz-process:gardener",
           "deniz-process:grilling",
           "deniz-process:ketchup",
           "deniz-process:ponytail",
@@ -6493,7 +6495,6 @@
           "/deniz-dotnet-general:migrate-nullable-references",
           "/deniz-dotnet-general:thread-abort-migration",
           "/deniz-dotnet-general:troubleshoot-binlog-mcp",
-          "/deniz-process:gardener",
           "/deniz-process:grill-me",
           "/deniz-process:grill-with-docs",
           "/deniz-process:handoff",
@@ -6993,8 +6994,8 @@
   "deniz-process/skill/gardener": {
     "source": "skills/deniz-process/gardener",
     "original": true,
-    "invocation": "manual",
-    "description": "Find what a repository no longer needs: tests, code, comments, documents and agent rules that can go, and what keeps bringing them back. Lists first, deletes only what the user picks.",
+    "invocation": "both",
+    "description": "Find what a repository no longer needs: tests, code, comments, docs and agent rules that can go, and what brings them back. Use for \"what can we delete?\", \"clean up this repo\" or useless tests. Lists first, deletes only what the user picks. Not for a refactoring, one change under review or a finished branch.",
     "claude": {
       "artifacts": [
         "skill"
@@ -7004,9 +7005,6 @@
         "pointer": [
           "deniz-process:ponytail-audit"
         ]
-      },
-      "flags": {
-        "disable-model-invocation": true
       }
     },
     "opencode": {
@@ -7014,7 +7012,7 @@
         "skill"
       ],
       "identity": "deniz-process.gardener",
-      "advertised": false,
+      "advertised": true,
       "edges": {
         "model": [],
         "pointer": [
@@ -7031,11 +7029,9 @@
       "sourceKind": "skill",
       "resolvedKind": "skill",
       "emittedKind": "skill",
-      "implicit": "disabled",
+      "implicit": "enabled",
       "explicit": "available",
-      "policyFiles": [
-        "agents/openai.yaml"
-      ],
+      "policyFiles": [],
       "edges": {
         "model": [],
         "pointer": [
@@ -7050,7 +7046,7 @@
         "skill"
       ],
       "identity": "deniz-process:gardener",
-      "advertised": false,
+      "advertised": true,
       "edges": {
         "model": [],
         "pointer": [
