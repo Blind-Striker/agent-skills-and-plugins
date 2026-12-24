@@ -32,6 +32,7 @@
     "build": "node tools/build.ts && tsc -p tsconfig.installer.json && biome format --write dist",
     "inventory": "node tools/inventory.ts",
     "eject": "node tools/eject.ts",
+    "site": "node tools/site.ts",
     "sync": "node tools/sync.ts",
     "validate": "node tools/validate.ts",
     "verify:package": "node tools/verify-package.ts",

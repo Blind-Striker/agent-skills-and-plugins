@@ -37,6 +37,7 @@ jobs:
       - run: npm run inventory
       - run: npm run validate
       - run: npm run check:public-safety
+      - run: npm run site
       - name: Built output must be committed and fresh
         run: |
           git add -A -- plugins opencode codex antigravity dist .claude-plugin .agents/plugins/marketplace.json docs/inventory.md docs/ledger.json

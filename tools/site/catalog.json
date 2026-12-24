@@ -1,0 +1,426 @@
+{
+  "categories": [
+    {
+      "id": "planning",
+      "name": "Planning",
+      "icon": "🧭",
+      "skills": [
+        "brainstorming",
+        "grilling",
+        "grill-me",
+        "grill-with-docs",
+        "research",
+        "prototype",
+        "codebase-design",
+        "domain-modeling",
+        "improve-codebase-architecture",
+        "writing-plans",
+        "to-spec",
+        "to-tickets",
+        "to-questionnaire",
+        "wayfinder",
+        "triage",
+        "software-factory"
+      ]
+    },
+    {
+      "id": "building",
+      "name": "Building",
+      "icon": "🔨",
+      "skills": [
+        "coordinator",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "executing-plans",
+        "implement",
+        "implement-spec",
+        "ponytail",
+        "test-driven-development",
+        "using-git-worktrees",
+        "finishing-a-development-branch"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review & debugging",
+      "icon": "🔍",
+      "skills": [
+        "systematic-debugging",
+        "requesting-code-review",
+        "receiving-code-review",
+        "verification-before-completion",
+        "ponytail-review",
+        "ponytail-audit",
+        "ponytail-debt",
+        "gardener"
+      ]
+    },
+    {
+      "id": "session",
+      "name": "Session",
+      "icon": "💬",
+      "skills": [
+        "ask-deniz",
+        "ketchup",
+        "wait-what",
+        "handoff",
+        "retro",
+        "diagnosing-superpowers",
+        "using-superpowers",
+        "teach",
+        "wizard",
+        "setup-matt-pocock-skills"
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "icon": "✍️",
+      "skills": ["asd-ste100", "pr", "writing-for-agents", "writing-skills"]
+    },
+    {
+      "id": "csharp",
+      "name": "C# & APIs",
+      "icon": "💻",
+      "skills": [
+        "modern-csharp-coding-standards",
+        "csharp-15",
+        "csharp-refactoring",
+        "csharp-nullable-reference-types",
+        "csharp-concurrency-patterns",
+        "csharp-unsafe-code",
+        "csharp-scripts",
+        "api-design",
+        "dotnet-breaking-changes",
+        "dotnet-pinvoke",
+        "process-api-net11",
+        "system-text-json-net11",
+        "serialization",
+        "r3-reactive-extensions",
+        "ilspy-decompile",
+        "roslyn-incremental-generator-specialist"
+      ]
+    },
+    {
+      "id": "apps",
+      "name": ".NET apps & data",
+      "icon": "🗄️",
+      "skills": [
+        "dotnet-webapi",
+        "efcore-patterns",
+        "database-performance",
+        "dependency-injection-patterns",
+        "microsoft-extensions-configuration",
+        "opentelemetry-net-instrumentation",
+        "sdk-container-publishing",
+        "dotnet-devcert-trust"
+      ]
+    },
+    {
+      "id": "builds",
+      "name": "Builds & packages",
+      "icon": "📦",
+      "skills": [
+        "msbuild",
+        "build-parallelism",
+        "check-bin-obj-clash",
+        "find-repeated-work-within-one-build",
+        "eliminate-redundant-restores",
+        "directory-build-organization",
+        "property-patterns",
+        "item-management",
+        "target-authoring",
+        "including-generated-files",
+        "dotnet-project-structure",
+        "package-management",
+        "dotnet-local-tools",
+        "dotnet-walls",
+        "dotnet-slopwatch",
+        "troubleshoot-binlog-mcp"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": ".NET testing",
+      "icon": "🧪",
+      "skills": [
+        "run-tests",
+        "writing-tunit-tests",
+        "test-review",
+        "test-evidence",
+        "coverage-analysis",
+        "detect-static-dependencies",
+        "dotnet-testability",
+        "cscheck",
+        "snapshot-testing",
+        "testcontainers-integration-tests",
+        "playwright-blazor-testing"
+      ]
+    },
+    {
+      "id": "performance",
+      "name": ".NET performance",
+      "icon": "⚡",
+      "skills": [
+        "blazing-fast-dotnet",
+        "analyzing-dotnet-performance",
+        "microbenchmarking",
+        "vectorization",
+        "dotnet-trace-collect",
+        "dump-collect",
+        "aot-trimming"
+      ]
+    },
+    {
+      "id": "upgrades",
+      "name": ".NET upgrades",
+      "icon": "🪜",
+      "skills": [
+        "migrate-dotnet10-to-dotnet11",
+        "migrate-nullable-references",
+        "dotnet-aot-compat",
+        "convert-to-cpm",
+        "msbuild-modernization",
+        "thread-abort-migration"
+      ]
+    },
+    {
+      "id": "aspire",
+      "name": "Aspire",
+      "icon": "🧩",
+      "skills": [
+        "aspire",
+        "aspire-init",
+        "aspireify",
+        "aspire-orchestration",
+        "aspire-monitoring",
+        "aspire-deployment",
+        "aspire-integration-testing",
+        "aspire-service-defaults",
+        "aspire-terminals",
+        "aspire-project-v2-migration"
+      ]
+    },
+    {
+      "id": "akka",
+      "name": "Akka.NET",
+      "icon": "🎭",
+      "skills": [
+        "akka-net-best-practices",
+        "akka-hosting-actor-patterns",
+        "akka-net-aspire-configuration",
+        "akka-net-management",
+        "akka-net-testing-patterns",
+        "akka-net-specialist"
+      ]
+    }
+  ],
+  "graveyard": {
+    "code-testing": {
+      "cause": "Merged into test-driven-development",
+      "epitaph": "How to test code that already exists is now part of the TDD skill.",
+      "to": ["test-driven-development"]
+    },
+    "code-testing-agent": {
+      "cause": "Renamed to code-testing",
+      "epitaph": "It wrote and strengthened tests under this name first. The renamed skill was retired later too.",
+      "to": ["test-driven-development"]
+    },
+    "filter-syntax": {
+      "cause": "Merged into run-tests",
+      "epitaph": "Filters for each test framework now sit in one short command guide.",
+      "to": ["run-tests"]
+    },
+    "platform-detection": {
+      "cause": "Merged into run-tests",
+      "epitaph": "Which test platform a project uses is one line of the same command guide.",
+      "to": ["run-tests"]
+    },
+    "mtp-hot-reload": {
+      "cause": "Fails with TUnit",
+      "epitaph": "The hot reload extension does not work with TUnit. The command guide uses dotnet watch instead.",
+      "to": ["run-tests"]
+    },
+    "generate-testability-wrappers": {
+      "cause": "Merged into dotnet-testability",
+      "epitaph": "Writing a seam and adopting it became one job.",
+      "to": ["dotnet-testability"]
+    },
+    "migrate-static-to-wrapper": {
+      "cause": "Merged into dotnet-testability",
+      "epitaph": "Writing a seam and adopting it became one job.",
+      "to": ["dotnet-testability"]
+    },
+    "test-anti-patterns": {
+      "cause": "Merged into test-review",
+      "epitaph": "All review of existing tests moved to one read-only skill.",
+      "to": ["test-review"]
+    },
+    "test-gap-analysis": {
+      "cause": "Split in two",
+      "epitaph": "Finding gaps by reading went to test-review. Proving them with a mutation went to test-evidence.",
+      "to": ["test-review", "test-evidence"]
+    },
+    "test-analysis-extensions": {
+      "cause": "Merged into test-review",
+      "epitaph": "It only held reference notes for the other test skills and had no job of its own.",
+      "to": ["test-review"]
+    },
+    "test-value-evidence": {
+      "cause": "Replaced by test-evidence",
+      "epitaph": "Upstream reworked it under a new name.",
+      "to": ["test-evidence"]
+    },
+    "delegating-to-worker-models": {
+      "cause": "Replaced by coordinator",
+      "epitaph": "Six coordination skills made every hand-off bigger. One page took over.",
+      "to": ["coordinator"]
+    },
+    "verified-waves": {
+      "cause": "Replaced by coordinator",
+      "epitaph": "Checks, review rounds and records that nobody had asked for.",
+      "to": ["coordinator"]
+    },
+    "model-profiles": {
+      "cause": "Replaced by coordinator",
+      "epitaph": "The lead now lists the roles and asks once which model takes which.",
+      "to": ["coordinator"]
+    },
+    "harness": {
+      "cause": "Replaced by coordinator",
+      "epitaph": "Starting, waiting for and stopping agents is the job of the tool that runs them. The dispatcher went too.",
+      "to": ["coordinator"]
+    },
+    "t3-delegation": {
+      "cause": "Replaced by coordinator",
+      "epitaph": "T3 Code explains its own delegation.",
+      "to": ["coordinator"]
+    },
+    "msbuild-antipatterns": {
+      "cause": "Merged into msbuild",
+      "epitaph": "Now a reference page of msbuild, with later corrections from upstream.",
+      "to": ["msbuild"]
+    },
+    "binlog-failure-analysis": {
+      "cause": "Merged into msbuild",
+      "epitaph": "The msbuild page has the stronger method.",
+      "to": ["msbuild"]
+    },
+    "binlog-generation": {
+      "cause": "Merged into msbuild",
+      "epitaph": "The old copy wanted a log for every build. The new page captures one only for the build under investigation.",
+      "to": ["msbuild"]
+    },
+    "build-perf-baseline": {
+      "cause": "Merged into msbuild",
+      "epitaph": "The new page asks before it cleans the working tree.",
+      "to": ["msbuild"]
+    },
+    "build-perf-diagnostics": {
+      "cause": "Merged into msbuild",
+      "epitaph": "Now a reference page of msbuild.",
+      "to": ["msbuild"]
+    },
+    "copy-to-output-directory": {
+      "cause": "Merged into msbuild",
+      "epitaph": "Now a reference page of msbuild.",
+      "to": ["msbuild"]
+    },
+    "eval-performance": {
+      "cause": "Merged into msbuild",
+      "epitaph": "The new page also corrects two wrong claims about evaluation cost.",
+      "to": ["msbuild"]
+    },
+    "extension-points": {
+      "cause": "Merged into msbuild",
+      "epitaph": "The new page carries later fixes that this copy lacked.",
+      "to": ["msbuild"]
+    },
+    "incremental-build": {
+      "cause": "Merged into msbuild",
+      "epitaph": "Now a reference page of msbuild.",
+      "to": ["msbuild"]
+    },
+    "msbuild-server": {
+      "cause": "Obsolete in .NET 11",
+      "epitaph": "MSBuild Server is on by default from .NET 11, so upstream deleted the skill.",
+      "to": []
+    },
+    "configuring-opentelemetry-dotnet": {
+      "cause": "Deleted upstream",
+      "epitaph": "The other OpenTelemetry skill now covers the setup too.",
+      "to": ["opentelemetry-net-instrumentation"]
+    },
+    "minimal-api-file-upload": {
+      "cause": "Deleted upstream",
+      "epitaph": "Gone without a successor. The loss was accepted.",
+      "to": []
+    },
+    "resolving-merge-conflicts": { "cause": "Deleted upstream", "epitaph": "Gone without a successor.", "to": [] },
+    "writing-great-skills": {
+      "cause": "Replaced by writing-for-agents",
+      "epitaph": "Upstream rewrote it for every text an agent reads, not only skills.",
+      "to": ["writing-for-agents"]
+    },
+    "migrate-dotnet8-to-dotnet9": {
+      "cause": "Not in the workflow",
+      "epitaph": "Version-by-version upgrade guides for old versions were not used.",
+      "to": []
+    },
+    "migrate-dotnet9-to-dotnet10": {
+      "cause": "Not in the workflow",
+      "epitaph": "Version-by-version upgrade guides for old versions were not used.",
+      "to": []
+    },
+    "migrate-vstest-to-mtp": {
+      "cause": "Not in the workflow",
+      "epitaph": "Old test projects are rewritten with TUnit, not migrated.",
+      "to": []
+    },
+    "migrate-xunit-to-xunit-v3": {
+      "cause": "Not in the workflow",
+      "epitaph": "Old test projects are rewritten with TUnit, not migrated.",
+      "to": []
+    },
+    "exp-mock-usage-analysis": {
+      "cause": "Experimental",
+      "epitaph": "The general test review already had the practical checks.",
+      "to": ["test-review"]
+    },
+    "exp-test-maintainability": {
+      "cause": "Experimental",
+      "epitaph": "The general test review already had the practical checks.",
+      "to": ["test-review"]
+    },
+    "find-untested-sources": {
+      "cause": "Duplicate job",
+      "epitaph": "A second answer to the question where to test first.",
+      "to": ["coverage-analysis"]
+    },
+    "grade-tests": {
+      "cause": "Not in the workflow",
+      "epitaph": "It graded each test of a pull request. Nobody asked for grades.",
+      "to": []
+    },
+    "mjml-email-templates": {
+      "cause": "Not in the workflow",
+      "epitaph": "There were no email templates to write.",
+      "to": []
+    }
+  },
+  "asked": {
+    "wait-what": "I didn't get your last message, can you say it again?",
+    "test-review": "If someone broke the discount calculation, would our tests notice? Just read them, don't run anything.",
+    "test-evidence": "Show me that the new test in this PR really fails without the fix.",
+    "run-tests": "`dotnet test --filter Name~Orders` says zero tests ran in our TUnit project.",
+    "csharp-refactoring": "Rename OrderClient.Get to GetById. It is public and we ship this as a NuGet package.",
+    "dotnet-breaking-changes": "Rename OrderClient.Get to GetById. It is public and we ship this as a NuGet package.",
+    "systematic-debugging": "The checkout endpoint sometimes throws a NullReferenceException. Fix it.",
+    "msbuild": "`dotnet build` takes four minutes even when I changed nothing.",
+    "coordinator": "Split the move to the new logging library between three agents and keep an eye on them.",
+    "brainstorming": "I want some kind of notification system, but I don't know yet what it should do.",
+    "subagent-driven-development": "The plan is in docs/plan.md, six independent tasks. Carry it out here with subagents.",
+    "microbenchmarking": "Which is faster for this parser, Span or string.Split?",
+    "ponytail": "Cache the exchange rates for an hour. Simplest thing that works, please."
+  }
+}

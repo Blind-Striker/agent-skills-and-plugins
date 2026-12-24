@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz skills catalog</title>
+<meta name="description" content="A curated set of agent skills for Claude Code, Codex, OpenCode and Antigravity: full texts, start commands, sources, history, and a graveyard of retired skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <main id="home">
+    <div class="top"><div><h1>Agent Skills</h1><p class="soft" id="tagline"></p></div><div class="links"><a href="https://github.com/Blind-Striker/agent-skills-and-plugins" target="_blank" rel="noopener">GitHub</a></div></div>
+    <div class="find">
+      <input id="q" type="search" autocomplete="off" aria-label="Search skills" placeholder="Search skills by name or job (press /)">
+      <select id="who" aria-label="Who starts it"><option value="">Started by anyone</option><option value="both">You or the agent</option><option value="auto">The agent only</option><option value="manual">You only</option><option value="agent">Subagents</option></select>
+      <select id="sort" aria-label="Sort"><option value="">By category</option><option value="name">By name</option><option value="new">Last updated</option><option value="long">Longest text</option></select>
+    </div>
+    <fieldset class="chips" id="cats" aria-label="Category"></fieldset>
+    <div class="grid" id="cards"></div>
+    <p class="empty soft" id="none" role="status" hidden></p>
+  </main>
+  <main id="skill" hidden></main>
+  <main id="graveyard" hidden>
+    <p class="crumb"><a href="#home">Agent Skills</a> / Graveyard</p>
+    <div class="top"><div><h1>🪦 Graveyard</h1><p class="soft">Retired skills, why they went, and what replaced them.</p></div></div>
+    <div class="grid" id="graves"></div>
+  </main>
+  <footer id="made"></footer>
+</div>
+<script type="application/json" id="site">{}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

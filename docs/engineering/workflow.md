@@ -1,6 +1,6 @@
 # Repository workflow
 
-Date: 2026-12-23
+Date: 2026-12-25
 
 This document owns task-triggered repository flow: where edits belong, how a curation session moves
 from catalog to reviewed output, how upstream changes enter, and how a task closes. Manifest field
@@ -175,6 +175,13 @@ the integrity mechanism.
 Bundle digest against the last version that shipped it and fail when bytes moved under an unchanged
 version, which would turn the policy into a gate. Decide that when the estate stops changing every
 wave; see [`docs/ROADMAP.md`](../ROADMAP.md).
+
+## Keep the public catalog complete
+
+The catalog site is generated from the committed trees and Git history. Two things in it are written by
+hand, in `tools/site/catalog.json`: the category of each skill, and for a retired skill the cause, an
+epitaph and its successors. Add them in the same change that adds or removes the skill; `npm run site`
+names what is missing. It reads commits, so run it after the commit.
 
 ## Review a curation wave
 

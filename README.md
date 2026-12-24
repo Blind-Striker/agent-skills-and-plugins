@@ -13,7 +13,8 @@ Working in this repo, human or agent, starts at [AGENTS.md](AGENTS.md): the cont
 where everything else lives.
 
 To find out which skill fits a situation, ask `ask-deniz`, or read
-[its page](plugins/deniz-process/skills/ask-deniz/SKILL.md).
+[its page](plugins/deniz-process/skills/ask-deniz/SKILL.md). The
+[skill catalog](https://blind-striker.github.io/agent-skills-and-plugins/) lets you browse every skill.
 
 ## Why this mix
 
@@ -147,6 +148,7 @@ worktrees.
 | `npm run eject -- <plugin> <name> [--patch [--rebase]] [--bless]` | Copy an item to `overlays/` for body editing, reopen a patch on current upstream, or bless reviewed upstream drift |
 | `npm run sync [submodule]` | Update submodule(s), report impact on curated items |
 | `npm run validate` | Link the built trees: references resolve and are reachable, `depends_on` matches the bodies, plus sources, frontmatter, collisions, overlay wiring, file modes, marketplace |
+| `npm run site` | Generate the skill catalog site into the ignored `_site/`; `tools/site/catalog.json` holds its categories and epitaphs |
 | `npm run verify:package -- <package.tgz>` | Verify an exact Package's payload, Bundle hashes, and tar executable modes before publication |
 | `npm run check:public-safety` | Reject Gmail identities and user/workspace machine paths in current authored and generated files |
 | `npm run install:opencode -- <action>` | Plan or Apply global OpenCode Module installation from this checkout |

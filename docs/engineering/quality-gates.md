@@ -1,6 +1,6 @@
 # Engineering quality gates
 
-Date: 2026-12-23
+Date: 2026-12-25
 
 This document owns completion evidence: which repository commands apply, what CI proves, what still
 requires human review, and which words those results authorize. Script implementations remain
@@ -42,7 +42,12 @@ npm run build
 npm run inventory
 npm run validate
 npm run check:public-safety
+npm run site
 ```
+
+`npm run site` fails when a new skill has no category or a retired one has no epitaph in
+[`tools/site/catalog.json`](../../tools/site/catalog.json). After a push to `master`, the separate
+[site workflow](../../.github/workflows/site.yml) generates the skill catalog again and publishes it to GitHub Pages.
 
 A separate least-privilege job checks out full superproject history and runs Gitleaks with redacted
 reporting and no uploaded report artifact. The validation job scans current tracked and untracked
