@@ -260,10 +260,8 @@ artifact scanning.
 | `opencode-beads` `v0.7.0` (`896f66e`) | commands, agent | explicitly parses package-relative vendored Markdown | package files are inert until adapter code reads them |
 | `wshobson/agents` (`d6837ae`) | generated skills, commands, agents | per-harness generator plus clone/generate/symlink installer | useful per-module source boundary and adapter architecture; not package-subdirectory support |
 | `vercel-labs/skills` (`c6f69c6`) | skills | custom source parser, deterministic hash lock, add/update/remove | useful ownership and Git-subpath grammar implemented by the installer itself |
-| Homerun marketplace (`54c5a4a`) | skills and config | root `npx` installer with an ownership manifest | package-root CLI can copy owned output without being an OpenCode plugin |
 
 [SP-PACKAGE] [SP-PLUGIN] [FROGGY] [MICODE] [BEADS] [WSHOBSON] [VERCEL]
-[HOMERUN]
 
 `wshobson/agents` was especially relevant but easy to overread. Its first-party modules lived under
 `plugins/<module>/`; `tools/generate.py --harness opencode --plugin <module>` transformed one module,
@@ -273,13 +271,11 @@ OpenCode tree was gitignored, and the documented flow was clone, generate, insta
 this supported the per-harness transformation and module-boundary decisions already made here. It
 did **not** prove that OpenCode could install `plugins/<module>` from a Git package spec. [WSHOBSON]
 
-The Homerun precedent has a different ownership boundary from the design below. It writes an owned
-tree outside the shared config root and selects that tree through a persistent `OPENCODE_CONFIG_DIR`.
-At the decision snapshot this repository had rejected that environment-variable end state, so the
-chosen shared Native-tree option was evaluated against stronger path-manifest, collision, rollback,
-and local-edit requirements. Homerun proves an ownership manifest can work; it did not establish
-those additional local requirements. Current Destination and safety mechanics are in
-[Distribution and installation](../architecture/distribution-and-installation.md). [HOMERUN]
+At the decision snapshot this repository had rejected an end state that selects an owned tree through
+a persistent `OPENCODE_CONFIG_DIR`. The chosen shared Native-tree option was therefore evaluated
+against stronger path-manifest, collision, rollback, and local-edit requirements. Current Destination
+and safety mechanics are in
+[Distribution and installation](../architecture/distribution-and-installation.md).
 [LOCAL-CANON]
 
 ## 6. Dated decision outcome for this repository
@@ -451,9 +447,6 @@ selection, and recovery were separate design criteria in the comparison.
 - **[VERCEL]** vercel-labs/skills commit `c6f69c6`:
   [source/subpath parser](https://github.com/vercel-labs/skills/blob/c6f69c631292444cc541ac6d91e2226b0ff247da/src/source-parser.ts)
   and [deterministic local lock](https://github.com/vercel-labs/skills/blob/c6f69c631292444cc541ac6d91e2226b0ff247da/src/local-lock.ts).
-- **[HOMERUN]** Homerun marketplace commit `54c5a4a`:
-  [root installer entrypoint](https://github.com/homeruntech/claude-plugin-marketplace/blob/54c5a4a046000026a9e0b359232c8d741723912b/tools/install.mjs)
-  and [owned install-tree design](https://github.com/homeruntech/claude-plugin-marketplace/blob/54c5a4a046000026a9e0b359232c8d741723912b/docs/ARCHITECTURE.md).
 - **[LOCAL-CANON]** Current local vocabulary and mechanics:
   [`GLOSSARY.md`](../../GLOSSARY.md),
   [Transformation and emission](../architecture/transformation-and-emission.md),

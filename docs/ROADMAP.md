@@ -94,7 +94,10 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   Claude Sonnet 5.5 only
   ([research](research/skill-description-length.md)).
 - **T3 Code's Grok Build provider:** it runs the Cursor SDK and reads `~/.cursor/plugins`, not the Grok
-  CLI's plugins. Whether it can load this repository's output is unmeasured.
+  CLI's plugins. On 2026-12-24 a Grok 4.7 thread there listed all 94 skills that a model could start,
+  and named the expected skill for 16 of 16 requests. That is what the model said, not observed use.
+  Each description reached it cut at about 309 characters. From which folder the provider loaded the
+  skills is unmeasured.
 - **Antigravity proof:** A repeatable full-estate discovery and invocation panel
   is still needed for generated Plugins, including model handoffs and both native agents.
 - **Windows bulk Apply can crash a running OpenCode 2 server:** on v2.0.23 an isolated server died
@@ -127,12 +130,13 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   reference, and generated-skill paths passed, but that bounded panel is not proof for every skill,
   model, or future catalog size. The listing budgets of both Claude Code and Codex are measured in
   the [catalog-budget record](../experiments/harness-invocation/records/2026-10-11-skill-catalog-budgets.md).
-  The curator cancelled estate-wide description shortening and its proposed 190-character validation
-  gate because of their maintenance cost. The per-machine Claude Code and Codex budget raises stay;
+  A proposed 190-character validation gate was cancelled because of its maintenance cost. The 38
+  descriptions of more than 400 characters were shortened later
+  ([research](research/skill-description-length.md)). The per-machine Claude Code and Codex budget raises stay;
   their configuration belongs to the operator's separate machine-configuration repository.
   OpenCode has no listing budget.
   The existing 1,024-character skill-description limit is unchanged; residual truncation remains a
-  known limitation, not an active shortening task.
+  known limitation, not an active task.
 - **Codex update re-enables a disabled plugin:** on Codex CLI 0.153.4, upgrading an installed
   plugin with `codex plugin add <plugin>@deniz-skills` set a plugin the user had disabled back to
   `enabled = true` in the Codex configuration; the rollout restored the line by hand
