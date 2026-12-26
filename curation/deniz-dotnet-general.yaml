@@ -31,7 +31,7 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.21.3
+  version: 0.21.4
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written, or a C# repository gets its first test
@@ -238,7 +238,10 @@ items:
     # StartDetached) are BCL knowledge no other item carries; csharp-15 covers the language, not the
     # library
     body: patch # existing code is fixed only where the task covers it, and any other occurrence is named
-    # in one line: upstream orders a search and a repair of the whole repository even for a small edit
+    # in one line: upstream orders a search and a repair of the whole repository even for a small edit.
+    # One rule is ours: a bare program name runs a file from the current folder before the one on PATH
+    # (ResolvePath in ProcessUtils.Unix.cs of .NET 11, and CreateProcess without an application name on
+    # Windows). Upstream does not say so, and its examples use bare names
     frontmatter:
       description: "Start, capture, time out or stop child processes with the System.Diagnostics.Process APIs of .NET 11: Run, RunAndCaptureText, ReadAllLines, status waits, InheritedHandles, KillOnParentExit, SafeProcessHandle. Use for net11.0 or later, to write such code or fix its deadlocks, hangs and timeouts. Not for .NET 10 or earlier, or opening a URL or document."
   - source: dotnet-agent-skills/plugins/dotnet11/skills/system-text-json-net11

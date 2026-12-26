@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.21.3",
-  "digest": "sha256:4cdafe286b25e5dea30dd2cc0e0b9f85eac09f5e3e5493594b93ecf531ab57ff",
+  "version": "0.21.4",
+  "digest": "sha256:6e1c29cc7da4eb6bb7b40b488df3f4a2ef3250a43abf951eb9af620148524af2",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -581,7 +581,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.process-api-net11/SKILL.md": {
-      "sha256": "sha256:c2b1ceb27203bea3a75fd05b2fcd981286403f8d1ecf3cb926831ee18d9135d8",
+      "sha256": "sha256:cfb35a052826a657fc0166b5d23a2cb4a1c36e78aa3daba6bd54f47dcd48f90a",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.process-api-net11/references/anti-patterns.md": {
