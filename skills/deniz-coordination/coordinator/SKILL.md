@@ -44,6 +44,7 @@ For a job with several large areas, give each area a lead. A lead may start work
 - A worker's question comes to you. Answer it from the user's words or the repository; ask the user only what neither settles.
 - Small corrections you make yourself. Do not start an agent for them.
 - After a restart, look whether the old agent still runs before you start a new one.
+- Give every wait a time limit. When it passes, look at the agent and tell the user. Before you wait for a quota, read when it opens again.
 
 ## 5. Put it together
 

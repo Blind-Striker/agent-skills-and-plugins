@@ -25,9 +25,8 @@
 # stays a candidate.
 #
 # Description rule (curator's call): Grok Build cuts a description at about 400 characters, and
-# Antigravity drops the longest ones first. So a model-visible description over 400 characters is rewritten in
-# `frontmatter:`: when to use the skill and what it is not for come first, within 400 characters, and
-# rarer triggers follow. Text that only repeats itself or the body is dropped. The reasons are
+# Antigravity drops the longest ones first. So `validate` accepts at most 400 characters in a model-visible
+# description. A longer one is rewritten in `frontmatter:`: when to use the skill and what it is not for. Text that only repeats itself or the body is dropped. The reasons are
 # in docs/architecture/transformation-and-emission.md#description-length.
 plugin:
   name: deniz-dotnet-general

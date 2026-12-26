@@ -1,6 +1,6 @@
 # Roadmap
 
-Date: 2026-12-23
+Date: 2026-12-26
 
 Operational document: current orientation, next work, open decisions, known gaps, and deferred work.
 It shrinks as work lands and is not a chronology. Current mechanics live in
@@ -82,6 +82,15 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
    bounded runtime sample confirms the trade-off. Evidence remains in
    [skill-invocation-across-harnesses.md](research/skill-invocation-across-harnesses.md) and
    [skill-framework-landscape.md](research/skill-framework-landscape.md).
+4. **Interview Antigravity:** which skills does it see, and which one would it open for a fixed set of
+   requests? Claude Code, OpenCode, Codex and T3 Code's Grok Build have answered.
+5. **Compare product and test lines** in the repositories that use these skills, about 2026-12-31: did
+   the rule "prove every change, keep a test only for its own defect" change what agents add?
+6. **Check `dotnet-devcert-trust` against .NET 10,** does `dotnet dev-certs https --trust` do on Linux
+   what the skill still teaches by hand?
+7. **A larger trial of written plans,** 18 plans, was agreed and not started. The
+   [reason beside `writing-plans`](../curation/deniz-process.yaml) holds the small trial of 2026-12-26.
+8. **`uno-reverse`,** a skill idea that was postponed and never tried.
 
 ## Known Gaps
 
@@ -136,8 +145,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   367 characters ([research](research/skill-description-length.md#update-2026-12-26-codex-and-the-five-longest-descriptions)). The per-machine Claude Code and Codex budget raises stay;
   their configuration belongs to the operator's separate machine-configuration repository.
   OpenCode has no listing budget.
-  The existing 1,024-character skill-description limit is unchanged; residual truncation remains a
-  known limitation, not an active task.
+  Since 2026-12-26 `validate` accepts at most 400 characters for a skill that a model can start; the
+  shared 1,024-character limit is unchanged. Residual truncation remains a known limitation, not an
+  active task.
 - **Codex update re-enables a disabled plugin:** on Codex CLI 0.153.4, upgrading an installed
   plugin with `codex plugin add <plugin>@deniz-skills` set a plugin the user had disabled back to
   `enabled = true` in the Codex configuration; the rollout restored the line by hand
