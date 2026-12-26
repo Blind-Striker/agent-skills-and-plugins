@@ -32,7 +32,7 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.21.1
+  version: 0.21.2
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written, or a C# repository gets its first test
@@ -159,7 +159,7 @@ items:
     # load is a checked fact
     depends_on: [csharp-refactoring]
     frontmatter:
-      description: "Use before changing .NET/C# code whose callers you do not control: a NuGet library, PublicAPI.*.txt, ApiCompat, several TargetFrameworks, InternalsVisibleTo or .g.cs partials. Covers adding, renaming or changing members, defaults and nullability, RS0016/RS0017, and \"is this breaking?\". Not for an executable with all callers in one project, local or private renames, formatting or upgrades. Also for adding a target framework or consolidating duplicated logic. For a rename, extract or merge, also load csharp-refactoring."
+      description: "Use before changing .NET/C# code whose callers you do not control: a NuGet library, PublicAPI.*.txt, ApiCompat, InternalsVisibleTo or .g.cs partials. Covers new, renamed or changed members, defaults, nullability, RS0016/RS0017 and a new target framework. Not for an app with all callers in one project. For a rename or extract, also load csharp-refactoring."
   - source: dotnet-skills/agents/roslyn-incremental-generator-specialist.md
     # the one persona worth keeping: deep IIncrementalGenerator pipeline discipline with no skill
     # equivalent anywhere in the corpus. An agent in Claude Code, OpenCode and Antigravity; Codex
@@ -417,7 +417,7 @@ items:
     # upstream's RemoveGlobalProperties is in no SDK targets file and does nothing
     depends_on: [msbuild]
     frontmatter:
-      description: "Find projects or variants (TFM, PublishReadyToRun, SetTargetFramework) that write to the same bin/obj path. Use for missing or overwritten outputs or project.assets.json, and for parallel 'Cannot create a file when that file already exists' or 'file is being used by another process'. Not for repeated work or generation races (find-repeated-work-within-one-build) or OS locks. Also for a missing AppendTargetFrameworkToOutputPath. Not for builds with a single project instance."
+      description: "Find projects or variants (TFM, PublishReadyToRun, SetTargetFramework) that write to the same bin/obj path. Use for lost or overwritten outputs or project.assets.json, 'file already exists' or 'used by another process' in parallel builds, or no AppendTargetFrameworkToOutputPath. Not for repeated work (find-repeated-work-within-one-build) or OS locks."
   - source: dotnet-agent-skills/plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build
     invocation: auto # repeat counting within one MSBuild invocation (per-project Exec, a dependency
     # built under several global-property sets, one process per item, racing run-once guards), which
@@ -428,7 +428,7 @@ items:
     # incremental-build, eval-performance, build-perf-baseline, and build-perf-diagnostics go to msbuild
     depends_on: [msbuild]
     frontmatter:
-      description: "Find work that runs too often in ONE MSBuild invocation: per-project Exec, duplicate dependency builds, per-item generators, run-once races. Only for task counts or batching costs. Not for evaluation-only variants, idle nodes (build-parallelism), unchanged rebuilds or unranked slowness (msbuild), repeated restores (eliminate-redundant-restores) or bin/obj collisions (check-bin-obj-clash). Do not load it only to check scope or to replace a missing specialist."
+      description: "Find work that runs too often in ONE MSBuild invocation: per-project Exec, duplicate dependency builds, per-item generators, run-once races. Only for task counts or batching costs. Not for idle nodes (build-parallelism), slow or unchanged rebuilds (msbuild), repeated restores (eliminate-redundant-restores) or bin/obj collisions (check-bin-obj-clash)."
   - source: dotnet-agent-skills/plugins/dotnet-msbuild/skills/eliminate-redundant-restores
     invocation: auto # restore coverage across the steps of a multi-step CLI or CI build, with exact SDK
     # facts (`--no-restore -restore:false` against an rsp `-restore`, RID matching, NETSDK1004 and

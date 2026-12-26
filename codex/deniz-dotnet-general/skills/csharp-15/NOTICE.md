@@ -1,6 +1,6 @@
 # Notice
 
-`SKILL.md` in this folder is third-party material, kept verbatim.
+`SKILL.md` in this folder is third-party material, kept verbatim except for its `description`.
 
 - Author: Nick Chapsas / Dometrain
 - Source: distributed free of charge by Dometrain (<https://dometrain.com>); downloaded from the source

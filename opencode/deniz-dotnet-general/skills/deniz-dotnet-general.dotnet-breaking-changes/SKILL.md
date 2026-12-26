@@ -1,13 +1,10 @@
 ---
 name: deniz-dotnet-general.dotnet-breaking-changes
-description: 'Use before changing .NET/C# code whose callers you do not control:
-  a NuGet library, PublicAPI.*.txt, ApiCompat, several TargetFrameworks,
-  InternalsVisibleTo or .g.cs partials. Covers adding, renaming or changing
-  members, defaults and nullability, RS0016/RS0017, and "is this breaking?". Not
-  for an executable with all callers in one project, local or private renames,
-  formatting or upgrades. Also for adding a target framework or consolidating
-  duplicated logic. For a rename, extract or merge, also load
-  csharp-refactoring.'
+description: "Use before changing .NET/C# code whose callers you do not control:
+  a NuGet library, PublicAPI.*.txt, ApiCompat, InternalsVisibleTo or .g.cs
+  partials. Covers new, renamed or changed members, defaults, nullability,
+  RS0016/RS0017 and a new target framework. Not for an app with all callers in
+  one project. For a rename or extract, also load csharp-refactoring."
 ---
 
 # .NET breaking changes: the contract is wider than the file

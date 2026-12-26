@@ -131,8 +131,9 @@ It shrinks as work lands and is not a chronology. Current mechanics live in
   model, or future catalog size. The listing budgets of both Claude Code and Codex are measured in
   the [catalog-budget record](../experiments/harness-invocation/records/2026-10-11-skill-catalog-budgets.md).
   A proposed 190-character validation gate was cancelled because of its maintenance cost. The 38
-  descriptions of more than 400 characters were shortened later
-  ([research](research/skill-description-length.md)). The per-machine Claude Code and Codex budget raises stay;
+  descriptions of more than 400 characters were shortened later, and the five longest again on
+  2026-12-26, because Codex 0.179.0 accepts no skill budget above 10,000 tokens and cut them at about
+  367 characters ([research](research/skill-description-length.md#update-2026-12-26-codex-and-the-five-longest-descriptions)). The per-machine Claude Code and Codex budget raises stay;
   their configuration belongs to the operator's separate machine-configuration repository.
   OpenCode has no listing budget.
   The existing 1,024-character skill-description limit is unchanged; residual truncation remains a

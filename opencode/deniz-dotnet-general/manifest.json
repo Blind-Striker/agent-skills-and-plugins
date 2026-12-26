@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.21.1",
-  "digest": "sha256:3066aff2d7100cbfb4e108d4f815071e60b40e6b994d4f330d5505afe5d12825",
+  "version": "0.21.2",
+  "digest": "sha256:4f4b757c183804c7dc62232a0dc79c8ea5b405aa9a44e77ca84a7cef19ff7ed4",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -85,7 +85,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.check-bin-obj-clash/SKILL.md": {
-      "sha256": "sha256:c1fe2a4d4c6f1851ba7d8175a16a95101fbc853e7db18075745eedf5588655ae",
+      "sha256": "sha256:e31339516f6a59396f5855136b3842ce1ba0cfec71d46a113dd99c0b882264c8",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.convert-to-cpm/SKILL.md": {
@@ -153,11 +153,11 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-15/NOTICE.md": {
-      "sha256": "sha256:4fd9d0cdbc73026aa6df56d78f9cfc3cf2faba4ffdd267f235271fe9593ceeb2",
+      "sha256": "sha256:83a10753b6236397fa794480fcfe8501dd5c1511c76b302b65e252dcf0081452",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-15/SKILL.md": {
-      "sha256": "sha256:f1a9f9368a8caa1a5c138f93d76d9abcd87dbb8d95ed76310a1e7ecd08f7f75c",
+      "sha256": "sha256:b0d891387654cbc1d19287b9ab50c828aa7531cf9a4f447ca0b532d541559e6f",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-concurrency-patterns/SKILL.md": {
@@ -241,7 +241,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-breaking-changes/SKILL.md": {
-      "sha256": "sha256:e6abf54000c079b182a32811832b52bd1f7810ecc10125907dc5f5e26c61d51c",
+      "sha256": "sha256:4bbd06e75d62a7a52661e3b98b9c53917792fe1bf8e9ab13ec02e2733e58dfac",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.dotnet-breaking-changes/references/internals-visible-to.md": {
@@ -357,7 +357,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.find-repeated-work-within-one-build/SKILL.md": {
-      "sha256": "sha256:66f445ba11ae815e091c26ef5480404c26fa648b00fa25298abc8c14738f980f",
+      "sha256": "sha256:90c3c120179e87e8d55239e35bab3098dabbc862a476c01306b9eccb02ba091d",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.ilspy-decompile/SKILL.md": {

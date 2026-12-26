@@ -1,12 +1,10 @@
 ---
 name: aspireify
-description: Wire services into an Aspire AppHost after aspire init, or repair a
-  TypeScript AppHost toolchain (pnpm, yarn, bun). Use to add an integration such
-  as Postgres or Redis, connect a frontend to an API, or set config and secrets.
-  Not for the skeleton (aspire-init), start/stop (aspire-orchestration), deploy
-  (aspire-deployment), reading logs (aspire-monitoring) or terminals
-  (aspire-terminals). Also ServiceDefaults, WithBrowserLogs, custom resource
-  commands and Interaction Service.
+description: "Wire services into an existing Aspire AppHost, or repair a
+  TypeScript AppHost toolchain (pnpm, bun). Use to add an integration such as
+  Postgres or Redis, connect a frontend to an API, set config and secrets, or
+  for ServiceDefaults, WithBrowserLogs and custom commands. Not for the
+  skeleton, start/stop, deploy, logs or terminals: other aspire skills."
 license: MIT
 ---
 

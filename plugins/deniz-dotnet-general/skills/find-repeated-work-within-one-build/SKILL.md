@@ -2,11 +2,9 @@
 name: find-repeated-work-within-one-build
 description: "Find work that runs too often in ONE MSBuild invocation:
   per-project Exec, duplicate dependency builds, per-item generators, run-once
-  races. Only for task counts or batching costs. Not for evaluation-only
-  variants, idle nodes (build-parallelism), unchanged rebuilds or unranked
-  slowness (msbuild), repeated restores (eliminate-redundant-restores) or
-  bin/obj collisions (check-bin-obj-clash). Do not load it only to check scope
-  or to replace a missing specialist."
+  races. Only for task counts or batching costs. Not for idle nodes
+  (build-parallelism), slow or unchanged rebuilds (msbuild), repeated restores
+  (eliminate-redundant-restores) or bin/obj collisions (check-bin-obj-clash)."
 license: MIT
 user-invocable: false
 ---

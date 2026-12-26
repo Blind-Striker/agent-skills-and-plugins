@@ -54,3 +54,37 @@ tested twice: complete, and as Grok Build cuts them.
 texts caused wrong choices on Grok, because the 38 skill tasks passed with the cut texts as well. No
 Grok model was tested. One model, one run per list, and tasks written by the author of the texts are a
 small sample.
+
+## Update 2026-12-26: Codex and the five longest descriptions
+
+**Codex has a fixed upper limit.** Codex 0.179.0 lowers any `skills.max_context_tokens` above 10,000 to
+10,000 (`MAX_CONFIGURED_SKILL_METADATA_TOKEN_BUDGET` in `codex-rs/ext/skills/src/render.rs`). When the
+list is larger, it cuts all longer descriptions at one common length. The skills of other installed
+plugins count too. In the session log of one real installation:
+
+| Entries in the list | Cut at about | Our descriptions cut, of 97 |
+| --- | ---: | ---: |
+| 127, with four more OpenAI plugins | 272 characters | 42 |
+| 116, without them | 367 characters | 22 |
+
+In the second case, five skills lost 95 to 171 characters each, and the other 17 at most 31.
+
+**The five were shortened to 350 to 357 characters:** `csharp-15`, `dotnet-breaking-changes`,
+`aspireify`, `check-bin-obj-clash` and `find-repeated-work-within-one-build`. Four models chose skills
+for 29 requests from a list of 25 skills, with no installed skill visible. 30 checks were written before
+any run: a named skill must, or must not, be in the answer.
+
+| Right, of 30 | GPT-6.3 Astra | DeepSeek V4.1 Flash | GLM-5.4 | GPT-6 Luna |
+| --- | ---: | ---: | ---: | ---: |
+| Old texts, complete | 30 | 30 | 30 | 30 |
+| Old texts, cut at 358 characters | 29 | 29 | 28 | 27 |
+| About 190 characters | 27 | 26 | not run | 28 |
+| New texts | 30 | 30 | 30 | 30 |
+
+- The shortest texts failed where they had dropped a concrete sign: a diagnostic code, a package
+  manager, or the added target framework.
+- All four models missed `CS9370` with the cut texts, because the codes stand at the end of the old
+  `csharp-15` text.
+
+**Limits.** One run per cell, and requests and texts by the same author. The new texts were corrected
+after the first results on the same requests, so their score is not an independent proof.

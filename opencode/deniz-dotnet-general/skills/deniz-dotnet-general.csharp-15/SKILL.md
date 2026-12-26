@@ -2,12 +2,9 @@
 name: deniz-dotnet-general.csharp-15
 description: "Write, review or modernize C# 15 (.NET 11) code: `with(...)` in
   collection expressions, unions, closed hierarchies, extension indexers,
-  labeled break/continue and preview memory safety. Use when code targets
-  net11.0 or LangVersion 15/preview, or to replace marker interfaces,
-  OneOf-style results, goto or flag loop exits, or capacity/comparer
-  boilerplate. Also for CS8121, CS8509, CS8510, CS8655, CS9363, CS9370, CS9380,
-  CS0121/CS0411 on `with(...)`, and non-virtual static interface members on
-  runtimes without default interface methods."
+  labeled break/continue, preview memory safety. Use for net11.0 or LangVersion
+  15/preview code, to replace marker interfaces, OneOf-style results or goto
+  exits, or for CS9363, CS9370, CS9380 or CS0121 on `with(...)`."
 ---
 
 # C# 15
