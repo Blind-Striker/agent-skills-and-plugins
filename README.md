@@ -335,8 +335,8 @@ digest detects replacement or corruption but cannot prevent an authorized re-upl
 an npm-format transport artifact, not an npm publication or Git package install:
 
 ```powershell
-$version = "0.28.0"
-$expected = "c52e948fe72f21b486a7761ede32eedad9e53e18bf182e11577d4fa895f5c768"
+$version = "0.29.0"
+$expected = "c22f70c739af31d832110196112beffadf66e02ae5aa81708166a2bead142e72"
 $download = Join-Path $env:TEMP "deniz-skills-installer-v$version"
 New-Item -ItemType Directory -Path $download -Force | Out-Null
 gh release download "installer-v$version" --repo Blind-Striker/agent-skills-and-plugins `
