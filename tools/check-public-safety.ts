@@ -11,7 +11,7 @@ interface TextFile {
 export interface PublicSafetyFinding {
   path: string;
   line: number;
-  kind: "gmail-identity" | "machine-path";
+  kind: "gmail-identity" | "machine-path" | "private-repository" | "turkish-text";
 }
 
 const MACHINE_PATH_FIXTURE = "experiments/harness-invocation/tests/fixtures/has-machine-path.txt";
@@ -25,6 +25,14 @@ const MACHINE_PATHS = [
   /\/(?:Users|home)\/(?!\.\.\.(?![A-Za-z0-9._-]))[A-Za-z0-9._-]+(?:\/[^\s"'`<>]+)*/g,
 ];
 const GMAIL_IDENTITY = /[A-Za-z0-9._%+-]+@gmail\.com/gi;
+// This repository is in English. These letters occur in Turkish and in no English text; the author's
+// name is the one exception. Turkish without them passes.
+const TURKISH_TEXT = /[\u011E\u011F\u0130\u0131\u015E\u015F]/;
+const AUTHOR = /Deniz \u0130rgin/g;
+const TURKISH_FIXTURE = "experiments/harness-invocation/fixtures/fence-repo/src/BadgeKit.Cli/Program.cs";
+// Upstream examples use names such as `my-service`, which a private repository can have too, so the
+// generated trees are not searched for repository names.
+const GENERATED_TREES = /^(?:antigravity|codex|opencode|plugins|dist)\/|^docs\/(?:inventory\.md|ledger\.json)$/;
 
 function lineNumber(text: string, offset: number): number {
   let line = 1;
@@ -36,8 +44,23 @@ function lineNumber(text: string, offset: number): number {
   return line;
 }
 
-export function findPublicContentFindings(files: TextFile[]): PublicSafetyFinding[] {
+/** Matches the full name of a private repository, or its short name when a hyphen makes it distinctive. */
+function privateRepositoryPattern(fullNames: string[]): RegExp | undefined {
+  const names = fullNames.flatMap((fullName) => {
+    const name = fullName.slice(fullName.indexOf("/") + 1);
+    return name.includes("-") ? [fullName, name] : [fullName];
+  });
+  return names.length > 0
+    ? new RegExp(`(?<![\\w-])(?:${names.map((name) => name.replaceAll(".", "\\.")).join("|")})(?![\\w-])`, "i")
+    : undefined;
+}
+
+export function findPublicContentFindings(
+  files: TextFile[],
+  privateRepositories: string[] = [],
+): PublicSafetyFinding[] {
   const findings: PublicSafetyFinding[] = [];
+  const privateRepository = privateRepositoryPattern(privateRepositories);
   for (const file of files) {
     const path = file.path.replaceAll("\\", "/");
     if (path !== MACHINE_PATH_FIXTURE) {
@@ -55,6 +78,14 @@ export function findPublicContentFindings(files: TextFile[]): PublicSafetyFindin
     GMAIL_IDENTITY.lastIndex = 0;
     for (let match = GMAIL_IDENTITY.exec(file.text); match !== null; match = GMAIL_IDENTITY.exec(file.text)) {
       findings.push({ path, line: lineNumber(file.text, match.index), kind: "gmail-identity" });
+    }
+    for (const [index, line] of file.text.split("\n").entries()) {
+      if (path !== TURKISH_FIXTURE && TURKISH_TEXT.test(line.replace(AUTHOR, ""))) {
+        findings.push({ path, line: index + 1, kind: "turkish-text" });
+      }
+      if (!GENERATED_TREES.test(path) && privateRepository?.test(line)) {
+        findings.push({ path, line: index + 1, kind: "private-repository" });
+      }
     }
   }
   return findings.sort(
@@ -83,14 +114,43 @@ function trackedTextFiles(root: string): TextFile[] {
   return files;
 }
 
-export function findRepositoryCurrentFindings(root: string): PublicSafetyFinding[] {
-  return findPublicContentFindings(trackedTextFiles(root));
+export function findRepositoryCurrentFindings(root: string, privateRepositories?: string[]): PublicSafetyFinding[] {
+  return findPublicContentFindings(trackedTextFiles(root), privateRepositories);
 }
 
+/** The private repositories that the signed-in GitHub CLI can see, or undefined when it cannot tell. */
+function readPrivateRepositories(): string[] | undefined {
+  try {
+    const query = ["api", "user/repos?visibility=private&per_page=100", "--paginate", "--jq", ".[].full_name"];
+    return execFileSync("gh", query, { stdio: ["ignore", "pipe", "ignore"] })
+      .toString("utf8")
+      .split("\n")
+      .filter(Boolean);
+  } catch {
+    return undefined;
+  }
+}
+
+const FIXES: Record<PublicSafetyFinding["kind"], string> = {
+  "gmail-identity": "remove the address",
+  "machine-path": "use a placeholder or a relative path",
+  "private-repository": "this line names a private repository: describe it without its name",
+  "turkish-text": "write it in English",
+};
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const currentFindings = findRepositoryCurrentFindings(process.cwd());
+  // A pull request's title and body are public too. The workflow passes them; nothing else is read then.
+  const pullRequest = process.env.PULL_REQUEST_TEXT;
+  const privateRepositories = readPrivateRepositories();
+  const currentFindings =
+    pullRequest === undefined
+      ? findRepositoryCurrentFindings(process.cwd(), privateRepositories)
+      : findPublicContentFindings([{ path: "pull request", text: pullRequest }], privateRepositories);
   for (const finding of currentFindings) {
-    console.error(`${finding.path}:${finding.line}: ${finding.kind}`);
+    console.error(`${finding.path}:${finding.line}: ${finding.kind}: ${FIXES[finding.kind]}`);
+  }
+  if (privateRepositories === undefined) {
+    console.warn("Names of private repositories were not checked: the GitHub CLI is not signed in.");
   }
   if (currentFindings.length > 0) {
     process.exitCode = 1;

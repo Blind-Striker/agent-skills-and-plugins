@@ -369,9 +369,9 @@ check D in [`validateRepo`](../../tools/validate.ts), which share
 Below that limit, some harnesses still shorten the skill list on their own. Grok Build cuts each
 description at about 400 characters, and Antigravity drops the longest descriptions first when its
 budget is full. Codex cuts every description that is longer than one common length, and that length
-falls as the skill list grows. A curated description therefore puts when to use the skill, and what it is not for,
-within the first 400 characters. Rarer triggers may follow. No check enforces this. The measurements
-are in the [description length research](../research/skill-description-length.md).
+falls as the skill list grows. So the description of a skill that a model can start holds at most 400
+characters: when to use the skill, and what it is not for. `validate` enforces this on the Claude
+tree. The measurements are in the [description length research](../research/skill-description-length.md).
 
 ## Finalization and handoff
 

@@ -366,7 +366,7 @@ test("a skill description over 1,024 characters is an error in every harness tre
         readFileSync(skill, "utf8").replace("description: Alpha curated", `description: ${"x".repeat(length)}`),
       );
 
-      const hits = validateRepo(root).filter((f) => f.message.includes("description is"));
+      const hits = validateRepo(root).filter((f) => f.message.includes("character skill limit"));
       if (length === 1024) {
         assert.deepEqual(hits, [], label);
       } else {

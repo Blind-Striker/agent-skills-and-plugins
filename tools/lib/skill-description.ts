@@ -7,6 +7,12 @@
  */
 export const MAX_SKILL_DESCRIPTION_LENGTH = 1024;
 
+/**
+ * This repository's own limit for a skill that a model can start: some harnesses cut longer texts in
+ * their skill list. `validate` applies it to the Claude tree, whose frontmatter says who starts a skill.
+ */
+export const MAX_LISTED_DESCRIPTION_LENGTH = 400;
+
 /** The finding for one emitted `SKILL.md`, named by its repository path, or undefined when it fits. */
 export function descriptionLengthProblem(path: string, description: string): string | undefined {
   return description.length > MAX_SKILL_DESCRIPTION_LENGTH

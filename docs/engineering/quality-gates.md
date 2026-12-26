@@ -1,6 +1,6 @@
 # Engineering quality gates
 
-Date: 2026-12-25
+Date: 2026-12-26
 
 This document owns completion evidence: which repository commands apply, what CI proves, what still
 requires human review, and which words those results authorize. Script implementations remain
@@ -18,7 +18,7 @@ The matrix is additive. When a change matches more than one row, run the union o
 | Prose protected by `tools/repository-docs.test.ts` | `npm test` | Retarget the assertion in the same change when protected prose intentionally moves |
 | Harness-invocation experiment scripts, method, or prose protected by the subsystem selftest | The applicable repository row above, plus `pwsh -NoProfile -File experiments/harness-invocation/selftest.ps1 -SkipLab` | Use the full prepared-lab selftest only for the claims described below |
 | Release Package production or replacement | The generated-output row, then `npm run verify:package -- <package.tgz>` on the exact artifact | Run the manual `release-package` workflow build job on Linux; publish only the artifact that passed isolated Plan, Apply, status, digest, and remote re-download verification |
-| Other documentation-only changes | No narrower local command is prescribed | Check dates, links, ownership, relays, contradictions, and claim loss manually; CI still runs its full gate |
+| Other documentation-only changes | `npm run check:public-safety`, on a machine whose GitHub CLI is signed in: CI cannot see the names of private repositories | Check dates, links, ownership, relays, contradictions, and claim loss manually; CI still runs its full gate |
 
 Changing a command definition can also change packaging or generated behavior; in that case the
 generated-output row applies. A focused command may be run while iterating, but it does not replace

@@ -100,7 +100,7 @@ import {
   scriptInvocationProblems,
 } from "./lib/script-invocation.ts";
 import { type ComponentInfo, scanSubmodule } from "./lib/scan.ts";
-import { descriptionLengthProblem } from "./lib/skill-description.ts";
+import { descriptionLengthProblem, MAX_LISTED_DESCRIPTION_LENGTH } from "./lib/skill-description.ts";
 
 export interface Finding {
   level: "error" | "warn";
@@ -1569,6 +1569,17 @@ export function validateRepo(root: string): Finding[] {
             : undefined;
         if (problem) {
           findings.push({ level: "error", message: problem });
+        }
+        if (
+          tree === "plugins" &&
+          typeof description === "string" &&
+          description.length > MAX_LISTED_DESCRIPTION_LENGTH &&
+          doc?.frontmatter["disable-model-invocation"] !== true
+        ) {
+          findings.push({
+            level: "error",
+            message: `plugins/${module.name}/skills/${skill.name}/SKILL.md: description is ${description.length} characters; harnesses cut the skill list, so shorten it to ${MAX_LISTED_DESCRIPTION_LENGTH} in the item's \`frontmatter:\`, triggers and exclusions first`,
+          });
         }
       }
     }
