@@ -1,13 +1,10 @@
 ---
 name: deniz-dotnet-general.check-bin-obj-clash
 description: Find projects or variants (TFM, PublishReadyToRun,
-  SetTargetFramework) that write to the same bin/obj path. Use for missing or
-  overwritten outputs or project.assets.json, and for parallel 'Cannot create a
-  file when that file already exists' or 'file is being used by another
-  process'. Not for repeated work or generation races
-  (find-repeated-work-within-one-build) or OS locks. Also for a missing
-  AppendTargetFrameworkToOutputPath. Not for builds with a single project
-  instance.
+  SetTargetFramework) that write to the same bin/obj path. Use for lost or
+  overwritten outputs or project.assets.json, 'file already exists' or 'used by
+  another process' in parallel builds, or no AppendTargetFrameworkToOutputPath.
+  Not for repeated work (find-repeated-work-within-one-build) or OS locks.
 ---
 
 # Detecting OutputPath and IntermediateOutputPath Clashes

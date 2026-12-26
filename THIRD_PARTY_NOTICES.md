@@ -25,7 +25,7 @@ modifications. It does not replace the upstream notices above. See each generate
 ## Unlicensed third-party files
 
 The files below are not under the MIT License and not under the root `LICENSE`. They are kept
-verbatim, and each one ships with a `NOTICE.md` beside it that names its author and terms.
+verbatim except for the `description`, and each one ships with a `NOTICE.md` beside it that names its author and terms.
 
 | File | Author | Terms |
 |---|---|---|

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-aspire",
-  "version": "0.8.1",
-  "digest": "sha256:3e323a64f9ac4d8f2263148cc181d5187b3bab7e91902e232474e309b895554e",
+  "version": "0.8.2",
+  "digest": "sha256:ef5673eb25eff395a4567612af9aaf51469deb8a14da9f11bc9ed9a7004093d6",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -166,7 +166,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspireify/SKILL.md": {
-      "sha256": "sha256:d34e37a3b4cd9132bd76ca3394e9c4c4f6e3ea88fdbbb559f14c90b7158a8389",
+      "sha256": "sha256:0c2c52b2b6a70d3e4fc165136874a774e7e5e6cb129a3f35e6b76f2868227e81",
       "mode": "100644"
     },
     "skills/deniz-dotnet-aspire.aspireify/references/apphost-wiring.md": {
