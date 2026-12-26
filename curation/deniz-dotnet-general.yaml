@@ -31,7 +31,7 @@
 plugin:
   name: deniz-dotnet-general
   description: "Deniz's curated general .NET skills"
-  version: 0.21.2
+  version: 0.21.3
 original_skills:
   writing-tunit-tests:
     invocation: auto # fires while a TUnit test is being written, or a C# repository gets its first test
@@ -227,9 +227,11 @@ items:
     body: patch # one scope paragraph and one heading keep the inventory, matrices, new tests and
     # benchmarks to a requested audit or migration, since the body has no stop for a small edit. One
     # sentence warns that LangVersion=preview alone lets safe code call the pointer APIs of .NET 11
-    # without a diagnostic, which upstream says cannot happen. The references flow as shipped
+    # without a diagnostic, which upstream says cannot happen. The references flow as shipped.
+    # The description names the error codes that the body explains, not the whole range from CS9360 to
+    # CS9398: that range drew CS9370 and CS9380 away from csharp-15, which explains them
     frontmatter:
-      description: "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and the preview memory-safety rules (safe, requires-unsafe, CS9360 to CS9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code that compiles without unsafe."
+      description: "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and preview memory safety (safe, requires-unsafe, CS9360-9366, CS9376-9379, CS9388-9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code without unsafe."
   - source: dotnet-agent-skills/plugins/dotnet11/skills/process-api-net11
     invocation: auto # curator's call, taken without waiting for .NET 11 GA: the new System.Diagnostics.Process APIs
     # (Process.Run, RunAndCaptureText, StartAndForget, KillOnParentExit, InheritedHandles,

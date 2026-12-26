@@ -2,9 +2,10 @@
 name: csharp-unsafe-code
 description: "Write, review, reduce or migrate C# unsafe code: pointers, fixed,
   function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and
-  the preview memory-safety rules (safe, requires-unsafe, CS9360 to CS9398). Not
-  for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization),
-  performance advice, or Span and stackalloc code that compiles without unsafe."
+  preview memory safety (safe, requires-unsafe, CS9360-9366, CS9376-9379,
+  CS9388-9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke),
+  SIMD (vectorization), performance advice, or Span and stackalloc code without
+  unsafe."
 ---
 
 # C# Unsafe Code

@@ -1,10 +1,11 @@
 ---
 name: csharp-15
-description: "Write, review or modernize C# 15 (.NET 11) code: `with(...)` in
-  collection expressions, unions, closed hierarchies, extension indexers,
-  labeled break/continue, preview memory safety. Use for net11.0 or LangVersion
-  15/preview code, to replace marker interfaces, OneOf-style results or goto
-  exits, or for CS9363, CS9370, CS9380 or CS0121 on `with(...)`."
+description: "Write, review or modernize C# 15 (.NET 11) code, or fix CS9363,
+  CS9370, CS9380 or CS0121 on `with(...)`: `with(...)` in collection
+  expressions, unions, closed hierarchies, extension indexers, labeled
+  break/continue, preview memory safety. Use for net11.0 or LangVersion
+  15/preview code, or to replace marker interfaces, OneOf-style results or goto
+  exits."
 user-invocable: false
 ---
 

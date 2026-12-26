@@ -2053,7 +2053,7 @@
     "source": "skills/deniz-dotnet-general/csharp-15",
     "original": true,
     "invocation": "auto",
-    "description": "Write, review or modernize C# 15 (.NET 11) code: `with(...)` in collection expressions, unions, closed hierarchies, extension indexers, labeled break/continue, preview memory safety. Use for net11.0 or LangVersion 15/preview code, to replace marker interfaces, OneOf-style results or goto exits, or for CS9363, CS9370, CS9380 or CS0121 on `with(...)`.",
+    "description": "Write, review or modernize C# 15 (.NET 11) code, or fix CS9363, CS9370, CS9380 or CS0121 on `with(...)`: `with(...)` in collection expressions, unions, closed hierarchies, extension indexers, labeled break/continue, preview memory safety. Use for net11.0 or LangVersion 15/preview code, or to replace marker interfaces, OneOf-style results or goto exits.",
     "claude": {
       "artifacts": [
         "skill"
@@ -2406,7 +2406,7 @@
     "source": "dotnet-skills/skills/csharp-unsafe-code",
     "invocation": "auto",
     "body": "patch",
-    "description": "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and the preview memory-safety rules (safe, requires-unsafe, CS9360 to CS9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code that compiles without unsafe.",
+    "description": "Write, review, reduce or migrate C# unsafe code: pointers, fixed, function pointers, Unsafe, MemoryMarshal, native memory, SAFETY proofs, and preview memory safety (safe, requires-unsafe, CS9360-9366, CS9376-9379, CS9388-9398). Not for P/Invoke signatures or marshalling (dotnet-pinvoke), SIMD (vectorization), performance advice, or Span and stackalloc code without unsafe.",
     "claude": {
       "artifacts": [
         "skill"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-dotnet-general",
-  "version": "0.21.2",
-  "digest": "sha256:4f4b757c183804c7dc62232a0dc79c8ea5b405aa9a44e77ca84a7cef19ff7ed4",
+  "version": "0.21.3",
+  "digest": "sha256:4cdafe286b25e5dea30dd2cc0e0b9f85eac09f5e3e5493594b93ecf531ab57ff",
   "requiredModules": [
     "deniz-dotnet-aspire",
     "deniz-process"
@@ -157,7 +157,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-15/SKILL.md": {
-      "sha256": "sha256:b0d891387654cbc1d19287b9ab50c828aa7531cf9a4f447ca0b532d541559e6f",
+      "sha256": "sha256:f5efba852c0b51525e61bf380faba4d72cc395111f3dcb778f563066ef878500",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-concurrency-patterns/SKILL.md": {
@@ -189,7 +189,7 @@
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-unsafe-code/SKILL.md": {
-      "sha256": "sha256:d21792f8fbf512496d1ae8971e87d39359d786bbb8e7a4161ab996fb92995228",
+      "sha256": "sha256:2ef278ee74200cf210d12e2a7d5c13111aa216ddeb36fc482c2eb163bd06aca4",
       "mode": "100644"
     },
     "skills/deniz-dotnet-general.csharp-unsafe-code/unsafe-contexts-and-migration-reference.md": {
