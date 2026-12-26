@@ -11,7 +11,7 @@
 plugin:
   name: deniz-process
   description: "Deniz's curated process skills (brainstorming, planning, debugging)"
-  version: 0.19.0
+  version: 0.20.0
 original_skills:
   gardener:
     invocation: both # curator's call: the user asks what can go in plain words and does not type a name.
@@ -20,6 +20,12 @@ original_skills:
     # cleanup. It deletes first and adds a rule last, curator's call: agents add every day, and nothing
     # here had the job of removing. ponytail-audit stays beside it, because that one also looks for bugs
     # and security holes; ponytail-debt only lists marked shortcuts
+    depends_on: [mulch]
+  mulch:
+    invocation: both # curator's call: gardener removes what piled up, this one changes what let a mistake
+    # come back. Upstream's retro stays beside it: the user starts that one, and it looks at one session,
+    # while this one needs a mistake that happened twice. A sentence in AGENTS.md is the last choice,
+    # because nothing fails when an agent skips it. It stops at the list, as gardener does
   ketchup:
     invocation: both # curator's call: the user asks for the state in plain words and does not type a name.
     # "Is everything done?" is answered from the agreed plan, because a list of finished work does not
@@ -90,7 +96,12 @@ items:
     # asks for five failure modes the spec does not state and a test for each. A task gets test steps
     # only for a bug fix, a Review Focus item, or where tests are asked for, curator's call: upstream
     # gives every task a failing test, which then counted as "tests asked for" and started TDD for every
-    # feature
+    # feature. Your Decisions is a section of the plan, curator's call: an agent offers its good ideas and
+    # the risks that it sees, and never builds them unasked. Measured on eight plans, scored blind: with
+    # Opus 5.6 the harmful unasked items fell from two to none and the offered ideas rose from five to
+    # seven; GPT-6 Luna did not improve. A sentence in the self-review alone changed nothing. The
+    # exception for what is correct and safe came after that trial, because one plan had turned a needed
+    # protection into a question; it is not measured
     depends_on: [executing-plans, subagent-driven-development, using-git-worktrees] # the handoff names both executors; worktree note in the header
   - source: superpowers/skills/subagent-driven-development
     invocation: both # "subagent'la ilerle" should be reachable by the model mid-conversation, and writing-plans' handoff invokes it.
@@ -603,7 +614,7 @@ items:
     # (unsure which skill fits, or asked) rather than only what it covers. Its
     # dispatching-parallel-agents row keeps that skill's narrowed trigger (independent failures or
     # investigations), so generic delegation does not take the lighter recipe
-    depends_on: [asd-ste100, brainstorming, codebase-design, diagnosing-superpowers, dispatching-parallel-agents, domain-modeling, executing-plans, finishing-a-development-branch, gardener, grilling, ketchup, ponytail, prototype, receiving-code-review, requesting-code-review, research, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion, wait-what, writing-for-agents, writing-plans, writing-skills] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
+    depends_on: [asd-ste100, brainstorming, codebase-design, diagnosing-superpowers, dispatching-parallel-agents, domain-modeling, executing-plans, finishing-a-development-branch, gardener, grilling, ketchup, mulch, ponytail, prototype, receiving-code-review, requesting-code-review, research, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, verification-before-completion, wait-what, writing-for-agents, writing-plans, writing-skills] # same-Module model facts; all conditional cross-Module facts/pointers are separate below
     optional_refs:
       - akka-hosting-actor-patterns
       - akka-net-aspire-configuration

@@ -5894,6 +5894,7 @@
       "gardener",
       "grilling",
       "ketchup",
+      "mulch",
       "ponytail",
       "prototype",
       "receiving-code-review",
@@ -6065,6 +6066,7 @@
           "deniz-process:gardener",
           "deniz-process:grilling",
           "deniz-process:ketchup",
+          "deniz-process:mulch",
           "deniz-process:ponytail",
           "deniz-process:prototype",
           "deniz-process:receiving-code-review",
@@ -6197,6 +6199,7 @@
           "deniz-process.gardener",
           "deniz-process.grilling",
           "deniz-process.ketchup",
+          "deniz-process.mulch",
           "deniz-process.ponytail",
           "deniz-process.prototype",
           "deniz-process.receiving-code-review",
@@ -6335,6 +6338,7 @@
           "$deniz-process:gardener",
           "$deniz-process:grilling",
           "$deniz-process:ketchup",
+          "$deniz-process:mulch",
           "$deniz-process:ponytail",
           "$deniz-process:prototype",
           "$deniz-process:receiving-code-review",
@@ -6469,6 +6473,7 @@
           "deniz-process:gardener",
           "deniz-process:grilling",
           "deniz-process:ketchup",
+          "deniz-process:mulch",
           "deniz-process:ponytail",
           "deniz-process:prototype",
           "deniz-process:receiving-code-review",
@@ -6995,13 +7000,18 @@
     "source": "skills/deniz-process/gardener",
     "original": true,
     "invocation": "both",
+    "dependsOn": [
+      "mulch"
+    ],
     "description": "Find what a repository no longer needs: tests, code, comments, docs and agent rules that can go, and what brings them back. Use for \"what can we delete?\", \"clean up this repo\" or useless tests. Lists first, deletes only what the user picks. Not for a refactoring, one change under review or a finished branch.",
     "claude": {
       "artifacts": [
         "skill"
       ],
       "edges": {
-        "model": [],
+        "model": [
+          "deniz-process:mulch"
+        ],
         "pointer": [
           "deniz-process:ponytail-audit"
         ]
@@ -7014,7 +7024,9 @@
       "identity": "deniz-process.gardener",
       "advertised": true,
       "edges": {
-        "model": [],
+        "model": [
+          "deniz-process.mulch"
+        ],
         "pointer": [
           "@deniz-process.ponytail-audit"
         ]
@@ -7033,7 +7045,9 @@
       "explicit": "available",
       "policyFiles": [],
       "edges": {
-        "model": [],
+        "model": [
+          "$deniz-process:mulch"
+        ],
         "pointer": [
           "$deniz-process:ponytail-audit"
         ]
@@ -7048,7 +7062,9 @@
       "identity": "deniz-process:gardener",
       "advertised": true,
       "edges": {
-        "model": [],
+        "model": [
+          "deniz-process:mulch"
+        ],
         "pointer": [
           "/deniz-process:ponytail-audit"
         ]
@@ -7663,6 +7679,72 @@
       "edges": {
         "model": [],
         "pointer": []
+      },
+      "droppedKeys": [],
+      "transformations": []
+    }
+  },
+  "deniz-process/skill/mulch": {
+    "source": "skills/deniz-process/mulch",
+    "original": true,
+    "invocation": "both",
+    "description": "Stop a mistake that keeps coming back: collect what the user had to correct, what was reverted and what reviews repeat, then change the repository so that the next agent cannot do it again. Use for \"you did this again\", \"never again\", \"what did we learn?\" or \"add this to the rules\". Lists first, changes only what the user picks. Not for deleting leftovers (gardener) or fixing the bug itself.",
+    "claude": {
+      "artifacts": [
+        "skill"
+      ],
+      "edges": {
+        "model": [],
+        "pointer": [
+          "deniz-process:retro"
+        ]
+      }
+    },
+    "opencode": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process.mulch",
+      "advertised": true,
+      "edges": {
+        "model": [],
+        "pointer": [
+          "@deniz-process.retro"
+        ]
+      },
+      "dropped": []
+    },
+    "codex": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:mulch",
+      "sourceKind": "skill",
+      "resolvedKind": "skill",
+      "emittedKind": "skill",
+      "implicit": "enabled",
+      "explicit": "available",
+      "policyFiles": [],
+      "edges": {
+        "model": [],
+        "pointer": [
+          "$deniz-process:retro"
+        ]
+      },
+      "dropped": [],
+      "bodyTransformations": []
+    },
+    "antigravity": {
+      "artifacts": [
+        "skill"
+      ],
+      "identity": "deniz-process:mulch",
+      "advertised": true,
+      "edges": {
+        "model": [],
+        "pointer": [
+          "/deniz-process:retro"
+        ]
       },
       "droppedKeys": [],
       "transformations": []
