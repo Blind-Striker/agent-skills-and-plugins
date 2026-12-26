@@ -104,6 +104,13 @@ include this section.]
 no existing or planned test catches, and add a test for each to the task that
 owns the code, in that task's own step style. "None" is a valid answer.]
 
+## Your Decisions
+
+[What the user should decide, one line each: what it is, what it brings, what
+it costs, your recommendation. Two kinds: a risk in the job that the request
+does not mention, and an idea of yours that you would defend. No task builds
+any of it before the user says yes.]
+
 ---
 ```
 
@@ -182,7 +189,7 @@ opposite failure, and the self-review catches both.
 
 After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
 
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
+**1. Coverage, both ways:** Can you point to a task for each requirement in the spec? List any gaps. Then read each task and ask who wanted it: the spec, the request, a rule of the repository, or only you? A feature, rule, limit, budget or extra check that only you wanted moves out of the task and into Your Decisions. What the requested result needs to be correct and safe stays in the task.
 
 **2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
 
@@ -196,7 +203,8 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-After saving and self-reviewing the plan, give the user its full path and a short summary. What comes
+After saving and self-reviewing the plan, give the user its full path, a short summary, and Your
+Decisions in full: the user may never open the file. The plan works without them. What comes
 next depends on what the user asked for, not on the design approval alone:
 
 - A request to build, add, fix, or change something ("let's add X") is a request to execute, and so

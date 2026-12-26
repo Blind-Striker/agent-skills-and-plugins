@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "deniz-process",
-  "version": "0.19.0",
-  "digest": "sha256:cf95c99a35255183af43da95a989edb1b4279c47259033971ded21cd24e2f866",
+  "version": "0.20.0",
+  "digest": "sha256:227297447c3a4f83f26c0bf4ec2c3dd1fd23967af2a590a46e3de218f99042d2",
   "requiredModules": [],
   "files": {
     "LICENSE": {
@@ -38,7 +38,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/SKILL.md": {
-      "sha256": "sha256:7fdad32856123aaf5845f308f366e70312925b892982d03ef51f22deb8e4ee92",
+      "sha256": "sha256:496292f5e3a2a27c01e58ec7826bfc716a17d89d4c4cc5ba8eebe6b972e6f936",
       "mode": "100644"
     },
     "skills/deniz-process.ask-deniz/references/dotnet.md": {
@@ -210,7 +210,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.gardener/SKILL.md": {
-      "sha256": "sha256:b8c1034e85ac8af1064283603308110e12b2ae8c7f4bf31d69504f3186e4c273",
+      "sha256": "sha256:c8fff72027526a924fa10d0d5f807a641e27265739741562a986b11393bcf207",
       "mode": "100644"
     },
     "skills/deniz-process.grill-me/SKILL.md": {
@@ -247,6 +247,10 @@
     },
     "skills/deniz-process.ketchup/SKILL.md": {
       "sha256": "sha256:7a15fd066954e135838e555e97991d30c3e8659191eeb41e876710f6f18a9913",
+      "mode": "100644"
+    },
+    "skills/deniz-process.mulch/SKILL.md": {
+      "sha256": "sha256:765fde6d8891011db46423969ba136f3f046a2fd0495d58066440a100d3a91d7",
       "mode": "100644"
     },
     "skills/deniz-process.ponytail-audit/SKILL.md": {
@@ -522,7 +526,7 @@
       "mode": "100644"
     },
     "skills/deniz-process.writing-plans/SKILL.md": {
-      "sha256": "sha256:84390d367547254ab4dfcb0aa7a86243697f40dfcaeec7016b48e3220919ddf0",
+      "sha256": "sha256:e56221697ae6695b3679cf24b03fb287bccf21d9308e47c39359c51ec6e1b211",
       "mode": "100644"
     },
     "skills/deniz-process.writing-skills/SKILL.md": {

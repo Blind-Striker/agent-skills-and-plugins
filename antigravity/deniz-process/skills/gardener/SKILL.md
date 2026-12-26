@@ -33,7 +33,7 @@ Search the whole tree before you call something unused: configuration, scripts, 
 
 ## 3. Find the source
 
-When the same kind of growth is there twice, look for what asked for it: a line in `AGENTS.md`, a skill, a template, a brief, or an old file that agents copy. Propose to change or delete that line. Propose a new rule only when no line can be removed, and prefer a type or an analyzer to a sentence.
+When the same kind of growth is there twice, look for what asked for it: a line in `AGENTS.md`, a skill, a template, a brief, or an old file that agents copy. Propose to change or delete that line. Propose a new rule only when no line can be removed, and prefer a type or an analyzer to a sentence. For a mistake that comes back rather than a leftover, use `deniz-process:mulch`.
 
 ## 4. Show the list and stop
 

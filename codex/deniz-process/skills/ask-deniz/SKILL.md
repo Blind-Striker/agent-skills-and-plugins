@@ -22,6 +22,7 @@ Most of the time no skill name is needed: say what you want. A small, clear job 
 | Several agents are needed | "coordinate it" | [coordinator](#coordination) |
 | Look at the finished work | "review it" | `$deniz-process:requesting-code-review` |
 | What piled up and can be deleted? | "clean up this repo" | `$deniz-process:gardener` |
+| The same mistake keeps coming back | "you did this again", "never again" | `$deniz-process:mulch` |
 | I did not understand the last message | "explain it again" | `$deniz-process:wait-what` |
 | Where are we, and what do you need from me? | "status", "what is left?" | `$deniz-process:ketchup` |
 
